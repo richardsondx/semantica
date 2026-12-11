@@ -45,6 +45,11 @@ _OPS = {">=": lambda a, b: a >= b, ">": lambda a, b: a > b,
 
 def _to_z3(z3, expr, ints, bools):
     if expr.kind == "compare":
+        from fractions import Fraction
+        if isinstance(expr.value, Fraction):
+            return _OPS[expr.op](z3.ToReal(ints[expr.var]),
+                                 z3.Q(expr.value.numerator,
+                                      expr.value.denominator))
         return _OPS[expr.op](ints[expr.var], expr.value)
     if expr.kind == "var":
         return bools[expr.var]

@@ -223,10 +223,15 @@
   },
   {
    "category": "constructed",
-   "expected_grounding": "UNSUPPORTED",
-   "id": "refuse-spelled-out-number",
-   "source": "adversarial near miss: spelled-out threshold",
-   "text": "A person must be at least eighteen years old."
+   "expected_grounding": "G1-at-least",
+   "id": "shape-g1-spelled-out-number",
+   "source": "constructed: spelled-out threshold, grounded since stage 1 (was a refusal entry before spelled numbers were read)",
+   "text": "A person must be at least eighteen years old.",
+   "faithful_model": "must(age ≥ 18)",
+   "mutations": [
+    "must(age > 18)",
+    "must(age ≥ 19)"
+   ]
   },
   {
    "category": "constructed",
@@ -285,5 +290,5 @@
    "text": "A person under 18 shall not enter the premises unless accompanied by a parent and guardian."
   }
  ],
- "corrections": "2026-12-11, after the external audit: pilot-cea-s3-en and corpus-ita-pension-65 previously expected an age-only faithful model to verify while other conditions rode along in a prose note. The audit showed that certifies truncated models. Other conditions are now carried as declared opaque predicates, so the faithful models include them and age-only models are mutations that must be REFUTED. pilot-cea-s3-fr: expected UNSUPPORTED in the first corpus; the G3FR French rule now grounds this one shape, so the entry expects grounding with the same faithful model as the English text. Deontic round: G1 sources state obligations, so their faithful models and mutations now carry the must(...) modality wrapper; a bare model of an obligation source is REFUTED on deontic force."
+ "corrections": "2026-12-11, after the external audit: pilot-cea-s3-en and corpus-ita-pension-65 previously expected an age-only faithful model to verify while other conditions rode along in a prose note. The audit showed that certifies truncated models. Other conditions are now carried as declared opaque predicates, so the faithful models include them and age-only models are mutations that must be REFUTED. pilot-cea-s3-fr: expected UNSUPPORTED in the first corpus; the G3FR French rule now grounds this one shape, so the entry expects grounding with the same faithful model as the English text. Deontic round: G1 sources state obligations, so their faithful models and mutations now carry the must(...) modality wrapper; a bare model of an obligation source is REFUTED on deontic force. Stage 1 (Dec 2026): spelled-out numbers are now read by the G1 family, so the entry formerly named refuse-spelled-out-number grounds as G1-at-least and was converted into a grounded entry with mutations."
 }

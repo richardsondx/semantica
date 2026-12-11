@@ -114,7 +114,7 @@ examples/proof-lab/.
     coverage side is now measured: the pilot grounds 2 of 5 real
     provisions, and the blind benchmark (benchmark100/, 139 real
     federal provisions, expectations committed before the run)
-    grounds 1 of 139, refuses 138, predicts all 139 outcomes
+    grounds 2 of 139, refuses 137, predicts 138 of 139 outcomes
     correctly, and accepts zero faulty models. What this entry
     names, a head-to-head accuracy comparison against direct LLM
     reading on the same questions, has still not been run.

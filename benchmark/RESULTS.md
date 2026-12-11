@@ -5,9 +5,9 @@ Expectations were committed before the first recorded run.
 
 - Entries: 32
 - Passed: 32 of 32
-- Expected grounded: 13
-- Expected refused: 19
-- Mutations checked: 20
+- Expected grounded: 14
+- Expected refused: 18
+- Mutations checked: 22
 
 ## By source category
 
@@ -40,7 +40,7 @@ Expectations were committed before the first recorded run.
 - refuse-definition: PASS (expected UNSUPPORTED)
 - refuse-decimal-threshold: PASS (expected UNSUPPORTED)
 - refuse-out-of-domain: PASS (expected UNSUPPORTED)
-- refuse-spelled-out-number: PASS (expected UNSUPPORTED)
+- shape-g1-spelled-out-number: PASS (expected G1-at-least)
 - refuse-negation: PASS (expected UNSUPPORTED)
 - refuse-second-sentence-exception: PASS (expected UNSUPPORTED)
 - refuse-unit-mismatch: PASS (expected UNSUPPORTED)

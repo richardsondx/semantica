@@ -51,8 +51,16 @@ def test_flipped_comparator_compiles_and_verifies(tmp_path):
     assert r["verdict"] == "VERIFIED"
 
 
-def test_arithmetic_body_is_outside_the_fragment_not_faked(tmp_path):
+def test_linear_offset_body_is_now_inside_the_fragment(tmp_path):
+    # Stage 1: a linear offset on the variable (age + 1 ≥ 19) is
+    # normalized to age ≥ 18 at parse time, so this body checks.
     r = run(tmp_path, "age + 1 ≥ 19")
+    assert r["lean_compiles"] is True
+    assert r["verdict"] == "VERIFIED"
+
+
+def test_multiplication_body_is_outside_the_fragment_not_faked(tmp_path):
+    r = run(tmp_path, "age * 2 ≥ 36")
     assert r["lean_compiles"] is True
     assert r["verdict"] == "UNSUPPORTED"
     assert "outside the supported expression fragment" in r["reason"]

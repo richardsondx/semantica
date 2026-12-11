@@ -11,6 +11,7 @@ supported fragment documented in README.md and docs/SCOPE.md.
 from __future__ import annotations
 
 from dataclasses import dataclass, field
+from fractions import Fraction
 from typing import Any, Iterator
 
 
@@ -137,7 +138,14 @@ class Expr:
             d["var"] = self.var
         if self.kind == "compare":
             d["op"] = self.op
-            d["value"] = self.value
+            v = self.value
+            if isinstance(v, Fraction):
+                # Integral rationals serialize as plain integers, so
+                # existing certificates and models are unchanged.
+                d["value"] = v.numerator if v.denominator == 1 else \
+                    {"fraction": f"{v.numerator}/{v.denominator}"}
+            else:
+                d["value"] = v
         if self.kind in ("const", "modal"):
             d["value"] = self.value
         if self.args:
@@ -148,8 +156,11 @@ class Expr:
     def from_json(d: dict) -> "Expr":
         kind = d["kind"]
         args = tuple(Expr.from_json(a) for a in d.get("args", []))
+        value = d.get("value")
+        if isinstance(value, dict) and "fraction" in value:
+            value = Fraction(value["fraction"])
         return Expr(kind, args=args, var=d.get("var", ""), op=d.get("op", ""),
-                    value=d.get("value"))
+                    value=value)
 
     def __str__(self) -> str:
         if self.kind == "compare":

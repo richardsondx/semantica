@@ -18,10 +18,14 @@ from .sir import Expr, SIRerror
 _TOKEN_RE = re.compile(r"""
     (?P<op>≥|≤|≠|>=|<=|==|!=|>|<|=)
   | (?P<logic>∧|∨|¬|\(|\))
-  | (?P<num>\d+)
+  | (?P<num>\d[\d,]*(?:\.\d+)?)
+  | (?P<money>\$)
+  | (?P<arith>[+\-/])
   | (?P<ident>[A-Za-z_][A-Za-z0-9_]*)
   | (?P<ws>\s+)
 """, re.VERBOSE)
+
+_UNIT_SCALE = {"dollars": 100, "dollar": 100, "cents": 1, "cent": 1}
 
 _KEYWORDS = {"and": "∧", "or": "∨", "not": "¬", "true": "true", "false": "false"}
 _OP_NORM = {"≥": ">=", "≤": "<=", "≠": "!=", "=": "=="}
@@ -95,51 +99,100 @@ class _Parser:
             return Expr.not_(self.parse_not())
         return self.parse_atom()
 
-    def parse_atom(self) -> Expr:
+    def _number(self):
+        """Parse one numeric operand: integers, decimals (exact
+        rationals), fractions (3/2), thousands separators, an
+        optional $ prefix, and an optional money unit suffix
+        (dollars/cents), canonicalized to cents when a unit or $
+        is present. Returns an int or a Fraction."""
+        from fractions import Fraction
+        scale = 1
+        if self.peek()[0] == "money":
+            self.next()
+            scale = 100
         kind, val = self.next()
+        if kind != "num":
+            raise SIRerror("expected a number")
+        text = val.replace(",", "")
+        value = Fraction(text) if "." in text else int(text)
+        if self.peek() == ("arith", "/"):
+            self.next()
+            dkind, dval = self.next()
+            if dkind != "num" or "." in dval or "," in dval:
+                raise SIRerror("fraction denominator must be an integer")
+            value = Fraction(value, int(dval))
+        ukind, uval = self.peek()
+        if ukind == "ident" and uval in _UNIT_SCALE:
+            self.next()
+            scale = _UNIT_SCALE[uval]
+        if scale != 1:
+            value = value * scale
+        if isinstance(value, Fraction) and value.denominator == 1:
+            value = value.numerator
+        return value
+
+    def _operand(self):
+        """One side of a comparison: ('const', value) or
+        ('var', name, signed_offset) for var, var + k, var - k."""
+        kind, val = self.peek()
+        if kind == "num" or kind == "money":
+            return ("const", self._number())
+        if kind != "ident":
+            raise SIRerror(f"expected an operand, got {val!r}")
+        self.next()
+        offset = 0
+        akind, aval = self.peek()
+        if akind == "arith" and aval in ("+", "-"):
+            self.next()
+            off = self._number()
+            offset = off if aval == "+" else -off
+        return ("var", val, offset)
+
+    def parse_atom(self) -> Expr:
+        kind, val = self.peek()
         if (kind, val) == ("logic", "("):
+            self.next()
             e = self.parse_unless()
             if self.next() != ("logic", ")"):
                 raise SIRerror("missing closing parenthesis")
             return e
-        if kind == "ident" and val in ("must", "may", "must_not") \
-                and self.peek() == ("logic", "("):
+        if kind == "ident" and val in ("must", "may", "must_not"):
+            save = self.i
             self.next()
-            inner = self.parse_unless()
-            if self.next() != ("logic", ")"):
-                raise SIRerror("missing closing parenthesis after modality")
-            mode = {"must": "obligation", "may": "permission",
-                    "must_not": "prohibition"}[val]
-            return Expr.modal(mode, inner)
+            if self.peek() == ("logic", "("):
+                self.next()
+                inner = self.parse_unless()
+                if self.next() != ("logic", ")"):
+                    raise SIRerror("missing closing parenthesis after modality")
+                mode = {"must": "obligation", "may": "permission",
+                        "must_not": "prohibition"}[val]
+                return Expr.modal(mode, inner)
+            self.i = save
         if (kind, val) == ("logic", "true"):
+            self.next()
             return Expr.const(True)
         if (kind, val) == ("logic", "false"):
+            self.next()
             return Expr.const(False)
-        if kind == "num":
-            # Flipped comparison: 18 ≤ age means age ≥ 18. Real Lean
-            # code writes thresholds on either side; the meaning is
-            # the same, so the parser normalizes it instead of
-            # refusing a faithful model for its notation.
-            op_kind, op_val = self.peek()
-            if op_kind != "op":
-                raise SIRerror("a bare number is not a model expression")
-            self.next()
-            ikind, ival = self.next()
-            if ikind != "ident":
-                raise SIRerror("flipped comparison needs an identifier "
-                               "on the right side")
-            op = _OP_NORM.get(op_val, op_val)
-            return Expr.compare(ival, _FLIP_OP[op], int(val))
-        if kind != "ident":
-            raise SIRerror(f"expected identifier, got {val!r}")
+        left = self._operand()
         op_kind, op_val = self.peek()
-        if op_kind == "op":
-            self.next()
-            nkind, nval = self.next()
-            if nkind != "num":
-                raise SIRerror("comparison right side must be a number in the supported fragment")
-            return Expr.compare(val, _OP_NORM.get(op_val, op_val), int(nval))
-        return Expr.var(val)
+        if op_kind != "op":
+            if left[0] == "var" and left[2] == 0:
+                return Expr.var(left[1])
+            raise SIRerror("an operand without a comparison is not a "
+                           "model expression in the supported fragment")
+        self.next()
+        op = _OP_NORM.get(op_val, op_val)
+        right = self._operand()
+        # Normalize to var OP constant. A linear offset on the
+        # variable (age + 1 ≥ 19) is shifted onto the constant, and
+        # a constant on the left flips the operator (18 ≤ age).
+        if left[0] == "var" and right[0] == "const":
+            return Expr.compare(left[1], op, right[1] - left[2])
+        if left[0] == "const" and right[0] == "var":
+            return Expr.compare(right[1], _FLIP_OP[op], left[1] - right[2])
+        raise SIRerror("a comparison needs a variable on one side and "
+                       "a number on the other in the supported fragment")
 
 
 def parse_expression(text: str) -> Expr:

@@ -85,7 +85,8 @@ RULES = {
         "No condition is dropped silently."),
     "G4-attained-age": GroundingRule(
         "G4-attained-age",
-        "'has attained the age of N years' / 'has attained age N' means "
+        "'has attained the age of N years' / 'has attained age N' / "
+        "'has reached N years of age' means "
         "age >= N, inside a sentence whose other conditions are carried "
         "as declared opaque predicates.",
         "To have attained the age of N years is to be at least N years "
@@ -110,6 +111,51 @@ class UnsupportedSource(SIRerror):
     pass
 
 
+# Spelled-out numbers (stage 1 coverage growth): statutes draft
+# thresholds in words as often as in digits ("sixty years of age",
+# "forty-eight hours"). The word forms are read exactly, zero to
+# one hundred ninety-nine, and under the same guards as digits.
+_ONES_W = ("zero|one|two|three|four|five|six|seven|eight|nine|ten|"
+           "eleven|twelve|thirteen|fourteen|fifteen|sixteen|"
+           "seventeen|eighteen|nineteen")
+_TENS_W = "twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety"
+_UNDER100_W = (rf"(?:{_TENS_W})(?:[-\s](?:one|two|three|four|five|six|"
+               rf"seven|eight|nine))?|(?:{_ONES_W})")
+_WNUM = (rf"(?:\d+|one\s+hundred(?:\s+and\s+|\s+)?(?:{_UNDER100_W})?|"
+         rf"{_UNDER100_W})")
+
+_ONES_MAP = {w: i for i, w in enumerate(
+    "zero one two three four five six seven eight nine ten eleven "
+    "twelve thirteen fourteen fifteen sixteen seventeen eighteen "
+    "nineteen".split())}
+_TENS_MAP = {w: (i + 2) * 10 for i, w in enumerate(
+    "twenty thirty forty fifty sixty seventy eighty ninety".split())}
+
+
+def _parse_number(text: str) -> int:
+    """Digits, or an English number phrase from zero to 199."""
+    text = text.strip().lower()
+    if text.isdigit():
+        return int(text)
+    total = 0
+    rest = text
+    if "hundred" in rest:
+        total += 100
+        rest = rest.split("hundred", 1)[1].strip()
+        rest = re.sub(r"^and\s+", "", rest)
+        if not rest:
+            return total
+    parts = re.split(r"[-\s]+", rest)
+    for part in parts:
+        if part in _TENS_MAP:
+            total += _TENS_MAP[part]
+        elif part in _ONES_MAP:
+            total += _ONES_MAP[part]
+        else:
+            raise UnsupportedSource(f"unreadable number phrase: {text!r}")
+    return total
+
+
 _THRESHOLD_WORDS = [
     (r"at least", "G1-at-least", ">="),
     (r"more than", "G1-more-than", ">"),
@@ -127,22 +173,23 @@ _SUBJECT = r"(?:a person|an employee|the employee|any person|a worker|an individ
 _CLAUSES = [
     # G1a: subject must|shall be <threshold> N years old
     (re.compile(rf"^\s*{_SUBJECT}\s+(?:must|shall)\s+be\s+"
-                rf"(?P<phrase>{_THRESHOLD_ALT})\s+(?P<n>\d+)\s+years?\s+old\s*\.?\s*$",
+                rf"(?P<phrase>{_THRESHOLD_ALT})\s+(?P<n>{_WNUM})\s+years?\s+old\s*\.?\s*$",
                 re.IGNORECASE), "age", AGE_MAX),
     # G1b: subject must|shall work <threshold> N hours [per week]
     (re.compile(rf"^\s*{_SUBJECT}\s+(?:must|shall)\s+work\s+"
-                rf"(?P<phrase>{_THRESHOLD_ALT})\s+(?P<n>\d+)\s+hours?"
+                rf"(?P<phrase>{_THRESHOLD_ALT})\s+(?P<n>{_WNUM})\s+hours?"
                 rf"(?:\s+per\s+week)?\s*\.?\s*$", re.IGNORECASE), "hours", HOURS_MAX),
     # G1c: overtime applies to hours worked <threshold> N [hours] [per week]
     (re.compile(rf"^\s*overtime\s+applies\s+to\s+hours\s+worked\s+"
-                rf"(?P<phrase>{_THRESHOLD_ALT})\s+(?P<n>\d+)\s*(?:hours?)?"
+                rf"(?P<phrase>{_THRESHOLD_ALT})\s+(?P<n>{_WNUM})\s*(?:hours?)?"
                 rf"(?:\s+per\s+week)?\s*\.?\s*$", re.IGNORECASE), "hours", HOURS_MAX),
 ]
 
 _G2 = re.compile(
-    r"^\s*a person\s+under\s+(?P<n>\d+)\s+shall\s+not\s+enter"
-    r"(?:\s+(?:the|a|an)\s+(?:[a-z]+\s+){0,2}?(?:premises|building|area|venue|property|facility))?"
-    r"\s+unless\s+accompanied\s+by\s+(?P<list>[^.]+?)\s*\.?\s*$",
+    (r"^\s*a person\s+under\s+(?P<n>{_WNUM})\s+shall\s+not\s+enter"
+     r"(?:\s+(?:the|a|an)\s+(?:[a-z]+\s+){0,2}?(?:premises|building|area|venue|property|facility))?"
+     r"\s+unless\s+accompanied\s+by\s+(?P<list>[^.]+?)\s*\.?\s*$"
+     ).replace("{_WNUM}", _WNUM),
     re.IGNORECASE | re.DOTALL)
 
 
@@ -154,7 +201,7 @@ def _ground_g2(text: str) -> Interpretation | None:
     m = _G2.match(text)
     if not m:
         return None
-    n = int(m.group("n"))
+    n = _parse_number(m.group("n"))
     if n > AGE_MAX:
         raise UnsupportedSource(
             f"threshold {n} lies outside the declared age domain 0..{AGE_MAX}")
@@ -191,9 +238,11 @@ def _ground_g2(text: str) -> Interpretation | None:
         quantity="age")
 
 
-_G3_PATTERN = re.compile(r"is (\d+) years of age or older", re.IGNORECASE)
+_G3_PATTERN = re.compile(rf"is ({_WNUM}) years of age or older", re.IGNORECASE)
 _G4_PATTERN = re.compile(
-    r"has attained (?:the age of (\d+) years|age (\d+))", re.IGNORECASE)
+    rf"has (?:attained|reached) (?:the age of ({_WNUM}) years|"
+    rf"age ({_WNUM})|({_WNUM}) years of age)",
+    re.IGNORECASE)
 
 # Polarity and qualification guards for the partial-age rules (G3, G4).
 # A sentence whose main force is negative, disqualifying, conditional
@@ -260,9 +309,10 @@ def _ground_partial_age(text, pattern, rule_id, get_n, blockers=None,
     """Shared engine for G3, G4 and G3FR: one age condition inside a
     real statutory sentence.
 
-    Guards: exactly one match, exactly one digit number, no spelled
-    out numbers, no negative, disqualifying, conditional or permissive
-    force. Every other fragment of the sentence must be inert
+    Guards: exactly one match, no other number in the sentence
+    (digit or spelled) besides the threshold itself, which may be
+    digits or spelled out, and no negative, disqualifying,
+    conditional or permissive force. Every other fragment of the sentence must be inert
     scaffolding or a declared opaque condition; anything else makes
     the sentence UNSUPPORTED. Nothing is dropped silently: an opaque
     condition becomes a conjunct in the reference, so a model that
@@ -279,17 +329,20 @@ def _ground_partial_age(text, pattern, rule_id, get_n, blockers=None,
         raise UnsupportedSource(
             f"outside the supported fragment: more than one age phrase; "
             f"{rule_id} grounds a single age condition")
-    if len(re.findall(r"\d+", text)) != 1:
+    m0 = matches[0]
+    rest = text[:m0.start()] + " " + text[m0.end():]
+    if re.search(r"\d+", rest):
         raise UnsupportedSource(
             "outside the supported fragment: the sentence carries other "
             "numbers besides the age threshold; the partial-age rules "
             "ground a single age condition in a sentence whose only "
-            "digit number is that threshold")
-    if re.search(number_words, text, flags=re.IGNORECASE):
+            "other quantity is none")
+    if re.search(number_words, rest, flags=re.IGNORECASE):
         raise UnsupportedSource(
             "outside the supported fragment: the sentence contains a "
-            "spelled-out number; the partial-age rules ground a single "
-            "age condition and read no other quantity, spelled or not")
+            "spelled-out number besides the age threshold; the "
+            "partial-age rules ground a single age condition and read "
+            "no other quantity, spelled or not")
     for pat, why in blockers:
         if re.search(pat, text, flags=re.IGNORECASE):
             raise UnsupportedSource(
@@ -343,13 +396,13 @@ def _ground_partial_age(text, pattern, rule_id, get_n, blockers=None,
 
 def _ground_g3(text: str) -> Interpretation | None:
     return _ground_partial_age(text, _G3_PATTERN, "G3-age-or-older",
-                               lambda m: int(m.group(1)))
+                               lambda m: _parse_number(m.group(1)))
 
 
 def _ground_g4(text: str) -> Interpretation | None:
     return _ground_partial_age(
         text, _G4_PATTERN, "G4-attained-age",
-        lambda m: int(m.group(1) or m.group(2)))
+        lambda m: _parse_number(m.group(1) or m.group(2) or m.group(3)))
 
 
 # --- French counterpart (G3FR): the bilingual seed -------------------
@@ -389,7 +442,7 @@ _FR_INERT_PATTERNS = [
 def _ground_g3fr(text: str) -> Interpretation | None:
     return _ground_partial_age(
         text, _G3FR_PATTERN, "G3FR-ans-ou-plus",
-        lambda m: int(m.group(1)),
+        lambda m: _parse_number(m.group(1)),
         blockers=_FR_BLOCKERS, number_words=_FR_NUMBER_WORDS,
         opaque_patterns=_FR_OPAQUE_PATTERNS,
         inert_patterns=_FR_INERT_PATTERNS)
@@ -420,7 +473,7 @@ def interpret_source(source_text: str) -> Interpretation:
         if m:
             phrase = re.sub(r"\s+", " ", m.group("phrase").lower())
             rule_id, op = _THRESHOLD_MAP[phrase]
-            n = int(m.group("n"))
+            n = _parse_number(m.group("n"))
             if n > qmax:
                 raise UnsupportedSource(
                     f"threshold {n} lies outside the declared domain "

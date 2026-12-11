@@ -1,0 +1,479 @@
+/-
+semantica_export: a real Lean 4 elaboration bridge for Semantica.
+
+Usage: semantica_export <file.lean> <definition-name>
+
+The tool loads the file with Lean's own frontend (imports,
+elaboration, kernel checking all happen inside Lean), finds the
+named definition in the resulting environment, and lowers its
+elaborated body into Semantica's SIR JSON. Helper definitions are
+unfolded from the environment, let bindings are substituted,
+structure projections become named variables, conditionals are
+lowered by case split, linear arithmetic is normalized, and
+bounded quantifiers over Nat are expanded over their finite
+range. Anything outside that fragment is reported as
+UNSUPPORTED with the construct named. Nothing is approximated.
+-/
+import Lean
+
+open Lean Elab Frontend
+
+/-! ## Small JSON writer (objects with string keys) -/
+
+def jStr (s : String) : String :=
+  let s := s.replace "\\" "\\\\"
+  let s := s.replace "\"" "\\\""
+  "\"" ++ s ++ "\""
+
+def jObj (fields : List (String × String)) : String :=
+  "{" ++ String.intercalate ", " (fields.map fun (k, v) => jStr k ++ ": " ++ v) ++ "}"
+
+def jArr (items : List String) : String :=
+  "[" ++ String.intercalate ", " items ++ "]"
+
+/-! ## Linear forms over rational coefficients -/
+
+structure Lin where
+  coeffs : List (String × Rat)
+  const : Rat
+deriving Inhabited
+
+def Lin.addConst (l : Lin) (r : Rat) : Lin := { l with const := l.const + r }
+
+def Lin.scale (l : Lin) (r : Rat) : Lin :=
+  { coeffs := l.coeffs.map fun (v, c) => (v, c * r), const := l.const * r }
+
+def Lin.add (a b : Lin) : Lin :=
+  { coeffs := b.coeffs.foldl (fun acc (v, c) =>
+      match acc.find? (·.1 == v) with
+      | some (_, c') => acc.map fun (v', x) => if v' == v then (v', x + c) else (v', x)
+      | none => acc ++ [(v, c)]) a.coeffs,
+    const := a.const + b.const }
+
+def Lin.neg (l : Lin) : Lin := l.scale (-1)
+
+def Lin.sub (a b : Lin) : Lin := a.add b.neg
+
+def Lin.var (v : String) : Lin := { coeffs := [(v, 1)], const := 0 }
+
+/-! ## Lowering state -/
+
+structure LowerCtx where
+  env : Environment
+  /-- parameter and local variable names with their SIR kind -/
+  vars : List (String × String)
+  depth : Nat
+
+def sirCompare (var op : String) (val : Rat) : String :=
+  let v := if val.den == 1 then toString val.num
+           else "{\"fraction\": " ++ jStr (toString val.num ++ "/" ++ toString val.den) ++ "}"
+  jObj [("kind", jStr "compare"), ("var", jStr var), ("op", jStr op),
+        ("value", v)]
+
+def sirVar (name : String) : String :=
+  jObj [("kind", jStr "var"), ("var", jStr name)]
+
+def sirConst (b : Bool) : String :=
+  jObj [("kind", jStr "const"), ("value", if b then "true" else "false")]
+
+def sirBin (kind : String) (a b : String) : String :=
+  jObj [("kind", jStr kind), ("args", jArr [a, b])]
+
+def sirNot (a : String) : String :=
+  jObj [("kind", jStr "not"), ("args", jArr [a])]
+
+def sirModal (mode inner : String) : String :=
+  jObj [("kind", jStr "modal"), ("value", jStr mode), ("args", jArr [inner])]
+
+partial def natLit? : Expr → Option Nat
+  | .lit (.natVal n) => some n
+  | .app (.app (.app (.const ``OfNat.ofNat _) _) e) _ => natLit? e
+  | .app (.app (.const ``OfNat.ofNat _) _) e => natLit? e
+  | _ => none
+
+/-- Extract a rational literal from the shapes Lean elaborates:
+raw Nat literals, Int.ofNat / Int.negSucc, OfNat wrappers, and
+Rat constructions from integer parts. -/
+partial def ratLit? : Expr → Option Rat
+  | .lit (.natVal n) => some (n : Rat)
+  | .app (.const ``Int.ofNat _) e => (natLit? e).map fun n => (n : Rat)
+  | .app (.const ``Int.negSucc _) e =>
+      (natLit? e).map fun n => -((n : Rat) + 1)
+  | .app (.app (.app (.const ``OfNat.ofNat _) _) e) _ => ratLit? e
+  | .app (.app (.const ``Rat.ofInt _) _) e => ratLit? e
+  | .app (.app (.app (.app (.app (.const ``OfScientific.ofScientific _) _) _) m) sign) e =>
+      match natLit? m, natLit? e with
+      | some m, some exp =>
+          -- The sign flag is the exponent's sign: true means the
+          -- mantissa is scaled down (15, true, 1) = 1.5.
+          let base : Rat := if sign == .const ``true [] then
+            (m : Rat) / (10 ^ exp) else (m : Rat) * (10 ^ exp)
+          some base
+      | _, _ => none
+  | _ => none
+
+def getStructureFields? (env : Environment) (type : Expr) : Option (Array Name) :=
+  match type.getAppFn.constName? with
+  | some n =>
+      if isStructure env n then some (getStructureFields env n) else none
+  | none => none
+
+def headConstName (e : Expr) : Option Name :=
+  (e.getAppFn).constName?
+
+def isTypeName (env : Environment) (e : Expr) (n : Name) : Bool :=
+  match e with
+  | .const m _ => m == n
+  | _ => false
+
+mutual
+
+/-- Lower an arithmetic expression to a linear form. -/
+partial def lowerLin (ctx : LowerCtx) (locals : List (String × Expr)) :
+    Expr → Except String Lin
+  | e => do
+      if let some r := ratLit? e then
+        return { coeffs := [], const := r }
+      let fn := e.getAppFn
+      let args := e.getAppArgs
+      match fn.constName? with
+      | some ``HAdd.hAdd =>
+          let a ← lowerLin ctx locals args[args.size - 2]!
+          let b ← lowerLin ctx locals args[args.size - 1]!
+          return a.add b
+      | some ``HSub.hSub =>
+          let a ← lowerLin ctx locals args[args.size - 2]!
+          let b ← lowerLin ctx locals args[args.size - 1]!
+          return a.sub b
+      | some ``HMul.hMul =>
+          let a ← lowerLin ctx locals args[args.size - 2]!
+          let b ← lowerLin ctx locals args[args.size - 1]!
+          if a.coeffs.isEmpty then return b.scale a.const
+          else if b.coeffs.isEmpty then return a.scale b.const
+          else throw "non-linear multiplication is outside the fragment"
+      | some ``HDiv.hDiv =>
+          let a ← lowerLin ctx locals args[args.size - 2]!
+          let b ← lowerLin ctx locals args[args.size - 1]!
+          if b.coeffs.isEmpty && b.const != 0 then
+            return a.scale (1 / b.const)
+          else throw "division by a non-constant is outside the fragment"
+      | some ``Neg.neg =>
+          let a ← lowerLin ctx locals args[args.size - 1]!
+          return a.neg
+      | some n =>
+          if let some info := ctx.env.getProjectionFnInfo? n then
+            let arg := args[args.size - 1]!
+            match arg, ctx.env.getProjectionStructureName? n with
+            | .fvar id, some sname =>
+                match locals.find? (·.1 == toString id.name),
+                      getStructureFields? ctx.env (.const sname []) with
+                | some (pname, _), some fields =>
+                    if info.i < fields.size then
+                      return Lin.var (pname ++ "." ++ fields[info.i]!.toString)
+                    else throw "structure projection index out of range"
+                | _, _ => throw "projection of an unbound structure"
+            | _, _ => throw "structure projection outside the fragment"
+          else throw s!"arithmetic construct {fn} is outside the fragment"
+      | none =>
+          -- A free variable, or a structure projection, used
+          -- arithmetically.
+          match e with
+          | .fvar id =>
+              match locals.find? (·.1 == toString id.name) with
+              | some (name, _) => return Lin.var name
+              | none => throw "unbound arithmetic variable"
+          | .proj structName idx arg =>
+              match arg, getStructureFields? ctx.env (.const structName []) with
+              | .fvar id, some fields =>
+                  match locals.find? (·.1 == toString id.name) with
+                  | some (pname, _) =>
+                      if idx < fields.size then
+                        return Lin.var (pname ++ "." ++ fields[idx]!.toString)
+                      else throw "structure projection index out of range"
+                  | none => throw "unbound arithmetic variable"
+              | _, _ => throw "structure projection outside the fragment"
+          | _ => throw s!"arithmetic expression {e} is outside the fragment"
+
+/-- Lower a Prop expression to SIR JSON. -/
+partial def lowerProp (ctx : LowerCtx) (locals : List (String × Expr)) :
+    Expr → Except String String
+  | e => do
+      if ctx.depth > 400 then
+        throw "lowering depth exceeded (recursive definition?)"
+      let ctx := { ctx with depth := ctx.depth + 1 }
+      -- let bindings: substitute the value.
+      match e with
+      | .letE _ _ val body _ =>
+          -- Substitute the let's value for its variable (zeta).
+          return ← lowerProp ctx locals (body.instantiate #[val])
+      | _ => pure ()
+      match e with
+      | .proj structName idx arg =>
+          match arg, getStructureFields? ctx.env (.const structName []) with
+          | .fvar id, some fields =>
+              match locals.find? (·.1 == toString id.name) with
+              | some (pname, _) =>
+                  if idx < fields.size then
+                    return sirVar (pname ++ "." ++ fields[idx]!.toString)
+                  else throw "structure projection index out of range"
+              | none => throw "projection of an unbound structure"
+          | _, _ => throw "structure projection outside the fragment"
+      | _ => pure ()
+      let fn := e.getAppFn
+      let args := e.getAppArgs
+      let lastTwo : Except String (Expr × Expr) :=
+        if args.size ≥ 2 then pure (args[args.size - 2]!, args[args.size - 1]!)
+        else throw s!"malformed application {e}"
+      match fn.constName? with
+      | some n =>
+          if let some info := ctx.env.getProjectionFnInfo? n then
+            let arg := args[args.size - 1]!
+            match arg, ctx.env.getProjectionStructureName? n with
+            | .fvar id, some sname =>
+                match locals.find? (·.1 == toString id.name),
+                      getStructureFields? ctx.env (.const sname []) with
+                | some (pname, _), some fields =>
+                    if info.i < fields.size then
+                      return sirVar (pname ++ "." ++ fields[info.i]!.toString)
+                    else throw "structure projection index out of range"
+                | _, _ => throw "projection of an unbound structure"
+            | _, _ => throw "structure projection outside the fragment"
+          else
+            return ← lowerPropDispatch ctx locals e fn args
+      | none => return ← lowerPropDispatch ctx locals e fn args
+
+partial def lowerPropDispatch (ctx : LowerCtx) (locals : List (String × Expr))
+    (e : Expr) (fn : Expr) (args : Array Expr) : Except String String := do
+      let lastTwo : Except String (Expr × Expr) :=
+        if args.size ≥ 2 then pure (args[args.size - 2]!, args[args.size - 1]!)
+        else throw s!"malformed application {e}"
+      match fn.constName? with
+      | some ``And =>
+          let (a, b) ← lastTwo
+          return sirBin "and" (← lowerProp ctx locals a) (← lowerProp ctx locals b)
+      | some ``Or =>
+          let (a, b) ← lastTwo
+          return sirBin "or" (← lowerProp ctx locals a) (← lowerProp ctx locals b)
+      | some ``Not =>
+          return sirNot (← lowerProp ctx locals args[args.size - 1]!)
+      | some ``Ne =>
+          let (a, b) ← lastTwo
+          return sirNot (← lowerEq ctx locals a b)
+      | some ``Eq =>
+          let (a, b) ← lastTwo
+          return ← lowerEq ctx locals a b
+      | some n =>
+          if n == ``LE.le || n == ``LT.lt || n == ``GE.ge || n == ``GT.gt then
+            let (a, b) ← lastTwo
+            let op := if n == ``LE.le then "<=" else if n == ``LT.lt then "<"
+                      else if n == ``GE.ge then ">=" else ">"
+            return ← lowerCompare ctx locals op a b
+          else if n == ``ite then
+            -- ite α cond instDec then else : case split.
+            let cond := args[1]!
+            let th := args[args.size - 2]!
+            let el := args[args.size - 1]!
+            let c ← lowerProp ctx locals cond
+            let t ← lowerProp ctx locals th
+            let f ← lowerProp ctx locals el
+            return sirBin "or" (sirBin "and" c t) (sirBin "and" (sirNot c) f)
+          else
+            -- A helper definition or a Semantica combinator: unfold.
+            return ← lowerUnfold ctx locals e n args
+      | none =>
+          match e with
+          | .fvar id =>
+              match locals.find? (·.1 == toString id.name) with
+              | some (name, _) => return sirVar name
+              | none => throw s!"unbound proposition variable {id.name}"
+          | .forallE name dom body _ =>
+              return ← lowerForall ctx locals name dom body
+          | .const ``True _ => return sirConst true
+          | .const ``False _ => return sirConst false
+          | _ => throw s!"expression form {e} is outside the fragment"
+
+partial def lowerEq (ctx : LowerCtx) (locals : List (String × Expr))
+    (a b : Expr) : Except String String := do
+  -- Boolean equality against a literal.
+  let boolLit : Expr → Option Bool
+    | .const ``true _ => some true
+    | .const ``false _ => some false
+    | _ => none
+  match boolLit a, boolLit b with
+  | some v, none =>
+      let inner ← lowerProp ctx locals b
+      return if v then inner else sirNot inner
+  | none, some v =>
+      let inner ← lowerProp ctx locals a
+      return if v then inner else sirNot inner
+  | _, _ =>
+      let la ← lowerLin ctx locals a
+      let lb ← lowerLin ctx locals b
+      return ← compareOfLin "==" la lb
+
+/-- Normalize a comparison of two linear forms to var OP const,
+dividing through by a single variable's coefficient. -/
+partial def compareOfLin (op : String) (a b : Lin) : Except String String := do
+  let d := a.sub b
+  match d.coeffs with
+  | [] =>
+      let holds := match op with
+        | "<=" => d.const <= 0 | "<" => d.const < 0
+        | ">=" => d.const >= 0 | ">" => d.const > 0
+        | "==" => d.const == 0 | "!=" => d.const != 0
+        | _ => false
+      return sirConst holds
+  | [(v, c)] =>
+      if c == 0 then throw "degenerate comparison"
+      let rhs := -d.const / c
+      let op' := if c > 0 then op
+        else match op with
+          | "<=" => ">=" | "<" => ">" | ">=" => "<=" | ">" => "<"
+          | _ => op
+      return sirCompare v op' rhs
+  | _ => throw "comparison involves more than one variable; outside the fragment"
+
+partial def lowerCompare (ctx : LowerCtx) (locals : List (String × Expr))
+    (op : String) (a b : Expr) : Except String String := do
+  let la ← lowerLin ctx locals a
+  let lb ← lowerLin ctx locals b
+  return ← compareOfLin op la lb
+
+partial def lowerUnfold (ctx : LowerCtx) (locals : List (String × Expr))
+    (e : Expr) (n : Name) (args : Array Expr) : Except String String := do
+  -- Semantica combinators, if the file uses them as plain defs with
+  -- these exact names, are recognized by name and structure.
+  match ctx.env.find? n with
+  | some (.defnInfo d) =>
+      let value := d.value
+      let applied := args.toList.foldl (fun acc a => Expr.app acc a) value
+      let reduced := applied.headBeta
+      if reduced == e then
+        throw s!"definition {n} does not unfold"
+      return ← lowerProp ctx locals reduced
+  | some (.ctorInfo _) =>
+      throw s!"constructor {n} is outside the fragment"
+  | some _ =>
+      throw s!"constant {n} is outside the fragment"
+  | none =>
+      throw s!"unknown constant {n}"
+
+partial def lowerForall (ctx : LowerCtx) (locals : List (String × Expr))
+    (name : Name) (dom body : Expr) : Except String String := do
+  -- Bounded pattern: ∀ x : Nat, x < N → φ (or x ≤ N), expanded over
+  -- the finite range. Anything else is named and refused.
+  if !(isTypeName ctx.env dom ``Nat) then
+    throw "quantifier over a non-Nat domain is outside the fragment"
+  let xname := name.toString
+  let inner := body.instantiate #[.fvar (⟨name⟩ : FVarId)]
+  match inner with
+  | .forallE _ cond rest _ =>
+      -- cond must be x < N or x ≤ N with N a literal.
+      let cf := cond.getAppFn
+      let cargs := cond.getAppArgs
+      let strict ← match cf.constName? with
+        | some ``LT.lt => pure true
+        | some ``LE.le => pure false
+        | _ => throw "bounded quantifier needs an x < N or x ≤ N guard"
+      let bound ← match ratLit? cargs[cargs.size - 1]! with
+        | some r =>
+            if r.den == 1 && r.num.natAbs < 512 then pure r.num.natAbs
+            else throw "quantifier bound is not a small natural literal"
+        | none => throw "quantifier bound is not a literal"
+      let last := if strict then bound - 1 else bound
+      let mut parts : List String := []
+      for v in [0 : last + 1] do
+        let rest' := rest.replaceFVarId (⟨name⟩ : FVarId) (.lit (.natVal v))
+        parts := parts ++ [← lowerProp ctx locals rest']
+      let mut acc : Option String := none
+      for part in parts do
+        acc := some (match acc with
+          | none => part
+          | some a => sirBin "and" a part)
+      return acc.getD (sirConst true)
+  | _ => throw "unbounded quantifier is outside the fragment"
+
+end
+
+/-! ## Driver -/
+
+def paramKind (env : Environment) (type : Expr) : String :=
+  match type.getAppFn.constName? with
+  | some ``Nat => "int"
+  | some ``Int => "int"
+  | some ``Rat => "rat"
+  | some ``Bool => "bool"
+  | _ =>
+      if type.isAppOf ``Bool then "bool"
+      else if (getStructureFields? env type).isSome then "struct"
+      else "prop"
+
+def exportFrom (env : Environment) (defName : String) : IO UInt32 := do
+  let name := defName.toName
+  match env.find? name with
+  | some (.defnInfo d) =>
+      -- Collect binders.
+      let mut type := d.type
+      let mut value := d.value
+      let mut params : List (String × String) := []
+      let mut locals : List (String × Expr) := []
+      let mut idx := 0
+      while type.isForall do
+        let .forallE bname btype body _ := type | break
+        let pname := bname.toString
+        let kind := paramKind env btype
+        params := params ++ [(pname, kind)]
+        type := body
+        idx := idx + 1
+      -- Strip the lambdas of the value in step with the binders,
+      -- substituting a fresh fvar whose name matches the binder.
+      let mut body := value
+      for (pname, _) in params do
+        match body with
+        | .lam _ _ inner _ =>
+            body := inner.instantiate #[.fvar (⟨pname.toName⟩ : FVarId)]
+        | _ => break
+      if (← IO.getEnv "SEMANTICA_EXPORT_DEBUG").isSome then
+        IO.eprintln s!"BODY: {body}"
+      let ctx : LowerCtx := { env := env, vars := params, depth := 0 }
+      locals := params.map fun (pname, _) => (pname, .fvar (⟨pname.toName⟩ : FVarId))
+      match lowerProp ctx locals body with
+      | .ok sir =>
+          let paramJson := jArr (params.map fun (p, k) =>
+            jObj [("name", jStr p), ("kind", jStr k)])
+          IO.println (jObj [("status", jStr "ok"),
+                            ("sir", sir),
+                            ("params", paramJson),
+                            ("lean_version", jStr Lean.versionString)])
+          return 0
+      | .error msg =>
+          IO.println (jObj [("status", jStr "unsupported"),
+                            ("reason", jStr msg)])
+          return 0
+  | _ =>
+      IO.eprintln s!"no definition named {defName}"
+      return 2
+
+
+def main (argv : List String) : IO UInt32 := do
+  match argv with
+  | ["--module", modName, defName] =>
+      Lean.initSearchPath (← Lean.findSysroot)
+      let env ← Lean.importModules (imports := #[{ module := modName.toName }])
+        (opts := {}) (trustLevel := 0)
+      return ← exportFrom env defName
+  | [file, defName] =>
+      let input ← IO.FS.readFile file
+      Lean.initSearchPath (← Lean.findSysroot)
+      let env0 ← Lean.importModules (imports := #[{ module := `Init }])
+        (opts := {}) (trustLevel := 0)
+      let (env, msgs) ← process input env0 {} file
+      if msgs.hasErrors then
+        IO.eprintln "the file does not elaborate cleanly"
+        for msg in msgs.toList do
+          IO.eprintln (← msg.toString)
+        return 2
+      return ← exportFrom env defName
+  | _ =>
+      IO.eprintln "usage: semantica_export --module <Module> <definition> | <file.lean> <definition>"
+      return 2

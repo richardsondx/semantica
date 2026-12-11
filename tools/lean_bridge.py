@@ -10,10 +10,18 @@ the first and fail the second (age > 18 compiles perfectly), and
 this bridge exists to show both answers side by side, with the Lean
 toolchain version recorded.
 
-Extraction is textual: the body of the named definition, up to the
-next top-level declaration. Bodies outside Semantica's expression
-fragment (arithmetic, quantifiers, if/then/else) are reported as
-outside the fragment, never silently approximated.
+Two paths live here. check_lean_model is the original textual
+path: it slices the body of the named definition out of the file
+and parses it, so bodies outside the expression fragment
+(arithmetic, quantifiers, if/then/else) are reported as outside
+the fragment, never silently approximated.
+check_lean_model_elaborated is the Milestone 2 path: the file is
+built by the real Lean toolchain in a throwaway Lake project and
+the elaborated definition is lowered by lean/export, a Lean
+program that walks the term Lean itself produced. Helper
+definitions, let bindings, conditionals, linear arithmetic,
+structures, and bounded quantifiers lower there; the rest is
+reported UNSUPPORTED with the construct named.
 
 Usage:
     python tools/lean_bridge.py SOURCE.txt FILE.lean SYMBOL
@@ -100,3 +108,138 @@ def check_lean_model(source_text: str, lean_path: Path, symbol: str) -> dict:
 if __name__ == "__main__":
     src = Path(sys.argv[1]).read_text(encoding="utf-8")
     print(check_lean_model(src, Path(sys.argv[2]), sys.argv[3]))
+
+
+# --- Elaboration bridge (Milestone 2) --------------------------------
+#
+# The textual path above slices a definition body out of the file.
+# This path never reads the file's text: the file is built by the
+# real Lean toolchain inside a throwaway Lake project, and the
+# elaborated definition is lowered to SIR by lean/export, a Lean
+# program that walks the elaborated term in the environment Lean
+# itself produced. Helper definitions are unfolded there, let
+# bindings substituted, conditionals case-split, linear arithmetic
+# normalized, and bounded quantifiers expanded. The Lean version
+# that elaborated the file is recorded in the result.
+
+_EXPORT_DIR = Path(__file__).resolve().parents[1] / "lean" / "export"
+_EXPORT_BIN = _EXPORT_DIR / ".lake" / "build" / "bin" / "semantica_export"
+_EXPORT_TOOLCHAIN = "leanprover/lean4:v4.36.0"
+
+
+def _export_env() -> dict:
+    import os
+    env = dict(os.environ)
+    toolchain_dir = Path.home() / ".elan" / "toolchains" / \
+        "leanprover--lean4---v4.36.0"
+    env["LEAN_SYSROOT"] = str(toolchain_dir)
+    env["PATH"] = str(Path.home() / ".elan" / "bin") + ":" + env.get("PATH", "")
+    return env
+
+
+def _ensure_exporter() -> str | None:
+    if _EXPORT_BIN.exists():
+        return str(_EXPORT_BIN)
+    lake = shutil.which("lake") or str(Path.home() / ".elan" / "bin" / "lake")
+    if not Path(lake).exists():
+        return None
+    r = subprocess.run([lake, "build", "semantica_export"],
+                       cwd=_EXPORT_DIR, capture_output=True, text=True,
+                       timeout=900, env=_export_env())
+    return str(_EXPORT_BIN) if r.returncode == 0 and _EXPORT_BIN.exists() else None
+
+
+def check_lean_model_elaborated(source_text: str, lean_path: Path,
+                                symbol: str) -> dict:
+    """Elaborate a real .lean file with Lean's own toolchain and
+    check the named definition's meaning against the source.
+
+    Returns a dict with lean_compiles, verdict, and, when the
+    verdict comes from a certificate, the certificate itself.
+    Verdicts: VERIFIED / REFUTED / AMBIGUOUS / INCONSISTENT /
+    INSUFFICIENT as usual; LEAN-REJECTS when the file does not
+    build; UNSUPPORTED when the elaborated body is outside the
+    fragment, with the construct named.
+    """
+    import json
+    import tempfile
+    result = {"symbol": symbol, "method": "lean-elaboration",
+              "lean_compiles": None, "verdict": None, "reason": ""}
+    exporter = _ensure_exporter()
+    if exporter is None:
+        result["verdict"] = "UNSUPPORTED"
+        result["reason"] = "the elaboration exporter is unavailable"
+        return result
+    lean_path = Path(lean_path)
+    module = re.sub(r"[^A-Za-z0-9_]", "_", lean_path.stem)
+    if module and module[0].isdigit():
+        module = "M" + module
+    module = module[0].upper() + module[1:] if module else "Main"
+    with tempfile.TemporaryDirectory() as td:
+        td = Path(td)
+        # Copy the target file and any sibling .lean files (its
+        # local imports) into a throwaway Lake project.
+        for f in lean_path.parent.glob("*.lean"):
+            (td / f.name).write_bytes(f.read_bytes())
+        if not (td / lean_path.name).exists():
+            (td / lean_path.name).write_bytes(lean_path.read_bytes())
+        libs = "\n".join(
+            f"lean_lib {re.sub(r'[^A-Za-z0-9_]', '_', f.stem)} where"
+            for f in sorted(td.glob("*.lean")))
+        (td / "lakefile.lean").write_text(
+            "import Lake\nopen Lake DSL\npackage bridge where\n"
+            "@[default_target]\n" + libs + "\n", encoding="utf-8")
+        (td / "lean-toolchain").write_text(_EXPORT_TOOLCHAIN + "\n",
+                                           encoding="utf-8")
+        lake = shutil.which("lake") or str(Path.home() / ".elan" / "bin" / "lake")
+        build = subprocess.run([lake, "build"], cwd=td, capture_output=True,
+                               text=True, timeout=900, env=_export_env())
+        if build.returncode != 0:
+            result["lean_compiles"] = False
+            result["verdict"] = "LEAN-REJECTS"
+            result["reason"] = (build.stderr or build.stdout).strip()[:400]
+            return result
+        result["lean_compiles"] = True
+        env = _export_env()
+        env["LEAN_PATH"] = str(td / ".lake" / "build" / "lib" / "lean")
+        run = subprocess.run([exporter, "--module", module, symbol],
+                             capture_output=True, text=True, timeout=300,
+                             env=env)
+        if run.returncode != 0:
+            result["verdict"] = "UNSUPPORTED"
+            result["reason"] = (run.stderr or "exporter failed").strip()[:400]
+            return result
+        try:
+            payload = json.loads(run.stdout.strip().splitlines()[-1])
+        except Exception:
+            result["verdict"] = "UNSUPPORTED"
+            result["reason"] = "exporter output was not JSON"
+            return result
+        result["lean_version"] = payload.get("lean_version")
+        if payload.get("status") != "ok":
+            result["verdict"] = "UNSUPPORTED"
+            result["reason"] = payload.get("reason", "outside the fragment")
+            return result
+        from semantica.certificate import build_certificate, verify_certificate
+        from semantica.sir import Expr
+        try:
+            interp = interpret_source(source_text)
+        except UnsupportedSource as e:
+            result["verdict"] = "UNSUPPORTED"
+            result["reason"] = f"source not grounded: {e}"
+            return result
+        candidate = Expr.from_json(payload["sir"])
+        cert = build_certificate(
+            source_text, interp, candidate, str(candidate))
+        cert_note = (f"elaborated by Lean {payload.get('lean_version')} "
+                     f"from {lean_path.name}:{symbol}")
+        result["elaboration"] = cert_note
+        ok, problems = verify_certificate(cert)
+        if not ok:
+            result["verdict"] = "UNSUPPORTED"
+            result["reason"] = f"certificate failed verification: {problems}"
+            return result
+        result["verdict"] = cert["result"]["state"]
+        result["counterexample"] = cert["result"]["counterexample"]
+        result["certificate"] = cert
+        return result

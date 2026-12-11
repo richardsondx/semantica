@@ -274,3 +274,24 @@ named carcara is an unrelated quantum library; it was checked
 and not used).
 
 Next: Milestone 2, the Lean elaboration bridge.
+
+Milestone 2 (shipped): the elaboration bridge. lean/export is a
+Lean program that imports a module compiled by the real Lean
+toolchain (v4.36.0, driven through a throwaway Lake project by
+tools/lean_bridge.check_lean_model_elaborated) and lowers the
+elaborated definition body: helper definitions unfolded from the
+environment, let bindings substituted, ite case-split, linear
+arithmetic over Nat/Int/Rat normalized to var OP const (including
+rational literals and coefficient division), structure
+projections lowered to named variables (p.age), and bounded Nat
+quantifiers (∀ x < N → φ) expanded over their finite range.
+Non-linear multiplication, division by a variable, unbounded
+quantifiers, and higher-order constructs return UNSUPPORTED with
+the construct named. Two engineering notes from the build: the
+embedded Lean frontend in this environment would not parse
+ordinary notation from an imported Init environment, so the
+bridge compiles with the real toolchain and imports the olean
+instead of re-elaborating source text in-process; and the
+exporter pins its own toolchain (v4.36.0, whose Init carries Rat)
+and records the version in every result. The textual bridge
+remains for quick checks and keeps its stated limits.

@@ -7,3 +7,4 @@ semantica-demo/
 *.sir.json
 dist/
 build/
+.lake/

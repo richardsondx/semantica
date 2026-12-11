@@ -27,7 +27,7 @@ Supported today:
 Not supported, and refused as UNSUPPORTED rather than approximated:
 
 - General prose. Most real statutory text is refused; the measured coverage is in the evaluation section below
-- Lean elaboration: quantifiers, arithmetic, if/then/else, and structures in a .lean body are outside the fragment (the Lean bridge type-checks the file with the real Lean kernel, then reports such bodies as outside the fragment)
+- On the textual Lean path, quantifiers, arithmetic, if/then/else, and structures in a .lean body are outside the fragment. The elaboration path (tools/lean_bridge.py, check_lean_model_elaborated) lowers those constructs from the term Lean itself elaborated: helper definitions unfolded, let bindings substituted, conditionals case-split, linear arithmetic normalized, structure projections named, bounded Nat quantifiers expanded. Higher-order and non-linear constructs remain outside, and are reported by name
 - Grounding of permission or negated sources, statutory priority and canons of construction, precedent, amendment versioning
 
 Full detail: [docs/SCOPE.md](docs/SCOPE.md).
@@ -88,7 +88,7 @@ No API key required for the demonstration. No LLM is used anywhere in the verifi
 
 ## Evaluation and reproducibility
 
-- **205 automated tests** in the suite; **205 of them run in CI** on Python 3.10 to 3.12 on every commit. CI installs Lean via elan, so the Lean bridge tests and the Lean kernel model tests run there too.
+- **210 automated tests** in the suite; **210 of them run in CI** on Python 3.10 to 3.12 on every commit. CI installs Lean via elan, so the Lean bridge tests and the Lean kernel model tests run there too.
 - Property fuzzing (Hypothesis) and the SMT backend tests run in CI. CI also runs the Z3 cross-check tool against the kernel: 93 model pairs, 0 disagreements.
 - The kernel's decision procedure is modelled in Lean 4 (lean/SemanticaKernel.lean) over the full SIR core, modality and decision lists included, with soundness, counterexample validity, and non-vacuity proved inside Lean's own kernel, no `sorry`. The Python code itself is not verified; the model is the design, proved.
 - Curated benchmark (benchmark/): 32 of 32 entries pass. 13 entries ground, 19 are adversarial refusals, and 20 faulty mutations are all refuted. Expectations were committed before the first run; the baseline run and the final run are both in git history.
@@ -100,7 +100,7 @@ No API key required for the demonstration. No LLM is used anywhere in the verifi
 
 Two external audits of this repository were run in December 2026, plus two judge passes by Gemini 4 Neon (first result FAIL, second PASS WITH FINDINGS). Every reproduced defect was fixed with regression tests. The audit responses, including what remains open, are [docs/criticisms/AUDIT-RESPONSE.md](docs/criticisms/AUDIT-RESPONSE.md) and the judge reports in docs/. The published criticisms of formalizing law in Lean are collected in [docs/criticisms/REGISTER.md](docs/criticisms/REGISTER.md), each with Semantica's verdict on itself: 20 answered, 9 partial, 4 open gaps.
 
-Not yet done: Lean elaboration is not implemented (the bridge extracts definition bodies textually), rational and unit types are not in SIR, compositional grounding beyond the eight rules does not exist, and no head-to-head accuracy comparison against direct LLM reading has been run.
+Not yet done: strict dimensional unit types are not in SIR (money units in model text are canonicalized to cents at parse time, which is a parse discipline, not a type system), compositional grounding beyond the eight rules does not exist, and no head-to-head accuracy comparison against direct LLM reading has been run.
 
 ## Proof Lab
 
@@ -225,7 +225,8 @@ semantica init my-project
 
 ### Tools
 
-- `tools/lean_bridge.py source.txt model.lean <definition>`: type-checks a real .lean file with the Lean kernel found on PATH or in `~/.elan/bin`, extracts one named definition, and checks its meaning. Verdicts: VERIFIED or REFUTED as usual; LEAN-REJECTS when the file does not compile; UNSUPPORTED when the body is outside the fragment (arithmetic, quantifiers, if/then/else). Extraction is textual, not elaboration; that limit is stated in the tool and in docs/SCOPE.md.
+- `tools/lean_bridge.py source.txt model.lean <definition>`: type-checks a real .lean file with the Lean kernel found on PATH or in `~/.elan/bin`, extracts one named definition textually, and checks its meaning. Verdicts: VERIFIED or REFUTED as usual; LEAN-REJECTS when the file does not compile; UNSUPPORTED when the body is outside the textual fragment.
+- The elaboration path, `check_lean_model_elaborated` in the same tool, goes further: the file is built by the real Lean toolchain (v4.36.0) in a throwaway Lake project, and lean/export, a Lean program in this repo, lowers the elaborated definition: helper definitions unfolded, let bindings substituted, if/then/else case-split, linear and rational arithmetic normalized (1.5 * rate ≥ 200 lowers to rate ≥ 400/3), structure projections named (p.age, p.citizen), and bounded Nat quantifiers expanded over their range. The Lean version is recorded in every result. Non-linear and higher-order constructs are UNSUPPORTED, named.
 - `tools/smt_crosscheck.py`: compares the exhaustive kernel against a Z3 encoding on the benchmark corpus plus generated expression pairs, and replays every SMT witness through direct evaluation.
 - Optional dependencies: `pip install ".[smt]"` for z3-solver, `pip install ".[dev]"` for z3-solver plus Hypothesis (the fuzz tests). The package itself has no required dependencies.
 

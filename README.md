@@ -339,9 +339,22 @@ python -m pytest
 - X: https://x.com/richardsondx
 - LinkedIn: https://linkedin.com/in/richardsondx
 
-## How to cite
+## Citing the project
 
-Use [CITATION.cff](CITATION.cff), or cite the repository: Richardson Dackam, *Semantica: proof-carrying semantic verification for natural language*, 2026, https://github.com/richardsondx/semantica.
+To cite Semantica, use:
+
+```bibtex
+@misc{semantica,
+  author = {Dackam, Richardson},
+  title = {Semantica: Proof-Carrying Semantic Verification for Natural Language},
+  year = {2026},
+  publisher = {GitHub},
+  journal = {GitHub repository},
+  howpublished = {\url{https://github.com/richardsondx/semantica}},
+}
+```
+
+Cite the repository for the system. Cite a tagged release for a specific version. The repository also carries a [CITATION.cff](CITATION.cff) file, so GitHub's "Cite this repository" button produces the same reference.
 
 ## License
 

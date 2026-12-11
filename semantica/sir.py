@@ -1,0 +1,171 @@
+"""Semantic Intermediate Representation (SIR).
+
+A SIR expression is a boolean function over a *world*: a finite assignment
+of values to declared variables. Two representations are semantically
+equivalent, relative to a declared finite domain and declared assumptions,
+when they agree on every admissible world in that domain.
+
+SIR is deliberately small. The kernel only certifies claims inside the
+supported fragment documented in README.md and docs/SCOPE.md.
+"""
+from __future__ import annotations
+
+from dataclasses import dataclass, field
+from typing import Any, Iterator
+
+
+class SIRerror(ValueError):
+    pass
+
+
+@dataclass(frozen=True)
+class Expr:
+    kind: str  # compare | var | and | or | not | const
+    args: tuple = ()
+    var: str = ""
+    op: str = ""
+    value: Any = None
+
+    # -- constructors -----------------------------------------------------
+    @staticmethod
+    def compare(var: str, op: str, value: Any) -> "Expr":
+        return Expr("compare", var=var, op=op, value=value)
+
+    @staticmethod
+    def var(name: str) -> "Expr":
+        return Expr("var", var=name)
+
+    @staticmethod
+    def const(b: bool) -> "Expr":
+        return Expr("const", value=bool(b))
+
+    @staticmethod
+    def and_(*xs: "Expr") -> "Expr":
+        return Expr("and", args=tuple(xs))
+
+    @staticmethod
+    def or_(*xs: "Expr") -> "Expr":
+        return Expr("or", args=tuple(xs))
+
+    @staticmethod
+    def not_(x: "Expr") -> "Expr":
+        return Expr("not", args=(x,))
+
+    # -- semantics --------------------------------------------------------
+    def evaluate(self, world: dict) -> bool:
+        if self.kind == "const":
+            return bool(self.value)
+        if self.kind == "var":
+            if self.var not in world:
+                raise SIRerror(f"unbound variable: {self.var}")
+            return bool(world[self.var])
+        if self.kind == "compare":
+            if self.var not in world:
+                raise SIRerror(f"unbound variable: {self.var}")
+            lhs = world[self.var]
+            rhs = self.value
+            return {
+                ">": lhs > rhs, ">=": lhs >= rhs, "<": lhs < rhs,
+                "<=": lhs <= rhs, "==": lhs == rhs, "!=": lhs != rhs,
+            }[self.op]
+        if self.kind == "and":
+            return all(a.evaluate(world) for a in self.args)
+        if self.kind == "or":
+            return any(a.evaluate(world) for a in self.args)
+        if self.kind == "not":
+            return not self.args[0].evaluate(world)
+        raise SIRerror(f"unknown expr kind: {self.kind}")
+
+    def variables(self) -> set:
+        out = set()
+        if self.kind in ("compare", "var"):
+            out.add(self.var)
+        for a in self.args:
+            out |= a.variables()
+        return out
+
+    # -- serialization ----------------------------------------------------
+    def to_json(self) -> dict:
+        d: dict = {"kind": self.kind}
+        if self.kind in ("compare", "var"):
+            d["var"] = self.var
+        if self.kind == "compare":
+            d["op"] = self.op
+            d["value"] = self.value
+        if self.kind == "const":
+            d["value"] = self.value
+        if self.args:
+            d["args"] = [a.to_json() for a in self.args]
+        return d
+
+    @staticmethod
+    def from_json(d: dict) -> "Expr":
+        kind = d["kind"]
+        args = tuple(Expr.from_json(a) for a in d.get("args", []))
+        return Expr(kind, args=args, var=d.get("var", ""), op=d.get("op", ""),
+                    value=d.get("value"))
+
+    def __str__(self) -> str:
+        if self.kind == "compare":
+            sym = {">=": "≥", "<=": "≤", "!=": "≠", "==": "="}.get(self.op, self.op)
+            return f"{self.var} {sym} {self.value}"
+        if self.kind == "var":
+            return self.var
+        if self.kind == "const":
+            return "true" if self.value else "false"
+        if self.kind == "not":
+            return f"¬({self.args[0]})"
+        joiner = " ∧ " if self.kind == "and" else " ∨ "
+        return "(" + joiner.join(str(a) for a in self.args) + ")"
+
+
+@dataclass
+class Domain:
+    """Declared finite domain: variable -> list of possible values."""
+    variables: dict = field(default_factory=dict)  # name -> {"type":..., "values":[...]}
+
+    def worlds(self) -> Iterator[dict]:
+        names = list(self.variables.keys())
+        value_lists = [self.variables[n]["values"] for n in names]
+        if not names:
+            yield {}
+            return
+        idx = [0] * len(names)
+        while True:
+            yield {n: value_lists[i][idx[i]] for i, n in enumerate(names)}
+            p = len(names) - 1
+            while p >= 0:
+                idx[p] += 1
+                if idx[p] < len(value_lists[p]):
+                    break
+                idx[p] = 0
+                p -= 1
+            if p < 0:
+                return
+
+    def size(self) -> int:
+        n = 1
+        for v in self.variables.values():
+            n *= len(v["values"])
+        return n
+
+    def to_json(self) -> dict:
+        return {"variables": self.variables}
+
+    @staticmethod
+    def from_json(d: dict) -> "Domain":
+        return Domain(variables=d["variables"])
+
+
+def int_domain(var: str, lo: int, hi: int) -> Domain:
+    return Domain(variables={var: {"type": "int", "values": list(range(lo, hi + 1))}})
+
+
+def merge_domains(*domains: Domain) -> Domain:
+    out: dict = {}
+    for d in domains:
+        for k, v in d.variables.items():
+            if k in out and out[k] != v:
+                raise SIRerror(f"conflicting domain for variable: {k}")
+            out[k] = v
+    return Domain(variables=out)

@@ -1,0 +1,9 @@
+__pycache__/
+*.egg-info/
+.venv/
+.pytest_cache/
+certificate.json
+semantica-demo/
+*.sir.json
+dist/
+build/

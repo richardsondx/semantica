@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "semantica"
+version = "0.1.0"
+description = "Proof-carrying semantic verification for natural language. Lean verifies reasoning. Semantica verifies semantic claims about the statements we reason from."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+authors = [{ name = "Semantica contributors" }]
+keywords = ["verification", "semantics", "lean", "formalization", "legal"]
+dependencies = []
+
+[project.scripts]
+semantica = "semantica.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/richardsondx/semantica"
+
+[tool.setuptools.packages.find]
+include = ["semantica*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

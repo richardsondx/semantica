@@ -1,0 +1,88 @@
+# Guarantees and invariants
+
+## Theorems the design targets
+
+Notation: E is the formalized evidence, A the explicit semantic
+assumptions, C a certificate, φ a semantic claim, D the declared domain,
+S the reference interpretation, F the candidate formalization.
+
+1. **Kernel soundness.** Verify(E, A, C, φ) ⇒ E ∪ A ⊨ φ, where ⊨ is
+   agreement over every admissible world in D. In v0 this holds by
+   exhaustive enumeration: the kernel checks every world itself, so a
+   VERIFIED result is a direct record of that check, and verification
+   re-runs it.
+2. **Translation preservation.** VERIFIED ⇒ ∀ w ∈ D admissible,
+   ⟦S⟧(w) = ⟦F⟧(w). This is the same enumeration.
+3. **Counterexample validity.** A REFUTED certificate carries a world w
+   with ⟦S⟧(w) ≠ ⟦F⟧(w). Verification re-evaluates both sides at w and
+   rejects a certificate whose counterexample does not distinguish them.
+4. **Ambiguity soundness.** A claim is never certified unambiguous when
+   a declared admissible interpretation contradicts it: competing
+   interpretations that disagree produce AMBIGUOUS with the disagreeing
+   world as witness.
+5. **Kernel independence.** Acceptance is independent of the agent that
+   generated the certificate. `created_by` is excluded from the
+   integrity hash and ignored by verification; a regression test asserts
+   two authors produce byte-identical certificate IDs.
+6. **Consistency and non-vacuity.** If the declared assumptions admit
+   no world, the state is INCONSISTENT and nothing is certified.
+
+These are design properties of a small kernel, argued from its
+construction and guarded by the test suite. They are not yet machine-
+checked proofs about the kernel. Formally verifying the kernel itself
+in Lean is on the research roadmap (docs/RESEARCH.md), and this document
+does not claim it has been done.
+
+## The 15 invariants
+
+1. No hidden assumptions — every assumption is a declared field.
+2. No silent omissions — the reference interpretation carries an
+   evidence span for the clause it rests on; a missing span is
+   INSUFFICIENT.
+3. No invented meaning — every interpretation names its grounding rule
+   and source span; spans are validated against the source text.
+4. No silent additions — a candidate that uses an undeclared variable
+   is UNSUPPORTED.
+5. No silent strengthening — a stronger candidate disagrees with the
+   reference somewhere in the domain and is REFUTED with that world.
+6. No silent weakening — same check, opposite direction.
+7. Preservation of exceptions — exceptions are part of the reference
+   expression (G2); deleting one yields a counterexample.
+8. Preservation of modality — partially enforced in v0. The G2 rule
+   grounds one prohibition-with-exception form. Sources carrying
+   negation, permission ("may") or negative modality outside that form
+   are refused as UNSUPPORTED rather than silently translated. A
+   general deontic modality layer is roadmap, not a v0 claim.
+9. Preservation of scope — scope is part of the declared domain and
+   assumptions, printed by `semantica explain`.
+10. Preservation of quantifiers — not modelled in v0. The fragment has
+    no quantifier syntax; the universal claim in a certificate is the
+    kernel's own check over the declared domain, which is a property of
+    the verification, not a translation of a quantifier in the source.
+    Recorded as a gap.
+11. Preservation of authority — not yet modelled in v0; certificates
+    record source hash and spans only. Recorded as a gap, not a claim.
+12. Preservation of ambiguity — competing interpretations produce
+    AMBIGUOUS, never a silent choice.
+13. Preservation of time — not yet modelled in v0. Recorded as a gap.
+14. No circular verification — the reference comes from grounding rules
+    applied to the source, never from the candidate; verification
+    re-derives the result from declared inputs only.
+15. No trust in AI consensus — agreement between models appears nowhere
+    in the kernel. Only enumeration decides.
+
+Coverage, stated plainly after the first independent audit
+(docs/judge-report-gemini-4-neon.md) and the fixes it produced:
+
+- Enforced by the kernel in v0, with regression tests: 1, 3, 4, 5, 6,
+  9, 14, 15, and 2 and 7 within the supported fragment. Grounding
+  matches whole clauses only: a source that contains anything beyond
+  one supported clause shape is refused as UNSUPPORTED, so the
+  grounding layer cannot silently drop a clause, ignore a negation, or
+  read a partial meaning. The pass-2 audit's eleven attempted
+  partial-reading sources are permanent regression tests.
+- Partially enforced: 8 (modality, see above), 12 (ambiguity is
+  preserved across the interpretations actually supplied with a check;
+  the kernel cannot preserve an ambiguity nobody declared).
+- Open gaps, recorded rather than claimed: 10 (quantifiers), 11
+  (authority), 13 (time).

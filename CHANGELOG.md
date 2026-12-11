@@ -2,6 +2,16 @@
 
 ## Unreleased
 
+- Third audit round: Level 5 provenance is re-grounded at issuance
+  and verification (dummy strings and whitespace variants mint
+  nothing); the SMT backend bypasses enumeration above 10,000
+  worlds with the reliance stated in the certificate; certificates
+  carry attested validity_window and source_uri fields; SIR gains
+  prioritized decision lists (Expr.decide); the kernel's decision
+  procedure is modelled and proved in Lean 4
+  (lean/SemanticaKernel.lean); CI installs Lean and runs the full
+  suite including the bridge and kernel model tests.
+
 - Second audit round: Level 5 now requires independent provenance
   (a competing interpretation with a source text of its own, the
   EN/FR pair being the canonical case); bare formulas, including

@@ -62,6 +62,13 @@ def _to_z3(z3, expr, ints, bools):
                      _to_z3(z3, base, ints, bools))
     if expr.kind == "modal":
         return _to_z3(z3, expr.args[0], ints, bools)
+    if expr.kind == "decide":
+        args = expr.args
+        out = _to_z3(z3, args[-1], ints, bools)
+        for i in range(len(args) - 3, -1, -2):
+            out = z3.If(_to_z3(z3, args[i], ints, bools),
+                        _to_z3(z3, args[i + 1], ints, bools), out)
+        return out
     raise SMTUnavailable(f"expression kind {expr.kind} has no SMT encoding")
 
 

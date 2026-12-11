@@ -21,8 +21,8 @@ Source-grounded · Machine-verifiable · Model-agnostic · Reproducible
 Supported today:
 
 - English age and hours thresholds stated as whole clauses (rules G1-at-least, G1-more-than, G1-at-most, G1-less-than), the accompaniment exception rule (G2-accompaniment), "is N years of age or older" (G3-age-or-older), "has attained the age of N years" (G4-attained-age), and the French "a N ans ou plus" (G3FR-ans-ou-plus), with a small declared set of opaque side conditions (citizen, on_polling_day, before_taxation_year_end, resident_of_canada)
-- Candidate models as Lean-style definitions, plain expressions, or SIR JSON, with flipped comparators (18 ≤ age), deontic wrappers (must, may, must_not), and exception expressions (R unless E)
-- Offline certificate verification: a certificate re-grounds its source, re-parses its models, and re-runs the kernel before it is believed
+- Candidate models as Lean-style definitions, plain expressions, or SIR JSON, with flipped comparators (18 ≤ age), deontic wrappers (must, may, must_not), exception expressions (R unless E), and prioritized decision lists whose first matching guard decides the outcome, so an exception can invert a default rather than only suspend it
+- Offline certificate verification: a certificate re-grounds its source, re-parses its models, and re-runs the kernel before it is believed. A certificate may also carry an attested validity window and an official source URI, covered by its hash and format-checked at verification; those two fields are attested metadata, labelled as such, because the kernel derives meaning from text and cannot derive when a provision was in force
 
 Not supported, and refused as UNSUPPORTED rather than approximated:
 
@@ -88,8 +88,9 @@ No API key required for the demonstration. No LLM is used anywhere in the verifi
 
 ## Evaluation and reproducibility
 
-- **185 automated tests** in the suite; **179 of them run in CI** on Python 3.10 to 3.12 on every commit. The remaining 6 are the Lean bridge tests, which need a Lean toolchain and run locally.
+- **196 automated tests** in the suite; **196 of them run in CI** on Python 3.10 to 3.12 on every commit. CI installs Lean via elan, so the Lean bridge tests and the Lean kernel model tests run there too.
 - Property fuzzing (Hypothesis) and the SMT backend tests run in CI. CI also runs the Z3 cross-check tool against the kernel: 93 model pairs, 0 disagreements.
+- The kernel's decision procedure is modelled in Lean 4 (lean/SemanticaKernel.lean) for the propositional core, with soundness, counterexample validity, and non-vacuity proved inside Lean's own kernel, no `sorry`. The Python code itself is not verified; the model is the design, proved.
 - Curated benchmark (benchmark/): 32 of 32 entries pass. 13 entries ground, 19 are adversarial refusals, and 20 faulty mutations are all refuted. Expectations were committed before the first run; the baseline run and the final run are both in git history.
 - Blind statutory benchmark (benchmark100/): 139 real Canadian federal provisions, each with a GROUND or REFUSE prediction written from reading the text and committed before the run. Result: 1 of 139 grounded (coverage), 138 refused, 139 of 139 predictions correct, 0 false accepts, 3 of 3 mutations on the grounded provision refuted. The grounded provision is the Canada Elections Act s. 3, in English; its French text grounds to the identical reference.
 - Canadian law pilot (use-cases/lean-canadian-law/): 2 of 5 real provisions grounded (the Elections Act in English and French); 3 of 5 refused.
@@ -99,7 +100,7 @@ No API key required for the demonstration. No LLM is used anywhere in the verifi
 
 Two external audits of this repository were run in December 2026, plus two judge passes by Gemini 4 Neon (first result FAIL, second PASS WITH FINDINGS). Every reproduced defect was fixed with regression tests. The audit responses, including what remains open, are [docs/criticisms/AUDIT-RESPONSE.md](docs/criticisms/AUDIT-RESPONSE.md) and the judge reports in docs/. The published criticisms of formalizing law in Lean are collected in [docs/criticisms/REGISTER.md](docs/criticisms/REGISTER.md), each with Semantica's verdict on itself: 20 answered, 9 partial, 4 open gaps.
 
-Not yet done: the kernel is not verified in Lean, Lean elaboration is not implemented, and no head-to-head accuracy comparison against direct LLM reading has been run.
+Not yet done: Lean elaboration is not implemented (the bridge extracts definition bodies textually), rational and unit types are not in SIR, compositional grounding beyond the eight rules does not exist, and no head-to-head accuracy comparison against direct LLM reading has been run.
 
 ## Proof Lab
 
@@ -189,7 +190,7 @@ Supply a competing interpretation; if it disagrees with the reference anywhere i
 semantica check source.txt model.lean --competing competing.lean
 ```
 
-Cross-check the verdict with the SMT backend (needs the optional z3-solver dependency, `pip install ".[smt]"`). The certificate records the method, and verification re-runs the exhaustive kernel and requires the same state:
+Cross-check the verdict with the SMT backend (needs the optional z3-solver dependency, `pip install ".[smt]"`). The certificate records the method, and verification re-runs the exhaustive kernel and requires the same state. Above 10,000 worlds the SMT backend decides without enumerating first: a REFUTED verdict still rests on a witness replayed through direct evaluation, and the certificate's reasons state plainly when a VERIFIED verdict at that scale rests on the solver alone:
 
 ```bash
 semantica check source.txt model.lean --backend smt
@@ -261,7 +262,7 @@ An unresolved claim is never reported as verified. There is no probabilistic con
 - **2 Structurally verified** — Formal checks ran over declared clauses, scope and exceptions, and produced a definite REFUTED or AMBIGUOUS result with a witness.
 - **3 Adversarially tested** — Independent agents challenge the interpretation. This is a property of the review process, recorded outside the kernel; the v0 kernel never asserts it.
 - **4 Formally equivalent** — Mathematical equivalence to the reference semantic model is proven over the declared domain.
-- **5 Robust interpretation** — The claim holds across the reference interpretation and every competing interpretation supplied with the check, where at least one competing interpretation carries independent provenance: a source text of its own, different from the main source (the French text of the same provision is the canonical case). A bare formula supplied on its own mints nothing, however it is written, because one person's rewrite of a reading is not a second interpretation. Any competing interpretation that disagrees on an admissible world makes the result AMBIGUOUS instead, so Level 5 is reachable only through independent sources that agree.
+- **5 Robust interpretation** — The claim holds across the reference interpretation and every competing interpretation supplied with the check, where at least one competing interpretation carries independent provenance: a source text of its own, different from the main source, that grounds under the declared rules to exactly that competing interpretation. Verification re-grounds every provenance text, so a dummy string, or the main source with a trailing space, mints nothing. The French text of the same provision is the canonical case. A bare formula supplied on its own also mints nothing, however it is written, because one person's rewrite of a reading is not a second interpretation. Any competing interpretation that disagrees on an admissible world makes the result AMBIGUOUS instead, so Level 5 is reachable only through independent sources that agree.
 
 Even Level 5 remains relative to its evidence model and to the interpretations actually supplied.
 

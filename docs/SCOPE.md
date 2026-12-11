@@ -98,19 +98,33 @@ is REFUTED even when the contents agree.
 Defeasibility: a model may write (R unless E): the rule imposes R
 only where E does not hold. Nesting gives priority, the outer
 exception being consulted first, which is how a specific provision
-displaces a general one inside its scope.
+displaces a general one inside its scope. For rules whose
+exception must invert an outcome rather than suspend one, SIR has
+prioritized decision lists (Expr.decide): (guard, outcome) pairs
+in priority order with a default; the first guard that holds
+decides, and order is part of the meaning, so two lists that
+differ only in order are different rule systems and the kernel
+can refute one against the other.
 
 Temporal validity: check_equivalence_at in semantica/kernel.py
 restricts a check to a declared window over a declared date
 variable. A verdict inside a window says nothing outside it.
+Certificates may also carry an attested validity window and an
+official source URI: both are covered by the certificate hash and
+format-checked at verification, and both are labelled attested,
+not derived, because the kernel cannot derive force dates from
+text.
 
 Backends: the exhaustive kernel is the authority and needs no
 dependency. An optional SMT backend (semantica/smt.py, needs
 z3-solver) decides the same question for domains too large to
 enumerate; `semantica check --backend smt` cross-checks the two
-backends and records the method in the certificate, and
-verification re-runs the exhaustive kernel and requires the same
-state.
+backends on domains up to 10,000 worlds and records the method in
+the certificate, and verification re-runs the exhaustive kernel
+and requires the same state. Above 10,000 worlds the SMT backend
+decides without enumerating first: REFUTED rests on a replayed
+witness, VERIFIED rests on the solver, and the certificate's
+reasons say which happened.
 
 Equivalence method: exhaustive enumeration over the declared finite
 domain. This is decidable and terminating by construction. Domains are

@@ -68,6 +68,22 @@ class Expr:
         outer exception is consulted first."""
         return Expr("unless", args=(base, exception))
 
+    @staticmethod
+    def decide(pairs: list, default: "Expr") -> "Expr":
+        """A prioritized decision list: (guard, outcome) pairs in
+        priority order, plus a default outcome. The first guard that
+        holds decides the outcome; later rules never fire. Unlike
+        unless, an outcome may invert the default (an exception that
+        grants what the general rule denies), and order matters:
+        swapping two pairs is a different rule system, which the
+        kernel detects. This is the prioritized-default form; the
+        boolean suspension form is unless."""
+        flat = []
+        for guard, outcome in pairs:
+            flat += [guard, outcome]
+        flat.append(default)
+        return Expr("decide", args=tuple(flat))
+
     # -- semantics --------------------------------------------------------
     def evaluate(self, world: dict) -> bool:
         if self.kind == "const":
@@ -98,6 +114,12 @@ class Expr:
         if self.kind == "unless":
             base, exception = self.args
             return True if exception.evaluate(world) else base.evaluate(world)
+        if self.kind == "decide":
+            args = self.args
+            for i in range(0, len(args) - 1, 2):
+                if args[i].evaluate(world):
+                    return args[i + 1].evaluate(world)
+            return args[-1].evaluate(world)
         raise SIRerror(f"unknown expr kind: {self.kind}")
 
     def variables(self) -> set:
@@ -145,6 +167,11 @@ class Expr:
             return f"{word}({self.args[0]})"
         if self.kind == "unless":
             return f"({self.args[0]} unless {self.args[1]})"
+        if self.kind == "decide":
+            parts = [f"{self.args[i]} => {self.args[i + 1]}"
+                     for i in range(0, len(self.args) - 1, 2)]
+            parts.append(f"else => {self.args[-1]}")
+            return "decide(" + ", ".join(parts) + ")"
         joiner = " ∧ " if self.kind == "and" else " ∨ "
         return "(" + joiner.join(str(a) for a in self.args) + ")"
 
@@ -153,6 +180,13 @@ class Expr:
 class Domain:
     """Declared finite domain: variable -> list of possible values."""
     variables: dict = field(default_factory=dict)  # name -> {"type":..., "values":[...]}
+
+    def size(self) -> int:
+        """Number of worlds in the domain (product of value counts)."""
+        n = 1
+        for spec in self.variables.values():
+            n *= len(spec["values"])
+        return n
 
     def worlds(self) -> Iterator[dict]:
         names = list(self.variables.keys())

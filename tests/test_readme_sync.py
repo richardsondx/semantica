@@ -52,10 +52,10 @@ def _collected(*paths):
 
 def test_test_counts_match_readme():
     total = _collected("tests")
-    lean = _collected("tests/test_lean_bridge.py")
     m = re.search(r"(\d+) automated tests", README)
     assert m and int(m.group(1)) == total, (
         f"README test count {m.group(1) if m else None} != collected {total}")
     m2 = re.search(r"(\d+) of them run in CI", README)
-    assert m2 and int(m2.group(1)) == total - lean, (
-        "README CI test count does not match collected minus Lean bridge")
+    assert m2 and int(m2.group(1)) == total, (
+        "README CI test count does not match the collected total; "
+        "CI runs the whole suite, Lean bridge included")

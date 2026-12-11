@@ -184,3 +184,56 @@ against direct LLM reading, the Neon judge pass 3 (still pending
 an OpenRouter credit top-up), and grounding coverage growth, which
 is now a measured problem (gate 3 of the Lean Canadian Law
 integration plan) rather than a rhetorical one.
+
+## Third audit and response round (same day)
+
+The third audit re-verified the second round in full (including
+running benchmark100 live), raised the ratings to A (documentation
+and CI discipline), A- (certificate protocol), and C / C+ (general
+semantic solution), and named three remaining edges in the new
+mechanisms. All three are addressed here, plus the bounded items
+from its A+ blueprint for the certificate protocol:
+
+- **Level 5 provenance is now re-grounded.** Verification (and
+  issuance) requires each provenance text to ground, under the
+  declared rules, to exactly the competing interpretation it
+  claims to come from, and compares texts with surrounding
+  whitespace normalized. The audit's two forgeries (a dummy
+  string; the source plus a trailing space) now mint Level 4 and
+  a hand-forged Level 5 fails verification. CLI check gained
+  --competing-origin for provenance files.
+- **The SMT backend bypasses enumeration at scale.** Above
+  10,000 worlds, `check --backend smt` decides through the SMT
+  path directly: the non-enumerative guards (declared variables,
+  evidence spans) still run, REFUTED rests on a replayed witness,
+  and VERIFIED at that scale rests on the solver, which the
+  certificate's reasons state. What this round does not do is
+  proof-carrying UNSAT: no Alethe/LFSC proof checking is claimed.
+- **Temporal and promulgation metadata are in the certificate
+  core.** validity_window and source_uri are hash-covered and
+  format-checked at verification, labelled attested rather than
+  derived.
+- **Prioritized decision lists.** The audit was right that
+  unless is boolean suspension. SIR now also has Expr.decide:
+  (guard, outcome) pairs in priority order with a default, where
+  an exception can invert an outcome and order is part of the
+  meaning. Colliding rules with no declared precedence remain
+  unrepresented; the register says so.
+- **The kernel's decision procedure is proved in Lean 4** for the
+  propositional core (lean/SemanticaKernel.lean): soundness,
+  counterexample validity, and non-vacuity, no sorry. The Python
+  code is not thereby verified; the proved object is the
+  procedure's design.
+- **Lean runs in CI.** ci.yml installs elan (Lean 4.23.0), so the
+  bridge tests and the kernel model tests run on every commit;
+  the README test counts were updated and the sync test now
+  requires the CI count to equal the total.
+
+Not attempted in this round, and not claimed: Lean elaboration
+(the bridge still extracts textually), rational and unit types,
+compositional grounding beyond the eight rules, Hohfeldian power,
+proof-carrying UNSAT, and the head-to-head accuracy study against
+direct LLM reading (register entry 14). Those are the general
+solution's climb, and the benchmark100 coverage number (1 of 139)
+remains the honest measure of how far the grounding layer reaches
+today.

@@ -84,6 +84,11 @@ def cmd_check(args) -> int:
             expr, src_text = _load_candidate(comp)
             extras.append(expr)
             extra_sources.append(src_text)
+        provenance = []
+        for origin in (getattr(args, "competing_origin", None) or []):
+            provenance.append(Path(origin).read_text(encoding="utf-8"))
+        while len(provenance) < len(extras):
+            provenance.append("")
     except Exception as e:
         msg = {"state": "UNSUPPORTED", "reason": f"cannot parse assumption or competing model: {e}"}
         print(json.dumps(msg) if args.json else f"SEMANTIC VERIFICATION UNSUPPORTED\nReason: cannot parse assumption or competing model: {e}")
@@ -93,6 +98,7 @@ def cmd_check(args) -> int:
                                  candidate_source, assumptions=assumptions,
                                  extra_interpretations=extras,
                                  extra_interpretation_sources=extra_sources,
+                                 extra_interpretation_provenance=provenance,
                                  created_by=args.created_by,
                                  backend=getattr(args, "backend", "exhaustive"))
     except Exception as e:  # e.g. SMT backend requested but z3 missing
@@ -317,6 +323,10 @@ def main(argv=None) -> int:
     p.add_argument("--output", help="certificate path (default certificate.json)")
     p.add_argument("--assume", action="append",
                    help="declared assumption expression, repeatable")
+    p.add_argument("--competing-origin", action="append",
+                   help="source text file a competing interpretation was "
+                        "grounded from, repeatable, in --competing order; "
+                        "required for a Level 5 robustness claim")
     p.add_argument("--competing", action="append",
                    help="competing interpretation model file, repeatable; "
                         "if it disagrees with the reference anywhere in the "

@@ -68,11 +68,70 @@ def certificate_id(cert: dict) -> str:
     return hashlib.sha256(_canonical(_core(cert)).encode("utf-8")).hexdigest()
 
 
+def _decide_smt_large(source_text, reference, candidate, domain,
+                      assumptions, spans, extras, modality) -> KernelResult:
+    """The large-domain decision path for the SMT backend.
+
+    The guards that do not depend on enumeration (declared
+    variables, evidence spans) run exactly as in the exhaustive
+    path. The verdict itself comes from the SMT backend: REFUTED
+    rests on a witness replayed through Expr.evaluate inside the
+    backend; VERIFIED rests on the solver's unsatisfiability
+    answer, with no enumeration cross-check, and the reason says
+    so. World counts are reported as 0: they were not counted.
+    """
+    from .kernel import validate_spans
+    from .smt import check_equivalence_smt
+    declared = set(domain.variables.keys())
+    for label, e in (("candidate", candidate), ("reference", reference)):
+        extra = e.variables() - declared
+        if extra:
+            return KernelResult(
+                "UNSUPPORTED",
+                [f"{label} uses undeclared variable(s): {sorted(extra)}"])
+    if not spans:
+        return KernelResult(
+            "INSUFFICIENT",
+            ["no source evidence spans declared; every interpretation "
+             "requires identified evidence (invariant 3)"])
+    problems = validate_spans(source_text, spans)
+    if problems:
+        return KernelResult("INSUFFICIENT", problems)
+    result = check_equivalence_smt(reference, candidate, domain, assumptions)
+    note = (f"domain has {domain.size()} worlds, above the enumeration "
+            f"limit of {SMT_ENUMERATION_LIMIT}; decided by the SMT "
+            "backend without enumeration")
+    result = KernelResult(result.state,
+                          [note] + list(result.reasons),
+                          counterexample=result.counterexample,
+                          worlds_checked=0, admissible_worlds=0)
+    if extras and result.state in ("VERIFIED", "REFUTED"):
+        for e in extras:
+            wrapped = e if e.kind == "modal" or not modality \
+                else Expr.modal(modality, e)
+            d = check_equivalence_smt(reference, wrapped, domain, assumptions)
+            if d.state == "REFUTED":
+                return KernelResult(
+                    "AMBIGUOUS",
+                    ["competing interpretations disagree; the ambiguity "
+                     "is preserved, not resolved (invariant 12)"],
+                    counterexample=d.counterexample)
+            if d.state == "UNSUPPORTED":
+                return KernelResult("UNSUPPORTED", d.reasons)
+    return result
+
+
 METHODS = {
     "exhaustive": "exhaustive enumeration over the declared finite domain",
     "smt": "SMT (z3) with witness replay, cross-checked by exhaustive "
-           "enumeration",
+           "enumeration where the domain is small enough to enumerate",
 }
+
+# Above this many worlds, the SMT backend decides without enumerating
+# first. REFUTED verdicts still rest on a replayed witness; VERIFIED
+# verdicts at that scale rest on the solver, and the certificate's
+# reasons say so.
+SMT_ENUMERATION_LIMIT = 10_000
 
 
 def _decide(source_text, reference, candidate, domain, assumptions, spans,
@@ -84,6 +143,9 @@ def _decide(source_text, reference, candidate, domain, assumptions, spans,
         # as well as content: a bare or differently-modal candidate
         # is REFUTED, never silently treated as the same claim.
         reference = Expr.modal(modality, reference)
+    if backend == "smt" and domain.size() > SMT_ENUMERATION_LIMIT:
+        return _decide_smt_large(source_text, reference, candidate, domain,
+                                 assumptions, spans, extras, modality)
     result = check_equivalence(reference, candidate, domain,
                                assumptions=assumptions,
                                source_text=source_text, spans=spans)
@@ -118,6 +180,26 @@ def _decide(source_text, reference, candidate, domain, assumptions, spans,
     return result
 
 
+def _provenance_grounds(provenance_text: str, extra: Expr,
+                        source_text: str | None) -> bool:
+    """A provenance entry counts only if it is a real, independent
+    source: its text differs from the main source (ignoring
+    surrounding whitespace) and grounding it under the declared
+    rules produces exactly the competing interpretation it claims
+    to come from. A dummy string, or the main source with a trailing
+    space, grounds nothing and mints nothing."""
+    if not provenance_text or not provenance_text.strip():
+        return False
+    if source_text is not None and \
+            provenance_text.strip() == source_text.strip():
+        return False
+    try:
+        grounded = interpret_source(provenance_text.strip())
+    except Exception:
+        return False
+    return _assoc_normal(grounded.expr) == _assoc_normal(extra)
+
+
 def _level(state: str, extras, reference: Expr | None = None,
            provenance=None, source_text: str | None = None) -> int:
     """Certification hierarchy (README): 0 interpreted, 1 source grounded,
@@ -132,8 +214,10 @@ def _level(state: str, extras, reference: Expr | None = None,
 
     Level 5 rule, stated plainly: a competing interpretation counts
     toward robustness only when it carries independent provenance, a
-    source text of its own that differs from the main source (the
-    French text of the same provision is the canonical case). A bare
+    source text of its own that differs from the main source and
+    grounds, under the declared rules, to exactly that competing
+    interpretation (the French text of the same provision is the
+    canonical case). A bare
     formula, however it is written, is one person's rewrite of the
     same reading and mints nothing. Agreement itself is enforced by
     the kernel: any competing interpretation that disagrees on an
@@ -141,7 +225,8 @@ def _level(state: str, extras, reference: Expr | None = None,
     """
     if state == "VERIFIED":
         origins = provenance or []
-        robust = any(o and o != source_text for o in origins)
+        robust = any(_provenance_grounds(o, e, source_text)
+                     for o, e in zip(origins, extras))
         return 5 if robust else 4
     if state in ("REFUTED", "AMBIGUOUS"):
         return 2
@@ -155,7 +240,9 @@ def build_certificate(source_text: str, interpretation: Interpretation,
                       extra_interpretation_sources: list | None = None,
                       extra_interpretation_provenance: list | None = None,
                       created_by: str | None = None,
-                      backend: str = "exhaustive") -> dict:
+                      backend: str = "exhaustive",
+                      validity_window: dict | None = None,
+                      source_uri: str | None = None) -> dict:
     assumptions = assumptions or []
     extras = extra_interpretations or []
     extra_sources = extra_interpretation_sources or []
@@ -181,6 +268,13 @@ def build_certificate(source_text: str, interpretation: Interpretation,
         "extra_interpretation_sources": extra_sources,
         "extra_interpretation_provenance": provenance,
         "modality": interpretation.modality,
+        # Attested provenance metadata: covered by the certificate
+        # hash, format-checked at verification, and labelled as
+        # attested rather than derived. The kernel derives meaning
+        # from the source text; it cannot derive when a provision
+        # was in force, so that claim rides on the attestation.
+        "validity_window": validity_window,
+        "source_uri": source_uri,
         "grounding_rules": [
             {"id": r, "description": RULES[r].description,
              "trusted_premise": RULES[r].trusted_premise}
@@ -280,6 +374,23 @@ def verify_certificate(cert: dict, source_text: str | None = None) -> tuple:
         if cert.get("method") not in METHODS.values():
             problems.append("stated method does not match a method the "
                             "kernel offers")
+        vw = cert.get("validity_window")
+        if vw is not None:
+            try:
+                from datetime import date as _date
+                lo = _date.fromisoformat(vw["effective_from"]) \
+                    if vw.get("effective_from") else None
+                hi = _date.fromisoformat(vw["effective_until"]) \
+                    if vw.get("effective_until") else None
+                if lo and hi and lo > hi:
+                    problems.append("validity window ends before it begins")
+            except Exception:
+                problems.append("validity window is malformed; expected "
+                                "ISO dates (YYYY-MM-DD) or null bounds")
+        uri = cert.get("source_uri")
+        if uri is not None and not (isinstance(uri, str) and
+                                    uri.startswith(("http://", "https://"))):
+            problems.append("source_uri is present but is not an http(s) URI")
         for g in cert.get("grounding_rules", []):
             rule = RULES.get(g.get("id"))
             if rule is None or g.get("description") != rule.description or \
@@ -315,9 +426,13 @@ def verify_certificate(cert: dict, source_text: str | None = None) -> tuple:
                 problems.append(f"competing interpretation {i} source cannot "
                                 f"be parsed: {ex}")
 
-        # Re-running the kernel: the stated result must follow.
+        # Re-running the kernel: the stated result must follow. The
+        # backend follows the certificate's stated method, so a
+        # large-domain SMT certificate re-decides by the same path.
         result = _decide(text, reference, candidate, domain, assumptions,
-                         spans, extras, modality=grounded_modality)
+                         spans, extras, modality=grounded_modality,
+                         backend="smt" if cert.get("method") == METHODS["smt"]
+                         else "exhaustive")
         stated = cert["result"]["state"]
         if result.state != stated:
             problems.append(

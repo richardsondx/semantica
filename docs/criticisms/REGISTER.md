@@ -188,6 +188,12 @@ examples/proof-lab/.
     that displaces a general rule inside its scope, the lex
     specialis pattern, is modelled and checked rather than
     reported as a contradiction (tests/test_deontic_temporal.py).
+    Since the third audit round, SIR also has prioritized decision
+    lists (Expr.decide) for exceptions that must invert an outcome
+    rather than suspend a rule: order is part of the meaning, and
+    two lists differing only in order are refutable against each
+    other (tests/test_round3.py). Colliding rules with no declared
+    precedence still have no representation; that remainder stands.
 
 25. **Deontic modality flattened (may vs must vs power).**
     ANSWERED within the fragment, since the upgrade round. SIR has
@@ -208,11 +214,14 @@ examples/proof-lab/.
     checkable: check_equivalence_at restricts a check to a declared
     date window, and a formalization that is faithful inside its
     window and wrong outside it is verified inside and refuted
-    outside (tests/test_deontic_temporal.py). What remains open:
-    certificates carry no validity window of their own, and
-    amendment versioning (which text was in force when) is not
-    modelled. A certificate describes the source text it carries,
-    and nothing more is claimed.
+    outside (tests/test_deontic_temporal.py). Since the third
+    audit round, certificates may also carry an attested validity
+    window and official source URI, covered by the certificate
+    hash and format-checked at verification; they are attested
+    metadata, not derived facts. What remains open: amendment
+    versioning (which text was in force when) is not modelled. A
+    certificate describes the source text it carries, and nothing
+    more is claimed.
 
 27. **Indexicals and unanchored relative dates.**
     ANSWERED BY REFUSAL. Temporal sentences are UNSUPPORTED

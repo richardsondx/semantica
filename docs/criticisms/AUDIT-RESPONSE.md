@@ -237,3 +237,40 @@ direct LLM reading (register entry 14). Those are the general
 solution's climb, and the benchmark100 coverage number (1 of 139)
 remains the honest measure of how far the grounding layer reaches
 today.
+
+## A+ programme, stage 1 and Milestone 1 (same day)
+
+Richardson directed the full climb: five milestones from the
+auditor's blueprint, run in order, with the zero-false-accept
+discipline preserved.
+
+Stage 1 (shipped): rational constants in SIR and the model parser
+(1.5, 3/2, exact via Fraction, JSON round-trip), money units in
+models canonicalized to cents at parse time (3000 dollars and
+300000 cents are the same claim; 300000 dollars is a different,
+refutable one), linear offsets on variables normalized at parse
+time (age + 1 ≥ 19 is age ≥ 18; the Lean bridge inherits this),
+and spelled-out numbers plus the "has reached N years of age"
+form in grounding. benchmark100 coverage moved 1 to 2 of 139
+(CPP s. 44(1)(d)(i)(A) now grounds); false accepts remain 0. The
+small size of that move is itself the finding: the corpus's
+provisions are mostly long multi-condition texts, and
+whole-clause shapes cap the gain. Compositional grounding
+(Milestone 4) is the real unlock, as the blueprint said.
+
+Milestone 1 (shipped): the Lean kernel model now covers modality
+and decision lists (branch chains) with the three theorems
+re-proved, no sorry. Large-domain VERIFIED now asks cvc5 for a
+proof-carrying second opinion: it must agree the difference
+query is unsatisfiable and produce a proof, whose canonical
+serialization is SHA-256-pinned in the certificate
+(semantica/proofcheck.py); a cvc5 counterexample inside the
+declared domain against a Z3 VERIFIED is a soundness alarm and
+issues UNSUPPORTED instead. Two honest limits: the pinned
+artifact is a canonical serialization of the cvc5 proof tree,
+not the Alethe interchange format, and independent proof
+checking needs carcara, which is not vendored (the PyPI package
+named carcara is an unrelated quantum library; it was checked
+and not used).
+
+Next: Milestone 2, the Lean elaboration bridge.

@@ -4,16 +4,22 @@ SemanticaKernel.lean
 A Lean 4 model of Semantica's kernel decision procedure, with the
 core soundness theorems proved inside Lean's own kernel.
 
-Scope, stated plainly: this models the propositional core of the
-Python kernel (semantica/kernel.py): comparisons of integer
-variables against constants, boolean variables, constants,
-and/or/not, and the `unless` suspension form, decided by
-exhaustive enumeration over an explicit list of worlds under
-explicit assumptions. It does not model the Python code itself,
-the grounding layer, modality, or certificates. What it proves is
-that the *decision procedure's design* is sound: a VERIFIED
-verdict from this procedure means agreement on every admissible
-world, a REFUTED verdict carries a genuine counterexample, and an
+Scope, stated plainly: this models the decision procedure of the
+Python kernel (semantica/kernel.py) over the SIR fragment:
+comparisons of integer variables against constants, boolean
+variables, constants, and/or/not, the `unless` suspension form,
+prioritized decision lists (modelled as right-nested `branch`
+chains, which is exactly the Python flat list in nesting order),
+and deontic modality (obligation, permission, prohibition, or a
+bare claim). The procedure is decided by exhaustive enumeration
+over an explicit list of worlds under explicit assumptions.
+
+It does not model the Python code itself, the grounding layer, or
+certificates. What it proves is that the *decision procedure's
+design* is sound: a VERIFIED verdict means agreement on every
+admissible world, a REFUTED verdict carries a genuine
+counterexample (a distinguishing world, or an admissible world
+where the two claims carry different deontic force), and an
 INCONSISTENT verdict means the assumptions admit no world.
 
 The Python kernel and this model are kept in correspondence by
@@ -35,7 +41,17 @@ def CmpOp.apply : CmpOp → Int → Int → Bool
   | .eq, a, b => a == b
   | .ne, a, b => a != b
 
-/-- The modelled fragment of SIR. -/
+/-- Deontic force. A bare expression carries `plain`. -/
+inductive Mode where
+  | plain
+  | obligation
+  | permission
+  | prohibition
+deriving DecidableEq, Repr
+
+/-- The modelled SIR fragment. A decision list is a right-nested
+chain of `branch guard outcome rest`, ending in a default
+expression: the first guard that holds decides. -/
 inductive Expr where
   | cmp (var : String) (op : CmpOp) (value : Int)
   | var (name : String)
@@ -44,6 +60,8 @@ inductive Expr where
   | or (a b : Expr)
   | not (a : Expr)
   | unless (base exception : Expr)
+  | branch (guard outcome rest : Expr)
+  | modal (mode : Mode) (inner : Expr)
 deriving DecidableEq, Repr
 
 /-- A world assigns integers to comparison variables and booleans
@@ -62,6 +80,20 @@ def eval : Expr → World → Bool
   | .or a b, w => eval a w || eval b w
   | .not a, w => !(eval a w)
   | .unless base exception, w => if eval exception w then true else eval base w
+  | .branch guard outcome rest, w =>
+      if eval guard w then eval outcome w else eval rest w
+  | .modal _ inner, w => eval inner w
+
+/-- The deontic force of a claim and its propositional content.
+Force is compared structurally by the kernel, never by
+evaluation; evaluation sees only content. -/
+def splitModal : Expr → Mode × Expr
+  | .modal m e => (m, e)
+  | e => (.plain, e)
+
+theorem eval_splitModal (e : Expr) (w : World) :
+    eval (splitModal e).2 w = eval e w := by
+  cases e <;> rfl
 
 def admissible (asm : List Expr) (w : World) : Bool :=
   asm.all (fun a => eval a w)
@@ -81,14 +113,18 @@ def diffWorlds (ref cand : Expr) (worlds : List World) (asm : List Expr) :
   (admWorlds worlds asm).filter (fun w => eval ref w != eval cand w)
 
 /-- The decision procedure, mirroring the Python kernel: an empty
-admissible set is INCONSISTENT, a distinguishing admissible world
-is a counterexample, otherwise the expressions agree everywhere
-admissible. -/
+admissible set is INCONSISTENT; differing deontic force is
+REFUTED at the first admissible world; a distinguishing
+admissible world is a counterexample; otherwise the expressions
+agree everywhere admissible. -/
 def checkEquiv (ref cand : Expr) (worlds : List World) (asm : List Expr) :
     Verdict :=
   if (admWorlds worlds asm).isEmpty then .inconsistent
-  else if (diffWorlds ref cand worlds asm).isEmpty then .verified
-  else .refuted (diffWorlds ref cand worlds asm).head!
+  else if (splitModal ref).1 = (splitModal cand).1 then
+    if (diffWorlds (splitModal ref).2 (splitModal cand).2 worlds asm).isEmpty
+      then .verified
+    else .refuted (diffWorlds (splitModal ref).2 (splitModal cand).2 worlds asm).head!
+  else .refuted (admWorlds worlds asm).head!
 
 theorem mem_adm {worlds : List World} {asm : List Expr} {w : World} :
     w ∈ admWorlds worlds asm ↔ w ∈ worlds ∧ admissible asm w = true :=
@@ -114,8 +150,29 @@ theorem mem_diff {ref cand : Expr} {worlds : List World} {asm : List Expr}
     · have : eval ref w ≠ eval cand w := hne
       simp [this]
 
-/-- Soundness: VERIFIED means the candidate and the reference agree
-on every admissible world in the declared domain. -/
+private theorem nonempty_of_mem {l : List World} {w : World}
+    (h : w ∈ l) : l.isEmpty = false := by
+  cases h2 : l.isEmpty with
+  | false => rfl
+  | true =>
+    rw [List.isEmpty_iff] at h2
+    rw [h2] at h
+    simp at h
+
+private theorem mem_of_head! {l : List World} (hne : l.isEmpty = false) :
+    l.head! ∈ l := by
+  have hne' : l ≠ [] := by
+    intro hnil
+    rw [hnil] at hne
+    simp at hne
+  obtain ⟨d, ds, hds⟩ := List.exists_cons_of_ne_nil (l := l) hne' 
+  have : l.head! = d := by rw [hds]; rfl
+  rw [this, hds]
+  exact List.mem_cons_self
+
+/-- Soundness: VERIFIED means the candidate and the reference
+agree, in content and in deontic force, on every admissible world
+in the declared domain. -/
 theorem verified_sound (ref cand : Expr) (worlds : List World) (asm : List Expr)
     (h : checkEquiv ref cand worlds asm = .verified) :
     ∀ w ∈ worlds, admissible asm w = true → eval ref w = eval cand w := by
@@ -123,58 +180,67 @@ theorem verified_sound (ref cand : Expr) (worlds : List World) (asm : List Expr)
   by_cases hne : eval ref w = eval cand w
   · exact hne
   · exfalso
-    have hmem : w ∈ diffWorlds ref cand worlds asm :=
-      mem_diff.mpr ⟨⟨hw, hadm⟩, hne⟩
     have hadm_mem : w ∈ admWorlds worlds asm := mem_adm.mpr ⟨hw, hadm⟩
-    have hane : (admWorlds worlds asm).isEmpty = false := by
-      cases h2 : (admWorlds worlds asm).isEmpty with
-      | false => rfl
-      | true =>
-        rw [List.isEmpty_iff] at h2
-        rw [h2] at hadm_mem
-        simp at hadm_mem
-    have hdne : (diffWorlds ref cand worlds asm).isEmpty = false := by
-      cases h2 : (diffWorlds ref cand worlds asm).isEmpty with
-      | false => rfl
-      | true =>
-        rw [List.isEmpty_iff] at h2
-        rw [h2] at hmem
-        simp at hmem
+    have hane := nonempty_of_mem hadm_mem
+    have hdiff_mem : w ∈ diffWorlds (splitModal ref).2 (splitModal cand).2
+        worlds asm := mem_diff.mpr ⟨⟨hw, hadm⟩, fun hcon => hne (by
+          rw [← eval_splitModal ref, ← eval_splitModal cand]
+          exact hcon)⟩
+    have hdne := nonempty_of_mem hdiff_mem
     unfold checkEquiv at h
-    simp only [hane, hdne, Bool.false_eq_true, if_false] at h
-    exact Verdict.noConfusion h
+    simp only [hane, Bool.false_eq_true, if_false] at h
+    by_cases hm : (splitModal ref).1 = (splitModal cand).1
+    · rw [if_pos hm] at h
+      simp only [hdne, Bool.false_eq_true, if_false] at h
+      exact Verdict.noConfusion h
+    · rw [if_neg hm] at h
+      exact Verdict.noConfusion h
 
-/-- Counterexample validity: REFUTED carries a world that is in the
-domain, satisfies the assumptions, and genuinely distinguishes the
-two expressions. -/
+/-- Counterexample validity: REFUTED carries a world in the
+domain, satisfying the assumptions, that witnesses the failure:
+either the two claims carry different deontic force, or their
+contents genuinely differ there. -/
 theorem refuted_valid (ref cand : Expr) (worlds : List World) (asm : List Expr)
     (w : World) (h : checkEquiv ref cand worlds asm = .refuted w) :
-    w ∈ worlds ∧ admissible asm w = true ∧ eval ref w ≠ eval cand w := by
+    w ∈ worlds ∧ admissible asm w = true ∧
+    ((splitModal ref).1 ≠ (splitModal cand).1 ∨
+     eval ref w ≠ eval cand w) := by
   unfold checkEquiv at h
   by_cases hempty : (admWorlds worlds asm).isEmpty
   · simp [hempty] at h
-  · by_cases hdiff : (diffWorlds ref cand worlds asm).isEmpty
-    · simp [hempty, hdiff] at h
-    · simp only [hempty, hdiff, Bool.false_eq_true, if_false] at h
-      have hne : diffWorlds ref cand worlds asm ≠ [] := by
-        intro hnil
-        rw [hnil] at hdiff
-        simp at hdiff
-      obtain ⟨d, ds, hds⟩ := List.exists_cons_of_ne_nil hne
-      have hhead : (diffWorlds ref cand worlds asm).head! = d := by
-        rw [hds]
-        rfl
-      have hw : w = d := by
-        have : Verdict.refuted (diffWorlds ref cand worlds asm).head! =
-            Verdict.refuted w := h
-        injection this with hww
-        rw [hhead] at hww
-        exact hww.symm
-      have hdmem : d ∈ diffWorlds ref cand worlds asm := by
-        rw [hds]
-        exact List.mem_cons_self
-      obtain ⟨⟨hworld, hadm⟩, hne2⟩ := mem_diff.mp hdmem
-      exact ⟨hw ▸ hworld, hw ▸ hadm, hw ▸ hne2⟩
+  · have hane : (admWorlds worlds asm).isEmpty = false := by
+      cases h2 : (admWorlds worlds asm).isEmpty with
+      | false => rfl
+      | true => exact absurd h2 hempty
+    simp only [hane, Bool.false_eq_true, if_false] at h
+    by_cases hm : (splitModal ref).1 = (splitModal cand).1
+    · rw [if_pos hm] at h
+      by_cases hdiff : (diffWorlds (splitModal ref).2 (splitModal cand).2
+          worlds asm).isEmpty
+      · simp only [hdiff, if_true] at h
+        exact Verdict.noConfusion h
+      · have hdne : (diffWorlds (splitModal ref).2 (splitModal cand).2
+            worlds asm).isEmpty = false := by
+          cases h2 : (diffWorlds (splitModal ref).2 (splitModal cand).2
+              worlds asm).isEmpty with
+          | false => rfl
+          | true => exact absurd h2 hdiff
+        simp only [hdne, Bool.false_eq_true, if_false] at h
+        have hw_eq : (diffWorlds (splitModal ref).2 (splitModal cand).2
+            worlds asm).head! = w := Verdict.refuted.inj h
+        have hmem := mem_of_head! hdne
+        rw [hw_eq] at hmem
+        obtain ⟨⟨hworld, hadm⟩, hne⟩ := mem_diff.mp hmem
+        refine ⟨hworld, hadm, Or.inr ?_⟩
+        intro hcon
+        apply hne
+        rwa [← eval_splitModal ref, ← eval_splitModal cand] at hcon
+    · rw [if_neg hm] at h
+      have hw_eq : (admWorlds worlds asm).head! = w := Verdict.refuted.inj h
+      have hmem := mem_of_head! hane
+      rw [hw_eq] at hmem
+      obtain ⟨hworld, hadm⟩ := mem_adm.mp hmem
+      exact ⟨hworld, hadm, Or.inl hm⟩
 
 /-- Non-vacuity: INCONSISTENT holds exactly when the assumptions
 admit no world in the domain. -/
@@ -194,10 +260,27 @@ theorem inconsistent_iff (ref cand : Expr) (worlds : List World)
         intro ha
         exact hmem (mem_adm.mpr ⟨hw, ha⟩)
       simpa using hnot
-    · simp only [hempty, Bool.false_eq_true, if_false] at h
-      by_cases hdiff : (diffWorlds ref cand worlds asm).isEmpty
-      · simp [hdiff] at h
-      · simp [hdiff] at h
+    · have hane : (admWorlds worlds asm).isEmpty = false := by
+        cases h2 : (admWorlds worlds asm).isEmpty with
+        | false => rfl
+        | true => exact absurd h2 hempty
+      simp only [hane, Bool.false_eq_true, if_false] at h
+      by_cases hm : (splitModal ref).1 = (splitModal cand).1
+      · rw [if_pos hm] at h
+        by_cases hdiff : (diffWorlds (splitModal ref).2 (splitModal cand).2
+            worlds asm).isEmpty
+        · simp only [hdiff, if_true] at h
+          exact Verdict.noConfusion h
+        · have hdne : (diffWorlds (splitModal ref).2 (splitModal cand).2
+              worlds asm).isEmpty = false := by
+            cases h2 : (diffWorlds (splitModal ref).2 (splitModal cand).2
+                worlds asm).isEmpty with
+            | false => rfl
+            | true => exact absurd h2 hdiff
+          simp only [hdne, Bool.false_eq_true, if_false] at h
+          exact Verdict.noConfusion h
+      · rw [if_neg hm] at h
+        exact Verdict.noConfusion h
   · intro hall
     unfold checkEquiv
     have hempty : (admWorlds worlds asm).isEmpty = true := by

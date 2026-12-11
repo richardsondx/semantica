@@ -123,8 +123,14 @@ backends on domains up to 10,000 worlds and records the method in
 the certificate, and verification re-runs the exhaustive kernel
 and requires the same state. Above 10,000 worlds the SMT backend
 decides without enumerating first: REFUTED rests on a replayed
-witness, VERIFIED rests on the solver, and the certificate's
-reasons say which happened.
+witness. VERIFIED there asks a second solver (cvc5, when
+installed) to prove the difference query unsatisfiable with
+proof production on; the certificate pins the proof's SHA-256
+(semantica/proofcheck.py) and its reasons say when no proof could
+be produced and the verdict rests on one solver. The pinned
+artifact is a canonical serialization of the cvc5 proof tree;
+checking it independently needs an external proof checker
+(carcara), which is not vendored, and no stronger claim is made.
 
 Equivalence method: exhaustive enumeration over the declared finite
 domain. This is decidable and terminating by construction. Domains are

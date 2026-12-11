@@ -37,6 +37,10 @@ class KernelResult:
     counterexample: dict | None = None
     worlds_checked: int = 0
     admissible_worlds: int = 0
+    # For a large-domain SMT VERIFIED: the pinned UNSAT proof
+    # descriptor {solver, format, sha256} from semantica/proofcheck,
+    # or None when no proof was produced.
+    proof: dict | None = None
 
     def to_json(self) -> dict:
         return {"state": self.state, "reasons": self.reasons,

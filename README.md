@@ -88,9 +88,9 @@ No API key required for the demonstration. No LLM is used anywhere in the verifi
 
 ## Evaluation and reproducibility
 
-- **204 automated tests** in the suite; **204 of them run in CI** on Python 3.10 to 3.12 on every commit. CI installs Lean via elan, so the Lean bridge tests and the Lean kernel model tests run there too.
+- **205 automated tests** in the suite; **205 of them run in CI** on Python 3.10 to 3.12 on every commit. CI installs Lean via elan, so the Lean bridge tests and the Lean kernel model tests run there too.
 - Property fuzzing (Hypothesis) and the SMT backend tests run in CI. CI also runs the Z3 cross-check tool against the kernel: 93 model pairs, 0 disagreements.
-- The kernel's decision procedure is modelled in Lean 4 (lean/SemanticaKernel.lean) for the propositional core, with soundness, counterexample validity, and non-vacuity proved inside Lean's own kernel, no `sorry`. The Python code itself is not verified; the model is the design, proved.
+- The kernel's decision procedure is modelled in Lean 4 (lean/SemanticaKernel.lean) over the full SIR core, modality and decision lists included, with soundness, counterexample validity, and non-vacuity proved inside Lean's own kernel, no `sorry`. The Python code itself is not verified; the model is the design, proved.
 - Curated benchmark (benchmark/): 32 of 32 entries pass. 13 entries ground, 19 are adversarial refusals, and 20 faulty mutations are all refuted. Expectations were committed before the first run; the baseline run and the final run are both in git history.
 - Blind statutory benchmark (benchmark100/): 139 real Canadian federal provisions, each with a GROUND or REFUSE prediction written from reading the text and committed before the run. Result: 2 of 139 grounded (coverage, after the stage 1 rule growth), 137 refused, 138 of 139 predictions correct against the frozen pre-registered set, 0 false accepts, 3 of 3 mutations on the Elections Act provision refuted. The grounded provisions are the Canada Elections Act s. 3 (English; its French text grounds to the identical reference) and Canada Pension Plan s. 44(1)(d)(i)(A), grounded since stage 1 added the "has reached N years of age" form.
 - Canadian law pilot (use-cases/lean-canadian-law/): 2 of 5 real provisions grounded (the Elections Act in English and French); 3 of 5 refused.
@@ -190,7 +190,7 @@ Supply a competing interpretation; if it disagrees with the reference anywhere i
 semantica check source.txt model.lean --competing competing.lean
 ```
 
-Cross-check the verdict with the SMT backend (needs the optional z3-solver dependency, `pip install ".[smt]"`). The certificate records the method, and verification re-runs the exhaustive kernel and requires the same state. Above 10,000 worlds the SMT backend decides without enumerating first: a REFUTED verdict still rests on a witness replayed through direct evaluation, and the certificate's reasons state plainly when a VERIFIED verdict at that scale rests on the solver alone:
+Cross-check the verdict with the SMT backend (needs the optional z3-solver dependency, `pip install ".[smt]"`). The certificate records the method, and verification re-runs the exhaustive kernel and requires the same state. Above 10,000 worlds the SMT backend decides without enumerating first: a REFUTED verdict still rests on a witness replayed through direct evaluation, and a VERIFIED verdict there asks cvc5 for a proof of unsatisfiability and pins the proof's SHA-256 in the certificate. The certificate's reasons state plainly when no proof could be produced and the verdict rests on one solver:
 
 ```bash
 semantica check source.txt model.lean --backend smt

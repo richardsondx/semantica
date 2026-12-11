@@ -14,8 +14,8 @@ keywords = ["verification", "semantics", "lean", "formalization", "legal"]
 dependencies = []
 
 [project.optional-dependencies]
-smt = ["z3-solver>=4.12"]
-dev = ["z3-solver>=4.12", "hypothesis>=6"]
+smt = ["z3-solver>=4.12", "cvc5>=1.0"]
+dev = ["z3-solver>=4.12", "cvc5>=1.0", "hypothesis>=6"]
 
 [project.scripts]
 semantica = "semantica.cli:main"

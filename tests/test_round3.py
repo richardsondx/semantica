@@ -172,3 +172,32 @@ def test_decide_json_round_trip():
     back = Expr.from_json(rules.to_json())
     assert back.to_json() == rules.to_json()
     assert back.evaluate({"age": 10, "parent": True}) is True
+
+
+# --- Proof-carrying UNSAT for large-domain VERIFIED ----------------
+
+cvc5_required = pytest.mark.skipif(
+    __import__("importlib").util.find_spec("cvc5") is None,
+    reason="needs cvc5")
+
+
+@cvc5_required
+@z3_required
+def test_large_domain_verified_carries_unsat_proof_pin():
+    from semantica.certificate import _decide
+    from semantica.grounding import Interpretation
+    interp = Interpretation(
+        expr=parse_model_text("fine ≥ 3000"),
+        domain=Domain(variables={
+            "fine": {"type": "int", "values": list(range(0, 200_000))}}),
+        rules_used=[], spans=[{"start": 0, "end": 4, "text": "fine",
+                               "rule": "manual"}],
+        quantity="fine")
+    cert = build_certificate("fine print", interp,
+                             parse_model_text("fine > 2999"),
+                             "fine > 2999", backend="smt")
+    pin = cert["result"]["unsat_proof"]
+    assert pin is not None and pin["solver"] == "cvc5"
+    assert len(pin["sha256"]) == 64
+    assert any("cvc5 independently proved" in r
+               for r in cert["result"]["reasons"])

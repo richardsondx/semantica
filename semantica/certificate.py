@@ -101,10 +101,48 @@ def _decide_smt_large(source_text, reference, candidate, domain,
     note = (f"domain has {domain.size()} worlds, above the enumeration "
             f"limit of {SMT_ENUMERATION_LIMIT}; decided by the SMT "
             "backend without enumeration")
+    proof_pin = None
+    extra_reasons = []
+    if result.state == "VERIFIED":
+        # A second solver must agree, and must produce the proof.
+        from .proofcheck import unsat_proof
+        try:
+            outcome = unsat_proof(reference, candidate, domain, assumptions)
+        except Exception as e:
+            outcome = None
+            extra_reasons.append(
+                f"UNSAT proof production unavailable ({e}); this "
+                "VERIFIED verdict rests on the SMT solver alone")
+        if outcome and outcome.get("kind") == "unsat":
+            proof_pin = {"solver": outcome["solver"],
+                         "format": outcome["format"],
+                         "sha256": outcome["sha256"]}
+            extra_reasons.append(
+                "cvc5 independently proved the difference query "
+                "unsatisfiable and produced a proof; the certificate "
+                "pins its SHA-256 (independent checking of the proof "
+                "artifact needs carcara; see docs/SCOPE.md)")
+        elif outcome and outcome.get("kind") == "sat":
+            w = outcome["witness"]
+            inside = all(w.get(name) in spec["values"]
+                         for name, spec in domain.variables.items()
+                         if name in w)
+            if inside and reference.evaluate(w) != candidate.evaluate(w):
+                return KernelResult(
+                    "UNSUPPORTED",
+                    ["solver disagreement: the SMT backend reported "
+                     "VERIFIED but cvc5 produced a replayed "
+                     "counterexample inside the declared domain; "
+                     "issuing no verdict is the sound response"])
+            extra_reasons.append(
+                "cvc5 found a differing world only outside the "
+                "declared values, so no UNSAT proof was produced; "
+                "this VERIFIED verdict rests on the SMT solver")
     result = KernelResult(result.state,
-                          [note] + list(result.reasons),
+                          [note] + extra_reasons + list(result.reasons),
                           counterexample=result.counterexample,
-                          worlds_checked=0, admissible_worlds=0)
+                          worlds_checked=0, admissible_worlds=0,
+                          proof=proof_pin)
     if extras and result.state in ("VERIFIED", "REFUTED"):
         for e in extras:
             wrapped = e if e.kind == "modal" or not modality \
@@ -285,7 +323,8 @@ def build_certificate(source_text: str, interpretation: Interpretation,
         "result": {"state": result.state, "reasons": result.reasons,
                    "counterexample": result.counterexample,
                    "worlds_checked": result.worlds_checked,
-                   "admissible_worlds": result.admissible_worlds},
+                   "admissible_worlds": result.admissible_worlds,
+                   "unsat_proof": result.proof},
     }
     if created_by:
         cert["created_by"] = created_by
@@ -391,6 +430,14 @@ def verify_certificate(cert: dict, source_text: str | None = None) -> tuple:
         if uri is not None and not (isinstance(uri, str) and
                                     uri.startswith(("http://", "https://"))):
             problems.append("source_uri is present but is not an http(s) URI")
+        pin = (cert.get("result") or {}).get("unsat_proof")
+        if pin is not None:
+            import re as _re
+            if not (isinstance(pin, dict) and pin.get("solver")
+                    and pin.get("format")
+                    and _re.fullmatch(r"[0-9a-f]{64}", str(pin.get("sha256", "")))):
+                problems.append("unsat_proof pin is malformed; expected "
+                                "solver, format, and a SHA-256 hash")
         for g in cert.get("grounding_rules", []):
             rule = RULES.get(g.get("id"))
             if rule is None or g.get("description") != rule.description or \

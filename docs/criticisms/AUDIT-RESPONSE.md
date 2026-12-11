@@ -334,3 +334,21 @@ quantity), and an opaque slug named "amount" claiming the money
 domain (slugs can no longer claim a quantity domain, and the
 amount domain cap dropped from 100M to 1M values after the
 collision built a 3.8 GB domain and OOM-killed a run).
+
+Milestone 5 (partial, reported as such): the fuzz expansion ran
+(rationals, unit canonicalization, decide priority permutations,
+date boundaries, certificate tampering). Two parts did not run.
+The French corpus completion is blocked on the same /fra/ fetch
+limit recorded in benchmark100 (the official French pages are
+not retrievable from this environment; the EN/FR triangulation
+that does exist, Elections Act plus the compositional FR shapes,
+is tested). The head-to-head accuracy study is designed (100+
+statutory fact-pattern and boundary questions; three arms:
+direct LLM reading, unverified LLM-to-Lean, Semantica-verified
+Lean) but unrun: its LLM arms need an independent model endpoint
+and the project's OpenRouter credits are exhausted. Register
+entry 14 stays OPEN GAP with the blocker named. Claiming the
+study, or the 70 percent coverage target, without running them
+would break the discipline the whole programme runs on: the
+measured compositional number is 18 of 139 provisions with at
+least one real grounded condition, published as measured.

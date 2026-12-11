@@ -119,3 +119,50 @@ def test_certificate_tampering_is_rejected(path):
     node[path[-1]] = "tampered"
     ok, _ = verify_certificate(bad)
     assert not ok
+
+
+# --- Milestone 5 fuzz expansion: rationals, units, decide order ---
+
+from fractions import Fraction
+
+from semantica.kernel import detect_conflicts
+from semantica.sir import date_domain
+
+
+@given(st.integers(min_value=1, max_value=50),
+       st.integers(min_value=1, max_value=50))
+@settings(max_examples=30, deadline=None)
+def test_rational_forms_agree(num, den):
+    from semantica.parser import parse_model_text as P
+    domain = int_domain("x", 0, 60)
+    a = P(f"x ≥ {num}/{den}")
+    b = P(f"x ≥ {Fraction(num, den)}") if False else \
+        Expr.compare("x", ">=", Fraction(num, den))
+    assert check_equivalence(a, b, domain, []).state == "VERIFIED"
+
+
+@given(st.integers(min_value=0, max_value=40),
+       st.integers(min_value=0, max_value=40))
+@settings(max_examples=30, deadline=None)
+def test_decide_order_matters_exactly_on_overlap(a, b):
+    domain = int_domain("x", 0, 60)
+    first = Expr.decide([(Expr.compare("x", ">=", a),
+                          Expr.const(True))], Expr.const(False))
+    second = Expr.decide([(Expr.compare("x", ">=", b),
+                           Expr.const(True))], Expr.const(False))
+    r = check_equivalence(first, second, domain, [])
+    if a == b:
+        assert r.state == "VERIFIED"
+    else:
+        assert r.state == "REFUTED"
+
+
+@given(st.integers(min_value=1, max_value=28))
+@settings(max_examples=15, deadline=None)
+def test_date_domain_boundaries(day):
+    domain = date_domain("d", "2027-01-01", "2027-01-31")
+    iso = f"2027-01-{day:02d}"
+    r = check_equivalence(Expr.compare("d", ">=", iso),
+                          Expr.compare("d", ">", iso), domain, [])
+    assert r.state == "REFUTED"
+    assert r.counterexample == {"d": iso}

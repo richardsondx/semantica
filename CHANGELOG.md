@@ -1,5 +1,17 @@
 # Changelog
 
+## Unreleased
+
+- Grounding rule G3-age-or-older for the real statutory pattern
+  "N years of age or older", with declared partial scope in the
+  certificate's interpretation notes.
+- Use cases folder, modelled on lean-lang.org/use-cases: seven cases
+  with honest status lines.
+- Canadian law pre-integration pilot: five verbatim provisions, one
+  grounded with full mutation checks, four refused as UNSUPPORTED for
+  named reasons. Runs in the test suite.
+- Test suite is now 65 tests.
+
 ## 0.1.0, 2026-12-11
 
 First release.

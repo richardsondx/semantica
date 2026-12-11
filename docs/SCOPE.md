@@ -34,6 +34,13 @@ Grounding rules:
 - G1-less-than: "less than N", "under N" → < N.
 - G2-accompaniment: "under N shall not enter ... unless accompanied by
   a X or Y" → entry allowed when age ≥ N, or X, or Y.
+- G3-age-or-older: "is N years of age or older" inside a real statutory
+  sentence → age ≥ N, for the age condition only. Strict guards: the
+  threshold must be the only number in the sentence, with no negation,
+  no exception language and no second threshold. The certificate
+  carries an interpretation note declaring the partial scope. This is
+  the rule the Canadian law pilot exercises
+  (use-cases/lean-canadian-law/pilot/).
 
 Candidate language: comparisons of one declared variable against an
 integer constant, boolean variables, ∧ ∨ ¬, parentheses, in Lean-style

@@ -66,6 +66,14 @@ RULES = {
         "'shall not enter unless accompanied by a X or Y' means entry is allowed "
         "when the age condition does not apply, or any listed accompanier is present.",
         "The exception list after 'unless accompanied by' is read as a disjunction."),
+    "G3-age-or-older": GroundingRule(
+        "G3-age-or-older",
+        "'is N years of age or older' means age >= N. This rule grounds the "
+        "age condition only, inside a sentence that may carry other conditions.",
+        "The phrase 'N years of age or older' includes N. Certificates under "
+        "this rule cover the age condition only; the certificate's "
+        "interpretation notes say so, and no other condition in the sentence "
+        "is certified."),
 }
 
 
@@ -76,6 +84,7 @@ class Interpretation:
     rules_used: list = field(default_factory=list)   # rule ids
     spans: list = field(default_factory=list)        # {start, end, text, rule}
     quantity: str = ""
+    notes: list = field(default_factory=list)        # declared scope notes
 
 
 class UnsupportedSource(SIRerror):
@@ -154,6 +163,58 @@ def _ground_g2(text: str) -> Interpretation | None:
         quantity="age")
 
 
+_G3_PATTERN = re.compile(r"is (\d+) years of age or older", re.IGNORECASE)
+_G3_BLOCKERS = [
+    (r"\bnot\b|\bnever\b|\bno person\b", "negation"),
+    (r"\bunless\b|\bexcept\b|\bsubject to\b", "an exception or qualification"),
+    (r"\bunder\b|\bless than\b|\bmore than\b|\bat least\b|\bat most\b|\bexceed",
+     "a second threshold phrase"),
+    (r";", "multiple clauses separated by a semicolon"),
+]
+
+G3_NOTE = ("Scope of rule G3: this certificate covers the age condition "
+           "only. The source sentence may carry other conditions; they "
+           "are not certified by this certificate.")
+
+
+def _ground_g3(text: str) -> Interpretation | None:
+    """Ground one age condition in a real statutory sentence.
+
+    Strict guards: exactly one number in the whole text, exactly one
+    'years of age or older' phrase, no negation, no exception language,
+    no second threshold. The partial scope is declared in the notes,
+    never silent.
+    """
+    matches = list(_G3_PATTERN.finditer(text))
+    if not matches:
+        return None
+    if len(matches) > 1:
+        raise UnsupportedSource(
+            "outside the supported fragment: more than one 'years of age "
+            "or older' phrase; G3 grounds a single age condition")
+    if len(re.findall(r"\d+", text)) != 1:
+        raise UnsupportedSource(
+            "outside the supported fragment: the sentence carries other "
+            "numbers besides the age threshold; G3 grounds a single age "
+            "condition in a sentence whose only number is that threshold")
+    for pat, why in _G3_BLOCKERS:
+        if re.search(pat, text, flags=re.IGNORECASE):
+            raise UnsupportedSource(
+                f"outside the supported fragment: the sentence contains "
+                f"{why}; G3 grounds an unqualified age condition only")
+    m = matches[0]
+    n = int(m.group(1))
+    if n > AGE_MAX:
+        raise UnsupportedSource(
+            f"threshold {n} lies outside the declared age domain 0..{AGE_MAX}")
+    return Interpretation(
+        expr=Expr.compare("age", ">=", n),
+        domain=int_domain("age", 0, AGE_MAX),
+        rules_used=["G3-age-or-older"],
+        spans=[_span(text, m.start(), m.end(), "G3-age-or-older")],
+        quantity="age", notes=[G3_NOTE])
+
+
 def interpret_source(source_text: str) -> Interpretation:
     """Build the reference interpretation for a source text.
 
@@ -165,6 +226,9 @@ def interpret_source(source_text: str) -> Interpretation:
     g2 = _ground_g2(source_text)
     if g2 is not None:
         return g2
+    g3 = _ground_g3(source_text)
+    if g3 is not None:
+        return g3
     for pattern, quantity, qmax in _CLAUSES:
         m = pattern.match(source_text)
         if m:

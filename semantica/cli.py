@@ -167,6 +167,8 @@ def cmd_explain(args) -> int:
     print("Evidence spans:")
     for s in cert["evidence_spans"]:
         print(f"  - [{s['start']}:{s['end']}] {s['text']!r} via {s.get('rule', '?')}")
+    for note in cert.get("interpretation_notes", []):
+        print(f"Interpretation note: {note}")
     print(f"Assumptions declared: {len(cert.get('assumptions', []))}")
     for a in cert.get("assumptions", []):
         print(f"  - {Expr.from_json(a)}")

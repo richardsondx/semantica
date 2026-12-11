@@ -129,6 +129,7 @@ def build_certificate(source_text: str, interpretation: Interpretation,
              "trusted_premise": RULES[r].trusted_premise}
             for r in interpretation.rules_used],
         "evidence_spans": interpretation.spans,
+        "interpretation_notes": interpretation.notes,
         "method": "exhaustive enumeration over the declared finite domain",
         "result": {"state": result.state, "reasons": result.reasons,
                    "counterexample": result.counterexample,
@@ -202,6 +203,9 @@ def verify_certificate(cert: dict, source_text: str | None = None) -> tuple:
             if grounded.spans != spans:
                 problems.append("stated evidence spans do not match the spans "
                                 "produced by grounding this source")
+            if grounded.notes != cert.get("interpretation_notes", []):
+                problems.append("stated interpretation notes do not match "
+                                "the notes produced by grounding this source")
         except UnsupportedSource as e:
             problems.append(f"source cannot be grounded by the declared rules: {e}")
 

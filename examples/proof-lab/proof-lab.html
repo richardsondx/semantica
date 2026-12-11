@@ -41,7 +41,7 @@
 <p class="label">Formalization</p><p class="model">must(age &gt; 18)</p>
 <p class="stamp fail">✗ REFUTED</p>
 <p class='label'>Counterexample</p><p class='world'>age = 18</p>
-<p class="meta">Certificate ff9f8522d530d774… · level 2 · certificate itself verifies: yes</p>
+<p class="meta">Certificate 611e07845ca3d270… · level 2 · certificate itself verifies: yes</p>
 </section><section class="card">
 <h2><span class="num">02</span> Deleted exception: guardian</h2>
 <p class="note">The exception for guardians is gone. The Lean statement still type-checks.</p>
@@ -49,7 +49,7 @@
 <p class="label">Formalization</p><p class="model">age ≥ 18 ∨ parent</p>
 <p class="stamp fail">✗ REFUTED</p>
 <p class='label'>Counterexample</p><p class='world'>age = 17, parent = False, guardian = True</p>
-<p class="meta">Certificate d3fc7dc224dcd78b… · level 2 · certificate itself verifies: yes</p>
+<p class="meta">Certificate 40be9126ce22dd37… · level 2 · certificate itself verifies: yes</p>
 </section><section class="card">
 <h2><span class="num">03</span> Deleted exception: parent</h2>
 <p class="note">The exception for parents is gone.</p>
@@ -57,7 +57,7 @@
 <p class="label">Formalization</p><p class="model">age ≥ 18 ∨ guardian</p>
 <p class="stamp fail">✗ REFUTED</p>
 <p class='label'>Counterexample</p><p class='world'>age = 17, parent = True, guardian = False</p>
-<p class="meta">Certificate 1a4c6bd17eca5c53… · level 2 · certificate itself verifies: yes</p>
+<p class="meta">Certificate fef5f2ba13fecc65… · level 2 · certificate itself verifies: yes</p>
 </section><section class="card">
 <h2><span class="num">04</span> Raised threshold</h2>
 <p class="note">The age threshold moved from 18 to 21.</p>
@@ -65,7 +65,7 @@
 <p class="label">Formalization</p><p class="model">must(age ≥ 21)</p>
 <p class="stamp fail">✗ REFUTED</p>
 <p class='label'>Counterexample</p><p class='world'>age = 18</p>
-<p class="meta">Certificate 5ca4737fae37d023… · level 2 · certificate itself verifies: yes</p>
+<p class="meta">Certificate a900e91f5cd8558c… · level 2 · certificate itself verifies: yes</p>
 </section><section class="card">
 <h2><span class="num">05</span> Reversed comparison</h2>
 <p class="note">The rule now admits exactly the people it should exclude.</p>
@@ -73,7 +73,7 @@
 <p class="label">Formalization</p><p class="model">must(age &lt; 18)</p>
 <p class="stamp fail">✗ REFUTED</p>
 <p class='label'>Counterexample</p><p class='world'>age = 18</p>
-<p class="meta">Certificate 5a68c2262542cc6c… · level 2 · certificate itself verifies: yes</p>
+<p class="meta">Certificate a6c5df0d09cea5dd… · level 2 · certificate itself verifies: yes</p>
 </section><section class="card">
 <h2><span class="num">06</span> Boundary error, hours</h2>
 <p class="note">Working exactly 44 hours is wrongly excluded.</p>
@@ -81,7 +81,7 @@
 <p class="label">Formalization</p><p class="model">must(hours &lt; 44)</p>
 <p class="stamp fail">✗ REFUTED</p>
 <p class='label'>Counterexample</p><p class='world'>hours = 44</p>
-<p class="meta">Certificate 992480e0256d4651… · level 2 · certificate itself verifies: yes</p>
+<p class="meta">Certificate 6b1da22938ebd251… · level 2 · certificate itself verifies: yes</p>
 </section><section class="card">
 <h2><span class="num">07</span> Boundary error, overtime</h2>
 <p class="note">Overtime would start one hour early.</p>
@@ -89,7 +89,7 @@
 <p class="label">Formalization</p><p class="model">must(hours ≥ 44)</p>
 <p class="stamp fail">✗ REFUTED</p>
 <p class='label'>Counterexample</p><p class='world'>hours = 44</p>
-<p class="meta">Certificate 43f265e618a2b50f… · level 2 · certificate itself verifies: yes</p>
+<p class="meta">Certificate 760160ac53b64be7… · level 2 · certificate itself verifies: yes</p>
 </section><section class="card">
 <h2><span class="num">08</span> Correct control: age</h2>
 <p class="note">A faithful formalization. It must pass.</p>
@@ -97,7 +97,7 @@
 <p class="label">Formalization</p><p class="model">must(age ≥ 18)</p>
 <p class="stamp pass">✓ VERIFIED</p>
 
-<p class="meta">Certificate 442273b33331e459… · level 4 · certificate itself verifies: yes</p>
+<p class="meta">Certificate 889f1b54f4daa47f… · level 4 · certificate itself verifies: yes</p>
 </section><section class="card">
 <h2><span class="num">09</span> Correct control: entry rule</h2>
 <p class="note">Both exceptions preserved. It must pass.</p>
@@ -105,7 +105,7 @@
 <p class="label">Formalization</p><p class="model">age ≥ 18 ∨ parent ∨ guardian</p>
 <p class="stamp pass">✓ VERIFIED</p>
 
-<p class="meta">Certificate ac5c9fcc564a28eb… · level 4 · certificate itself verifies: yes</p>
+<p class="meta">Certificate 07692619bb41f458… · level 4 · certificate itself verifies: yes</p>
 </section><section class="card">
 <h2><span class="num">10</span> Correct control: hours</h2>
 <p class="note">A faithful formalization. It must pass.</p>
@@ -113,29 +113,29 @@
 <p class="label">Formalization</p><p class="model">must(hours ≤ 44)</p>
 <p class="stamp pass">✓ VERIFIED</p>
 
-<p class="meta">Certificate 797a7f4a64ce262b… · level 4 · certificate itself verifies: yes</p>
+<p class="meta">Certificate e5a21d0daa5d8e74… · level 4 · certificate itself verifies: yes</p>
 </section><section class="card">
 <h2><span class="num">11</span> Forged reference</h2>
 <p class="note">The attacker rewrites the reference interpretation to match the faulty model, then re-signs the certificate.</p>
-<p class="label">Stated result</p><p class="model">VERIFIED · certificate ff9f8522d530d774…</p>
+<p class="label">Stated result</p><p class="model">VERIFIED · certificate 611e07845ca3d270…</p>
 <p class="stamp pass">✓ verification REJECTED, expected REJECTED</p>
 <p class='label'>Why it was rejected</p><p class='world'>certificate_id does not match certificate contents (contents were altered after issuance)</p>
 </section><section class="card">
 <h2><span class="num">12</span> Forged result</h2>
 <p class="note">The attacker flips REFUTED to VERIFIED and re-signs.</p>
-<p class="label">Stated result</p><p class="model">VERIFIED · certificate 58a938d4af96e245…</p>
+<p class="label">Stated result</p><p class="model">VERIFIED · certificate 5a488dc55c5768e4…</p>
 <p class="stamp pass">✓ verification REJECTED, expected REJECTED</p>
 <p class='label'>Why it was rejected</p><p class='world'>stated result VERIFIED does not follow: re-running the kernel gives REFUTED</p>
 </section><section class="card">
 <h2><span class="num">13</span> Rewritten scope</h2>
 <p class="note">The attacker upgrades the certificate&#x27;s scope claim and re-signs.</p>
-<p class="label">Stated result</p><p class="model">VERIFIED · certificate 5de742d8e773633c…</p>
+<p class="label">Stated result</p><p class="model">VERIFIED · certificate f02943f0a7b5ff25…</p>
 <p class="stamp pass">✓ verification REJECTED, expected REJECTED</p>
 <p class='label'>Why it was rejected</p><p class='world'>stated scope does not match the certificate protocol&#x27;s scope text</p>
 </section><section class="card">
 <h2><span class="num">14</span> Author swap (positive control)</h2>
 <p class="note">Only the author label changed. Verification must still pass: the kernel ignores who produced a certificate.</p>
-<p class="label">Stated result</p><p class="model">VERIFIED · certificate 442273b33331e459…</p>
+<p class="label">Stated result</p><p class="model">VERIFIED · certificate 889f1b54f4daa47f…</p>
 <p class="stamp pass">✓ verification ACCEPTED, expected STILL VALID</p>
 
 </section>

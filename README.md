@@ -19,50 +19,44 @@ Source-grounded · Machine-verifiable · Model-agnostic · Reproducible
 
 ## Why Semantica?
 
-A mathematical proof can be correct even when the statement it proves misrepresents its source.
+A mathematical proof can be correct even when the statement it proves misrepresents its source. And a reported error in a source can be wrong even when every proof in the project is valid. Both failures live in the same place: the meaning of the statement, which no proof kernel checks.
 
-Consider this rule:
+Consider a real reported finding from the recent law formalizations. A regulation carries two timing conditions for a treatment: not within 5 days of slaughter, and not within 24 hours. A project reported these as a contradiction in the law.
 
-> A person must be at least 18 years old.
-
-An AI formalizes it as:
-
-```lean
-def eligible (age : Nat) : Prop :=
-  age > 18
-```
-
-Lean accepts this definition. The proof kernel has nothing to object to: the statement is well-formed, it just says the wrong thing.
-
-Semantica detects the semantic discrepancy:
+Read plainly, the conditions are:
 
 ```
-SEMANTIC VERIFICATION REFUTED
-Source:    A person must be at least 18 years old.
-Reference: age ≥ 18
-Model:     age > 18
-Counterexample:
-  age: 18
-  Expected (reference): True
-  Actual (model):       False
+days ≥ 5  AND  hours ≥ 24
 ```
 
-Correct the formalization:
-
-```lean
-def eligible (age : Nat) : Prop :=
-  age ≥ 18
-```
+Both hold at once, at day 5 and hour 24. There is no contradiction. The finding was a misreading, and nothing in that pipeline could say so, because the claim was never put inside a system that could check it. Semantica checks the claim:
 
 ```
-SEMANTIC VERIFICATION PASSED
-✓ Source reference validated
-✓ Formal equivalence verified over the declared domain
-✓ Certificate generated
-Scope: Declared reference interpretation
+CLAIM:     "no case satisfies both conditions"
+SEMANTICA: REFUTED
+Witness:   days: 5, hours: 24
+Both conditions hold in this case. The claimed contradiction does not exist.
 ```
 
-The distinction between an incorrect and a correct interpretation is independently verifiable within the declared semantic model. The certificate names every grounding rule it relied on as a trusted premise. Nothing is hidden.
+The same kernel catches the errors in the other direction. A formalization that drops the "not" and encodes days ≤ 5:
+
+```
+SEMANTICA: REFUTED
+Counterexample: days: 0, hours: 24
+The model allows a case the source forbids.
+```
+
+A faithful formalization is VERIFIED on all 2,263 worlds in the declared domain. A genuinely contradictory pair of conditions (days ≥ 5 together with days < 5) is INCONSISTENT. The kernel computes each answer, so its clearing of the false contradiction carries weight: it catches real ones.
+
+And where the law is open on purpose, Semantica stops. A rule that turns on risk factors "sufficient" to measure all material risks returns UNSUPPORTED. The word is open texture, placed there so judgement can operate. A checker that invents a meaning for it has stopped checking and started legislating.
+
+Run all five checks:
+
+```bash
+python examples/hardest-case/run_hardest_case.py
+```
+
+The smallest case of the same failure is in the demo: a rule that says "at least 18 years old", formalized as `age > 18`, which excludes every 18-year-old the rule includes. `semantica demo` refutes it with the counterexample age 18, then verifies the corrected `age ≥ 18` and issues a certificate anyone can verify offline.
 
 ## Quickstart
 

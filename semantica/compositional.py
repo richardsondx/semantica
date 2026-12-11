@@ -51,16 +51,43 @@ _QUANTITY_DOMAINS = {
     "days": lambda: int_domain("days", 0, _DAYS_MAX, unit="days"),
     "amount": lambda: int_domain("amount", 0, _AMOUNT_MAX, unit="cents"),
     "years": lambda: int_domain("years", 0, _DAYS_MAX, unit="years"),
+    "blood_alcohol_concentration": lambda: int_domain(
+        "blood_alcohol_concentration", 0, 1000, unit="mg_per_100ml"),
 }
 
 # Condition patterns searched inside a clause. Each returns
 # (variable, op, value) and is anchored to words, never substrings
 # of other words.
+def _parse_grouped(text: str) -> int:
+    return int(text.replace(",", ""))
+
+
 _CONDITION_PATTERNS = [
     # "within N days", negated or not: not-within means the gap
     # must be at least N; a bare within is a deadline, at most N.
     (re.compile(rf"\bwithin ({_WNUM}) (days?|hours?)\b", re.IGNORECASE),
      None),
+    # Comma-grouped numbers first: "at least 1,095 days" must win
+    # over the generic pattern, which would otherwise read the
+    # leading "1" as the whole number (a silent false grounding).
+    (re.compile(r"\bat least ([\d][\d,]*) (days?|hours?|years?)\b",
+                re.IGNORECASE),
+     lambda m: ({"days": "days", "day": "days", "hours": "hours",
+                 "hour": "hours", "years": "years", "year": "years"}
+                [m.group(2).lower()], ">=",
+                _parse_grouped(m.group(1)))),
+    # Blood alcohol: "equal to or exceeds 80 mg of alcohol in
+    # 100 mL of blood" is one threshold, 80 mg per 100 mL.
+    (re.compile(r"\bblood alcohol concentration that is equal to or "
+                r"exceeds (\d+) mg of alcohol in 100 mL of blood\b",
+                re.IGNORECASE),
+     lambda m: ("blood_alcohol_concentration", ">=",
+                _parse_grouped(m.group(1)))),
+    (re.compile(rf"\bshall not exceed ({_WNUM}) (hours?|days?)\b",
+                re.IGNORECASE),
+     lambda m: ({"hour": "hours", "hours": "hours", "day": "days",
+                 "days": "days"}[m.group(2).lower()], "<=",
+                _parse_number(m.group(1)))),
     # "at least N years" is an age only with age words attached;
     # bare, it is a duration (a sentence, a residency period), and
     # grounding it as an age would be a misread. Durations get
@@ -79,9 +106,9 @@ _CONDITION_PATTERNS = [
                 re.IGNORECASE),
      lambda m: ("age", ">=", _parse_number(m.group(1)))),
     (re.compile(rf"\bmore than ({_WNUM}) (days?|hours?)\b", re.IGNORECASE),
-     lambda m: (m.group(2).lower().rstrip("s"), ">", _parse_number(m.group(1)))),
+     lambda m: ({"hour": "hours", "hours": "hours", "day": "days", "days": "days"}[m.group(2).lower()], ">", _parse_number(m.group(1)))),
     (re.compile(rf"\bless than ({_WNUM}) (days?|hours?)\b", re.IGNORECASE),
-     lambda m: (m.group(2).lower().rstrip("s"), "<", _parse_number(m.group(1)))),
+     lambda m: ({"hour": "hours", "hours": "hours", "day": "days", "days": "days"}[m.group(2).lower()], "<", _parse_number(m.group(1)))),
     # French numeric shapes.
     (re.compile(rf"\b({_WNUM}) ans ou plus\b", re.IGNORECASE),
      lambda m: ("age", ">=", _parse_number(m.group(1)))),
@@ -106,9 +133,14 @@ _EXCEPTION_MARKERS = [
 
 # The splitter must not cut the fixed phrases "N years of age or
 # older" or "N or older": a negative lookbehind guards " or " when
-# it follows a digit or the word age.
+# it follows a digit or the word age. It must not cut inside a
+# comma-grouped number ("1,095"), inside the idiom "equal to or
+# exceeds", or inside pronouns ("his or her", "he or she"): those
+# cuts changed meanings in the Milestone 4 run (audit, Dec 11).
 _SPLIT_RE = re.compile(
-    r"\s*(;|, and|, or| and |(?<!age)(?<!\d) or | et |,)\s*")
+    r"\s*(;|, and|, or| and |"
+    r"(?<!age)(?<!\d)(?<!equal to)(?<!his)(?<!her)(?<!he)"
+    r"(?<!she) or | et |(?<!\d),(?!\d))\s*")
 
 _STOPWORDS = {
     "the", "a", "an", "of", "to", "be", "is", "are", "was", "were",
@@ -168,11 +200,26 @@ def interpret_source_compositional(text: str) -> Interpretation:
             exception_text = text[m.end():].strip()
             break
 
-    modality = None
-    for pat, mode in _MODALITY_PATTERNS:
-        if pat.search(main_text):
-            modality = mode
-            break
+    # Modality: every distinct force in the provision is found,
+    # with prohibition phrases masked first so "shall not" does
+    # not also count as "shall". Two distinct forces refuse the
+    # provision, as the module docstring promises: picking the
+    # first silently was a distortion (audit, Dec 11). Per-clause
+    # modality binding is future work, recorded in the register.
+    masked = _MODALITY_PATTERNS[0][0].sub(" ", main_text)
+    modes_found = []
+    if _MODALITY_PATTERNS[0][0].search(main_text):
+        modes_found.append("prohibition")
+    for pat, mode in _MODALITY_PATTERNS[1:]:
+        if pat.search(masked):
+            modes_found.append(mode)
+    if len(modes_found) > 1:
+        raise UnsupportedSource(
+            "conflicting modalities in one provision: "
+            + ", ".join(modes_found)
+            + "; compositional grounding binds one force per "
+            "provision and refuses rather than choosing")
+    modality = modes_found[0] if modes_found else None
 
     spans: list = []
     notes: list = [
@@ -240,6 +287,12 @@ def interpret_source_compositional(text: str) -> Interpretation:
                     f"{text[base + om.start():base + om.end()]!r} are "
                     f"carried as the uninterpreted predicate {var}.")
                 found.append((om.start(), Expr.var(var)))
+        # Condition matches are collected with their spans, then
+        # filtered so no two accepted matches overlap: the longest
+        # match wins. Without this, "at least 16 years of age"
+        # grounded twice, once as an age and once as a duration
+        # (audit, Dec 11).
+        candidates = []  # (start, end, expr)
         for pat, build in _CONDITION_PATTERNS:
             m = pat.search(clause)
             if m:
@@ -254,10 +307,21 @@ def interpret_source_compositional(text: str) -> Interpretation:
                                       _parse_number(m.group(1)))
                 else:
                     var, op, value = build(m)
-                add_domain(var)
-                spans.append(_span(text, base + m.start(),
-                                   base + m.end(), "C1-compositional"))
-                found.append((m.start(), Expr.compare(var, op, value)))
+                candidates.append(
+                    (m.start(), m.end(), var,
+                     Expr.compare(var, op, value)))
+        candidates.sort(key=lambda c: (-(c[1] - c[0]), c[0]))
+        accepted = []
+        for start, end, var, expr in candidates:
+            if any(start < a_end and a_start < end
+                   for a_start, a_end, _, _ in accepted):
+                continue
+            accepted.append((start, end, var, expr))
+        for start, end, var, expr in sorted(accepted):
+            add_domain(var)
+            spans.append(_span(text, base + start, base + end,
+                               "C1-compositional"))
+            found.append((start, expr))
         if found:
             found.sort(key=lambda pair: pair[0])
             out = found[0][1]
@@ -278,6 +342,20 @@ def interpret_source_compositional(text: str) -> Interpretation:
             return inner.expr
         except UnsupportedSource:
             pass
+        # 3b. A scope or priority header ("Despite subsection
+        # (4)", "Subject to section 745.1", "Notwithstanding
+        # subsection (2)") is not a condition. It says another
+        # provision does not block this one, or that this one
+        # yields. Carrying it as a required conjunct flips its
+        # meaning (audit, Dec 11), so a header piece with no
+        # grounded condition of its own is recorded and skipped.
+        if re.match(r"(despite|subject to|notwithstanding)\b",
+                    clause, flags=re.IGNORECASE):
+            notes.append(
+                f"Scope header: the words {clause!r} set priority "
+                "or scope. They are not a condition of this rule "
+                "and are not conjoined into the reference.")
+            return None
         # 4. Opaque fallback: carry the clause, never invent it.
         var = _slug(clause)
         if not var:

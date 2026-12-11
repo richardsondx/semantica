@@ -16,7 +16,9 @@
     "age > 18 ∧ citizen ∧ on_polling_day",
     "age ≥ 19 ∧ citizen ∧ on_polling_day",
     "age ≥ 18 ∧ citizen"
-   ]
+   ],
+   "slice": "deterministic",
+   "slice_reason": "Age 18 or older, citizen, and polling day are objective conditions."
   },
   {
    "id": "cc-s320.14",
@@ -26,7 +28,9 @@
    "text_en": "subject to subsection (5), has, within two hours after ceasing to operate a conveyance, a blood alcohol concentration that is equal to or exceeds 80 mg of alcohol in 100 mL of blood;",
    "text_fr": null,
    "predicted": "REFUSE",
-   "reason": "compound offence paragraph: two-hour window, two numbers (80 mg, 100 mL), cross-reference to subsection (5); no age/hours variable"
+   "reason": "compound offence paragraph: two-hour window, two numbers (80 mg, 100 mL), cross-reference to subsection (5); no age/hours variable",
+   "slice": "deterministic",
+   "slice_reason": "Blood alcohol at or above 80 mg in 100 mL, within two hours, with a subject-to header."
   },
   {
    "id": "cc-s235",
@@ -36,7 +40,9 @@
    "text_en": "Every one who commits first degree murder or second degree murder is guilty of an indictable offence and shall be sentenced to imprisonment for life.",
    "text_fr": null,
    "predicted": "REFUSE",
-   "reason": "offence and penalty provision with no numeric threshold at all"
+   "reason": "offence and penalty provision with no numeric threshold at all",
+   "slice": "open_or_delegated",
+   "slice_reason": "Sentence follows the murder degree, which this text does not define. No objective test is stated."
   },
   {
    "id": "cc-s151",
@@ -46,7 +52,9 @@
    "text_en": "Every person who, for a sexual purpose, touches, directly or indirectly, with a part of the body or with an object, any part of the body of a person under the age of 16 years (a) is guilty of an indictable offence and is liable to imprisonment for a term of not more than 14 years and to a minimum punishment of imprisonment for a term of one year; or (b) is guilty of an offence punishable on summary conviction and is liable to imprisonment for a term of not more than two years less a day and to a minimum punishment of imprisonment for a term of 90 days.",
    "text_fr": null,
    "predicted": "REFUSE",
-   "reason": "offence definition plus penalty paragraphs; 'under the age of 16 years' is embedded in a compound prohibition, not a whole-clause threshold pattern; many other numbers"
+   "reason": "offence definition plus penalty paragraphs; 'under the age of 16 years' is embedded in a compound prohibition, not a whole-clause threshold pattern; many other numbers",
+   "slice": "mixed",
+   "slice_reason": "Age under 16 and term limits are objective. The phrase 'for a sexual purpose' adds intent."
   },
   {
    "id": "cc-s334",
@@ -56,7 +64,9 @@
    "text_en": "Except where otherwise provided by law, every one who commits theft (a) if the property stolen is a testamentary instrument or the value of what is stolen is more than $5,000, is guilty of (i) an indictable offence and liable to imprisonment for a term of not more than 10 years, or (ii) an offence punishable on summary conviction; or (b) if the value of what is stolen is not more than $5,000, is guilty (i) of an indictable offence and is liable to imprisonment for a term not exceeding two years, or (ii) of an offence punishable on summary conviction.",
    "text_fr": null,
    "predicted": "REFUSE",
-   "reason": "money threshold ($5,000) inside a branching penalty provision with an exception opener; money is not a groundable variable"
+   "reason": "money threshold ($5,000) inside a branching penalty provision with an exception opener; money is not a groundable variable",
+   "slice": "deterministic",
+   "slice_reason": "Value above or not above $5,000 selects the class. Term caps are numeric."
   },
   {
    "id": "cc-s745",
@@ -67,7 +77,9 @@
    "text_fr": null,
    "predicted": "REFUSE",
    "reason": "single paragraph (a) with section intro; spelled-out number (twenty-five years) of years served, cross-reference, not an age/hours threshold pattern",
-   "note": "Paragraph (a) only, with the section's introductory words."
+   "note": "Paragraph (a) only, with the section's introductory words.",
+   "slice": "deterministic",
+   "slice_reason": "Parole eligibility after twenty-five years served. The conviction is a court record fact."
   },
   {
    "id": "cc-s380",
@@ -77,7 +89,9 @@
    "text_en": "Every one who, by deceit, falsehood or other fraudulent means, whether or not it is a false pretence within the meaning of this Act, defrauds the public or any person, whether ascertained or not, of any property, money or valuable security or any service, (a) is guilty of an indictable offence and liable to a term of imprisonment not exceeding fourteen years, where the subject-matter of the offence is a testamentary instrument or the value of the subject-matter of the offence exceeds five thousand dollars; or (b) is guilty (i) of an indictable offence and is liable to imprisonment for a term not exceeding two years, or (ii) of an offence punishable on summary conviction, where the value of the subject-matter of the offence does not exceed five thousand dollars.",
    "text_fr": null,
    "predicted": "REFUSE",
-   "reason": "offence definition plus money thresholds spelled out in words inside penalty branches; money is not a groundable variable"
+   "reason": "offence definition plus money thresholds spelled out in words inside penalty branches; money is not a groundable variable",
+   "slice": "mixed",
+   "slice_reason": "The $5,000 threshold is objective. 'Deceit, falsehood or other fraudulent means' adds a fraud standard."
   },
   {
    "id": "cc-s718.2",
@@ -88,7 +102,9 @@
    "text_fr": null,
    "predicted": "REFUSE",
    "reason": "single paragraph (b) of a sentencing-principles list; open-textured principle with no number or threshold",
-   "note": "Paragraph (b) only, from the list in s. 718.2."
+   "note": "Paragraph (b) only, from the list in s. 718.2.",
+   "slice": "open_or_delegated",
+   "slice_reason": "The rule is similarity to other sentences in 'similar circumstances'. No objective test is stated."
   },
   {
    "id": "cc-s810",
@@ -99,7 +115,9 @@
    "text_fr": null,
    "predicted": "REFUSE",
    "reason": "subsection (3) only; discretionary court order with open texture ('reasonable grounds'), period in months is not a groundable age/hours pattern",
-   "note": "Subsection (3) only."
+   "note": "Subsection (3) only.",
+   "slice": "mixed",
+   "slice_reason": "The period cap of 12 months is objective. 'Reasonable grounds for the fear' is an open standard."
   },
   {
    "id": "cit-s5",
@@ -110,7 +128,9 @@
    "text_fr": null,
    "predicted": "REFUSE",
    "reason": "subparagraph of a compound grant condition; 'at least N days' is not a grounded shape (days is not a groundable variable) and the clause is a fragment of a longer condition list",
-   "note": "Subparagraph (1)(c)(i) only, from the physical-presence condition in s. 5(1)(c)."
+   "note": "Subparagraph (1)(c)(i) only, from the physical-presence condition in s. 5(1)(c).",
+   "slice": "deterministic",
+   "slice_reason": "At least 1,095 days of physical presence during the five years before the application."
   },
   {
    "id": "cit-s5-1d",
@@ -121,7 +141,9 @@
    "text_fr": null,
    "predicted": "REFUSE",
    "reason": "paragraph (1)(d) only; an age range (18 or more but less than 55) plus a knowledge condition is not the single 'years of age or older' shape with only declared opaque side conditions",
-   "note": "Paragraph (1)(d) only."
+   "note": "Paragraph (1)(d) only.",
+   "slice": "mixed",
+   "slice_reason": "The age range 18 to 55 is objective. 'Adequate knowledge' is an open term."
   },
   {
    "id": "cit-s3",
@@ -132,7 +154,9 @@
    "text_fr": null,
    "predicted": "REFUSE",
    "reason": "paragraph (1)(a) only, under the intro 'Subject to this Act, a person is a citizen if'; status rule keyed to a calendar date, no age/hours threshold pattern",
-   "note": "Paragraph (1)(a) only."
+   "note": "Paragraph (1)(a) only.",
+   "slice": "deterministic",
+   "slice_reason": "Born in Canada after February 14, 1977. A date and a place fact."
   },
   {
    "id": "irpa-s28",
@@ -143,7 +167,9 @@
    "text_fr": null,
    "predicted": "REFUSE",
    "reason": "subsection (1) only; a bare obligation statement whose content is defined in subsection (2) by cross-reference; spelled-out period, no groundable threshold",
-   "note": "Subsection (1) only."
+   "note": "Subsection (1) only.",
+   "slice": "open_or_delegated",
+   "slice_reason": "This text only points to the residency obligation. The day counts sit in another provision."
   },
   {
    "id": "irpa-s36",
@@ -154,7 +180,9 @@
    "text_fr": null,
    "predicted": "REFUSE",
    "reason": "paragraph (1)(a) with subsection intro; 'at least 10 years' measures a maximum prison term inside a compound inadmissibility rule, not an age or hours whole-clause pattern; second threshold in months",
-   "note": "Paragraph (1)(a) only, with the subsection (1) introductory words."
+   "note": "Paragraph (1)(a) only, with the subsection (1) introductory words.",
+   "slice": "deterministic",
+   "slice_reason": "Conviction record plus maximum term of at least 10 years, or a term imposed above six months."
   },
   {
    "id": "clc-s171",
@@ -164,7 +192,9 @@
    "text_en": "An employee may be employed in excess of the standard hours of work but, subject to sections 172, 176 and 177, and to any regulations made pursuant to section 175, the total hours that may be worked by any employee in any week shall not exceed forty-eight hours in a week or such fewer total number of hours as may be prescribed by the regulations as maximum working hours in the industrial establishment in or in connection with the operation of which the employee is employed.",
    "text_fr": null,
    "predicted": "REFUSE",
-   "reason": "subsection (1) only; the 48-hour cap is spelled out ('forty-eight'), the sentence is a permission with cross-references and a regulation-prescribed alternative"
+   "reason": "subsection (1) only; the 48-hour cap is spelled out ('forty-eight'), the sentence is a permission with cross-references and a regulation-prescribed alternative",
+   "slice": "mixed",
+   "slice_reason": "The 48 hour weekly cap is objective. A lower cap may be prescribed by regulations, so the cap is not closed in this text."
   },
   {
    "id": "clc-s169",
@@ -175,7 +205,9 @@
    "text_fr": null,
    "predicted": "REFUSE",
    "reason": "paragraph (1)(a) with the subsection intro; thresholds are spelled out (eight, forty) and there are two of them (day and week), under an exception opener",
-   "note": "Paragraph (1)(a) only, with the subsection (1) introductory words."
+   "note": "Paragraph (1)(a) only, with the subsection (1) introductory words.",
+   "slice": "deterministic",
+   "slice_reason": "Standard hours capped at eight in a day and forty in a week, with an exception header."
   },
   {
    "id": "clc-s174",
@@ -186,7 +218,9 @@
    "text_fr": null,
    "predicted": "REFUSE",
    "reason": "paragraph (1)(a) with the subsection intro; the number is a spelled-out wage-rate multiplier (one and one-half times), not an age/hours threshold, and the provision is subject to regulations",
-   "note": "Paragraph (1)(a) only, with the subsection (1) introductory words."
+   "note": "Paragraph (1)(a) only, with the subsection (1) introductory words.",
+   "slice": "deterministic",
+   "slice_reason": "Overtime pay at not less than one and one-half times the regular rate."
   },
   {
    "id": "clc-s179",
@@ -196,7 +230,9 @@
    "text_en": "An employer may employ a person under the age of 18 years only (a) in an occupation specified by the regulations; and (b) subject to the conditions fixed by the regulations for employment in that occupation.",
    "text_fr": null,
    "predicted": "REFUSE",
-   "reason": "near miss: an age figure (under 18) but the sentence is a permission conditioned on regulation-specified occupations and conditions, not a whole-clause age threshold pattern"
+   "reason": "near miss: an age figure (under 18) but the sentence is a permission conditioned on regulation-specified occupations and conditions, not a whole-clause age threshold pattern",
+   "slice": "mixed",
+   "slice_reason": "The age line at 18 is objective. The allowed occupations and conditions are fixed by regulations."
   },
   {
    "id": "clc-s230",
@@ -207,7 +243,9 @@
    "text_fr": null,
    "predicted": "REFUSE",
    "reason": "paragraph (1.1)(a) with the subsection intro; a graduated notice table in weeks keyed to months/years of service, all spelled out; 'at least' here attaches to service length, not to age or hours per week",
-   "note": "Paragraph (1.1)(a) only, with the subsection (1.1) introductory words."
+   "note": "Paragraph (1.1)(a) only, with the subsection (1.1) introductory words.",
+   "slice": "deterministic",
+   "slice_reason": "Two weeks if the employee has completed at least three consecutive months of continuous employment."
   },
   {
    "id": "clc-s124",
@@ -217,7 +255,9 @@
    "text_en": "Every employer shall ensure that the health and safety at work of every person employed by the employer is protected.",
    "text_fr": null,
    "predicted": "REFUSE",
-   "reason": "a single-sentence general duty with no number, threshold or condition of a groundable shape"
+   "reason": "a single-sentence general duty with no number, threshold or condition of a groundable shape",
+   "slice": "open_or_delegated",
+   "slice_reason": "A general duty to protect health and safety. No objective test is stated."
   },
   {
    "id": "ei-s14",
@@ -228,7 +268,9 @@
    "text_fr": null,
    "predicted": "REFUSE",
    "reason": "subsection (1) only; a benefit-rate formula in percentages with cross-references, not an age/hours threshold",
-   "note": "Subsection (1) only."
+   "note": "Subsection (1) only.",
+   "slice": "deterministic",
+   "slice_reason": "Benefit rate is 55 percent, or 33 percent in the stated section 23 case, of weekly insurable earnings."
   },
   {
    "id": "ei-s30",
@@ -239,7 +281,9 @@
    "text_fr": null,
    "predicted": "REFUSE",
    "reason": "subsection (1) only; a disqualification rule with an unless-exception and cross-references; the hours figure lives in other sections, not in this text",
-   "note": "Subsection (1) only, including paragraphs (a) and (b)."
+   "note": "Subsection (1) only, including paragraphs (a) and (b).",
+   "slice": "mixed",
+   "slice_reason": "The unless clauses use hour counts from other sections. 'Misconduct' and 'without just cause' are open terms."
   },
   {
    "id": "ei-s7",
@@ -250,7 +294,9 @@
    "text_fr": null,
    "predicted": "REFUSE",
    "reason": "paragraph (2)(b) with the subsection intro; 'at least' plus hours but the number is delegated to a table keyed to an unemployment rate, and the pattern is not the whole-clause hours-per-week shape",
-   "note": "Paragraph (2)(b) only, with the subsection (2) introductory words; the table itself is not included."
+   "note": "Paragraph (2)(b) only, with the subsection (2) introductory words; the table itself is not included.",
+   "slice": "open_or_delegated",
+   "slice_reason": "The required hours come from a table in the Act. The number is not in this text."
   },
   {
    "id": "fda-s3",
@@ -261,7 +307,9 @@
    "text_fr": null,
    "predicted": "REFUSE",
    "reason": "subsection (1) only; a prohibition keyed to a schedule cross-reference, with no number or threshold",
-   "note": "Subsection (1) only."
+   "note": "Subsection (1) only.",
+   "slice": "deterministic",
+   "slice_reason": "A prohibition on advertising listed diseases as treated or cured. Schedule A.1 membership is a list lookup."
   },
   {
    "id": "fda-s30",
@@ -272,7 +320,9 @@
    "text_fr": null,
    "predicted": "REFUSE",
    "reason": "paragraph (1)(c) only, from a regulation-making power list; a delegated standard-setting authority with no number or threshold",
-   "note": "Paragraph (1)(c) only."
+   "note": "Paragraph (1)(c) only.",
+   "slice": "open_or_delegated",
+   "slice_reason": "A power to make regulations prescribing standards. The standards are not in this text."
   },
   {
    "id": "ita-s117",
@@ -283,7 +333,9 @@
    "text_fr": null,
    "predicted": "REFUSE",
    "reason": "paragraph (2)(a) with the subsection intro; a tax-bracket formula (percentage of a money amount, indexed threshold, defined term 'amount taxable'), not an age/hours threshold",
-   "note": "Paragraph (2)(a) only, with the subsection (2) introductory words."
+   "note": "Paragraph (2)(a) only, with the subsection (2) introductory words.",
+   "slice": "deterministic",
+   "slice_reason": "Tax is 14 percent of the amount taxable at or below the $57,375 bracket amount."
   },
   {
    "id": "ita-s2",
@@ -294,7 +346,9 @@
    "text_fr": null,
    "predicted": "REFUSE",
    "reason": "subsection (1) only; the basic charging provision, with residency as an unmodelled condition and no number or threshold",
-   "note": "Subsection (1) only."
+   "note": "Subsection (1) only.",
+   "slice": "open_or_delegated",
+   "slice_reason": "A charging rule. Taxable income and residence are computed elsewhere, and no rate or test is stated."
   },
   {
    "id": "ita-s150",
@@ -305,7 +359,9 @@
    "text_fr": null,
    "predicted": "REFUSE",
    "reason": "paragraph (1)(c) only, from a filing-deadline list that is expressly subject to subsection (1.1); a 90-day deadline is not an age/hours whole-clause pattern",
-   "note": "Paragraph (1)(c) only."
+   "note": "Paragraph (1)(c) only.",
+   "slice": "deterministic",
+   "slice_reason": "An estate or trust files within 90 days from the end of the year."
   },
   {
    "id": "ita-s162",
@@ -316,7 +372,9 @@
    "text_fr": null,
    "predicted": "REFUSE",
    "reason": "subsection (3) only; a per-day money penalty with a cap and a cross-reference, not an age/hours threshold",
-   "note": "Subsection (3) only."
+   "note": "Subsection (3) only.",
+   "slice": "deterministic",
+   "slice_reason": "A penalty of $10 for each day of default, capped at $50."
   },
   {
    "id": "cpp-s8",
@@ -327,7 +385,9 @@
    "text_fr": null,
    "predicted": "REFUSE",
    "reason": "paragraph (1)(a) with the subsection intro; a contribution formula (rate multiplied by the lesser of two computed amounts, one prescribed), arithmetic rather than a threshold comparison",
-   "note": "Subsection (1) introductory words plus paragraph (a) only."
+   "note": "Subsection (1) introductory words plus paragraph (a) only.",
+   "slice": "deterministic",
+   "slice_reason": "Contribution equals the contribution rate times the lesser of two stated amounts. Rate and exemption are named inputs."
   },
   {
    "id": "cpp-s44",
@@ -338,7 +398,9 @@
    "text_fr": null,
    "predicted": "REFUSE",
    "reason": "paragraph (1)(a) with the subsection intro; close in spirit to the attained-age shape but the age is spelled out ('sixty years') and the clause sits under a 'Subject to this Part' opener in a long benefit list",
-   "note": "Paragraph (1)(a) only, with the subsection (1) introductory words."
+   "note": "Paragraph (1)(a) only, with the subsection (1) introductory words.",
+   "slice": "deterministic",
+   "slice_reason": "A retirement pension is paid to a contributor who has reached sixty years of age."
   },
   {
    "id": "oas-s19",
@@ -349,7 +411,9 @@
    "text_fr": null,
    "predicted": "REFUSE",
    "reason": "paragraph (1)(b) only; a near miss for the attained-age shape, but both ages are spelled out and the condition is a range (attained sixty but not sixty-five) inside a compound condition list",
-   "note": "Paragraph (1)(b) only."
+   "note": "Paragraph (1)(b) only.",
+   "slice": "deterministic",
+   "slice_reason": "Age at least sixty and less than sixty-five."
   },
   {
    "id": "cea-s22",
@@ -360,7 +424,9 @@
    "text_fr": null,
    "predicted": "REFUSE",
    "reason": "subsection (5) only; a genuine near miss: it contains an 'at least 16 years of age' clause, but the same sentence also states 'under 18 years of age', opens with 'Despite subsection (4)' and cross-refers to section 32, so it is not a clean single-threshold whole clause",
-   "note": "Subsection (5) only."
+   "note": "Subsection (5) only.",
+   "slice": "deterministic",
+   "slice_reason": "A despite header, permission to be under 18, and a floor of at least 16 years of age."
   },
   {
    "id": "cea-s143",
@@ -371,7 +437,9 @@
    "text_fr": null,
    "predicted": "REFUSE",
    "reason": "paragraph (2)(b) only; an identification rule where 'at least one' counts documents, not an age or hours threshold, and the types are set by cross-reference to subsection (2.1)",
-   "note": "Paragraph (2)(b) only."
+   "note": "Paragraph (2)(b) only.",
+   "slice": "deterministic",
+   "slice_reason": "Two pieces of identification, and at least one must establish the address."
   },
   {
    "id": "cc-s21",
@@ -382,7 +450,9 @@
    "text_fr": null,
    "predicted": "REFUSE",
    "reason": "subsection (1) only; a definitional rule about parties to an offence with no number or threshold",
-   "note": "Subsection (1) only, including paragraphs (a) to (c)."
+   "note": "Subsection (1) only, including paragraphs (a) to (c).",
+   "slice": "open_or_delegated",
+   "slice_reason": "Party liability turns on purpose in aiding or abetting. No objective threshold is stated."
   },
   {
    "id": "cc-s265",
@@ -393,7 +463,9 @@
    "text_fr": null,
    "predicted": "REFUSE",
    "reason": "subsection (1) only; the offence definition for assault, a disjunction of conduct descriptions with no number or threshold",
-   "note": "Subsection (1) only, including paragraphs (a) to (c)."
+   "note": "Subsection (1) only, including paragraphs (a) to (c).",
+   "slice": "open_or_delegated",
+   "slice_reason": "Assault turns on intent and on belief on 'reasonable grounds'. No objective threshold is stated."
   },
   {
    "id": "cc-s322",
@@ -404,7 +476,9 @@
    "text_fr": null,
    "predicted": "REFUSE",
    "reason": "subsection (1) only; the offence definition for theft, built on intent and conduct, with no number or threshold",
-   "note": "Subsection (1) only, including paragraphs (a) to (d)."
+   "note": "Subsection (1) only, including paragraphs (a) to (d).",
+   "slice": "open_or_delegated",
+   "slice_reason": "Theft turns on 'fraudulently and without colour of right' and on intent. No objective threshold is stated."
   },
   {
    "id": "cc-s734",
@@ -415,7 +489,9 @@
    "text_fr": null,
    "predicted": "REFUSE",
    "reason": "subsection (2) only; a discretionary judicial condition ('satisfied that the offender is able to pay') with an exception opener and a cross-reference; no number or threshold",
-   "note": "Subsection (2) only."
+   "note": "Subsection (2) only.",
+   "slice": "open_or_delegated",
+   "slice_reason": "A fine depends on the court being satisfied the offender is able to pay. No objective threshold is stated."
   },
   {
    "id": "cc-s753",
@@ -426,7 +502,9 @@
    "text_fr": null,
    "predicted": "REFUSE",
    "reason": "subsection (1.1) only; a rebuttable presumption mixing counts ('at least twice') and sentence lengths with cross-references and an unless-clause; 'at least' here does not form an age/hours whole-clause pattern",
-   "note": "Subsection (1.1) only."
+   "note": "Subsection (1.1) only.",
+   "slice": "mixed",
+   "slice_reason": "Counts are objective: at least two prior convictions, at least two years each. The court must also be satisfied a two year sentence is appropriate."
   },
   {
    "id": "cc-s787",
@@ -437,7 +515,9 @@
    "text_fr": null,
    "predicted": "REFUSE",
    "reason": "subsection (1) only; a general penalty cap in money and time under an 'unless otherwise provided' opener; caps are not age/hours thresholds",
-   "note": "Subsection (1) only."
+   "note": "Subsection (1) only.",
+   "slice": "deterministic",
+   "slice_reason": "Summary conviction cap of a $5,000 fine or two years less a day, unless otherwise provided."
   },
   {
    "id": "ita-s118",
@@ -448,7 +528,9 @@
    "text_fr": null,
    "predicted": "REFUSE",
    "reason": "subsection (2) only (the age credit); a near miss: it contains 'has attained the age of 65 years' in digits, but the sentence is a formula-deduction provision, the age clause is subordinate to a purpose clause, the timing words are 'before the end of the year' rather than the taxation-year-end form, and money amounts follow",
-   "note": "Subsection (2) only, including the formula variable descriptions."
+   "note": "Subsection (2) only, including the formula variable descriptions.",
+   "slice": "deterministic",
+   "slice_reason": "A formula with fixed numbers: $6,408, 15 percent, and the $25,921 income line, plus age 65."
   },
   {
    "id": "ita-s63",
@@ -459,7 +541,9 @@
    "text_fr": null,
    "predicted": "REFUSE",
    "reason": "part of the definition of 'eligible child' in subsection (3); 'is under 16 years of age' is embedded in a definition with an alternative infirmity branch, not a whole-clause threshold sentence",
-   "note": "From the definition of eligible child in s. 63(3): the lead-in words and paragraphs (c) and (d)."
+   "note": "From the definition of eligible child in s. 63(3): the lead-in words and paragraphs (c) and (d).",
+   "slice": "mixed",
+   "slice_reason": "The age line under 16 is objective. 'Mental or physical infirmity' needs an assessment."
   },
   {
    "id": "ei-s12",
@@ -470,7 +554,9 @@
    "text_fr": null,
    "predicted": "REFUSE",
    "reason": "subsection (2) only; the maximum is delegated to a table in Schedule I keyed to unemployment rate and insurable hours; no threshold stated in the sentence itself",
-   "note": "Subsection (2) only."
+   "note": "Subsection (2) only.",
+   "slice": "open_or_delegated",
+   "slice_reason": "Maximum weeks come from the table in Schedule I. The table is not in this text."
   },
   {
    "id": "ei-s18",
@@ -481,7 +567,9 @@
    "text_fr": null,
    "predicted": "REFUSE",
    "reason": "subsection (1) only; a disentitlement rule turning on proof of availability and capability, with no number or threshold",
-   "note": "Subsection (1) only, including paragraphs (a) to (c)."
+   "note": "Subsection (1) only, including paragraphs (a) to (c).",
+   "slice": "open_or_delegated",
+   "slice_reason": "Entitlement turns on being capable and available and unable to obtain 'suitable employment'. No objective threshold is stated."
   },
   {
    "id": "cpp-s9",
@@ -492,7 +580,9 @@
    "text_fr": null,
    "predicted": "REFUSE",
    "reason": "subsection (1) only; the employer's contribution is a product-and-lesser-of formula over prescribed amounts; no age/hours threshold",
-   "note": "Subsection (1) only, including paragraphs (a) and (b)."
+   "note": "Subsection (1) only, including paragraphs (a) and (b).",
+   "slice": "deterministic",
+   "slice_reason": "Employer contribution equals the contribution rate times the lesser of two stated amounts. Rate and exemption are named inputs."
   },
   {
    "id": "oas-s22",
@@ -503,7 +593,9 @@
    "text_fr": null,
    "predicted": "REFUSE",
    "reason": "subsection (2.1) only; a prohibition whose subject category ('incarcerated person') is defined by cross-reference to subsection 5(3); no number or threshold",
-   "note": "Subsection (2.1) only."
+   "note": "Subsection (2.1) only.",
+   "slice": "open_or_delegated",
+   "slice_reason": "The bar depends on who counts as an incarcerated person in subsection 5(3) and on pension payability elsewhere."
   },
   {
    "id": "oas-s33",
@@ -514,7 +606,9 @@
    "text_fr": null,
    "predicted": "REFUSE",
    "reason": "a definition in subsection (1) whose content turns on prescribed individuals and classes; no number or threshold",
-   "note": "The definition of public officer in s. 33(1) only."
+   "note": "The definition of public officer in s. 33(1) only.",
+   "slice": "open_or_delegated",
+   "slice_reason": "The definition includes a prescribed individual or a prescribed class. That part is set elsewhere."
   },
   {
    "id": "irpa-s16",
@@ -525,7 +619,9 @@
    "text_fr": null,
    "predicted": "REFUSE",
    "reason": "subsection (1) only; a compound obligation (truthful answers plus document production) qualified by 'reasonably requires'; no number or threshold",
-   "note": "Subsection (1) only."
+   "note": "Subsection (1) only.",
+   "slice": "mixed",
+   "slice_reason": "Producing a visa and documents is objective. The officer may require what the officer 'reasonably requires', which is an open standard."
   },
   {
    "id": "irpa-s34",
@@ -536,7 +632,9 @@
    "text_fr": null,
    "predicted": "REFUSE",
    "reason": "subsection (1) only; an inadmissibility rule built from open-textured conduct descriptions and a 'reasonable grounds to believe' standard; no number or threshold",
-   "note": "Subsection (1) only, including paragraphs (a) to (f)."
+   "note": "Subsection (1) only, including paragraphs (a) to (f).",
+   "slice": "open_or_delegated",
+   "slice_reason": "Security grounds use open terms such as terrorism, danger to the security of Canada, and 'reasonable grounds to believe'."
   },
   {
    "id": "irpa-s38",
@@ -547,7 +645,9 @@
    "text_fr": null,
    "predicted": "REFUSE",
    "reason": "subsection (1) only; inadmissibility on open-textured standards ('likely to be a danger', 'excessive demand'); no number or threshold",
-   "note": "Subsection (1) only, including paragraphs (a) to (c)."
+   "note": "Subsection (1) only, including paragraphs (a) to (c).",
+   "slice": "open_or_delegated",
+   "slice_reason": "Health grounds use 'likely to be a danger' and 'excessive demand'. No objective threshold is stated."
   },
   {
    "id": "irpa-s44",
@@ -558,7 +658,9 @@
    "text_fr": null,
    "predicted": "REFUSE",
    "reason": "subsection (1) only; a discretionary power keyed to an officer's opinion; no number or threshold",
-   "note": "Subsection (1) only."
+   "note": "Subsection (1) only.",
+   "slice": "open_or_delegated",
+   "slice_reason": "An officer who 'is of the opinion' a person is inadmissible may write a report. Opinion and discretion control."
   },
   {
    "id": "fda-s5",
@@ -569,7 +671,9 @@
    "text_fr": null,
    "predicted": "REFUSE",
    "reason": "subsection (1) only; a prohibition on deceptive labelling judged by open-textured standards; no number or threshold",
-   "note": "Subsection (1) only."
+   "note": "Subsection (1) only.",
+   "slice": "open_or_delegated",
+   "slice_reason": "The bar is labelling that is 'false, misleading or deceptive' or likely to create an erroneous impression."
   },
   {
    "id": "fda-s23",
@@ -580,7 +684,9 @@
    "text_fr": null,
    "predicted": "REFUSE",
    "reason": "subsection (6) only; a one-sentence duty whose trigger is defined entirely by cross-reference to subsection (5); no number or threshold",
-   "note": "Subsection (6) only."
+   "note": "Subsection (6) only.",
+   "slice": "deterministic",
+   "slice_reason": "A person ordered under subsection (5) to stop or move a conveyance must stop or move it. The order is a fact."
   },
   {
    "id": "fda-s31",
@@ -591,7 +697,9 @@
    "text_fr": null,
    "predicted": "REFUSE",
    "reason": "the whole section; a general offence provision with spelled-out fine and imprisonment caps in branching paragraphs and cross-references; no age/hours threshold",
-   "note": "The whole section, including paragraphs (a) and (b)."
+   "note": "The whole section, including paragraphs (a) and (b).",
+   "slice": "deterministic",
+   "slice_reason": "Fine and term caps are numeric and split by first or later offence and by procedure."
   },
   {
    "id": "clc-s186",
@@ -602,7 +710,9 @@
    "text_fr": null,
    "predicted": "REFUSE",
    "reason": "the whole section; a one-sentence deeming rule with no number or threshold",
-   "note": "The whole section."
+   "note": "The whole section.",
+   "slice": "deterministic",
+   "slice_reason": "Vacation pay is deemed to be wages. A definitional rule with no discretion."
   },
   {
    "id": "clc-s182",
@@ -613,7 +723,9 @@
    "text_fr": null,
    "predicted": "REFUSE",
    "reason": "subsection (1) only; an application provision that borrows sections by cross-reference to another Act; the numbers are section numbers, not thresholds",
-   "note": "Subsection (1) only."
+   "note": "Subsection (1) only.",
+   "slice": "open_or_delegated",
+   "slice_reason": "Other sections apply 'with such modifications as the circumstances require', and the practice is defined in another Act."
   },
   {
    "id": "clc-s185",
@@ -624,7 +736,9 @@
    "text_fr": null,
    "predicted": "REFUSE",
    "reason": "paragraph (a) only, with the section opening words; a vacation deadline in spelled-out months ('ten months'), not an age or hours-per-week threshold",
-   "note": "Paragraph (a) only, with the section opening words."
+   "note": "Paragraph (a) only, with the section opening words.",
+   "slice": "deterministic",
+   "slice_reason": "The vacation must begin not later than ten months after the year of employment ends."
   },
   {
    "id": "ei-s10",
@@ -635,7 +749,9 @@
    "text_fr": null,
    "predicted": "REFUSE",
    "reason": "subsection (2) only; a fixed period length stated under an 'except as otherwise provided' opener with cross-references; a duration, not an age or hours-per-week threshold clause",
-   "note": "Subsection (2) only."
+   "note": "Subsection (2) only.",
+   "slice": "deterministic",
+   "slice_reason": "The length of a benefit period is 52 weeks, with stated exceptions."
   },
   {
    "id": "ei-s40",
@@ -646,7 +762,9 @@
    "text_fr": null,
    "predicted": "REFUSE",
    "reason": "the whole section; a limitation rule with a 36-month period in one branch and a prosecution condition in the other, under cross-references; not an age/hours threshold",
-   "note": "The whole section, including paragraphs (a) and (b)."
+   "note": "The whole section, including paragraphs (a) and (b).",
+   "slice": "deterministic",
+   "slice_reason": "No penalty if a prosecution has started, or if 36 months have passed since the act or omission."
   },
   {
    "id": "cit-s11",
@@ -657,7 +775,9 @@
    "text_fr": null,
    "predicted": "REFUSE",
    "reason": "paragraph (1)(d) with subparagraph (i); 'at least 365 days' counts days of physical presence, not age or hours per week, and the clause carries cross-references and a regulation qualifier",
-   "note": "Paragraph 11(1)(d) with subparagraph (i) only."
+   "note": "Paragraph 11(1)(d) with subparagraph (i) only.",
+   "slice": "deterministic",
+   "slice_reason": "Permanent resident status plus at least 365 days of presence during the two years before the application."
   },
   {
    "id": "cit-s22",
@@ -668,7 +788,9 @@
    "text_fr": null,
    "predicted": "REFUSE",
    "reason": "subsection (1) opening words with paragraph (e.2); a prohibition window in spelled-out years whose content is a cross-reference to paragraph (e.1); not an age threshold",
-   "note": "Subsection (1) opening words with paragraph (e.2) only."
+   "note": "Subsection (1) opening words with paragraph (e.2) only.",
+   "slice": "deterministic",
+   "slice_reason": "A bar if the person was prohibited under paragraph (e.1) during the five years before the application."
   },
   {
    "id": "ita-s238",
@@ -679,7 +801,9 @@
    "text_fr": null,
    "predicted": "REFUSE",
    "reason": "subsection (1) with paragraph (a); a fine range ('not less than $1,000 and not more than $25,000') inside an offence provision built from cross-references; a money range is not an age/hours threshold",
-   "note": "Subsection (1) opening words with paragraph (a) only."
+   "note": "Subsection (1) opening words with paragraph (a) only.",
+   "slice": "deterministic",
+   "slice_reason": "A fine of not less than $1,000 and not more than $25,000 for a failure to file or comply."
   },
   {
    "id": "ita-s230",
@@ -690,7 +814,9 @@
    "text_fr": null,
    "predicted": "REFUSE",
    "reason": "subsection (4) opening words with paragraph (b); a record-retention period in spelled-out years ('six years'); a duration, not an age or hours-per-week threshold",
-   "note": "Subsection (4) opening words with paragraph (b) only."
+   "note": "Subsection (4) opening words with paragraph (b) only.",
+   "slice": "deterministic",
+   "slice_reason": "Records must be kept until six years from the end of the last taxation year they relate to."
   },
   {
    "id": "ita-s227",
@@ -701,7 +827,9 @@
    "text_fr": null,
    "predicted": "REFUSE",
    "reason": "subsection (8) only; a percentage penalty (10% or 20%) keyed to a withholding failure and, in one branch, to knowledge or gross negligence; percentages of money are not age/hours thresholds",
-   "note": "Subsection (8) only, including paragraphs (a) and (b)."
+   "note": "Subsection (8) only, including paragraphs (a) and (b).",
+   "slice": "mixed",
+   "slice_reason": "The penalty rates 10 percent and 20 percent are objective. The 20 percent rate needs a failure made 'knowingly' or with 'gross negligence'."
   },
   {
    "id": "cc-s46",
@@ -712,7 +840,9 @@
    "text_fr": null,
    "predicted": "REFUSE",
    "reason": "subsection (1) only; the offence definition for high treason, a disjunction of conduct descriptions with no number or threshold",
-   "note": "Subsection (1) only, including paragraphs (a) to (c)."
+   "note": "Subsection (1) only, including paragraphs (a) to (c).",
+   "slice": "open_or_delegated",
+   "slice_reason": "High treason is a list of acts with intent built in. No objective threshold is stated."
   },
   {
    "id": "cc-s122",
@@ -723,7 +853,9 @@
    "text_fr": null,
    "predicted": "REFUSE",
    "reason": "the whole section; an offence with a spelled-out maximum term ('five years') in one penalty branch; no age/hours threshold",
-   "note": "The whole section, including paragraphs (a) and (b)."
+   "note": "The whole section, including paragraphs (a) and (b).",
+   "slice": "mixed",
+   "slice_reason": "The term cap of five years is objective. 'Fraud or a breach of trust' is an open standard."
   },
   {
    "id": "cc-s173",
@@ -734,7 +866,9 @@
    "text_fr": null,
    "predicted": "REFUSE",
    "reason": "subsection (2) opening words with paragraph (a); 'under the age of 16 years' is a victim-age element inside an offence definition that also carries maximum and minimum imprisonment terms; not a whole-clause age threshold",
-   "note": "Subsection (2) opening words with paragraph (a) only."
+   "note": "Subsection (2) opening words with paragraph (a) only.",
+   "slice": "mixed",
+   "slice_reason": "Age under 16 and the term limits are objective. 'For a sexual purpose' adds intent."
   },
   {
    "id": "cc-s229",
@@ -745,7 +879,9 @@
    "text_fr": null,
    "predicted": "REFUSE",
    "reason": "the whole section; the definition of murder, built on intention and knowledge states; no number or threshold",
-   "note": "The whole section, including paragraphs (a) to (c)."
+   "note": "The whole section, including paragraphs (a) to (c).",
+   "slice": "open_or_delegated",
+   "slice_reason": "Murder turns on meaning to cause death or harm, knowledge, and recklessness. No objective threshold is stated."
   },
   {
    "id": "cc-s348",
@@ -756,7 +892,9 @@
    "text_fr": null,
    "predicted": "REFUSE",
    "reason": "subsection (1) only; break-and-enter offence branches with a spelled-out ten-year maximum in one branch; no age/hours threshold",
-   "note": "Subsection (1) only, including paragraphs (a) to (e)."
+   "note": "Subsection (1) only, including paragraphs (a) to (e).",
+   "slice": "mixed",
+   "slice_reason": "The term caps are objective. Entry 'with intent to commit an indictable offence' adds intent."
   },
   {
    "id": "cc-s515",
@@ -767,7 +905,9 @@
    "text_fr": null,
    "predicted": "REFUSE",
    "reason": "subsection (2.11) only; a prohibition with a spelled-out ten-year lookback window, a 'despite' opener and an unless-exception turning on judicial satisfaction; not an age/hours threshold",
-   "note": "Subsection (2.11) only."
+   "note": "Subsection (2.11) only.",
+   "slice": "mixed",
+   "slice_reason": "A conviction within ten years is objective. The exception needs a 'suitable surety' test and the 'interests of justice'."
   },
   {
    "id": "cc-s215",
@@ -778,7 +918,9 @@
    "text_fr": null,
    "predicted": "REFUSE",
    "reason": "subsection (1) opening words with paragraph (a); the age is spelled out ('sixteen years') and sits inside a list of duties, not a whole-clause digit threshold",
-   "note": "Subsection (1) opening words with paragraph (a) only."
+   "note": "Subsection (1) opening words with paragraph (a) only.",
+   "slice": "mixed",
+   "slice_reason": "The child age line under sixteen is objective. 'Necessaries of life' is an open term."
   },
   {
    "id": "cc-s430",
@@ -789,7 +931,9 @@
    "text_fr": null,
    "predicted": "REFUSE",
    "reason": "subsection (3) with paragraph (a); a spelled-out property-value threshold ('exceeds five thousand dollars') that selects a penalty branch; a money value is not an age/hours threshold",
-   "note": "Subsection (3) opening words with paragraph (a) only."
+   "note": "Subsection (3) opening words with paragraph (a) only.",
+   "slice": "deterministic",
+   "slice_reason": "Value above five thousand dollars selects the class. The term cap is ten years."
   },
   {
    "id": "cc-s131",
@@ -800,7 +944,9 @@
    "text_fr": null,
    "predicted": "REFUSE",
    "reason": "subsection (1) only; the perjury definition, built on intent and knowledge, under a 'subject to' opener; no number or threshold",
-   "note": "Subsection (1) only."
+   "note": "Subsection (1) only.",
+   "slice": "open_or_delegated",
+   "slice_reason": "Perjury turns on 'intent to mislead' and on knowing the statement is false. No objective threshold is stated."
   },
   {
    "id": "ei-s23",
@@ -811,7 +957,9 @@
    "text_fr": null,
    "predicted": "REFUSE",
    "reason": "subsection (1.2) only; a one-sentence rule about an election's irrevocability, defined by cross-reference to section 152.05; no number or threshold",
-   "note": "Subsection (1.2) only."
+   "note": "Subsection (1.2) only.",
+   "slice": "deterministic",
+   "slice_reason": "The election is irrevocable once benefits are paid under the named sections for the same child."
   },
   {
    "id": "cpp-s21",
@@ -822,7 +970,9 @@
    "text_fr": null,
    "predicted": "REFUSE",
    "reason": "subsection (4) only; a catch-up deduction power bounded by a 12-month window and a one-missed-amount cap, all keyed to cross-referenced subsection (1); not an age/hours threshold",
-   "note": "Subsection (4) only."
+   "note": "Subsection (4) only.",
+   "slice": "deterministic",
+   "slice_reason": "A missed deduction may be taken from a later payment within 12 months, and only one such amount per payment."
   },
   {
    "id": "irpa-s25",
@@ -833,7 +983,9 @@
    "text_fr": null,
    "predicted": "REFUSE",
    "reason": "subsection (1.01) opening words with paragraph (a); a five-year waiting bar keyed to procedural events and a cross-reference to subsection (1); a time bar, not an age/hours threshold",
-   "note": "Subsection (1.01) opening words with paragraph (a) only."
+   "note": "Subsection (1.01) opening words with paragraph (a) only.",
+   "slice": "deterministic",
+   "slice_reason": "No request until five years after the day of the final determination, in the stated claim case."
   },
   {
    "id": "clc-s206",
@@ -844,7 +996,9 @@
    "text_fr": null,
    "predicted": "REFUSE",
    "reason": "subsection (1) only; a maternity leave window measured in weeks around confinement, conditional on a medical certificate; week counts around an event are not age or hours-per-week thresholds",
-   "note": "Subsection (1) only."
+   "note": "Subsection (1) only.",
+   "slice": "deterministic",
+   "slice_reason": "Leave of up to 17 weeks, starting not earlier than 13 weeks before confinement and ending not later than 17 weeks after."
   },
   {
    "id": "clc-s242",
@@ -855,7 +1009,9 @@
    "text_fr": null,
    "predicted": "REFUSE",
    "reason": "subsection (3.1) only; a jurisdictional limitation on complaints with two factual branches and cross-references; no number or threshold",
-   "note": "Subsection (3.1) only, including paragraphs (a) and (b)."
+   "note": "Subsection (3.1) only, including paragraphs (a) and (b).",
+   "slice": "deterministic",
+   "slice_reason": "No complaint if the person was laid off for lack of work or a discontinued function, or if another redress procedure is provided."
   },
   {
    "id": "oas-s12",
@@ -866,7 +1022,9 @@
    "text_fr": null,
    "predicted": "REFUSE",
    "reason": "subsection (3) only; a no-decrease floor for the supplement stated comparatively against a prior period, under a 'notwithstanding' opener and a cross-reference; no number stated",
-   "note": "Subsection (3) only."
+   "note": "Subsection (3) only.",
+   "slice": "deterministic",
+   "slice_reason": "The monthly supplement floor is the highest supplement amount from the three month period before the payment quarter."
   },
   {
    "id": "cit-s28",
@@ -877,7 +1035,9 @@
    "text_fr": null,
    "predicted": "REFUSE",
    "reason": "the whole section; a one-sentence administrative power to prescribe forms; no number or threshold",
-   "note": "The whole section."
+   "note": "The whole section.",
+   "slice": "open_or_delegated",
+   "slice_reason": "The Minister may prescribe forms. Pure delegation, with no rule to check."
   },
   {
    "id": "cc-s25",
@@ -888,7 +1048,9 @@
    "text_fr": null,
    "predicted": "REFUSE",
    "reason": "subsection (1) only; a justification for persons enforcing the law, turning on 'reasonable grounds' and necessary force; no number or threshold",
-   "note": "Subsection (1) only, including paragraphs (a) to (d)."
+   "note": "Subsection (1) only, including paragraphs (a) to (d).",
+   "slice": "open_or_delegated",
+   "slice_reason": "Law enforcement action is justified if done on 'reasonable grounds' with as much force 'as is necessary'."
   },
   {
    "id": "cc-s139",
@@ -899,7 +1061,9 @@
    "text_fr": null,
    "predicted": "REFUSE",
    "reason": "subsection (2) only; an offence defined by exclusion from subsection (1), with a digit maximum term ('not more than 10 years') in a penalty branch; no age/hours threshold",
-   "note": "Subsection (2) only, including paragraphs (a) and (b)."
+   "note": "Subsection (2) only, including paragraphs (a) and (b).",
+   "slice": "mixed",
+   "slice_reason": "The term cap of 10 years is objective. 'Intentionally attempts to obstruct, pervert or defeat the course of justice' adds intent."
   },
   {
    "id": "ei-s54",
@@ -910,7 +1074,9 @@
    "text_fr": null,
    "predicted": "REFUSE",
    "reason": "section opening words with paragraph (g.1); a regulation-making power with a $25,000 penalty cap, built on cross-references; a delegated cap is not an age/hours threshold",
-   "note": "Section opening words with paragraph (g.1) only."
+   "note": "Section opening words with paragraph (g.1) only.",
+   "slice": "open_or_delegated",
+   "slice_reason": "The Commission may make regulations defining a major contravention. The definition is delegated, and the $25,000 cap alone states no test."
   },
   {
    "id": "ita-s6",
@@ -921,7 +1087,9 @@
    "text_fr": null,
    "predicted": "REFUSE",
    "reason": "subparagraph 6(1)(b)(v.1) opening words with clause (A); an exception to an income inclusion combining a $300 monthly cap with an under-21 membership condition; neither figure is a whole-clause age/hours threshold",
-   "note": "Subparagraph (v.1) opening words with clause (A) only, from paragraph 6(1)(b)."
+   "note": "Subparagraph (v.1) opening words with clause (A) only, from paragraph 6(1)(b).",
+   "slice": "deterministic",
+   "slice_reason": "Board and lodging allowances capped at $300 for each month, for a program restricted to persons under 21 years of age."
   },
   {
    "id": "cpp-s12",
@@ -932,7 +1100,9 @@
    "text_fr": null,
    "predicted": "REFUSE",
    "reason": "subsection (1) opening words with paragraph (d); a computation rule whose exclusion list uses spelled-out ages ('seventy years'); ages inside a list in a formula provision are not whole-clause thresholds",
-   "note": "Subsection (1) opening words with paragraph (d) only."
+   "note": "Subsection (1) opening words with paragraph (d) only.",
+   "slice": "deterministic",
+   "slice_reason": "Contributory salary is income computed under the Income Tax Act plus stated deductions, and income after age seventy is excluded."
   },
   {
    "id": "irpa-s63",
@@ -943,7 +1113,9 @@
    "text_fr": null,
    "predicted": "REFUSE",
    "reason": "subsection (1) only; a right of appeal stated in one sentence with no number or threshold",
-   "note": "Subsection (1) only."
+   "note": "Subsection (1) only.",
+   "slice": "deterministic",
+   "slice_reason": "A person who filed a sponsorship application in the prescribed manner may appeal a refusal to issue a visa."
   },
   {
    "id": "cc-s319",
@@ -954,7 +1126,9 @@
    "text_fr": null,
    "predicted": "REFUSE",
    "reason": "a definition in subsection (7); 'hatred' is defined in open-textured evaluative words with no number or threshold",
-   "note": "The definition of hatred in s. 319(7) only."
+   "note": "The definition of hatred in s. 319(7) only.",
+   "slice": "open_or_delegated",
+   "slice_reason": "Hatred is defined as an emotion of an 'intense and extreme nature' tied to vilification and detestation."
   },
   {
    "id": "cc-s462.31",
@@ -965,7 +1139,9 @@
    "text_fr": null,
    "predicted": "REFUSE",
    "reason": "subsection (2.1) only; a penalty sentence whose offence is defined by cross-reference to subsection (1); the digit figure is a maximum term, not an age/hours threshold",
-   "note": "Subsection (2.1) only."
+   "note": "Subsection (2.1) only.",
+   "slice": "deterministic",
+   "slice_reason": "The offence is tied to a criminal organization link, and the term cap is 14 years."
   },
   {
    "id": "ei-s46",
@@ -976,7 +1152,9 @@
    "text_fr": null,
    "predicted": "REFUSE",
    "reason": "subsection (1) only; a conditional repayment duty turning on a belief and a cross-reference to section 45; no number or threshold",
-   "note": "Subsection (1) only."
+   "note": "Subsection (1) only.",
+   "slice": "open_or_delegated",
+   "slice_reason": "Repayability is set by section 45, and the duty starts when a person 'has reason to believe' benefits were paid."
   },
   {
    "id": "ita-s81",
@@ -987,7 +1165,9 @@
    "text_fr": null,
    "predicted": "REFUSE",
    "reason": "paragraph 81(1)(g.1) opening words with subparagraph (ii); 'less than 21 years of age' is one branch of an exemption for injury-award income, paired with an attained-age branch in (i); an embedded branch is not a whole-clause threshold sentence",
-   "note": "Paragraph (g.1) opening words with subparagraph (ii) only."
+   "note": "Paragraph (g.1) opening words with subparagraph (ii) only.",
+   "slice": "deterministic",
+   "slice_reason": "The exclusion turns on a damages award for injury and, in the stated case, on being less than 21 years of age during the year."
   },
   {
    "id": "cpp-s10",
@@ -998,7 +1178,9 @@
    "text_fr": null,
    "predicted": "REFUSE",
    "reason": "subsection (1) only; the self-employed contribution is a product-and-lesser-of formula over prescribed amounts, with residency defined by cross-reference to the Income Tax Act; no age/hours threshold",
-   "note": "Subsection (1) only, including paragraphs (a) and (b)."
+   "note": "Subsection (1) only, including paragraphs (a) and (b).",
+   "slice": "deterministic",
+   "slice_reason": "Self-employed contribution equals the contribution rate times the lesser of two stated amounts. Rate and exemptions are named inputs."
   },
   {
    "id": "ei-s67",
@@ -1009,7 +1191,9 @@
    "text_fr": null,
    "predicted": "REFUSE",
    "reason": "the whole section; a premium computed as earnings times a rate set elsewhere, under a 'subject to' opener and cross-references; no threshold stated",
-   "note": "The whole section."
+   "note": "The whole section.",
+   "slice": "deterministic",
+   "slice_reason": "The premium equals insurable earnings multiplied by the premium rate set under the named sections. The rate is a named input."
   },
   {
    "id": "clc-s239",
@@ -1020,7 +1204,9 @@
    "text_fr": null,
    "predicted": "REFUSE",
    "reason": "subsection (1.21) only; a cap of 10 days of paid medical leave stated under a 'subject to the regulations' opener; a day cap is not an age or hours-per-week threshold",
-   "note": "Subsection (1.21) only."
+   "note": "Subsection (1.21) only.",
+   "slice": "deterministic",
+   "slice_reason": "Up to 10 days of medical leave with pay in a calendar year, subject to the regulations."
   },
   {
    "id": "irpa-s72",
@@ -1031,7 +1217,9 @@
    "text_fr": null,
    "predicted": "REFUSE",
    "reason": "subsection (2) opening words with paragraph (b); filing deadlines of 15 or 60 days split by where the matter arose, under a cross-reference; day deadlines are not age/hours thresholds",
-   "note": "Subsection (2) opening words with paragraph (b) only."
+   "note": "Subsection (2) opening words with paragraph (b) only.",
+   "slice": "deterministic",
+   "slice_reason": "Notice must be served and the application filed within 15 days in Canada, or 60 days outside Canada."
   },
   {
    "id": "ita-s38",
@@ -1042,7 +1230,9 @@
    "text_fr": null,
    "predicted": "REFUSE",
    "reason": "section opening words with paragraph (a); a definitional fraction (one-half inclusion rate) under a 'subject to' qualifier; a fraction of a gain is not an age/hours threshold",
-   "note": "Section opening words with paragraph (a) only."
+   "note": "Section opening words with paragraph (a) only.",
+   "slice": "deterministic",
+   "slice_reason": "A taxable capital gain is one-half of the capital gain, subject to the stated paragraphs."
   },
   {
    "id": "ei-s36",
@@ -1053,7 +1243,9 @@
    "text_fr": null,
    "predicted": "REFUSE",
    "reason": "subsection (1) only; a disentitlement that runs until the earlier of two events, under a 'subject to the regulations' opener; no number or threshold",
-   "note": "Subsection (1) only, including paragraphs (a) and (b)."
+   "note": "Subsection (1) only, including paragraphs (a) and (b).",
+   "slice": "deterministic",
+   "slice_reason": "Benefits stop until the earlier of the end of the work stoppage or the day the claimant is regularly engaged elsewhere."
   },
   {
    "id": "clc-s251",
@@ -1064,7 +1256,9 @@
    "text_fr": null,
    "predicted": "REFUSE",
    "reason": "subsection (2) only; a payment duty with a five-day deadline after an agreed underpayment, keyed to subsection (1); a day deadline is not an age/hours threshold",
-   "note": "Subsection (2) only, including paragraphs (a) and (b)."
+   "note": "Subsection (2) only, including paragraphs (a) and (b).",
+   "slice": "deterministic",
+   "slice_reason": "If the difference is agreed in writing, the employer must pay within five days after the agreement date."
   },
   {
    "id": "irpa-s101",
@@ -1075,7 +1269,9 @@
    "text_fr": null,
    "predicted": "REFUSE",
    "reason": "subsection (2) opening words with paragraph (a); 'at least 10 years' measures the maximum term of an offence inside an unless-clause with a cross-reference; it is not an age or hours-per-week threshold",
-   "note": "Subsection (2) opening words with paragraph (a) only."
+   "note": "Subsection (2) opening words with paragraph (a) only.",
+   "slice": "deterministic",
+   "slice_reason": "Serious criminality ineligibility needs a conviction for an offence punishable by a maximum of at least 10 years."
   },
   {
    "id": "ei-s25",
@@ -1086,7 +1282,9 @@
    "text_fr": null,
    "predicted": "REFUSE",
    "reason": "subsection (1) only; a deeming rule about claimant status built on referrals and prescribed measures with cross-references; no number or threshold",
-   "note": "Subsection (1) only, including paragraphs (a) and (b)."
+   "note": "Subsection (1) only, including paragraphs (a) and (b).",
+   "slice": "open_or_delegated",
+   "slice_reason": "The status depends on prescribed measures and on referral or designation by the Commission. Those are set outside this text."
   },
   {
    "id": "clc-s190",
@@ -1097,7 +1295,9 @@
    "text_fr": null,
    "predicted": "REFUSE",
    "reason": "section opening words with paragraph (c); a regulation-making power about vacation pay timing; no number or threshold in the text",
-   "note": "Section opening words with paragraph (c) only."
+   "note": "Section opening words with paragraph (c) only.",
+   "slice": "open_or_delegated",
+   "slice_reason": "The Governor in Council may make regulations prescribing when vacation pay is paid. Pure delegation."
   },
   {
    "id": "oas-s11-1",
@@ -1107,7 +1307,9 @@
    "text_en": "Subject to this Part and the regulations, for each month in any payment period, a monthly guaranteed income supplement may be paid to a pensioner.",
    "text_fr": null,
    "predicted": "REFUSE",
-   "reason": "Permission with no threshold; subject-to qualification and undefined payment-period condition."
+   "reason": "Permission with no threshold; subject-to qualification and undefined payment-period condition.",
+   "slice": "open_or_delegated",
+   "slice_reason": "A supplement 'may be paid' to a pensioner, subject to the Part and the regulations. Amount and qualification sit elsewhere."
   },
   {
    "id": "oas-s11-3-1",
@@ -1117,7 +1319,9 @@
    "text_en": "The Minister may, in respect of a person, waive the requirement referred to in subsection (2) for an application for payment of a supplement for any month or months in a payment period if, on the day on which the person attains 65 years of age, the Minister is satisfied, based on information available to him or her under this Act, that the person is qualified under this section for the payment of a supplement.",
    "text_fr": null,
    "predicted": "REFUSE",
-   "reason": "Uses 'attains 65 years of age', not the grounded 'has attained the age of 65 years' phrase; conditional waiver with Minister-satisfaction condition."
+   "reason": "Uses 'attains 65 years of age', not the grounded 'has attained the age of 65 years' phrase; conditional waiver with Minister-satisfaction condition.",
+   "slice": "mixed",
+   "slice_reason": "The waiver turns on the day the person attains 65 years of age. It also needs the Minister to be 'satisfied' the person is qualified."
   },
   {
    "id": "oas-s11-7-c",
@@ -1127,7 +1331,9 @@
    "text_en": "No supplement may be paid to a pensioner for any month throughout which the pensioner is absent from Canada having commenced to be absent from Canada either before or after becoming a pensioner and having remained outside Canada before that month for six consecutive months, exclusive of the month in which the pensioner left Canada.",
    "text_fr": null,
    "predicted": "REFUSE",
-   "reason": "Spelled-out duration (six months), absence/residence condition; months are not a grounded quantity."
+   "reason": "Spelled-out duration (six months), absence/residence condition; months are not a grounded quantity.",
+   "slice": "deterministic",
+   "slice_reason": "No supplement for a month after six consecutive months outside Canada, not counting the month of leaving."
   },
   {
    "id": "oas-s19-2",
@@ -1137,7 +1343,9 @@
    "text_en": "A person is eligible for an allowance under this section only if (a) on the day preceding the day on which that person's application for an allowance is approved that person is a Canadian citizen or, if not, is legally resident in Canada; or (b) on the day preceding the day that person ceased to reside in Canada that person was a Canadian citizen or, if not, was legally resident in Canada.",
    "text_fr": null,
    "predicted": "REFUSE",
-   "reason": "Citizenship/residency condition with no age threshold at all; only-if structure with alternatives and timing conditions."
+   "reason": "Citizenship/residency condition with no age threshold at all; only-if structure with alternatives and timing conditions.",
+   "slice": "deterministic",
+   "slice_reason": "Eligibility needs citizenship or legal residence in Canada on the day before approval, or on the day residence stopped."
   },
   {
    "id": "oas-s19-6-f",
@@ -1147,7 +1355,9 @@
    "text_en": "any period of incarceration — exclusive of the first month of that period — during which the spouse or common-law partner is subject to a sentence of imprisonment (ii) that exceeds 90 days and is to be served in a prison, as defined in subsection 2(1) of the Prisons and Reformatories Act, if the government of the province in which the prison is located has entered into an agreement under section 41 of the Department of Employment and Social Development Act.",
    "text_fr": null,
    "predicted": "REFUSE",
-   "reason": "Days threshold is not age or hours; cross-referenced definition and an if-condition on a provincial agreement."
+   "reason": "Days threshold is not age or hours; cross-referenced definition and an if-condition on a provincial agreement.",
+   "slice": "deterministic",
+   "slice_reason": "A sentence that exceeds 90 days, served in a prison as defined in the named Act, under a provincial agreement."
   },
   {
    "id": "oas-s21-1",
@@ -1157,7 +1367,9 @@
    "text_en": "Subject to this Act and the regulations, for each month in any payment period, an allowance may be paid to a survivor who (a) has attained sixty years of age but has not attained sixty-five years of age; and (b) has resided in Canada after attaining eighteen years of age and prior to the day on which their application is approved for an aggregate period of at least ten years and, where that aggregate period is less than twenty years, was resident in Canada on the day preceding the day on which their application is approved.",
    "text_fr": null,
    "predicted": "REFUSE",
-   "reason": "Spelled-out age range plus a multi-part residency-duration condition; side conditions go beyond the declared opaque set."
+   "reason": "Spelled-out age range plus a multi-part residency-duration condition; side conditions go beyond the declared opaque set.",
+   "slice": "deterministic",
+   "slice_reason": "Age at least sixty and less than sixty-five, residence of at least ten years after age eighteen, and a residence condition under twenty years."
   },
   {
    "id": "oas-s21-2",
@@ -1167,7 +1379,9 @@
    "text_en": "A survivor is eligible for an allowance under this section only if (a) on the day preceding the day on which their application for an allowance is approved they are a Canadian citizen or, if not, are legally resident in Canada; or (b) on the day preceding the day they ceased to reside in Canada they were a Canadian citizen or, if not, were legally resident in Canada.",
    "text_fr": null,
    "predicted": "REFUSE",
-   "reason": "Citizenship/residency alternatives with timing conditions and no age threshold."
+   "reason": "Citizenship/residency alternatives with timing conditions and no age threshold.",
+   "slice": "deterministic",
+   "slice_reason": "Eligibility needs citizenship or legal residence in Canada on the day before approval, or on the day residence stopped."
   },
   {
    "id": "oas-s21-8",
@@ -1177,7 +1391,9 @@
    "text_en": "An allowance under this section ceases to be payable on the expiration of the month in which the survivor in respect of whom it is paid dies, attains sixty-five years of age or ceases to be a survivor.",
    "text_fr": null,
    "predicted": "REFUSE",
-   "reason": "Spelled-out age in a cessation rule with two other cessation events; not an attained-age eligibility sentence."
+   "reason": "Spelled-out age in a cessation rule with two other cessation events; not an attained-age eligibility sentence.",
+   "slice": "deterministic",
+   "slice_reason": "The allowance ends at the end of the month in which the survivor dies, attains sixty-five, or stops being a survivor."
   },
   {
    "id": "oas-s12-1",
@@ -1187,7 +1403,9 @@
    "text_en": "The amount of the supplement that may be paid to a pensioner for any month in the payment quarter commencing on April 1, 2005 is, (a) in the case of a person other than a person described in paragraph (b), five hundred and sixty-two dollars and ninety-three cents, and (b) in the case of a person who, on the day immediately before that payment quarter, had a spouse or common-law partner to whom a pension may be paid for any month in that payment quarter, (i) in respect of any month in that payment quarter before the first month for which a pension may be paid to the spouse or common-law partner, five hundred and sixty-two dollars and ninety-three cents, and (ii) in respect of any month in that payment quarter commencing with the first month for which a pension may be paid to the spouse or common-law partner, three hundred and sixty-six dollars and sixty-seven cents, minus one dollar for each full two dollars of the pensioner's monthly base income.",
    "text_fr": null,
    "predicted": "REFUSE",
-   "reason": "Money amounts spelled out in a case-split formula; money is not a grounded quantity."
+   "reason": "Money amounts spelled out in a case-split formula; money is not a grounded quantity.",
+   "slice": "deterministic",
+   "slice_reason": "Fixed monthly amounts of $562.93 and $366.67, less one dollar for each full two dollars of monthly base income."
   },
   {
    "id": "cit-s5-1-04-b",
@@ -1197,7 +1415,9 @@
    "text_en": "countersigned by the minor, if the minor has attained the age of 14 years on or before the day on which the application is made and is not prevented from understanding the significance of the application because of a mental disability",
    "text_fr": null,
    "predicted": "REFUSE",
-   "reason": "Contains 'has attained the age of 14 years' but wrapped in an if-condition with a timing phrase and a mental-disability condition beyond the opaque set."
+   "reason": "Contains 'has attained the age of 14 years' but wrapped in an if-condition with a timing phrase and a mental-disability condition beyond the opaque set.",
+   "slice": "mixed",
+   "slice_reason": "Attaining 14 years is objective. The exception turns on being prevented from 'understanding the significance' because of a mental disability."
   },
   {
    "id": "cit-s5-5-c",
@@ -1207,7 +1427,9 @@
    "text_en": "is less than 23 years of age",
    "text_fr": null,
    "predicted": "REFUSE",
-   "reason": "Single paragraph of a six-condition statelessness grant (birth, parentage, presence days, convictions); the sentence as enacted is not a standalone threshold clause."
+   "reason": "Single paragraph of a six-condition statelessness grant (birth, parentage, presence days, convictions); the sentence as enacted is not a standalone threshold clause.",
+   "slice": "deterministic",
+   "slice_reason": "Less than 23 years of age."
   },
   {
    "id": "irpa-s28-2-a",
@@ -1217,7 +1439,9 @@
    "text_en": "a permanent resident complies with the residency obligation with respect to a five-year period if, on each of a total of at least 730 days in that five-year period, they are (i) physically present in Canada, (ii) outside Canada accompanying a Canadian citizen who is their spouse or common-law partner or, in the case of a child, their parent, (iii) outside Canada employed on a full-time basis by a Canadian business or in the federal public administration or the public service of a province, (iv) outside Canada accompanying a permanent resident who is their spouse or common-law partner or, in the case of a child, their parent and who is employed on a full-time basis by a Canadian business or in the federal public administration or the public service of a province, or (v) referred to in regulations providing for other means of compliance",
    "text_fr": null,
    "predicted": "REFUSE",
-   "reason": "Days threshold with five alternative means of compliance; days are not a grounded quantity and the disjunction is not the accompaniment entry shape."
+   "reason": "Days threshold with five alternative means of compliance; days are not a grounded quantity and the disjunction is not the accompaniment entry shape.",
+   "slice": "mixed",
+   "slice_reason": "The count is at least 730 days in a five-year period. One counted category is days set by regulations, so the counted set is not closed in this text."
   },
   {
    "id": "ei-s7-1",
@@ -1227,7 +1451,9 @@
    "text_en": "Unemployment benefits are payable as provided in this Part to an insured person who qualifies to receive them.",
    "text_fr": null,
    "predicted": "REFUSE",
-   "reason": "No threshold; qualification is defined elsewhere by cross-reference."
+   "reason": "No threshold; qualification is defined elsewhere by cross-reference.",
+   "slice": "open_or_delegated",
+   "slice_reason": "Benefits are payable 'as provided in this Part' to a person who qualifies. Qualification is defined elsewhere."
   },
   {
    "id": "ei-s7-2",
@@ -1237,7 +1463,9 @@
    "text_en": "An insured person qualifies if the person (a) has had an interruption of earnings from employment; and (b) has had during their qualifying period at least the number of hours of insurable employment set out in the following table in relation to the regional rate of unemployment that applies to the person.",
    "text_fr": null,
    "predicted": "REFUSE",
-   "reason": "Hours threshold is table-valued (420-700 by unemployment rate), not a single constant, and is joined to an interruption-of-earnings condition."
+   "reason": "Hours threshold is table-valued (420-700 by unemployment rate), not a single constant, and is joined to an interruption-of-earnings condition.",
+   "slice": "open_or_delegated",
+   "slice_reason": "The required hours come from a table tied to the regional unemployment rate. The number is not in this text."
   },
   {
    "id": "oas-s11-2",
@@ -1247,7 +1475,9 @@
    "text_en": "Subject to subsections (3.1) and (4), no supplement may be paid to a pensioner for a month in any payment period unless an application for payment of a supplement has been made by the pensioner and payment of the supplement for months in that year has been approved under this Part.",
    "text_fr": null,
    "predicted": "REFUSE",
-   "reason": "Application condition with cross-referenced exceptions; no numeric threshold."
+   "reason": "Application condition with cross-referenced exceptions; no numeric threshold.",
+   "slice": "deterministic",
+   "slice_reason": "No supplement unless an application was made and payment was approved, subject to the stated subsections."
   },
   {
    "id": "cpp-s42-1-dependent-child",
@@ -1257,7 +1487,9 @@
    "text_en": "dependent child of a contributor means a child of the contributor who (a) is less than eighteen years of age, (b) is 18 or more years of age but less than 25 years of age and (i) is in full-time attendance at a school or university as defined by regulation, or (ii) is in part-time attendance at a school or university as defined by regulation, or (c) is a child other than a child described in paragraph (b), is eighteen or more years of age and is disabled, having been disabled without interruption since the time he reached eighteen years of age or the contributor died, whichever occurred later",
    "text_fr": null,
    "predicted": "REFUSE",
-   "reason": "Definition with an age range, attendance conditions and a disability branch; not a standalone threshold sentence."
+   "reason": "Definition with an age range, attendance conditions and a disability branch; not a standalone threshold sentence.",
+   "slice": "mixed",
+   "slice_reason": "Age bands under 18 and 18 to 25 are objective. The definition also uses 'disabled' status and attendance as defined by regulation."
   },
   {
    "id": "cpp-s44-1-d-i-a",
@@ -1267,7 +1499,9 @@
    "text_en": "has reached 65 years of age",
    "text_fr": null,
    "predicted": "REFUSE",
-   "reason": "Digit threshold but 'has reached 65 years of age' is not a grounded phrase, and the clause sits inside a multi-alternative survivor structure with contribution conditions."
+   "reason": "Digit threshold but 'has reached 65 years of age' is not a grounded phrase, and the clause sits inside a multi-alternative survivor structure with contribution conditions.",
+   "slice": "deterministic",
+   "slice_reason": "Has reached 65 years of age."
   },
   {
    "id": "cpp-s44-1-h",
@@ -1277,7 +1511,9 @@
    "text_en": "a post-retirement disability benefit shall be paid to a beneficiary of a retirement pension who has not reached 65 years of age and is disabled if (i) the beneficiary has made base contributions for not less than the minimum qualifying period and that period ends after 2018, (ii) the beneficiary is a contributor to whom a post-retirement disability benefit would have been payable at the time the contributor is deemed to have become disabled if an application for a post-retirement disability benefit had been received before the application was actually received, or (iii) the beneficiary is a contributor to whom a post-retirement disability benefit would have been payable at the time the contributor is deemed to have become disabled if a division of unadjusted pensionable earnings that was made under section 55 or 55.1, had not been made.",
    "text_fr": null,
    "predicted": "REFUSE",
-   "reason": "Negated age threshold plus disability and three contribution/application conditions."
+   "reason": "Negated age threshold plus disability and three contribution/application conditions.",
+   "slice": "mixed",
+   "slice_reason": "The age line under 65 and the contribution period are objective. The benefit also needs the person to be 'disabled'."
   },
   {
    "id": "cit-s3-3-a-ii",
@@ -1287,7 +1523,9 @@
    "text_en": "neither of the person's parents who was a citizen was physically present in Canada for at least 1,095 days before the person's birth",
    "text_fr": null,
    "predicted": "REFUSE",
-   "reason": "Days threshold about a parent's presence inside a generational-limit rule; days are not a grounded quantity."
+   "reason": "Days threshold about a parent's presence inside a generational-limit rule; days are not a grounded quantity.",
+   "slice": "deterministic",
+   "slice_reason": "Neither citizen parent was physically present in Canada for at least 1,095 days before the birth."
   },
   {
    "id": "ei-s8-1",
@@ -1297,7 +1535,9 @@
    "text_en": "Subject to subsections (2) to (7), the qualifying period of an insured person is the shorter of (a) the 52-week period immediately before the beginning of a benefit period under subsection 10(1), and (b) the period that begins on the first day of an immediately preceding benefit period and ends with the end of the week before the beginning of a benefit period under subsection 10(1).",
    "text_fr": null,
    "predicted": "REFUSE",
-   "reason": "Definition choosing the shorter of two periods; weeks are not a grounded quantity and there is no obligation threshold."
+   "reason": "Definition choosing the shorter of two periods; weeks are not a grounded quantity and there is no obligation threshold.",
+   "slice": "deterministic",
+   "slice_reason": "The qualifying period is the shorter of the 52-week period and the period since the preceding benefit period began."
   },
   {
    "id": "ei-s8-7",
@@ -1307,7 +1547,9 @@
    "text_en": "No extension under subsection (2) or (4) may result in a qualifying period of more than 104 weeks.",
    "text_fr": null,
    "predicted": "REFUSE",
-   "reason": "Weeks quantity, not age or hours per week; a cap on a defined period, not a work-hours threshold sentence."
+   "reason": "Weeks quantity, not age or hours per week; a cap on a defined period, not a work-hours threshold sentence.",
+   "slice": "deterministic",
+   "slice_reason": "No extension may make a qualifying period of more than 104 weeks."
   },
   {
    "id": "ei-s12-3-a",
@@ -1317,7 +1559,9 @@
    "text_en": "The maximum number of weeks for which benefits may be paid in a benefit period (a) because of pregnancy is 15",
    "text_fr": null,
    "predicted": "REFUSE",
-   "reason": "Weeks maximum in a six-branch list; weeks are not a grounded quantity and the sentence is a list fragment."
+   "reason": "Weeks maximum in a six-branch list; weeks are not a grounded quantity and the sentence is a list fragment.",
+   "slice": "deterministic",
+   "slice_reason": "The maximum number of weeks for pregnancy is 15."
   },
   {
    "id": "ei-s12-6",
@@ -1327,7 +1571,9 @@
    "text_en": "In a claimant's benefit period, the claimant may, subject to the applicable maximums, combine weeks of benefits to which the claimant is entitled under subsection (2), (2.1) or (2.3) and because of a reason mentioned in subsection (3), but the total number of weeks of benefits shall not exceed 50.",
    "text_fr": null,
    "predicted": "REFUSE",
-   "reason": "Weeks cap reached through cross-referenced entitlements; not an hours-per-week threshold sentence."
+   "reason": "Weeks cap reached through cross-referenced entitlements; not an hours-per-week threshold sentence.",
+   "slice": "deterministic",
+   "slice_reason": "Weeks may be combined subject to the stated maximums, and the total shall not exceed 50."
   },
   {
    "id": "oas-s14-1",
@@ -1337,7 +1583,9 @@
    "text_en": "Every person by whom an application for a supplement in respect of a current payment period is made shall, in the application, make a statement of the person's income for the base calendar year.",
    "text_fr": null,
    "predicted": "REFUSE",
-   "reason": "Procedural obligation with no numeric threshold."
+   "reason": "Procedural obligation with no numeric threshold.",
+   "slice": "deterministic",
+   "slice_reason": "An applicant must state income for the base calendar year in the application."
   },
   {
    "id": "fd-s3-2",
@@ -1347,7 +1595,9 @@
    "text_en": "No person shall sell any food, drug, cosmetic or device if (a) it is represented by label as a treatment, preventative or cure for any of the diseases, disorders or abnormal physical states referred to in Schedule A.1; or (b) the person advertises it to the general public as a treatment, preventative or cure for any of the diseases, disorders or abnormal physical states referred to in Schedule A.1.",
    "text_fr": null,
    "predicted": "REFUSE",
-   "reason": "Conditional prohibition with disjunctive conditions and a schedule cross-reference; no threshold."
+   "reason": "Conditional prohibition with disjunctive conditions and a schedule cross-reference; no threshold.",
+   "slice": "deterministic",
+   "slice_reason": "No sale if the item is labelled or advertised as a treatment or cure for a Schedule A.1 disease. List membership is a lookup."
   },
   {
    "id": "oas-s15-1",
@@ -1357,7 +1607,9 @@
    "text_en": "Every person by whom an application for a supplement in respect of a payment period is made shall, in the application, state whether the person has or had a spouse or common-law partner at any time during the payment period or in the month before the first month of the payment period, and, if so, the name and address of the spouse or common-law partner and whether, to the person's knowledge, the spouse or common-law partner is a pensioner.",
    "text_fr": null,
    "predicted": "REFUSE",
-   "reason": "Information obligation with no numeric threshold."
+   "reason": "Information obligation with no numeric threshold.",
+   "slice": "deterministic",
+   "slice_reason": "The application must state spouse status, the spouse name and address, and whether the spouse is a pensioner."
   },
   {
    "id": "oas-s15-2-4",
@@ -1367,7 +1619,9 @@
    "text_en": "The person's spouse or common-law partner shall, before the day on which the person attains 65 years of age, file with the Minister a statement in which the spouse or common-law partner corrects any inaccuracies in the information provided by the Minister under subsection (2.3).",
    "text_fr": null,
    "predicted": "REFUSE",
-   "reason": "Age 65 appears only as a filing deadline ('before the day on which the person attains 65 years of age'); not an attained-age or years-of-age-or-older eligibility phrase."
+   "reason": "Age 65 appears only as a filing deadline ('before the day on which the person attains 65 years of age'); not an attained-age or years-of-age-or-older eligibility phrase.",
+   "slice": "deterministic",
+   "slice_reason": "The spouse must file the correction statement before the day the person attains 65 years of age."
   },
   {
    "id": "ei-s10-14",
@@ -1377,7 +1631,9 @@
    "text_en": "An extension under one or more of subsections (10) to (13.02) must not result in a benefit period of more than 104 weeks.",
    "text_fr": null,
    "predicted": "REFUSE",
-   "reason": "'Must not result in more than' is a weeks cap on a defined period, not the full-sentence hours-per-week or age threshold shape."
+   "reason": "'Must not result in more than' is a weeks cap on a defined period, not the full-sentence hours-per-week or age threshold shape.",
+   "slice": "deterministic",
+   "slice_reason": "An extension must not make a benefit period of more than 104 weeks."
   },
   {
    "id": "irpa-s38-2",
@@ -1387,7 +1643,9 @@
    "text_en": "Paragraph (1)(c) does not apply in the case of a foreign national who (a) has been determined to be a member of the family class and to be the spouse, common-law partner or child of a sponsor within the meaning of the regulations; (b) has applied for a permanent resident visa as a Convention refugee or a person in similar circumstances; (c) is a protected person; or (d) is, if prescribed, the spouse, common-law partner, child or other family member of a foreign national referred to in any of paragraphs (a) to (c).",
    "text_fr": null,
    "predicted": "REFUSE",
-   "reason": "Exception list turning on statuses defined in regulations; no threshold."
+   "reason": "Exception list turning on statuses defined in regulations; no threshold.",
+   "slice": "deterministic",
+   "slice_reason": "Paragraph (1)(c) does not apply to the listed family class, refugee, and protected person cases."
   },
   {
    "id": "fd-s30-1",
@@ -1397,7 +1655,9 @@
    "text_en": "The Governor in Council may make regulations for carrying the purposes and provisions of this Act into effect, and, in particular, but without restricting the generality of the foregoing, may make regulations (c) prescribing standards of composition, strength, potency, purity, quality or other property of any article of food, drug, cosmetic or device;",
    "text_fr": null,
    "predicted": "REFUSE",
-   "reason": "Regulation-making power; standards are delegated to regulations and no threshold is stated."
+   "reason": "Regulation-making power; standards are delegated to regulations and no threshold is stated.",
+   "slice": "open_or_delegated",
+   "slice_reason": "A power to make regulations prescribing standards. The standards are not in this text."
   },
   {
    "id": "cpp-s63-2",
@@ -1407,7 +1667,9 @@
    "text_en": "Where a person to whom a survivor's pension is being paid remarries, the survivor's pension shall be discontinued commencing with the month following the month in which that person was married.",
    "text_fr": null,
    "predicted": "REFUSE",
-   "reason": "Event-based cessation rule (remarriage) with no numeric threshold."
+   "reason": "Event-based cessation rule (remarriage) with no numeric threshold.",
+   "slice": "deterministic",
+   "slice_reason": "A survivor pension stops starting with the month after the month of remarriage."
   },
   {
    "id": "cpp-s63-7",
@@ -1417,7 +1679,9 @@
    "text_en": "Where a contributor dies within one year after his marriage, no survivor's pension is payable to his survivor if the Minister is not satisfied that the contributor was at the time of his marriage in such a condition of health as to justify him in having an expectation of surviving for at least one year thereafter.",
    "text_fr": null,
    "predicted": "REFUSE",
-   "reason": "One-year periods plus a Minister-satisfaction health-expectation judgment; not a threshold sentence over age or hours."
+   "reason": "One-year periods plus a Minister-satisfaction health-expectation judgment; not a threshold sentence over age or hours.",
+   "slice": "mixed",
+   "slice_reason": "Death within one year after marriage is objective. The bar also needs the Minister to be satisfied about the contributor health and expected survival."
   },
   {
    "id": "ei-s30-5",
@@ -1427,7 +1691,9 @@
    "text_en": "If a claimant who has lost or left an employment as described in subsection (1) makes an initial claim for benefits, the following hours may not be used to qualify under section 7 or 7.1 to receive benefits: (a) hours of insurable employment from that or any other employment before the employment was lost or left; and (b) hours of insurable employment in any employment that the claimant subsequently loses or leaves, as described in subsection (1).",
    "text_fr": null,
    "predicted": "REFUSE",
-   "reason": "Hours are referenced but never quantified; the rule excludes categories of hours rather than setting a threshold."
+   "reason": "Hours are referenced but never quantified; the rule excludes categories of hours rather than setting a threshold.",
+   "slice": "mixed",
+   "slice_reason": "The rule excludes stated blocks of hours. The blocks are defined by subsection (1), which uses 'misconduct' and 'just cause'."
   },
   {
    "id": "irpa-s44-2",
@@ -1437,7 +1703,9 @@
    "text_en": "If the Minister is of the opinion that the report is well-founded, the Minister may refer the report to the Immigration Division for an admissibility hearing, except in the case of a permanent resident who is inadmissible solely on the grounds that they have failed to comply with the residency obligation under section 28 and except, in the case of a foreign national, in the prescribed circumstances. In those cases, the Minister may make a removal order.",
    "text_fr": null,
    "predicted": "REFUSE",
-   "reason": "Opinion-based referral power with exceptions and a cross-reference to section 28; no threshold."
+   "reason": "Opinion-based referral power with exceptions and a cross-reference to section 28; no threshold.",
+   "slice": "open_or_delegated",
+   "slice_reason": "Referral turns on the Minister being 'of the opinion' the report is 'well-founded', plus discretion to refer or order removal."
   },
   {
    "id": "ei-s14-1-1",
@@ -1447,7 +1715,9 @@
    "text_en": "The maximum weekly insurable earnings is (a) $750 if the claimant's benefit period begins during the years 1997 to 2000; and (b) if the claimant's benefit period begins in a subsequent year, the maximum yearly insurable earnings divided by 52.",
    "text_fr": null,
    "predicted": "REFUSE",
-   "reason": "Money maximum with a date-conditioned alternative and a division formula; money is not a grounded quantity."
+   "reason": "Money maximum with a date-conditioned alternative and a division formula; money is not a grounded quantity.",
+   "slice": "deterministic",
+   "slice_reason": "Maximum weekly insurable earnings are $750 for benefit periods in 1997 to 2000, or the yearly maximum divided by 52 after that."
   },
   {
    "id": "cit-s22-1-f",
@@ -1457,7 +1727,9 @@
    "text_en": "if, during the 10 years immediately before the person's application, the person ceased to be a citizen under paragraph 10(1)(a), as it read immediately before the coming into force of section 8 of the Strengthening Canadian Citizenship Act, or under subsection 10(1) or 10.1(3)",
    "text_fr": null,
    "predicted": "REFUSE",
-   "reason": "Ten-year lookback inside a status-based prohibition list; years here measure a window, not age, and the head rule is a prohibition with many branches."
+   "reason": "Ten-year lookback inside a status-based prohibition list; years here measure a window, not age, and the head rule is a prohibition with many branches.",
+   "slice": "deterministic",
+   "slice_reason": "The bar applies if the person ceased to be a citizen under the named provisions during the 10 years before the application."
   },
   {
    "id": "cit-s22-2",
@@ -1467,7 +1739,9 @@
    "text_en": "Despite anything in this Act, but subject to the Criminal Records Act, a person shall not be granted citizenship under subsection 5(1), (2) or (4) or 11(1) or take the oath of citizenship if the person has been convicted of an offence under subsection 21.1(1) or 29.2(1) or (2), or an indictable offence under subsection 29(2) or (3) or any other Act of Parliament, other than an offence that is designated as a contravention under the Contraventions Act, (a) during the four-year period immediately before the date of the person's application; or (b) during the period beginning on the date of the person's application and ending on the date on which the person would otherwise be granted citizenship or take the oath of citizenship.",
    "text_fr": null,
    "predicted": "REFUSE",
-   "reason": "Conviction-based prohibition with cross-referenced offences and a four-year window; no age or hours threshold."
+   "reason": "Conviction-based prohibition with cross-referenced offences and a four-year window; no age or hours threshold.",
+   "slice": "deterministic",
+   "slice_reason": "No grant after a listed conviction during the four-year period before the application, or between application and grant."
   },
   {
    "id": "cpp-s66-1",
@@ -1477,7 +1751,9 @@
    "text_en": "A person or estate that has received or obtained by cheque or otherwise a benefit payment to which the person or estate is not entitled, or a benefit payment in excess of the amount of the benefit payment to which the person or estate is entitled, shall forthwith return the cheque or the amount of the benefit payment, or the excess amount, as the case may be.",
    "text_fr": null,
    "predicted": "REFUSE",
-   "reason": "Repayment obligation keyed to entitlement and excess amounts, with no numeric threshold."
+   "reason": "Repayment obligation keyed to entitlement and excess amounts, with no numeric threshold.",
+   "slice": "deterministic",
+   "slice_reason": "A payment above the entitled amount must be returned. The excess is a subtraction."
   },
   {
    "id": "irpa-s47",
@@ -1487,7 +1763,9 @@
    "text_en": "A foreign national loses temporary resident status (a) at the end of the period for which they are authorized to remain in Canada; (b) on a determination by an officer or the Immigration Division that they have failed to comply with any other requirement of this Act; or (c) on cancellation of their temporary resident permit, other than cancellation by an order made under subsection 87.302(1).",
    "text_fr": null,
    "predicted": "REFUSE",
-   "reason": "Status-loss events with no numeric threshold; the authorized period is set case by case, not by the section."
+   "reason": "Status-loss events with no numeric threshold; the authorized period is set case by case, not by the section.",
+   "slice": "deterministic",
+   "slice_reason": "Status ends at the end of the authorized period, on a determination of non-compliance, or on permit cancellation."
   }
  ]
 }

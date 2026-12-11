@@ -170,3 +170,36 @@ for dropped conditions, but an opaque-only reference is not
 semantic coverage of the provision's substance, and this report
 does not count it as such. The strict pipeline's frozen numbers
 above are unchanged.
+
+## Addendum, Dec 11: slice classification and audit fixes
+
+Phase 1 classification (docs/BENCHMARK_METHOD.md): from the
+statutory text alone, 80 of 139 provisions are deterministic,
+24 are mixed, and 35 are open_or_delegated. Strict-pipeline
+coverage of the deterministic slice is 2 of 80. Mixed and
+open_or_delegated provisions must stay UNSUPPORTED; false
+accepts remain 0 and mutations 3 of 3.
+
+An external audit of the Milestone 4 compositional output found
+four silent distortions, all reproduced and fixed: overlapping
+patterns grounded "at least 16 years of age" twice (as an age
+and as a duration); "Despite" and "Subject to" scope headers
+were carried as required conjuncts; the clause splitter cut
+inside "1,095", inside "equal to or exceeds", and inside "his
+or her"; and a provision with two modalities silently took the
+first, against the module docstring. The fixes: longest-match
+span-overlap exclusion, scope headers recorded as notes and
+never conjoined, split guards for comma-grouped numbers and the
+two idioms, comma-grouped number and blood-alcohol threshold
+patterns, a singular-unit fix (a "shall not exceed N hours" leaf
+briefly claimed a boolean domain for a variable named "hour"),
+and refusal on conflicting modalities. New compositional
+numbers: grounded 5, partly 15, opaque-only 108, refused 11.
+Provisions with at least one real grounded condition: 20 of 139
+(14 percent). The refused count rose from 1 to 11 because
+mixed-modality provisions now refuse instead of silently
+choosing a force. That is a coverage loss taken on purpose: the
+earlier number was bought with a distortion. cit-s5 now grounds
+whole (days at least 1095), and cc-s320.14 grounds its two
+thresholds (hours at most 2, blood alcohol at least 80 mg per
+100 mL) with its scope header recorded as a note.

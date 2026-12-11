@@ -6,6 +6,10 @@ reading the provisions before any run, then committed. This runner
 reports, with no silent skips:
 
 - Coverage: provisions grounded, of the whole set.
+- Deterministic-slice coverage: provisions grounded among the
+  entries tagged "deterministic" in provisions100.json. The slice
+  rubric lives in docs/BENCHMARK_METHOD.md. Entries tagged "mixed"
+  or "open_or_delegated" must stay refused.
 - Prediction accuracy: predicted GROUND / REFUSE against actual.
 - False accepts: a faulty mutation certifying VERIFIED anywhere.
   The target is zero, and any occurrence fails the run.
@@ -34,6 +38,7 @@ def main():
     entries = data["provisions"] if isinstance(data, dict) else data
     rows = []
     grounded = predicted_ok = 0
+    det_total = det_grounded = 0
     false_accepts = []
     mut_total = mut_caught = 0
     fr_pairs = fr_agree = 0
@@ -48,6 +53,10 @@ def main():
             interp = None
         row["prediction_ok"] = row["actual"] == e["predicted"]
         predicted_ok += row["prediction_ok"]
+        if e.get("slice") == "deterministic":
+            det_total += 1
+            if interp is not None:
+                det_grounded += 1
         if interp is not None:
             grounded += 1
             row["rules"] = interp.rules_used
@@ -95,6 +104,8 @@ def main():
         "",
         f"- Provisions: {n}",
         f"- Grounded (coverage): {grounded} of {n}",
+        f"- Deterministic slice: {det_total} of {n} provisions",
+        f"- Deterministic-slice coverage: {det_grounded} of {det_total}",
         f"- Refused: {n - grounded} of {n}",
         f"- Prediction accuracy: {predicted_ok} of {n}",
         f"- False accepts: {len(false_accepts)} (target: 0)",
@@ -124,6 +135,8 @@ def main():
     print(f"grounded {grounded}/{n}, predictions {predicted_ok}/{n}, "
           f"false accepts {len(false_accepts)}, mutations {mut_caught}/{mut_total}, "
           f"FR agree {fr_agree}/{fr_pairs}")
+    print(f"deterministic slice: {det_total} provisions, "
+          f"grounded {det_grounded}/{det_total}")
     for f in false_accepts:
         print("FALSE ACCEPT:", f)
     return 1 if false_accepts else 0

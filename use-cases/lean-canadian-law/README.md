@@ -42,9 +42,11 @@ written before the run:
 
 - Canada Elections Act, s. 3, English: grounded. The age condition is
   verified, a faulty `age > 18` encoding is refuted at age 18, and the
-  certificate states plainly that it covers the age condition only.
-- Canada Elections Act, s. 3, French: UNSUPPORTED. French grounding
-  rules do not exist yet.
+  citizenship and polling-day conditions are carried as declared
+  opaque predicates, so an encoding that omits them is refuted too.
+- Canada Elections Act, s. 3, French: grounded since the G3FR rule,
+  under the same guards. Grounded independently, the French text
+  produces the identical reference as the English text.
 - Criminal Code, s. 320.14(1)(b): UNSUPPORTED. Two numbers, an
   undeclared quantity, and an exception structure.
 - Ontario Employment Standards Act, s. 22(1): UNSUPPORTED. The
@@ -61,8 +63,9 @@ python use-cases/lean-canadian-law/pilot/run_pilot.py
 What the pilot proves: the kernel and the certificate path work end
 to end on real statutory text where the grounding rules honestly
 apply, and everything else is refused rather than guessed. What it
-does not prove: coverage. One grounded provision out of five is a
-starting measurement, not a success rate.
+does not prove: coverage. Two grounded provisions out of five (the
+same provision in both official languages) is a starting measurement,
+not a success rate.
 
 ## Integration gates
 

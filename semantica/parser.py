@@ -25,6 +25,8 @@ _TOKEN_RE = re.compile(r"""
 
 _KEYWORDS = {"and": "∧", "or": "∨", "not": "¬", "true": "true", "false": "false"}
 _OP_NORM = {"≥": ">=", "≤": "<=", "≠": "!=", "=": "=="}
+_FLIP_OP = {">": "<", ">=": "<=", "<": ">", "<=": ">=",
+            "==": "==", "!=": "!="}
 
 
 def _tokenize(text: str):
@@ -94,6 +96,21 @@ class _Parser:
             return Expr.const(True)
         if (kind, val) == ("logic", "false"):
             return Expr.const(False)
+        if kind == "num":
+            # Flipped comparison: 18 ≤ age means age ≥ 18. Real Lean
+            # code writes thresholds on either side; the meaning is
+            # the same, so the parser normalizes it instead of
+            # refusing a faithful model for its notation.
+            op_kind, op_val = self.peek()
+            if op_kind != "op":
+                raise SIRerror("a bare number is not a model expression")
+            self.next()
+            ikind, ival = self.next()
+            if ikind != "ident":
+                raise SIRerror("flipped comparison needs an identifier "
+                               "on the right side")
+            op = _OP_NORM.get(op_val, op_val)
+            return Expr.compare(ival, _FLIP_OP[op], int(val))
         if kind != "ident":
             raise SIRerror(f"expected identifier, got {val!r}")
         op_kind, op_val = self.peek()

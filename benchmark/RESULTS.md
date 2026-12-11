@@ -5,9 +5,9 @@ Expectations were committed before the first recorded run.
 
 - Entries: 32
 - Passed: 32 of 32
-- Expected grounded: 12
-- Expected refused: 20
-- Mutations checked: 17
+- Expected grounded: 13
+- Expected refused: 19
+- Mutations checked: 20
 
 ## By source category
 
@@ -21,7 +21,7 @@ Expectations were committed before the first recorded run.
 - corpus-ita-dependant-18: PASS (expected G4-attained-age)
 - corpus-ita-rca-unless: PASS (expected UNSUPPORTED)
 - pilot-cea-s3-en: PASS (expected G3-age-or-older)
-- pilot-cea-s3-fr: PASS (expected UNSUPPORTED)
+- pilot-cea-s3-fr: PASS (expected G3FR-ans-ou-plus)
 - pilot-cc-320: PASS (expected UNSUPPORTED)
 - pilot-esa-s22: PASS (expected UNSUPPORTED)
 - pilot-clc-s171: PASS (expected UNSUPPORTED)

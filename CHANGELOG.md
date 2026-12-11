@@ -2,6 +2,24 @@
 
 ## Unreleased
 
+- External audit response round (docs/criticisms/AUDIT-RESPONSE.md):
+  the partial-age rules (G3, G4) refuse negative, disqualifying,
+  conditional and permissive force and spelled-out numbers; non-age
+  conditions are carried as declared opaque predicates instead of
+  prose notes, so truncated models are REFUTED; G2 refuses
+  pre-exception conditions and trailing clauses; Level 5 compares
+  competing interpretations in canonical normal form, so pure
+  rewrites mint nothing.
+- Grounding rule G3FR-ans-ou-plus: one French shape under the same
+  guards. The Elections Act pair grounds independently in both
+  languages to the identical reference.
+- Parser accepts flipped comparators (18 ≤ age), as real Lean code
+  writes them.
+- tools/lean_bridge.py: real Lean 4 type-check plus semantic check
+  of one named definition. tools/smt_crosscheck.py: Z3 cross-check
+  of the kernel, zero disagreements on 93 pairs.
+- Property fuzzing with hypothesis; Bommarito's published traps as
+  tests. Test suite is now 162 tests.
 - Grounding rule G3-age-or-older for the real statutory pattern
   "N years of age or older", with declared partial scope in the
   certificate's interpretation notes.

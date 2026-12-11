@@ -69,8 +69,8 @@ def run() -> list:
              bad["result"]["counterexample"] == p["expected_counterexample"]),
             ("both certificates verify offline",
              verify_certificate(good)[0] and verify_certificate(bad)[0]),
-            ("certificate carries the partial-scope note",
-             any("age condition only" in n
+            ("certificate carries the opaque-condition notes",
+             any("Opaque condition" in n
                  for n in good.get("interpretation_notes", []))),
         ]
         row["checks"] = checks

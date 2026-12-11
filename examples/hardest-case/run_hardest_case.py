@@ -26,6 +26,14 @@ Five checks, each with its expected answer written here in advance:
    The kernel can tell a real contradiction from a claimed one.
 5. The "sufficient" sentence is UNSUPPORTED. The system abstains.
 
+One honesty note, stated in the open (an external audit raised it):
+the reference below is a declared premise, written as an expression.
+Semantica does not yet ground the regulation's own English text for
+this shape, and check 0 proves it: the paraphrase below returns
+UNSUPPORTED from interpret_source today. What the kernel certifies
+is what follows from the declared reading. Grounding this shape
+from prose is named, open work, not a hidden shortcut.
+
     python examples/hardest-case/run_hardest_case.py
 """
 from __future__ import annotations
@@ -48,8 +56,24 @@ SUFFICIENT = ("The initial margin model shall use risk factors sufficient "
               "transactions.")
 
 
+PARAPHRASE = ("The treatment shall not be administered within 5 days of "
+              "slaughter and shall not be administered within 24 hours "
+              "of slaughter.")
+
+
 def run() -> list:
     out = []
+
+    try:
+        interpret_source(PARAPHRASE)
+        grounding_gap = False
+    except UnsupportedSource:
+        grounding_gap = True
+    out.append(("0. The regulation's own text grounds directly (named gap: "
+                "it does not yet; the reference is a declared premise)",
+                type("R", (), {"state": "UNSUPPORTED",
+                               "counterexample": None})(),
+                "UNSUPPORTED", grounding_gap))
 
     claimed_contradiction = check_equivalence(REFERENCE, Expr.const(False), DOMAIN)
     out.append(("1. Claimed contradiction: 'no case can satisfy both conditions'",

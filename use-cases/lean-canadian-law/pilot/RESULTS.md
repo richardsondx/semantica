@@ -7,13 +7,13 @@ Question: can Semantica check formalizations of real Canadian provisions today, 
 ## Canada Elections Act, S.C. 2000, c. 9, s. 3 (English)
 
 - Expected: GROUNDED
-- Verdict: GROUNDED via G3-age-or-older, reference age ≥ 18
+- Verdict: GROUNDED via G3-age-or-older, reference (age ≥ 18 ∧ citizen ∧ on_polling_day)
 - PASS: faithful formalization is VERIFIED
 - PASS: faulty formalization is REFUTED
 - PASS: counterexample is the expected world
 - PASS: both certificates verify offline
-- PASS: certificate carries the partial-scope note
-- Note: The sentence also carries a citizenship condition and a polling-day condition. The G3 certificate covers the age condition only, and its interpretation notes say so.
+- PASS: certificate carries the opaque-condition notes
+- Note: The sentence also carries a citizenship condition and a polling-day condition. Both are carried as declared opaque predicates, so the faulty model below, which omits them, is REFUTED. (Corrected after the December 2026 external audit: the first pilot version certified the age-only model with a prose note.)
 - Pilot expectation met: yes
 
 ## Canada Elections Act, S.C. 2000, c. 9, s. 3 (French)

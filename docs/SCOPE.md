@@ -42,16 +42,51 @@ Grounding rules:
   the rule the Canadian law pilot exercises
   (use-cases/lean-canadian-law/pilot/).
 - G4-attained-age: "has attained the age of N years" or "has attained
-  age N" inside a sentence → age ≥ N, for the age condition only, under
-  the same strict guards as G3. When the sentence fixes a time at which
-  age is measured, that timing condition is not certified, and the
-  certificate note says so. This is the rule the benchmark corpus
-  exercises on the Income Tax Act pension clause quoted in
-  lean-canadian-law (benchmark/corpus.json).
+  age N" inside a sentence → age ≥ N, under the same strict guards as
+  G3. This is the rule the benchmark corpus exercises on the Income
+  Tax Act pension clause quoted in lean-canadian-law
+  (benchmark/corpus.json).
+- G3FR-ans-ou-plus: "a N ans ou plus" inside a French statutory
+  sentence → age ≥ N, under the same guards, with French inert and
+  opaque lists. One French shape today, present so the two official
+  texts of a Canadian provision can be grounded independently and
+  their references compared (the triangulation seed, exercised by the
+  pilot's Elections Act pair).
+
+Opaque conditions (G3, G4, G3FR): the partial-age rules do not drop
+the rest of the sentence. Every remaining fragment must be inert
+scaffolding (subject, copula, positive qualification outcome) or a
+declared opaque condition from a small dictionary printed in
+grounding.py (a Canadian citizen → citizen; on polling day /
+le jour du scrutin → on_polling_day; before the end of the taxation
+year → before_taxation_year_end; a resident of Canada →
+resident_of_canada). An opaque condition enters the reference as an
+uninterpreted boolean conjunct, named in the certificate's notes, so
+a model that omits the condition is REFUTED. Any fragment that is
+neither makes the sentence UNSUPPORTED. The partial-age rules also
+refuse negative or disqualifying force (nobody, disqualified,
+ineligible, prohibited), permission modality, conditional or
+exception language, spelled-out numbers anywhere in the sentence,
+and any second digit number.
+
+G2 guards: the words between "enter" and "unless" must be an
+allowlisted venue phrase (the premises, the building, and similar)
+or nothing; a condition there ("without a ticket", "if intoxicated")
+makes the sentence UNSUPPORTED. The accompanier list accepts plain
+short noun phrases joined by "or" (an Oxford comma before "or" is
+fine); a trailing clause after the list (", except on Tuesdays") or
+a relative clause inside an item ("an adult who is not convicted")
+is refused, never turned into an accompanier variable.
 
 Candidate language: comparisons of one declared variable against an
 integer constant, boolean variables, ∧ ∨ ¬, parentheses, in Lean-style
-definitions, plain expressions, or SIR JSON.
+definitions, plain expressions, or SIR JSON. A comparison may be
+written with the constant on the left (18 ≤ age), as real Lean code
+often writes it; the parser normalizes it to the same expression.
+Arithmetic, quantifiers and if/then/else are outside the fragment:
+tools/lean_bridge.py type-checks real .lean files with the real Lean
+kernel and reports such bodies as outside the fragment rather than
+approximating them.
 
 Equivalence method: exhaustive enumeration over the declared finite
 domain. This is decidable and terminating by construction. Domains are

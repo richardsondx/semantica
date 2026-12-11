@@ -8,10 +8,10 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] /
                        "examples" / "hardest-case"))
 
 
-def test_hardest_case_all_five():
+def test_hardest_case_all_six():
     import run_hardest_case
     results = run_hardest_case.run()
-    assert len(results) == 5
+    assert len(results) == 6
     for _title, result, expected, ok in results:
         state = result.state if hasattr(result, "state") else result
         assert state == expected

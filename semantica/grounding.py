@@ -68,21 +68,30 @@ RULES = {
         "The exception list after 'unless accompanied by' is read as a disjunction."),
     "G3-age-or-older": GroundingRule(
         "G3-age-or-older",
-        "'is N years of age or older' means age >= N. This rule grounds the "
-        "age condition only, inside a sentence that may carry other conditions.",
-        "The phrase 'N years of age or older' includes N. Certificates under "
-        "this rule cover the age condition only; the certificate's "
-        "interpretation notes say so, and no other condition in the sentence "
-        "is certified."),
+        "'is N years of age or older' means age >= N, inside a sentence "
+        "whose other conditions are carried as declared opaque predicates.",
+        "The phrase 'N years of age or older' includes N. Every other "
+        "condition in the sentence is either carried as a declared opaque "
+        "predicate in the reference or makes the sentence unsupported. "
+        "No condition is dropped silently."),
+    "G3FR-ans-ou-plus": GroundingRule(
+        "G3FR-ans-ou-plus",
+        "'a N ans ou plus' means age >= N, inside a French statutory "
+        "sentence whose other conditions are carried as declared opaque "
+        "predicates, under the same guards as G3.",
+        "The phrase 'N ans ou plus' includes N. Every other condition "
+        "in the sentence is either carried as a declared opaque "
+        "predicate in the reference or makes the sentence unsupported. "
+        "No condition is dropped silently."),
     "G4-attained-age": GroundingRule(
         "G4-attained-age",
         "'has attained the age of N years' / 'has attained age N' means "
-        "age >= N. This rule grounds the age condition only, inside a "
-        "sentence that may carry other conditions.",
+        "age >= N, inside a sentence whose other conditions are carried "
+        "as declared opaque predicates.",
         "To have attained the age of N years is to be at least N years "
-        "old. Certificates under this rule cover the age condition only; "
-        "when the sentence fixes a time at which age is measured, that "
-        "timing condition is not certified."),
+        "old. Every other condition in the sentence is either carried as "
+        "a declared opaque predicate in the reference or makes the "
+        "sentence unsupported. No condition is dropped silently."),
 }
 
 
@@ -131,7 +140,8 @@ _CLAUSES = [
 
 _G2 = re.compile(
     r"^\s*a person\s+under\s+(?P<n>\d+)\s+shall\s+not\s+enter"
-    r"(?:\s+[^.]*?)?\s+unless\s+accompanied\s+by\s+(?P<list>[^.]+?)\s*\.?\s*$",
+    r"(?:\s+(?:the|a|an)\s+(?:[a-z]+\s+){0,2}?(?:premises|building|area|venue|property|facility))?"
+    r"\s+unless\s+accompanied\s+by\s+(?P<list>[^.]+?)\s*\.?\s*$",
     re.IGNORECASE | re.DOTALL)
 
 
@@ -148,16 +158,24 @@ def _ground_g2(text: str) -> Interpretation | None:
         raise UnsupportedSource(
             f"threshold {n} lies outside the declared age domain 0..{AGE_MAX}")
     raw_list = m.group("list")
-    parts = re.split(r"\s*,\s*(?:or\s+)?|\s+or\s+", raw_list)
+    # An Oxford comma before "or" is punctuation, not a clause. Any
+    # other comma means an extra clause rides on the list (", except
+    # on Tuesdays"), and the item check below refuses it: a trailing
+    # clause must never become an accompanier variable.
+    raw_list = re.sub(r",\s*or\s+", " or ", raw_list)
+    parts = re.split(r"\s+or\s+", raw_list)
     names = []
     for s in parts:
         s = s.strip().lower()
         s = re.sub(r"^(a|an|the)\s+", "", s)
-        if not s or not re.fullmatch(r"[a-z][a-z ]*", s) or " and " in f" {s} ":
+        if not s or "," in s or not re.fullmatch(r"[a-z][a-z ]*", s) \
+                or " and " in f" {s} " or len(s.split()) > 3 \
+                or re.search(r"\b(who|not|no|without|wearing|holding|convicted)\b", s):
             raise UnsupportedSource(
                 f"accompaniment list item {s!r} is outside the supported "
                 "fragment: the exception list must be a plain disjunction "
-                "of noun phrases (no conjunctions or extra clauses)")
+                "of short noun phrases (no conjunctions, relative clauses "
+                "or extra conditions)")
         names.append(s.replace(" ", "_"))
     if not names:
         raise UnsupportedSource("accompaniment exception names nobody")
@@ -173,99 +191,207 @@ def _ground_g2(text: str) -> Interpretation | None:
 
 
 _G3_PATTERN = re.compile(r"is (\d+) years of age or older", re.IGNORECASE)
-_G3_BLOCKERS = [
-    (r"\bnot\b|\bnever\b|\bno person\b", "negation"),
-    (r"\bunless\b|\bexcept\b|\bsubject to\b", "an exception or qualification"),
+_G4_PATTERN = re.compile(
+    r"has attained (?:the age of (\d+) years|age (\d+))", re.IGNORECASE)
+
+# Polarity and qualification guards for the partial-age rules (G3, G4).
+# A sentence whose main force is negative, disqualifying, conditional
+# or permissive must never ground as an affirmative age condition.
+_PARTIAL_BLOCKERS = [
+    (r"\bnot\b|\bnever\b|\bnobody\b|\bno one\b|\bnone\b|\bneither\b|"
+     r"\bnor\b|\bwithout\b|\bno person\b|\bcannot\b|\bcan not\b",
+     "negation"),
+    (r"\bineligible\b|\bdisqualif\w*\b|\bprohibited\b|\bbarred\b|"
+     r"\bforbidden\b|\bexcluded\b|\bdenied\b|\bfails\b|\bfailed\b",
+     "a disqualifying or negative outcome"),
+    (r"\bunless\b|\bexcept\b|\bsubject to\b|\bprovided that\b|"
+     r"\bonly if\b|\bif\b", "an exception or qualification"),
+    (r"\bmay\b", "permission modality"),
     (r"\bunder\b|\bless than\b|\bmore than\b|\bat least\b|\bat most\b|\bexceed",
      "a second threshold phrase"),
     (r";", "multiple clauses separated by a semicolon"),
 ]
 
-G3_NOTE = ("Scope of rule G3: this certificate covers the age condition "
-           "only. The source sentence may carry other conditions; they "
-           "are not certified by this certificate.")
+_NUMBER_WORDS = (
+    r"\b(?:one|two|three|four|five|six|seven|eight|nine|ten|eleven|"
+    r"twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|"
+    r"nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|"
+    r"hundred|thousand|first|second|third|fourth|fifth|sixth|seventh|"
+    r"eighth|ninth|tenth)\b")
+
+# Declared opaque conditions. A fragment of a statutory sentence that
+# states a real condition Semantica does not interpret is carried as
+# an uninterpreted boolean predicate with a fixed name, so a model
+# that omits the condition is REFUTED, not VERIFIED. The dictionary is
+# a trusted premise, like every grounding rule: it is small, it is
+# printed here, and any fragment it does not cover makes the whole
+# sentence UNSUPPORTED.
+_OPAQUE_PATTERNS = [
+    ("citizen", r"a canadian citizen"),
+    ("on_polling_day", r"on polling day"),
+    ("before_taxation_year_end", r"before the end of the taxation year"),
+    ("resident_of_canada", r"a resident of canada"),
+]
+
+# Sentence scaffolding that carries no condition: subjects, copulas,
+# and positive qualification outcomes. Anything left over after these
+# and the opaque patterns are removed blocks grounding.
+_INERT_PATTERNS = [
+    r"\bevery person\b", r"\ba person\b", r"\bthe person\b",
+    r"\ban individual\b", r"\bthe individual\b", r"\bthe applicant\b",
+    r"\bthe pension transferee\b", r"\ba member\b", r"\bthe member\b",
+    r"\bwho\b", r"\bwhich\b", r"\band\b", r"\bis\b", r"\bhas\b", r"\bbe\b",
+    r"\bqualified as an elector\b", r"\bqualified\b", r"\beligible\b",
+    r"\bentitled\b", r"\bthe\b", r"\ba\b", r"\ban\b",
+]
+
+_PARTIAL_NOTE = (
+    "Scope of rule {rule}: this certificate covers the conditions the "
+    "rule grounds, listed in the reference expression. Conditions "
+    "carried as opaque predicates are named in the notes; the "
+    "certificate does not establish what makes an opaque predicate "
+    "true.")
+
+
+def _ground_partial_age(text, pattern, rule_id, get_n, blockers=None,
+                        number_words=None, opaque_patterns=None,
+                        inert_patterns=None):
+    """Shared engine for G3, G4 and G3FR: one age condition inside a
+    real statutory sentence.
+
+    Guards: exactly one match, exactly one digit number, no spelled
+    out numbers, no negative, disqualifying, conditional or permissive
+    force. Every other fragment of the sentence must be inert
+    scaffolding or a declared opaque condition; anything else makes
+    the sentence UNSUPPORTED. Nothing is dropped silently: an opaque
+    condition becomes a conjunct in the reference, so a model that
+    omits it is REFUTED with a counterexample.
+    """
+    blockers = _PARTIAL_BLOCKERS if blockers is None else blockers
+    number_words = _NUMBER_WORDS if number_words is None else number_words
+    opaque_patterns = _OPAQUE_PATTERNS if opaque_patterns is None else opaque_patterns
+    inert_patterns = _INERT_PATTERNS if inert_patterns is None else inert_patterns
+    matches = list(pattern.finditer(text))
+    if not matches:
+        return None
+    if len(matches) > 1:
+        raise UnsupportedSource(
+            f"outside the supported fragment: more than one age phrase; "
+            f"{rule_id} grounds a single age condition")
+    if len(re.findall(r"\d+", text)) != 1:
+        raise UnsupportedSource(
+            "outside the supported fragment: the sentence carries other "
+            "numbers besides the age threshold; the partial-age rules "
+            "ground a single age condition in a sentence whose only "
+            "digit number is that threshold")
+    if re.search(number_words, text, flags=re.IGNORECASE):
+        raise UnsupportedSource(
+            "outside the supported fragment: the sentence contains a "
+            "spelled-out number; the partial-age rules ground a single "
+            "age condition and read no other quantity, spelled or not")
+    for pat, why in blockers:
+        if re.search(pat, text, flags=re.IGNORECASE):
+            raise UnsupportedSource(
+                f"outside the supported fragment: the sentence contains "
+                f"{why}; {rule_id} grounds an unqualified affirmative "
+                "age condition only")
+    m = matches[0]
+    n = get_n(m)
+    if n > AGE_MAX:
+        raise UnsupportedSource(
+            f"threshold {n} lies outside the declared age domain 0..{AGE_MAX}")
+
+    # Remainder audit: remove the age phrase, then account for every
+    # remaining fragment as opaque condition or inert scaffolding.
+    remainder = (text[:m.start()] + " " + text[m.end():]).lower()
+    opaque = []  # (var, span) in sentence order
+    for var, pat in opaque_patterns:
+        om = re.search(rf"\b{pat}\b", text, flags=re.IGNORECASE)
+        if om:
+            opaque.append((var, _span(text, om.start(), om.end(), rule_id)))
+            remainder = re.sub(rf"\b{pat}\b", " ", remainder, flags=re.IGNORECASE)
+    for pat in inert_patterns:
+        remainder = re.sub(pat, " ", remainder, flags=re.IGNORECASE)
+    leftover = re.sub(r"[^a-z]+", " ", remainder).strip()
+    if leftover:
+        raise UnsupportedSource(
+            f"outside the supported fragment: the fragment {leftover!r} is "
+            f"neither scaffolding nor a declared opaque condition; "
+            f"{rule_id} will not drop it silently")
+
+    expr = Expr.compare("age", ">=", n)
+    domain = int_domain("age", 0, AGE_MAX)
+    notes = [_PARTIAL_NOTE.format(rule=rule_id)]
+    spans = [_span(text, m.start(), m.end(), rule_id)]
+    if opaque:
+        bool_domain = Domain(variables={
+            var: {"type": "bool", "values": [False, True]}
+            for var, _ in opaque})
+        domain = merge_domains(domain, bool_domain)
+        expr = Expr.and_(expr, *[Expr.var(var) for var, _ in opaque])
+        for var, span in opaque:
+            spans.append(span)
+            notes.append(
+                f"Opaque condition: the words {span['text']!r} are carried "
+                f"as the uninterpreted predicate {var}. The certificate "
+                "does not establish what makes it true.")
+    return Interpretation(
+        expr=expr, domain=domain, rules_used=[rule_id], spans=spans,
+        quantity="age", notes=notes)
 
 
 def _ground_g3(text: str) -> Interpretation | None:
-    """Ground one age condition in a real statutory sentence.
-
-    Strict guards: exactly one number in the whole text, exactly one
-    'years of age or older' phrase, no negation, no exception language,
-    no second threshold. The partial scope is declared in the notes,
-    never silent.
-    """
-    matches = list(_G3_PATTERN.finditer(text))
-    if not matches:
-        return None
-    if len(matches) > 1:
-        raise UnsupportedSource(
-            "outside the supported fragment: more than one 'years of age "
-            "or older' phrase; G3 grounds a single age condition")
-    if len(re.findall(r"\d+", text)) != 1:
-        raise UnsupportedSource(
-            "outside the supported fragment: the sentence carries other "
-            "numbers besides the age threshold; G3 grounds a single age "
-            "condition in a sentence whose only number is that threshold")
-    for pat, why in _G3_BLOCKERS:
-        if re.search(pat, text, flags=re.IGNORECASE):
-            raise UnsupportedSource(
-                f"outside the supported fragment: the sentence contains "
-                f"{why}; G3 grounds an unqualified age condition only")
-    m = matches[0]
-    n = int(m.group(1))
-    if n > AGE_MAX:
-        raise UnsupportedSource(
-            f"threshold {n} lies outside the declared age domain 0..{AGE_MAX}")
-    return Interpretation(
-        expr=Expr.compare("age", ">=", n),
-        domain=int_domain("age", 0, AGE_MAX),
-        rules_used=["G3-age-or-older"],
-        spans=[_span(text, m.start(), m.end(), "G3-age-or-older")],
-        quantity="age", notes=[G3_NOTE])
-
-
-_G4_PATTERN = re.compile(
-    r"has attained (?:the age of (\d+) years|age (\d+))", re.IGNORECASE)
-
-G4_NOTE = ("Scope of rule G4: this certificate covers the age condition "
-           "only. The source sentence may carry other conditions, and it "
-           "may fix a time at which age is measured; neither is certified "
-           "by this certificate.")
+    return _ground_partial_age(text, _G3_PATTERN, "G3-age-or-older",
+                               lambda m: int(m.group(1)))
 
 
 def _ground_g4(text: str) -> Interpretation | None:
-    """Ground one attained-age condition, under the same strict guards
-    as G3: exactly one number in the whole text, exactly one attained
-    phrase, no negation, no exception language, no second threshold.
-    The partial scope is declared in the notes, never silent."""
-    matches = list(_G4_PATTERN.finditer(text))
-    if not matches:
-        return None
-    if len(matches) > 1:
-        raise UnsupportedSource(
-            "outside the supported fragment: more than one 'attained' "
-            "phrase; G4 grounds a single age condition")
-    if len(re.findall(r"\d+", text)) != 1:
-        raise UnsupportedSource(
-            "outside the supported fragment: the sentence carries other "
-            "numbers besides the age threshold; G4 grounds a single age "
-            "condition in a sentence whose only number is that threshold")
-    for pat, why in _G3_BLOCKERS:
-        if re.search(pat, text, flags=re.IGNORECASE):
-            raise UnsupportedSource(
-                f"outside the supported fragment: the sentence contains "
-                f"{why}; G4 grounds an unqualified age condition only")
-    m = matches[0]
-    n = int(m.group(1) or m.group(2))
-    if n > AGE_MAX:
-        raise UnsupportedSource(
-            f"threshold {n} lies outside the declared age domain 0..{AGE_MAX}")
-    return Interpretation(
-        expr=Expr.compare("age", ">=", n),
-        domain=int_domain("age", 0, AGE_MAX),
-        rules_used=["G4-attained-age"],
-        spans=[_span(text, m.start(), m.end(), "G4-attained-age")],
-        quantity="age", notes=[G4_NOTE])
+    return _ground_partial_age(
+        text, _G4_PATTERN, "G4-attained-age",
+        lambda m: int(m.group(1) or m.group(2)))
+
+
+# --- French counterpart (G3FR): the bilingual seed -------------------
+# Canadian federal law is enacted in English and French, both
+# authoritative. One French shape is grounded today, under the same
+# guards, so the two official texts of the same provision can be
+# grounded independently and their references compared. That
+# comparison is the triangulation seed: if the two references ever
+# disagree, the divergence is a finding, not a modelling choice.
+
+_G3FR_PATTERN = re.compile(r"a (\d+) ans ou plus", re.IGNORECASE)
+
+_FR_BLOCKERS = [
+    (r"\bne\b|\bpas\b|\baucun\w*\b|\bnul\b|\bjamais\b", "negation"),
+    (r"\bsauf\b|à moins|\bexcepté\b", "an exception or qualification"),
+    (r"\bmai\b|\bpeut\b", "permission modality"),
+    (r";", "multiple clauses separated by a semicolon"),
+]
+
+_FR_NUMBER_WORDS = (
+    r"\b(?:deux|trois|quatre|cinq|six|sept|huit|neuf|dix|onze|douze|"
+    r"treize|quatorze|quinze|seize|vingt|trente|quarante|cinquante|"
+    r"soixante|cent)\b")
+
+_FR_OPAQUE_PATTERNS = [
+    ("citizen", r"citoyen canadien"),
+    ("on_polling_day", r"le jour du scrutin"),
+]
+
+_FR_INERT_PATTERNS = [
+    r"\btout\b", r"\btoute\b", r"\bqui\b", r"\ble\b", r"\bla\b",
+    r"\bles\b", r"\bde\b", r"\bdu\b", r"\bdes\b", r"\bau\b", r"\baux\b",
+    r"\ba\b", r"\best\b", r"\bqualité d['’]électeur\b",
+]
+
+
+def _ground_g3fr(text: str) -> Interpretation | None:
+    return _ground_partial_age(
+        text, _G3FR_PATTERN, "G3FR-ans-ou-plus",
+        lambda m: int(m.group(1)),
+        blockers=_FR_BLOCKERS, number_words=_FR_NUMBER_WORDS,
+        opaque_patterns=_FR_OPAQUE_PATTERNS,
+        inert_patterns=_FR_INERT_PATTERNS)
 
 
 def interpret_source(source_text: str) -> Interpretation:
@@ -285,6 +411,9 @@ def interpret_source(source_text: str) -> Interpretation:
     g4 = _ground_g4(source_text)
     if g4 is not None:
         return g4
+    g3fr = _ground_g3fr(source_text)
+    if g3fr is not None:
+        return g3fr
     for pattern, quantity, qmax in _CLAUSES:
         m = pattern.match(source_text)
         if m:

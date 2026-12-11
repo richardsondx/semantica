@@ -1,0 +1,68 @@
+"""Real Lean 4 integration tests (skipped when no lean binary).
+
+Each case is a real .lean file, type-checked by the real Lean
+kernel through tools/lean_bridge.py. The point is the split verdict:
+Lean accepts every file below; Semantica's verdict on the meaning
+differs per file.
+"""
+import sys
+from pathlib import Path
+
+import pytest
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(ROOT / "tools"))
+
+import lean_bridge  # noqa: E402
+
+pytestmark = pytest.mark.skipif(
+    lean_bridge.lean_binary() is None, reason="no lean binary available")
+
+SOURCE = "A person must be at least 18 years old."
+
+
+def run(tmp_path, body, symbol="eligible"):
+    f = tmp_path / "model.lean"
+    f.write_text(f"def {symbol} (age : Nat) : Prop := {body}\n",
+                 encoding="utf-8")
+    return lean_bridge.check_lean_model(SOURCE, f, symbol)
+
+
+def test_faithful_model_compiles_and_verifies(tmp_path):
+    r = run(tmp_path, "age ≥ 18")
+    assert r["lean_compiles"] is True
+    assert r["verdict"] == "VERIFIED"
+    assert "4." in r["lean_version"]
+
+
+def test_mutated_model_compiles_but_is_refuted(tmp_path):
+    # Lean's kernel has nothing to object to. The meaning is wrong,
+    # and only the semantic layer says so.
+    r = run(tmp_path, "age > 18")
+    assert r["lean_compiles"] is True
+    assert r["verdict"] == "REFUTED"
+    assert r["counterexample"] == {"age": 18}
+
+
+def test_flipped_comparator_compiles_and_verifies(tmp_path):
+    r = run(tmp_path, "18 ≤ age")
+    assert r["lean_compiles"] is True
+    assert r["verdict"] == "VERIFIED"
+
+
+def test_arithmetic_body_is_outside_the_fragment_not_faked(tmp_path):
+    r = run(tmp_path, "age + 1 ≥ 19")
+    assert r["lean_compiles"] is True
+    assert r["verdict"] == "UNSUPPORTED"
+    assert "outside the supported expression fragment" in r["reason"]
+
+
+def test_multi_definition_file_targets_one_symbol(tmp_path):
+    f = tmp_path / "multi.lean"
+    f.write_text(
+        "def other (age : Nat) : Prop := age > 65\n"
+        "def eligible (age : Nat) : Prop := age ≥ 18\n", encoding="utf-8")
+    r = lean_bridge.check_lean_model(SOURCE, f, "eligible")
+    assert r["lean_compiles"] is True
+    assert r["verdict"] == "VERIFIED"

@@ -205,9 +205,13 @@ examples/proof-lab/.
     not implemented.
 
 29. **Bilingual divergence (EN/FR).**
-    OPEN, named. The pilot's French provision returns UNSUPPORTED:
-    there are no French grounding rules yet, and no EN/FR
-    cross-check. It is integration gate 4 in
+    PARTIAL, since the December 2026 upgrade round. One French
+    shape (G3FR, "a N ans ou plus") grounds under the same guards
+    as its English counterpart. The pilot's Elections Act pair now
+    grounds independently in both languages and produces the
+    identical reference, which is the triangulation seed. General
+    French coverage and a systematic EN/FR divergence check remain
+    open; it is integration gate 4 in
     use-cases/lean-canadian-law/README.md.
 
 30. **Meaning moves through precedent.**
@@ -236,11 +240,10 @@ examples/proof-lab/.
 ## The count
 
 - ANSWERED or ANSWERED BY REFUSAL: 19 of 33
-- PARTIAL: 8 of 33 (entries 5, 6, 12, 17, 18, 21, 25, 28)
-- OPEN GAP: 6 of 33 (entries 9, 14, 26, 29, 30, 31; entry 14 is
+- PARTIAL: 9 of 33 (entries 5, 6, 12, 17, 18, 21, 25, 28, 29)
+- OPEN GAP: 5 of 33 (entries 9, 14, 26, 30, 31; entry 14 is
   an unrun measurement, the rest are unmodelled dimensions:
-  priority and authority, time, the second official language,
-  precedent)
+  priority and authority, time, precedent)
 
 The open gaps share one property: each is a place where a verdict
 would require judgement between provisions, across time, or outside

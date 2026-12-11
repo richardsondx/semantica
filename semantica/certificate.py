@@ -65,16 +65,68 @@ def _decide(source_text, reference, candidate, domain, assumptions, spans,
     return result
 
 
-def _distinct_extras(reference: Expr, extras) -> list:
-    """Competing interpretations that are not mere copies of the reference.
+_FLIP_OP = {">": "<=", ">=": "<", "<": ">=", "<=": ">",
+            "==": "!=", "!=": "=="}
 
-    A duplicate of the reference adds no robustness evidence, so it does
-    not count toward Level 5.
+
+def _normalize(expr: Expr) -> Expr:
+    """Canonical form under pure rewriting: negations pushed inward
+    (comparator flips, De Morgan, double negation), nested and/or
+    flattened, arguments sorted and deduplicated, constants folded.
+
+    Two expressions with the same normal form are the same reading in
+    different notation. They are one interpretation, not two, and the
+    second adds no robustness evidence toward Level 5.
     """
-    ref = _canonical(reference.to_json())
+    if expr.kind == "not":
+        inner = expr.args[0]
+        if inner.kind == "compare":
+            return Expr.compare(inner.var, _FLIP_OP[inner.op], inner.value)
+        if inner.kind == "const":
+            return Expr.const(not inner.value)
+        if inner.kind == "not":
+            return _normalize(inner.args[0])
+        if inner.kind == "and":
+            return _normalize(Expr.or_(*[Expr.not_(a) for a in inner.args]))
+        if inner.kind == "or":
+            return _normalize(Expr.and_(*[Expr.not_(a) for a in inner.args]))
+        return Expr.not_(_normalize(inner))
+    if expr.kind in ("and", "or"):
+        flat = []
+        for a in expr.args:
+            na = _normalize(a)
+            if na.kind == expr.kind:
+                flat.extend(na.args)
+            elif na.kind == "const":
+                if expr.kind == "and" and not na.value:
+                    return Expr.const(False)
+                if expr.kind == "or" and na.value:
+                    return Expr.const(True)
+                # identity element: drop it
+            else:
+                flat.append(na)
+        uniq = {_canonical(a.to_json()): a for a in flat}
+        args = [uniq[k] for k in sorted(uniq)]
+        if not args:
+            return Expr.const(expr.kind == "and")
+        if len(args) == 1:
+            return args[0]
+        return Expr(expr.kind, args=tuple(args))
+    return expr
+
+
+def _distinct_extras(reference: Expr, extras) -> list:
+    """Competing interpretations that are not rewrites of the reference.
+
+    A duplicate, or a pure syntactic rewrite such as ¬(age < 18) for
+    age ≥ 18, adds no robustness evidence, so it does not count toward
+    Level 5. A genuinely different formula that agrees with the
+    reference over the domain does count.
+    """
+    ref = _canonical(_normalize(reference).to_json())
     seen, out = set(), []
     for e in extras:
-        key = _canonical(e.to_json())
+        key = _canonical(_normalize(e).to_json())
         if key != ref and key not in seen:
             seen.add(key)
             out.append(e)

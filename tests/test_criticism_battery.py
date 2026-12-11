@@ -115,8 +115,15 @@ def test_competing_readings_produce_ambiguous_with_witness():
     cert = build_certificate(ENTRY, interp, parse_model_text("age ≥ 18 ∨ parent ∨ guardian"),
                              "age ≥ 18 ∨ parent ∨ guardian",
                              extra_interpretations=[comp.expr],
-                             extra_interpretation_sources=[ENTRY_AND])
+                             extra_interpretation_sources=[
+                                 "age ≥ 18 ∨ (parent ∧ guardian)"])
     assert cert["result"]["state"] == "AMBIGUOUS"
+    # Every certificate the suite builds must verify offline. An
+    # earlier version of this test passed the English sentence as
+    # the competing source, which verify_certificate rightly
+    # rejected; the test never called it, so the defect hid.
+    from semantica.certificate import verify_certificate
+    assert verify_certificate(cert) == (True, [])
 
 
 # --- Definitions and cross-references: not silently absorbed ---------

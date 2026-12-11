@@ -61,6 +61,16 @@ RULES = {
     "G1-less-than": GroundingRule(
         "G1-less-than", "'less than N' / 'under N' means < N (boundary excluded).",
         "The phrase 'less than N' excludes N itself."),
+    "C1-compositional": GroundingRule(
+        "C1-compositional",
+        "Compositional grounding: a provision is decomposed into "
+        "clauses; each clause is grounded by a declared pattern with "
+        "its exact span, or carried as a declared opaque predicate "
+        "naming its exact words.",
+        "No leaf of a compositional reference is invented: every "
+        "condition traces to its span in the source, and every "
+        "ungroundable clause is carried as an opaque predicate "
+        "rather than dropped or approximated."),
     "G2-accompaniment": GroundingRule(
         "G2-accompaniment",
         "'shall not enter unless accompanied by a X or Y' means entry is allowed "

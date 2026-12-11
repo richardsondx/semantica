@@ -26,13 +26,17 @@ Five checks, each with its expected answer written here in advance:
    The kernel can tell a real contradiction from a claimed one.
 5. The "sufficient" sentence is UNSUPPORTED. The system abstains.
 
-One honesty note, stated in the open (an external audit raised it):
-the reference below is a declared premise, written as an expression.
-Semantica does not yet ground the regulation's own English text for
-this shape, and check 0 proves it: the paraphrase below returns
-UNSUPPORTED from interpret_source today. What the kernel certifies
-is what follows from the declared reading. Grounding this shape
-from prose is named, open work, not a hidden shortcut.
+One honesty note, stated in the open (an external audit raised
+it, and Milestone 4 closed it): the reference below began as a
+declared premise, because the strict pipeline does not ground
+the regulation's English text for this shape, and check 0 still
+proves that: the paraphrase returns UNSUPPORTED from
+interpret_source. The compositional pipeline (C1) now grounds the
+paraphrase directly, clause by clause with spans, and check 0
+verifies that its reference is exactly the declared premise, with
+prohibition force read from the text. The declared premise stays
+in the script as the independent expectation the grounded
+reference is checked against.
 
     python examples/hardest-case/run_hardest_case.py
 """
@@ -66,14 +70,21 @@ def run() -> list:
 
     try:
         interpret_source(PARAPHRASE)
-        grounding_gap = False
+        strict_refuses = False
     except UnsupportedSource:
-        grounding_gap = True
-    out.append(("0. The regulation's own text grounds directly (named gap: "
-                "it does not yet; the reference is a declared premise)",
-                type("R", (), {"state": "UNSUPPORTED",
+        strict_refuses = True
+    from semantica.compositional import interpret_source_compositional
+    comp = interpret_source_compositional(PARAPHRASE)
+    grounded_ok = check_equivalence(
+        REFERENCE, comp.expr, DOMAIN).state == "VERIFIED" \
+        and comp.modality == "prohibition" and strict_refuses
+    out.append(("0. The regulation's own text grounds compositionally "
+                "to exactly the declared premise (the strict pipeline "
+                "still refuses it, as documented)",
+                type("R", (), {"state": "VERIFIED" if grounded_ok
+                               else "REFUTED",
                                "counterexample": None})(),
-                "UNSUPPORTED", grounding_gap))
+                "VERIFIED", grounded_ok))
 
     claimed_contradiction = check_equivalence(REFERENCE, Expr.const(False), DOMAIN)
     out.append(("1. Claimed contradiction: 'no case can satisfy both conditions'",

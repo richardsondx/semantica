@@ -389,9 +389,20 @@ def verify_certificate(cert: dict, source_text: str | None = None) -> tuple:
 
         # Re-grounding: the reference must follow from the source under
         # the declared grounding rules, not from the author's say-so.
+        # A certificate that declares the compositional pipeline is
+        # re-grounded by that pipeline; anything else by the strict
+        # rules. The declared rules in the certificate choose the
+        # pipeline, and the comparison below binds the result either
+        # way.
         grounded_modality = None
         try:
-            grounded = interpret_source(text)
+            declared_rules = [r.get("id") for r in
+                              cert.get("grounding_rules", [])]
+            if "C1-compositional" in declared_rules:
+                from .compositional import interpret_source_compositional
+                grounded = interpret_source_compositional(text)
+            else:
+                grounded = interpret_source(text)
             grounded_modality = grounded.modality
             if grounded.expr.to_json() != cert["reference"]:
                 problems.append("stated reference interpretation does not "

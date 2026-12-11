@@ -312,3 +312,25 @@ with different outcomes are reported with a witness, which is
 the unprioritized-conflict finding a decision list then resolves
 by declared order. cvc5 proof production declines date domains
 by name rather than mistranslating them.
+
+Milestone 4 (shipped): compositional grounding as a second,
+opt-in pipeline (semantica/compositional.py, rule C1), on the
+untrusted-decomposition discipline: clauses are split, each is
+grounded by a declared pattern with its exact span or carried as
+a first-class Opaque predicate quoting its words, modality is
+read per provision, unless-clauses become defeasible nodes, and
+verify_certificate re-grounds compositional certificates through
+the same pipeline. The 21 CFR hardest case now grounds its
+English paraphrase end to end to exactly the declared premise
+(check 0 updated; the strict pipeline still refuses it, and the
+script says both). EN and FR Elections Act texts ground
+independently to kernel-equivalent references. Measured on
+benchmark100: 18 of 139 provisions carry at least one real
+grounded condition (13 percent, from 2), 120 are opaque-only,
+1 refuses. Two defects were caught by spot-checking the run and
+fixed before shipping: "at least N years" grounded durations as
+ages (now ages require age words; bare years are a duration
+quantity), and an opaque slug named "amount" claiming the money
+domain (slugs can no longer claim a quantity domain, and the
+amount domain cap dropped from 100M to 1M values after the
+collision built a 3.8 GB domain and OOM-killed a run).

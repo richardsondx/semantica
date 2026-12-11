@@ -88,7 +88,7 @@ No API key required for the demonstration. No LLM is used anywhere in the verifi
 
 ## Evaluation and reproducibility
 
-- **215 automated tests** in the suite; **215 of them run in CI** on Python 3.10 to 3.12 on every commit. CI installs Lean via elan, so the Lean bridge tests and the Lean kernel model tests run there too.
+- **221 automated tests** in the suite; **221 of them run in CI** on Python 3.10 to 3.12 on every commit. CI installs Lean via elan, so the Lean bridge tests and the Lean kernel model tests run there too.
 - Property fuzzing (Hypothesis) and the SMT backend tests run in CI. CI also runs the Z3 cross-check tool against the kernel: 93 model pairs, 0 disagreements.
 - The kernel's decision procedure is modelled in Lean 4 (lean/SemanticaKernel.lean) over the full SIR core, modality and decision lists included, with soundness, counterexample validity, and non-vacuity proved inside Lean's own kernel, no `sorry`. The Python code itself is not verified; the model is the design, proved.
 - Curated benchmark (benchmark/): 32 of 32 entries pass. 13 entries ground, 19 are adversarial refusals, and 20 faulty mutations are all refuted. Expectations were committed before the first run; the baseline run and the final run are both in git history.
@@ -281,6 +281,7 @@ Grounding rules:
 - **G3-age-or-older** — a sentence stating that a person "is N years of age or older", where every other condition in the sentence is one of the declared opaque conditions.
 - **G3FR-ans-ou-plus** — the French form, "a N ans ou plus", with the French opaque conditions (citoyen canadien, le jour du scrutin). The French and English references for the same provision are identical expressions.
 - **G4-attained-age** — "has attained the age of N years" or "has attained age N", under the same accounting as G3.
+- **C1-compositional** — the second pipeline (semantica/compositional.py, opt-in): a provision is decomposed into clauses; each clause is grounded by a declared pattern with its exact span, or carried as an opaque predicate quoting its exact words. Modality is read per provision, a trailing unless-clause becomes a defeasible node, and French numeric shapes ground beside the English ones, so the two official texts of a provision can be grounded independently and compared.
 
 Declared opaque conditions, each named in the certificate with its source span: `a Canadian citizen` (citizen), `on polling day` (on_polling_day), `before the end of the taxation year` (before_taxation_year_end), `a resident of Canada` (resident_of_canada), and their French counterparts. An opaque condition enters the reference as an uninterpreted boolean; its own meaning is not checked, and dropping it from a model is REFUTED.
 

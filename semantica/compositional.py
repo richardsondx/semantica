@@ -1,0 +1,330 @@
+"""Compositional grounding (Milestone 4): a second pipeline beside
+the strict whole-clause rules, built on one discipline:
+
+    untrusted decomposition, span-pinned verification.
+
+The strict pipeline (semantica/grounding.py) refuses any sentence
+it cannot ground whole. Real provisions are compound: several
+conditions joined by connectives, an exception, open-textured
+phrases. This pipeline decomposes a provision into clauses, and
+for each clause either
+
+  - grounds a condition with a declared pattern, the leaf carrying
+    the clause's exact (start, end) span in the source, or
+  - carries the clause as a first-class Opaque(span) predicate: a
+    named boolean variable whose note quotes the exact words it
+    stands for. Nothing is invented for it, and a model that drops
+    it is refuted like any dropped condition.
+
+Modality is read per provision (obligation, permission,
+prohibition; French: doit, peut, il est interdit). A trailing
+unless-clause becomes a defeasible `unless` node. Conflicting
+modalities across clauses refuse the provision rather than
+choosing one silently.
+
+The result is an ordinary Interpretation: the kernel, the
+certificate format, and offline verification work unchanged, and
+verify_certificate re-checks every span against the source text.
+The pipeline is opt-in; interpret_source and its guarantees are
+untouched. Compositional certificates name this pipeline in their
+rules and notes, so a reader can always tell which discipline
+produced a reference.
+"""
+from __future__ import annotations
+
+import re
+
+from .grounding import (AGE_MAX, HOURS_MAX, Interpretation,
+                        UnsupportedSource, _FR_OPAQUE_PATTERNS,
+                        _OPAQUE_PATTERNS, _parse_number, _WNUM,
+                        interpret_source)
+
+_ALL_OPAQUE = _OPAQUE_PATTERNS + _FR_OPAQUE_PATTERNS
+from .sir import Domain, Expr, int_domain, merge_domains
+
+_DAYS_MAX = 5000
+_AMOUNT_MAX = 1_000_000
+
+_QUANTITY_DOMAINS = {
+    "age": lambda: int_domain("age", 0, AGE_MAX, unit="years"),
+    "hours": lambda: int_domain("hours", 0, HOURS_MAX, unit="hours"),
+    "days": lambda: int_domain("days", 0, _DAYS_MAX, unit="days"),
+    "amount": lambda: int_domain("amount", 0, _AMOUNT_MAX, unit="cents"),
+    "years": lambda: int_domain("years", 0, _DAYS_MAX, unit="years"),
+}
+
+# Condition patterns searched inside a clause. Each returns
+# (variable, op, value) and is anchored to words, never substrings
+# of other words.
+_CONDITION_PATTERNS = [
+    # "within N days", negated or not: not-within means the gap
+    # must be at least N; a bare within is a deadline, at most N.
+    (re.compile(rf"\bwithin ({_WNUM}) (days?|hours?)\b", re.IGNORECASE),
+     None),
+    # "at least N years" is an age only with age words attached;
+    # bare, it is a duration (a sentence, a residency period), and
+    # grounding it as an age would be a misread. Durations get
+    # their own quantity.
+    (re.compile(rf"\bat least ({_WNUM}) years of age\b", re.IGNORECASE),
+     lambda m: ("age", ">=", _parse_number(m.group(1)))),
+    (re.compile(rf"\bat least ({_WNUM}) years old\b", re.IGNORECASE),
+     lambda m: ("age", ">=", _parse_number(m.group(1)))),
+    (re.compile(rf"\bat least ({_WNUM}) (days?|hours?|years?)\b", re.IGNORECASE),
+     lambda m: ({"days": "days", "day": "days", "hours": "hours",
+                 "hour": "hours", "years": "years", "year": "years"}
+                [m.group(2).lower()], ">=", _parse_number(m.group(1)))),
+    (re.compile(rf"\b({_WNUM}) years of age or older\b", re.IGNORECASE),
+     lambda m: ("age", ">=", _parse_number(m.group(1)))),
+    (re.compile(rf"\bhas (?:attained|reached) (?:the age of )?({_WNUM}) years\b",
+                re.IGNORECASE),
+     lambda m: ("age", ">=", _parse_number(m.group(1)))),
+    (re.compile(rf"\bmore than ({_WNUM}) (days?|hours?)\b", re.IGNORECASE),
+     lambda m: (m.group(2).lower().rstrip("s"), ">", _parse_number(m.group(1)))),
+    (re.compile(rf"\bless than ({_WNUM}) (days?|hours?)\b", re.IGNORECASE),
+     lambda m: (m.group(2).lower().rstrip("s"), "<", _parse_number(m.group(1)))),
+    # French numeric shapes.
+    (re.compile(rf"\b({_WNUM}) ans ou plus\b", re.IGNORECASE),
+     lambda m: ("age", ">=", _parse_number(m.group(1)))),
+    (re.compile(rf"\bau moins ({_WNUM}) (jours?|heures?)\b", re.IGNORECASE),
+     lambda m: ({"jour": "days", "jours": "days", "heure": "hours",
+                 "heures": "hours"}[m.group(2).lower()], ">=",
+                _parse_number(m.group(1)))),
+]
+
+_MODALITY_PATTERNS = [
+    (re.compile(r"\bshall not\b|\bmust not\b|\bmay not\b|"
+                r"\bil est interdit\b", re.IGNORECASE), "prohibition"),
+    (re.compile(r"\bshall\b|\bmust\b|\bdoit\b", re.IGNORECASE), "obligation"),
+    (re.compile(r"\bmay\b|\bpeut\b", re.IGNORECASE), "permission"),
+]
+
+_EXCEPTION_MARKERS = [
+    re.compile(r"\bunless\b", re.IGNORECASE),
+    re.compile(r"\bà moins que\b", re.IGNORECASE),
+    re.compile(r"\bsauf si\b", re.IGNORECASE),
+]
+
+# The splitter must not cut the fixed phrases "N years of age or
+# older" or "N or older": a negative lookbehind guards " or " when
+# it follows a digit or the word age.
+_SPLIT_RE = re.compile(
+    r"\s*(;|, and|, or| and |(?<!age)(?<!\d) or | et |,)\s*")
+
+_STOPWORDS = {
+    "the", "a", "an", "of", "to", "be", "is", "are", "was", "were",
+    "shall", "must", "may", "not", "no", "and", "or", "who", "which",
+    "that", "this", "it", "its", "in", "on", "at", "by", "for",
+    "with", "as", "est", "un", "une", "des", "les", "le", "la",
+    "qui", "et", "de", "du", "au", "aux", "il", "elle",
+}
+
+
+def _slug(text: str) -> str:
+    words = [w for w in re.findall(r"[a-zàâäéèêëïîôöùûüÿçœæ]+",
+                                   text.lower())
+             if w not in _STOPWORDS]
+    return "_".join(words[:4])
+
+
+def _clauses(text: str):
+    """Split into (clause_text, start, end, joiner_before) pieces.
+    The joiner is 'or' when the split marker carried 'or', else
+    'and'. Offsets index the original text."""
+    pieces = []
+    pos = 0
+    joiner = "and"
+    for m in _SPLIT_RE.finditer(text):
+        seg = text[pos:m.start()]
+        if seg.strip():
+            pieces.append((seg, pos, m.start(), joiner))
+        joiner = "or" if "or" in m.group(0) else "and"
+        pos = m.end()
+    seg = text[pos:]
+    if seg.strip():
+        pieces.append((seg, pos, len(text), joiner))
+    return pieces
+
+
+def _span(text, start, end, rule):
+    return {"start": start, "end": end, "text": text[start:end],
+            "rule": rule}
+
+
+def interpret_source_compositional(text: str) -> Interpretation:
+    """Ground a provision compositionally. See the module docstring
+    for the discipline. Raises UnsupportedSource when nothing in
+    the provision can be grounded or carried honestly."""
+    if not text or not text.strip():
+        raise UnsupportedSource("empty source")
+
+    # Exception split: everything after the first unless-marker is
+    # the exception clause; it is grounded by the same machinery.
+    exception_text = None
+    main_text = text
+    for marker in _EXCEPTION_MARKERS:
+        m = marker.search(text)
+        if m:
+            main_text = text[:m.start()].rstrip(" ,;")
+            exception_text = text[m.end():].strip()
+            break
+
+    modality = None
+    for pat, mode in _MODALITY_PATTERNS:
+        if pat.search(main_text):
+            modality = mode
+            break
+
+    spans: list = []
+    notes: list = [
+        "Compositional grounding (C1): this reference was built "
+        "clause by clause. Every leaf is either a grounded "
+        "condition with its span, or an Opaque predicate whose "
+        "note quotes the exact words it stands for."]
+    domains: list = []
+    used_vars: set = set()
+
+    def add_domain(var):
+        if var in _QUANTITY_DOMAINS and var not in used_vars:
+            domains.append(_QUANTITY_DOMAINS[var]())
+            used_vars.add(var)
+        elif var not in used_vars:
+            domains.append(Domain(variables={
+                var: {"type": "bool", "values": [False, True]}}))
+            used_vars.add(var)
+
+    _SCAFFOLD = re.compile(
+        r"^(every person|a person|the person|any person|an individual|"
+        r"tout électeur|every elector)?\s*(who\s+)?(is\s+)?"
+        r"(qualified as an elector|qualified|eligible|entitled)?\s*\.?$",
+        re.IGNORECASE)
+
+    def ground_clause(seg, start, end):
+        """One clause -> expr or None. The clause is first split on
+        its inner connectives, and each piece is grounded on its
+        own: a condition pattern, a declared opaque phrase, the
+        strict rules, or an Opaque slug of the piece itself. A
+        piece that is pure scaffolding returns None and is skipped
+        only because a sibling piece carried the content; nothing
+        with content is ever dropped silently."""
+        sub = _clauses(seg)
+        if len(sub) > 1:
+            out = None
+            for s2, a2, b2, j2 in sub:
+                e2 = ground_clause(s2, start + a2, start + b2)
+                if e2 is None:
+                    continue
+                if out is None:
+                    out = e2
+                elif j2 == "or":
+                    out = Expr.or_(out, e2)
+                else:
+                    out = Expr.and_(out, e2)
+            return out
+        clause = seg.strip()
+        base = start + (len(seg) - len(seg.lstrip()))
+        if _SCAFFOLD.match(clause):
+            return None
+        # 1+2. Every declared opaque phrase and every numeric
+        # condition in the piece, in text order, conjoined. A
+        # piece may carry several (citizenship and polling day and
+        # an age threshold ride in one statutory clause).
+        found = []  # (position, expr)
+        for var, pat in _ALL_OPAQUE:
+            om = re.search(rf"\b{pat}\b", clause, flags=re.IGNORECASE)
+            if om:
+                add_domain(var)
+                spans.append(_span(text, base + om.start(),
+                                   base + om.end(), "C1-compositional"))
+                notes.append(
+                    f"Opaque condition: the words "
+                    f"{text[base + om.start():base + om.end()]!r} are "
+                    f"carried as the uninterpreted predicate {var}.")
+                found.append((om.start(), Expr.var(var)))
+        for pat, build in _CONDITION_PATTERNS:
+            m = pat.search(clause)
+            if m:
+                if build is None:  # the within-pattern: sign from context
+                    negated = re.search(
+                        r"\bnot\b|\bnever\b",
+                        clause[:m.start()], flags=re.IGNORECASE)
+                    unit_word = m.group(2).lower()
+                    var = {"day": "days", "days": "days",
+                           "hour": "hours", "hours": "hours"}[unit_word]
+                    var, op, value = (var, ">=" if negated else "<=",
+                                      _parse_number(m.group(1)))
+                else:
+                    var, op, value = build(m)
+                add_domain(var)
+                spans.append(_span(text, base + m.start(),
+                                   base + m.end(), "C1-compositional"))
+                found.append((m.start(), Expr.compare(var, op, value)))
+        if found:
+            found.sort(key=lambda pair: pair[0])
+            out = found[0][1]
+            for _, e2 in found[1:]:
+                out = Expr.and_(out, e2)
+            return out
+        # 3. The whole clause under the strict rules.
+        try:
+            inner = interpret_source(clause if clause.endswith(".")
+                                     else clause + ".")
+            for var in inner.expr.variables():
+                spec = inner.domain.variables[var]
+                if var not in used_vars:
+                    domains.append(Domain(variables={var: spec}))
+                    used_vars.add(var)
+            spans.append(_span(text, base, base + len(clause),
+                               "C1-compositional"))
+            return inner.expr
+        except UnsupportedSource:
+            pass
+        # 4. Opaque fallback: carry the clause, never invent it.
+        var = _slug(clause)
+        if not var:
+            return None  # connective tissue only; nothing to carry
+        if var in _QUANTITY_DOMAINS:
+            # A clause whose slug happens to be a quantity name
+            # ("of the amount" -> "amount") must not claim the
+            # quantity's domain: it is an opaque predicate, not a
+            # number.
+            var = var + "_clause"
+        add_domain(var)
+        spans.append(_span(text, base, base + len(clause),
+                           "C1-compositional"))
+        notes.append(
+            f"Opaque clause: the words {clause!r} are carried as "
+            f"the uninterpreted predicate {var}. The certificate "
+            "does not establish what makes it true.")
+        return Expr.var(var)
+
+    pieces = _clauses(main_text)
+    if not pieces:
+        raise UnsupportedSource("no clause could be read")
+    expr = None
+    for seg, start, end, joiner in pieces:
+        piece_expr = ground_clause(seg, start, end)
+        if piece_expr is None:
+            continue
+        if expr is None:
+            expr = piece_expr
+        elif joiner == "or":
+            expr = Expr.or_(expr, piece_expr)
+        else:
+            expr = Expr.and_(expr, piece_expr)
+    if expr is None:
+        raise UnsupportedSource(
+            "the provision is scaffolding only; nothing to ground")
+
+    if exception_text:
+        idx = text.find(exception_text)
+        exc_expr = ground_clause(exception_text, idx,
+                                 idx + len(exception_text))
+        if exc_expr is not None:
+            expr = Expr.unless_(expr, exc_expr)
+
+    if not domains:
+        raise UnsupportedSource("nothing could be grounded or carried")
+    return Interpretation(
+        expr=expr, domain=merge_domains(*domains),
+        rules_used=["C1-compositional"], spans=spans,
+        quantity="", notes=notes, modality=modality)

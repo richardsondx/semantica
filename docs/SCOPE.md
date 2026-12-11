@@ -41,6 +41,13 @@ Grounding rules:
   carries an interpretation note declaring the partial scope. This is
   the rule the Canadian law pilot exercises
   (use-cases/lean-canadian-law/pilot/).
+- G4-attained-age: "has attained the age of N years" or "has attained
+  age N" inside a sentence → age ≥ N, for the age condition only, under
+  the same strict guards as G3. When the sentence fixes a time at which
+  age is measured, that timing condition is not certified, and the
+  certificate note says so. This is the rule the benchmark corpus
+  exercises on the Income Tax Act pension clause quoted in
+  lean-canadian-law (benchmark/corpus.json).
 
 Candidate language: comparisons of one declared variable against an
 integer constant, boolean variables, ∧ ∨ ¬, parentheses, in Lean-style

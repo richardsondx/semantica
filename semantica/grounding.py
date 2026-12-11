@@ -74,6 +74,15 @@ RULES = {
         "this rule cover the age condition only; the certificate's "
         "interpretation notes say so, and no other condition in the sentence "
         "is certified."),
+    "G4-attained-age": GroundingRule(
+        "G4-attained-age",
+        "'has attained the age of N years' / 'has attained age N' means "
+        "age >= N. This rule grounds the age condition only, inside a "
+        "sentence that may carry other conditions.",
+        "To have attained the age of N years is to be at least N years "
+        "old. Certificates under this rule cover the age condition only; "
+        "when the sentence fixes a time at which age is measured, that "
+        "timing condition is not certified."),
 }
 
 
@@ -215,6 +224,50 @@ def _ground_g3(text: str) -> Interpretation | None:
         quantity="age", notes=[G3_NOTE])
 
 
+_G4_PATTERN = re.compile(
+    r"has attained (?:the age of (\d+) years|age (\d+))", re.IGNORECASE)
+
+G4_NOTE = ("Scope of rule G4: this certificate covers the age condition "
+           "only. The source sentence may carry other conditions, and it "
+           "may fix a time at which age is measured; neither is certified "
+           "by this certificate.")
+
+
+def _ground_g4(text: str) -> Interpretation | None:
+    """Ground one attained-age condition, under the same strict guards
+    as G3: exactly one number in the whole text, exactly one attained
+    phrase, no negation, no exception language, no second threshold.
+    The partial scope is declared in the notes, never silent."""
+    matches = list(_G4_PATTERN.finditer(text))
+    if not matches:
+        return None
+    if len(matches) > 1:
+        raise UnsupportedSource(
+            "outside the supported fragment: more than one 'attained' "
+            "phrase; G4 grounds a single age condition")
+    if len(re.findall(r"\d+", text)) != 1:
+        raise UnsupportedSource(
+            "outside the supported fragment: the sentence carries other "
+            "numbers besides the age threshold; G4 grounds a single age "
+            "condition in a sentence whose only number is that threshold")
+    for pat, why in _G3_BLOCKERS:
+        if re.search(pat, text, flags=re.IGNORECASE):
+            raise UnsupportedSource(
+                f"outside the supported fragment: the sentence contains "
+                f"{why}; G4 grounds an unqualified age condition only")
+    m = matches[0]
+    n = int(m.group(1) or m.group(2))
+    if n > AGE_MAX:
+        raise UnsupportedSource(
+            f"threshold {n} lies outside the declared age domain 0..{AGE_MAX}")
+    return Interpretation(
+        expr=Expr.compare("age", ">=", n),
+        domain=int_domain("age", 0, AGE_MAX),
+        rules_used=["G4-attained-age"],
+        spans=[_span(text, m.start(), m.end(), "G4-attained-age")],
+        quantity="age", notes=[G4_NOTE])
+
+
 def interpret_source(source_text: str) -> Interpretation:
     """Build the reference interpretation for a source text.
 
@@ -229,6 +282,9 @@ def interpret_source(source_text: str) -> Interpretation:
     g3 = _ground_g3(source_text)
     if g3 is not None:
         return g3
+    g4 = _ground_g4(source_text)
+    if g4 is not None:
+        return g4
     for pattern, quantity, qmax in _CLAUSES:
         m = pattern.match(source_text)
         if m:
@@ -250,4 +306,4 @@ def interpret_source(source_text: str) -> Interpretation:
     raise UnsupportedSource(
         "no declared grounding rule applies to the whole source; the "
         "supported shapes are listed in semantica/grounding.py (G1a, G1b, "
-        "G1c, G2). Nothing was read partially.")
+        "G1c, G2, G3, G4). Nothing was read partially.")

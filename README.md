@@ -71,7 +71,8 @@ No API key required for the demonstration. No LLM is used anywhere in the verifi
 
 ## Verification status
 
-- 99 automated tests pass on every commit to main.
+- 131 automated tests pass on every commit to main.
+- A 32-entry benchmark corpus (benchmark/) tests the system against real statute texts, clauses quoted inside the lean-canadian-law corpus, and adversarial near misses. Expectations were committed before the first run; the baseline run and the final run are both in git history.
 - The tests include a falsification campaign: deleted exceptions, forged certificates, fabricated citations, and contradictory premises.
 - Two independent audits by Gemini 4 Neon. The first result was FAIL. The second was PASS WITH FINDINGS. Both reports are in docs/.
 - Every code finding from the audits was fixed and has a regression test.

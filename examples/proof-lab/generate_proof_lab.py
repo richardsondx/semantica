@@ -37,25 +37,25 @@ HOURS = "An employee must work at most 44 hours per week."
 OVERTIME = "Overtime applies to hours worked beyond 44 hours per week."
 
 MUTATIONS = [
-    ("Boundary error", AGE, "age > 18",
+    ("Boundary error", AGE, "must(age > 18)",
      "The formalization excludes 18 itself. Lean accepts this definition."),
     ("Deleted exception: guardian", ENTRY, "age ≥ 18 ∨ parent",
      "The exception for guardians is gone. The Lean statement still type-checks."),
     ("Deleted exception: parent", ENTRY, "age ≥ 18 ∨ guardian",
      "The exception for parents is gone."),
-    ("Raised threshold", AGE, "age ≥ 21",
+    ("Raised threshold", AGE, "must(age ≥ 21)",
      "The age threshold moved from 18 to 21."),
-    ("Reversed comparison", AGE, "age < 18",
+    ("Reversed comparison", AGE, "must(age < 18)",
      "The rule now admits exactly the people it should exclude."),
-    ("Boundary error, hours", HOURS, "hours < 44",
+    ("Boundary error, hours", HOURS, "must(hours < 44)",
      "Working exactly 44 hours is wrongly excluded."),
-    ("Boundary error, overtime", OVERTIME, "hours ≥ 44",
+    ("Boundary error, overtime", OVERTIME, "must(hours ≥ 44)",
      "Overtime would start one hour early."),
-    ("Correct control: age", AGE, "age ≥ 18",
+    ("Correct control: age", AGE, "must(age ≥ 18)",
      "A faithful formalization. It must pass."),
     ("Correct control: entry rule", ENTRY, "age ≥ 18 ∨ parent ∨ guardian",
      "Both exceptions preserved. It must pass."),
-    ("Correct control: hours", HOURS, "hours ≤ 44",
+    ("Correct control: hours", HOURS, "must(hours ≤ 44)",
      "A faithful formalization. It must pass."),
 ]
 
@@ -73,8 +73,8 @@ def resign(cert):
 
 
 def attacks():
-    good = make_cert(AGE, "age ≥ 18")
-    bad = make_cert(AGE, "age > 18")
+    good = make_cert(AGE, "must(age ≥ 18)")
+    bad = make_cert(AGE, "must(age > 18)")
     out = []
 
     forged_ref = copy.deepcopy(bad)

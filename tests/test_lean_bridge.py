@@ -58,6 +58,17 @@ def test_arithmetic_body_is_outside_the_fragment_not_faked(tmp_path):
     assert "outside the supported expression fragment" in r["reason"]
 
 
+def test_comment_line_before_body_does_not_truncate(tmp_path):
+    f = tmp_path / "commented.lean"
+    f.write_text(
+        "def eligible (age : Nat) : Prop :=\n"
+        "  -- the voting age condition\n"
+        "  age ≥ 18\n", encoding="utf-8")
+    r = lean_bridge.check_lean_model(SOURCE, f, "eligible")
+    assert r["lean_compiles"] is True
+    assert r["verdict"] == "VERIFIED"
+
+
 def test_multi_definition_file_targets_one_symbol(tmp_path):
     f = tmp_path / "multi.lean"
     f.write_text(

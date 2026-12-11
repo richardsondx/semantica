@@ -74,7 +74,12 @@ Steward integration proceeds only as these gates pass, in order:
 1. Pilot in CI. Done: the pilot runs in the test suite on every commit.
 2. Coverage measurement: 100 real provisions sampled from the Acts
    Lean Canadian Law covers, each with a verdict recorded (grounded,
-   refused, or wrong). Published in this folder, whatever the numbers are.
+   refused, or wrong). Published, whatever the numbers are. Done:
+   benchmark100/ measured 139 real federal provisions with
+   predictions committed before the run: 1 grounded, 138 refused,
+   139 of 139 predictions correct, zero false accepts. The grounded
+   share (under 1 percent) is the honest starting point gate 3
+   works from.
 3. Grounding rules for the measured shapes, each with refusal tests,
    until the grounded share is high enough to be useful and every
    refusal is understood.

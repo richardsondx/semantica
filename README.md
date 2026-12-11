@@ -10,12 +10,27 @@
 [![license](https://img.shields.io/github/license/richardsondx/semantica?color=111111&labelColor=111111)](LICENSE)
 [![release](https://img.shields.io/github/v/release/richardsondx/semantica?color=111111&labelColor=111111)](https://github.com/richardsondx/semantica/releases)
 
-Semantica checks whether a formal statement faithfully represents its source text.
-Lean verifies reasoning. Semantica verifies the translation into it.
+Semantica checks whether a formal statement faithfully represents its source text, for a small declared fragment: numeric thresholds and boolean conditions over a finite domain. Lean verifies reasoning. Within that fragment, Semantica verifies the translation into it.
 
 Source-grounded · Machine-verifiable · Model-agnostic · Reproducible
 
 ---
+
+## Scope, stated up front
+
+Supported today:
+
+- English age and hours thresholds stated as whole clauses (rules G1-at-least, G1-more-than, G1-at-most, G1-less-than), the accompaniment exception rule (G2-accompaniment), "is N years of age or older" (G3-age-or-older), "has attained the age of N years" (G4-attained-age), and the French "a N ans ou plus" (G3FR-ans-ou-plus), with a small declared set of opaque side conditions (citizen, on_polling_day, before_taxation_year_end, resident_of_canada)
+- Candidate models as Lean-style definitions, plain expressions, or SIR JSON, with flipped comparators (18 ≤ age), deontic wrappers (must, may, must_not), and exception expressions (R unless E)
+- Offline certificate verification: a certificate re-grounds its source, re-parses its models, and re-runs the kernel before it is believed
+
+Not supported, and refused as UNSUPPORTED rather than approximated:
+
+- General prose. Most real statutory text is refused; the measured coverage is in the evaluation section below
+- Lean elaboration: quantifiers, arithmetic, if/then/else, and structures in a .lean body are outside the fragment (the Lean bridge type-checks the file with the real Lean kernel, then reports such bodies as outside the fragment)
+- Grounding of permission or negated sources, statutory priority and canons of construction, precedent, amendment versioning
+
+Full detail: [docs/SCOPE.md](docs/SCOPE.md).
 
 ## Why Semantica?
 
@@ -29,7 +44,9 @@ Read plainly, the conditions are:
 days ≥ 5  AND  hours ≥ 24
 ```
 
-Both hold at once, at day 5 and hour 24. There is no contradiction. The finding was a misreading, and nothing in that pipeline could say so, because the claim was never put inside a system that could check it. Semantica checks the claim:
+Both hold at once, at day 5 and hour 24. There is no contradiction. The finding was a misreading, and nothing in that pipeline could say so, because the claim was never put inside a system that could check it.
+
+One disclosure about this example: Semantica cannot ground that regulation's English text today. The script says so itself, as its check 0, and the reference expression above is a declared premise, written by hand in the script. What the kernel then checks, it checks for real:
 
 ```
 CLAIM:     "no case satisfies both conditions"
@@ -50,13 +67,13 @@ A faithful formalization is VERIFIED on all 2,263 worlds in the declared domain.
 
 And where the law is open on purpose, Semantica stops. A rule that turns on risk factors "sufficient" to measure all material risks returns UNSUPPORTED. The word is open texture, placed there so judgement can operate. A checker that invents a meaning for it has stopped checking and started legislating.
 
-Run all five checks:
+Run all six checks:
 
 ```bash
 python examples/hardest-case/run_hardest_case.py
 ```
 
-The smallest case of the same failure is in the demo: a rule that says "at least 18 years old", formalized as `age > 18`, which excludes every 18-year-old the rule includes. `semantica demo` refutes it with the counterexample age 18, then verifies the corrected `age ≥ 18` and issues a certificate anyone can verify offline.
+The smallest case of the same failure is in the demo: a rule that says "at least 18 years old", formalized as `must(age > 18)`, which excludes every 18-year-old the rule includes. `semantica demo` refutes it with the counterexample age 18, then verifies the corrected `must(age ≥ 18)` and issues a certificate anyone can verify offline.
 
 ## Quickstart
 
@@ -69,18 +86,20 @@ Run the built-in demonstration to see a rejected formalization, its counterexamp
 
 No API key required for the demonstration. No LLM is used anywhere in the verification path.
 
-## Verification status
+## Evaluation and reproducibility
 
-- 162 automated tests pass on every commit to main.
-- A 32-entry benchmark corpus (benchmark/) tests the system against real statute texts, clauses quoted inside the lean-canadian-law corpus, and adversarial near misses. Expectations were committed before the first run; the baseline run and the final run are both in git history.
-- An external audit in December 2026 reproduced live defects in the grounding rules (polarity inversions, silently dropped conditions, a Level 5 vacuity). Every reproduced defect was fixed with regression tests; the full response, including what remains open, is docs/criticisms/AUDIT-RESPONSE.md.
-- Real .lean files can be checked with tools/lean_bridge.py: the file is type-checked by the real Lean kernel, one named definition is extracted, and its meaning is checked here. A Z3 cross-check of the kernel (tools/smt_crosscheck.py) found zero disagreements on 93 pairs.
-- The tests include a falsification campaign: deleted exceptions, forged certificates, fabricated citations, and contradictory premises.
-- Two independent audits by Gemini 4 Neon. The first result was FAIL. The second was PASS WITH FINDINGS. Both reports are in docs/.
-- Every code finding from the audits was fixed and has a regression test.
-- Certificates from the demo are verified offline in CI on every commit.
-- The published criticisms of formalizing law in Lean are collected in docs/criticisms/, each with Semantica's verdict on itself: 19 answered, 8 partial, 6 open gaps. A third Neon audit of that register is pending an OpenRouter credit top-up.
-- Not yet done: the kernel is not verified in Lean, and the 100-provision benchmark has not been run.
+- **185 automated tests** in the suite; **179 of them run in CI** on Python 3.10 to 3.12 on every commit. The remaining 6 are the Lean bridge tests, which need a Lean toolchain and run locally.
+- Property fuzzing (Hypothesis) and the SMT backend tests run in CI. CI also runs the Z3 cross-check tool against the kernel: 93 model pairs, 0 disagreements.
+- Curated benchmark (benchmark/): 32 of 32 entries pass. 13 entries ground, 19 are adversarial refusals, and 20 faulty mutations are all refuted. Expectations were committed before the first run; the baseline run and the final run are both in git history.
+- Blind statutory benchmark (benchmark100/): 139 real Canadian federal provisions, each with a GROUND or REFUSE prediction written from reading the text and committed before the run. Result: 1 of 139 grounded (coverage), 138 refused, 139 of 139 predictions correct, 0 false accepts, 3 of 3 mutations on the grounded provision refuted. The grounded provision is the Canada Elections Act s. 3, in English; its French text grounds to the identical reference.
+- Canadian law pilot (use-cases/lean-canadian-law/): 2 of 5 real provisions grounded (the Elections Act in English and French); 3 of 5 refused.
+- A README sync test (tests/test_readme_sync.py) runs in CI and fails the build if the numbers on this page drift from the register, the grounding rules, or the collected test counts.
+
+## Independent audits
+
+Two external audits of this repository were run in December 2026, plus two judge passes by Gemini 4 Neon (first result FAIL, second PASS WITH FINDINGS). Every reproduced defect was fixed with regression tests. The audit responses, including what remains open, are [docs/criticisms/AUDIT-RESPONSE.md](docs/criticisms/AUDIT-RESPONSE.md) and the judge reports in docs/. The published criticisms of formalizing law in Lean are collected in [docs/criticisms/REGISTER.md](docs/criticisms/REGISTER.md), each with Semantica's verdict on itself: 20 answered, 9 partial, 4 open gaps.
+
+Not yet done: the kernel is not verified in Lean, Lean elaboration is not implemented, and no head-to-head accuracy comparison against direct LLM reading has been run.
 
 ## Proof Lab
 
@@ -90,6 +109,33 @@ A visual test page for skeptical readers: [examples/proof-lab/proof-lab.html](ex
 python examples/proof-lab/generate_proof_lab.py
 git diff --exit-code examples/proof-lab/proof-lab.html
 ```
+
+## A worked example, end to end
+
+Source (Canada Elections Act s. 3, verbatim):
+
+```
+Every person who is a Canadian citizen and who on polling day is 18 years of age or older is qualified as an elector.
+```
+
+A Lean file stating the rule:
+
+```lean
+def elector (age : Nat) (citizen on_polling_day : Bool) : Prop :=
+  age ≥ 18 ∧ citizen ∧ on_polling_day
+```
+
+The Lean bridge type-checks the file with the real Lean kernel (Lean 4.23.0), extracts the named definition, and Semantica checks its meaning against the grounded source:
+
+```
+lean_compiles: True
+verdict: VERIFIED
+worlds checked: 604 admissible worlds in the declared domain
+```
+
+The certificate carries the source text and its SHA-256, the reference expression `(age ≥ 18 ∧ citizen ∧ on_polling_day)`, the candidate, the grounding rules used, the evidence spans, and the result. `semantica verify certificate.json` re-grounds the source, re-parses the candidate, and re-runs the kernel before accepting any of it.
+
+The trusted computing base is the kernel (`semantica/kernel.py`), the SIR semantics (`semantica/sir.py`), and the grounding rules named in each certificate (`semantica/grounding.py`). Everything else, including whoever or whatever wrote the model, is untrusted.
 
 ## How it works
 
@@ -143,6 +189,12 @@ Supply a competing interpretation; if it disagrees with the reference anywhere i
 semantica check source.txt model.lean --competing competing.lean
 ```
 
+Cross-check the verdict with the SMT backend (needs the optional z3-solver dependency, `pip install ".[smt]"`). The certificate records the method, and verification re-runs the exhaustive kernel and requires the same state:
+
+```bash
+semantica check source.txt model.lean --backend smt
+```
+
 Inspect the evidence, assumptions and certificate:
 
 ```bash
@@ -170,6 +222,12 @@ Initialize a project:
 semantica init my-project
 ```
 
+### Tools
+
+- `tools/lean_bridge.py source.txt model.lean <definition>`: type-checks a real .lean file with the Lean kernel found on PATH or in `~/.elan/bin`, extracts one named definition, and checks its meaning. Verdicts: VERIFIED or REFUTED as usual; LEAN-REJECTS when the file does not compile; UNSUPPORTED when the body is outside the fragment (arithmetic, quantifiers, if/then/else). Extraction is textual, not elaboration; that limit is stated in the tool and in docs/SCOPE.md.
+- `tools/smt_crosscheck.py`: compares the exhaustive kernel against a Z3 encoding on the benchmark corpus plus generated expression pairs, and replays every SMT witness through direct evaluation.
+- Optional dependencies: `pip install ".[smt]"` for z3-solver, `pip install ".[dev]"` for z3-solver plus Hypothesis (the fuzz tests). The package itself has no required dependencies.
+
 ## Guarantees
 
 Semantica is designed around the following properties. Each one is scoped to the declared evidence, domain and assumptions in the certificate:
@@ -178,7 +236,7 @@ Semantica is designed around the following properties. Each one is scoped to the
 - **Traceability:** Semantic assertions reference their source spans and grounding rules.
 - **Reproducibility:** Identical inputs produce identical verification results and identical certificate IDs.
 - **Independence:** Certificates can be checked without the originating AI. The author's identity is excluded from the certificate hash and ignored by verification.
-- **Preservation:** Verified translations retain their declared semantics; exceptions and thresholds are checked, and deleting one produces a counterexample.
+- **Preservation:** Verified translations retain their declared semantics; exceptions, thresholds and deontic force are checked, and deleting one produces a counterexample.
 - **Falsifiability:** Disagreements produce machine-checkable counterexamples.
 - **Non-vacuity:** Inconsistent premises cannot silently produce successful certificates. Contradictory assumptions return INCONSISTENT.
 - **Uncertainty preservation:** Unresolved ambiguity remains explicit and returns AMBIGUOUS, with a witness world.
@@ -203,20 +261,28 @@ An unresolved claim is never reported as verified. There is no probabilistic con
 - **2 Structurally verified** — Formal checks ran over declared clauses, scope and exceptions, and produced a definite REFUTED or AMBIGUOUS result with a witness.
 - **3 Adversarially tested** — Independent agents challenge the interpretation. This is a property of the review process, recorded outside the kernel; the v0 kernel never asserts it.
 - **4 Formally equivalent** — Mathematical equivalence to the reference semantic model is proven over the declared domain.
-- **5 Robust interpretation** — The claim holds across the reference interpretation and every competing interpretation supplied with the check (`--competing`).
+- **5 Robust interpretation** — The claim holds across the reference interpretation and every competing interpretation supplied with the check, where at least one competing interpretation carries independent provenance: a source text of its own, different from the main source (the French text of the same provision is the canonical case). A bare formula supplied on its own mints nothing, however it is written, because one person's rewrite of a reading is not a second interpretation. Any competing interpretation that disagrees on an admissible world makes the result AMBIGUOUS instead, so Level 5 is reachable only through independent sources that agree.
 
 Even Level 5 remains relative to its evidence model and to the interpretations actually supplied.
 
-## Supported fragment (v0)
+## Supported fragment
 
-Semantica 0.1 verifies a deliberately small, decidable fragment. Claims outside it return UNSUPPORTED rather than a guess:
+Semantica verifies a deliberately small, decidable fragment. Claims outside it return UNSUPPORTED rather than a guess. Grounding matches whole clauses, never substrings: a source with anything beyond one supported clause shape returns UNSUPPORTED rather than a partial reading, and every remaining word of the source must be accounted for as inert wording or a declared opaque condition.
 
-Grounding matches whole clauses, never substrings. A source with anything beyond one supported clause shape returns UNSUPPORTED rather than a partial reading:
+Grounding rules:
 
-- **G1, numeric thresholds:** "<subject> must be <threshold> N years old", "<subject> must work <threshold> N hours per week", and "Overtime applies to hours worked <threshold> N hours per week", where <threshold> is "at least", "more than", "over", "beyond", "at most", "less than" or "under", checked over a declared finite range.
-- **G2, accompaniment exceptions:** "A person under N shall not enter ... unless accompanied by a X or Y" as the entire source, checked over age and the named accompaniers.
+- **G1-at-least** — "<subject> must be at least N years old" and the hours forms, giving `must(age ≥ N)` over ages 0 to 150 (hours: 0 to 168). The source states an obligation, and the modality is part of the claim.
+- **G1-more-than** — "more than N" / "over N", giving the strict comparison.
+- **G1-at-most** — "at most N", giving the non-strict upper bound.
+- **G1-less-than** — "less than N" / "under N", and the overtime form "beyond N hours per week", giving the strict upper bound or the overtime threshold.
+- **G2-accompaniment** — "A person under N shall not enter <venue> unless accompanied by a X or Y" as the entire source, checked over age and the named accompaniers. Only an allowlisted venue phrase, or nothing, may stand between "enter" and "unless".
+- **G3-age-or-older** — a sentence stating that a person "is N years of age or older", where every other condition in the sentence is one of the declared opaque conditions.
+- **G3FR-ans-ou-plus** — the French form, "a N ans ou plus", with the French opaque conditions (citoyen canadien, le jour du scrutin). The French and English references for the same provision are identical expressions.
+- **G4-attained-age** — "has attained the age of N years" or "has attained age N", under the same accounting as G3.
 
-Candidate formalizations may be Lean-style definitions, plain expressions (`age ≥ 18 ∨ parent ∨ guardian`), or SIR JSON. Full details in [docs/SCOPE.md](docs/SCOPE.md).
+Declared opaque conditions, each named in the certificate with its source span: `a Canadian citizen` (citizen), `on polling day` (on_polling_day), `before the end of the taxation year` (before_taxation_year_end), `a resident of Canada` (resident_of_canada), and their French counterparts. An opaque condition enters the reference as an uninterpreted boolean; its own meaning is not checked, and dropping it from a model is REFUTED.
+
+Candidate formalizations may be Lean-style definitions, plain expressions (`age ≥ 18 ∨ parent ∨ guardian`), or SIR JSON. Models may use must(...), may(...) and must_not(...) for deontic force, and (R unless E) for an exception that suspends a rule. Full details in [docs/SCOPE.md](docs/SCOPE.md).
 
 ## Instructions for AI agents
 

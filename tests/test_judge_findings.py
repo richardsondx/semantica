@@ -20,6 +20,10 @@ AGE_SOURCE = "A person must be at least 18 years old."
 
 def check(source, model, **kw):
     interp = interpret_source(source)
+    if interp.modality and not model.strip().startswith(("must(", "may(", "must_not(")):
+        word = {"obligation": "must", "permission": "may",
+                "prohibition": "must_not"}[interp.modality]
+        model = f"{word}({model})"
     return build_certificate(source, interp, parse_model_text(model), model, **kw)
 
 
@@ -116,7 +120,8 @@ def test_malformed_certificate_does_not_raise():
 def test_leading_whitespace_source():
     source = "\n  A person must be at least 18 years old."
     interp = interpret_source(source)
-    cert = build_certificate(source, interp, parse_model_text("age ≥ 18"), "age ≥ 18")
+    cert = build_certificate(source, interp, parse_model_text("must(age ≥ 18)"),
+                             "must(age ≥ 18)")
     assert cert["result"]["state"] == "VERIFIED"
     ok, problems = verify_certificate(cert)
     assert ok, problems

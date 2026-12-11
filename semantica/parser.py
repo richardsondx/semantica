@@ -60,10 +60,20 @@ class _Parser:
         return t
 
     def parse(self) -> Expr:
-        e = self.parse_or()
+        e = self.parse_unless()
         if self.i != len(self.toks):
             raise SIRerror(f"trailing tokens: {self.toks[self.i:]}")
         return e
+
+    def parse_unless(self) -> Expr:
+        # Lowest precedence, right-associative: in a chain, the
+        # rightmost exception is the outermost and is consulted
+        # first, which is how nested statutory exceptions read.
+        base = self.parse_or()
+        if self.peek() == ("ident", "unless"):
+            self.next()
+            return Expr.unless_(base, self.parse_unless())
+        return base
 
     def parse_or(self) -> Expr:
         left = self.parse_and()
@@ -88,10 +98,19 @@ class _Parser:
     def parse_atom(self) -> Expr:
         kind, val = self.next()
         if (kind, val) == ("logic", "("):
-            e = self.parse_or()
+            e = self.parse_unless()
             if self.next() != ("logic", ")"):
                 raise SIRerror("missing closing parenthesis")
             return e
+        if kind == "ident" and val in ("must", "may", "must_not") \
+                and self.peek() == ("logic", "("):
+            self.next()
+            inner = self.parse_unless()
+            if self.next() != ("logic", ")"):
+                raise SIRerror("missing closing parenthesis after modality")
+            mode = {"must": "obligation", "may": "permission",
+                    "must_not": "prohibition"}[val]
+            return Expr.modal(mode, inner)
         if (kind, val) == ("logic", "true"):
             return Expr.const(True)
         if (kind, val) == ("logic", "false"):
@@ -132,8 +151,9 @@ def parse_model_text(text: str) -> Expr:
     body = text.strip()
     if ":=" in body:  # Lean-style definition: take the body after :=
         body = body.split(":=", 1)[1].strip()
-    # Strip a trailing comment line marker used in .lean files.
-    body = body.split("--")[0].strip() if "--" in body else body
+    # Strip Lean comments line by line: a -- comment on its own line
+    # before the expression must not truncate the whole body.
+    body = "\n".join(line.split("--")[0] for line in body.splitlines()).strip()
     if not body:
         raise SIRerror("empty model expression")
     return parse_expression(body)

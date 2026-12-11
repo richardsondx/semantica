@@ -110,11 +110,14 @@ examples/proof-lab/.
     (falsification suite).
 
 14. **Compiled rules answered worse than direct reading at scale.**
-    OPEN. Semantica publishes no accuracy claim. The Canadian law
-    pilot measured grounding coverage at 1 of 5 real provisions and
-    published that number. The 100-provision benchmark (integration
-    gate 2) has not been run; until it is, no shape carries an
-    accuracy claim.
+    OPEN. Semantica publishes no comparative accuracy claim. The
+    coverage side is now measured: the pilot grounds 2 of 5 real
+    provisions, and the blind benchmark (benchmark100/, 139 real
+    federal provisions, expectations committed before the run)
+    grounds 1 of 139, refuses 138, predicts all 139 outcomes
+    correctly, and accepts zero faulty models. What this entry
+    names, a head-to-head accuracy comparison against direct LLM
+    reading on the same questions, has still not been run.
 
 15. **Missing facts must produce "unknown", with kinds distinguished.**
     ANSWERED. Three distinct states exist and are tested:
@@ -179,19 +182,37 @@ examples/proof-lab/.
     part of the grounded meaning; dropping it is REFUTED with a
     witness (Proof Lab), and an exception stated in a second
     sentence blocks certification of the first (battery:
-    test_exception_in_second_sentence_blocks_certification).
+    test_exception_in_second_sentence_blocks_certification). SIR
+    also has an explicit unless operator with priority by nesting
+    ((R unless E1) unless E2 consults E2 first), so an exception
+    that displaces a general rule inside its scope, the lex
+    specialis pattern, is modelled and checked rather than
+    reported as a contradiction (tests/test_deontic_temporal.py).
 
 25. **Deontic modality flattened (may vs must vs power).**
-    PARTIAL. Permissions are refused rather than flattened into
-    obligations (battery:
-    test_permissions_are_not_grounded_as_obligations). A deontic
-    SIR that represents modality is roadmap, named in
-    docs/GUARANTEES.md (invariant 8, partial).
+    ANSWERED within the fragment, since the upgrade round. SIR has
+    first-class modal operators (must, may, must_not); grounding
+    records the source's modality; the kernel compares deontic
+    force as structure, so a permission model of an obligation
+    source, or a bare condition standing in for either, is REFUTED
+    on force even when the contents agree; certificates pin the
+    modality and verification re-derives it
+    (tests/test_deontic_temporal.py). Permissions in source text
+    are still refused at grounding rather than grounded
+    (battery: test_permissions_are_not_grounded_as_obligations).
+    Hohfeldian power is a distinct notion and remains unmodelled;
+    it is not part of this verdict.
 
 26. **Law changes over time; models prove things about dead text.**
-    OPEN GAP (GUARANTEES gap 13). Certificates carry no validity
-    window. A certificate describes the source text it carries, and
-    nothing more is claimed.
+    PARTIAL, since the upgrade round. Validity windows are
+    checkable: check_equivalence_at restricts a check to a declared
+    date window, and a formalization that is faithful inside its
+    window and wrong outside it is verified inside and refuted
+    outside (tests/test_deontic_temporal.py). What remains open:
+    certificates carry no validity window of their own, and
+    amendment versioning (which text was in force when) is not
+    modelled. A certificate describes the source text it carries,
+    and nothing more is claimed.
 
 27. **Indexicals and unanchored relative dates.**
     ANSWERED BY REFUSAL. Temporal sentences are UNSUPPORTED
@@ -233,17 +254,17 @@ examples/proof-lab/.
 
 33. **Scale claims substitute for accuracy claims.**
     ANSWERED as discipline. This project publishes coverage as
-    measured samples (pilot: 1 of 5) and lists unrun measurements
+    measured samples (pilot: 2 of 5) and lists unrun measurements
     as not done (README verification status). No corpus totals are
     claimed anywhere.
 
 ## The count
 
-- ANSWERED or ANSWERED BY REFUSAL: 19 of 33
-- PARTIAL: 9 of 33 (entries 5, 6, 12, 17, 18, 21, 25, 28, 29)
-- OPEN GAP: 5 of 33 (entries 9, 14, 26, 30, 31; entry 14 is
+- ANSWERED or ANSWERED BY REFUSAL: 20 of 33
+- PARTIAL: 9 of 33 (entries 5, 6, 12, 17, 18, 21, 26, 28, 29)
+- OPEN GAP: 4 of 33 (entries 9, 14, 30, 31; entry 14 is
   an unrun measurement, the rest are unmodelled dimensions:
-  priority and authority, time, precedent)
+  priority and authority, precedent)
 
 The open gaps share one property: each is a place where a verdict
 would require judgement between provisions, across time, or outside

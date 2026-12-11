@@ -24,7 +24,7 @@ def test_demo_exit_zero_and_certificates_verify(tmp_path):
 
 def test_check_json_and_exit_codes(tmp_path):
     (tmp_path / "source.txt").write_text("A person must be at least 18 years old.\n")
-    (tmp_path / "bad.lean").write_text("def eligible (age : Nat) : Prop :=\n  age > 18\n")
+    (tmp_path / "bad.lean").write_text("def eligible (age : Nat) : Prop :=\n  must(age > 18)\n")
     r = run("check", "source.txt", "bad.lean", "--json", cwd=tmp_path)
     assert r.returncode == 1
     cert = json.loads(r.stdout)

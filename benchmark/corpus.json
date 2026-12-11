@@ -78,12 +78,12 @@
   {
    "category": "constructed",
    "expected_grounding": "G1-at-least",
-   "faithful_model": "age ≥ 18",
+   "faithful_model": "must(age ≥ 18)",
    "id": "shape-g1a-at-least",
    "mutations": [
-    "age > 18",
-    "age ≥ 19",
-    "age ≥ 17"
+    "must(age > 18)",
+    "must(age ≥ 19)",
+    "must(age ≥ 17)"
    ],
    "source": "canonical G1a shape",
    "text": "A person must be at least 18 years old."
@@ -91,10 +91,10 @@
   {
    "category": "constructed",
    "expected_grounding": "G1-more-than",
-   "faithful_model": "age > 18",
+   "faithful_model": "must(age > 18)",
    "id": "shape-g1a-more-than",
    "mutations": [
-    "age ≥ 18"
+    "must(age ≥ 18)"
    ],
    "source": "canonical G1a shape",
    "text": "A person must be more than 18 years old."
@@ -102,10 +102,10 @@
   {
    "category": "constructed",
    "expected_grounding": "G1-at-most",
-   "faithful_model": "age ≤ 65",
+   "faithful_model": "must(age ≤ 65)",
    "id": "shape-g1a-at-most",
    "mutations": [
-    "age < 65"
+    "must(age < 65)"
    ],
    "source": "canonical G1a shape",
    "text": "A person must be at most 65 years old."
@@ -113,10 +113,10 @@
   {
    "category": "constructed",
    "expected_grounding": "G1-less-than",
-   "faithful_model": "age < 65",
+   "faithful_model": "must(age < 65)",
    "id": "shape-g1a-less-than",
    "mutations": [
-    "age ≤ 65"
+    "must(age ≤ 65)"
    ],
    "source": "canonical G1a shape",
    "text": "A person must be less than 65 years old."
@@ -124,11 +124,11 @@
   {
    "category": "constructed",
    "expected_grounding": "G1-at-most",
-   "faithful_model": "hours ≤ 44",
+   "faithful_model": "must(hours ≤ 44)",
    "id": "shape-g1b-hours-cap",
    "mutations": [
-    "hours < 44",
-    "hours ≤ 40"
+    "must(hours < 44)",
+    "must(hours ≤ 40)"
    ],
    "source": "canonical G1b shape",
    "text": "An employee must work at most 44 hours per week."
@@ -136,10 +136,10 @@
   {
    "category": "constructed",
    "expected_grounding": "G1-more-than",
-   "faithful_model": "hours > 44",
+   "faithful_model": "must(hours > 44)",
    "id": "shape-g1c-overtime",
    "mutations": [
-    "hours ≥ 44"
+    "must(hours ≥ 44)"
    ],
    "source": "canonical G1c shape",
    "text": "Overtime applies to hours worked beyond 44 hours per week."
@@ -285,5 +285,5 @@
    "text": "A person under 18 shall not enter the premises unless accompanied by a parent and guardian."
   }
  ],
- "corrections": "2026-12-11, after the external audit: pilot-cea-s3-en and corpus-ita-pension-65 previously expected an age-only faithful model to verify while other conditions rode along in a prose note. The audit showed that certifies truncated models. Other conditions are now carried as declared opaque predicates, so the faithful models include them and age-only models are mutations that must be REFUTED. pilot-cea-s3-fr: expected UNSUPPORTED in the first corpus; the G3FR French rule now grounds this one shape, so the entry expects grounding with the same faithful model as the English text."
+ "corrections": "2026-12-11, after the external audit: pilot-cea-s3-en and corpus-ita-pension-65 previously expected an age-only faithful model to verify while other conditions rode along in a prose note. The audit showed that certifies truncated models. Other conditions are now carried as declared opaque predicates, so the faithful models include them and age-only models are mutations that must be REFUTED. pilot-cea-s3-fr: expected UNSUPPORTED in the first corpus; the G3FR French rule now grounds this one shape, so the entry expects grounding with the same faithful model as the English text. Deontic round: G1 sources state obligations, so their faithful models and mutations now carry the must(...) modality wrapper; a bare model of an obligation source is REFUTED on deontic force."
 }

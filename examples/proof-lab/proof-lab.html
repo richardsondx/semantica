@@ -38,10 +38,10 @@
 <h2><span class="num">01</span> Boundary error</h2>
 <p class="note">The formalization excludes 18 itself. Lean accepts this definition.</p>
 <p class="label">Source</p><p class="source">A person must be at least 18 years old.</p>
-<p class="label">Formalization</p><p class="model">age &gt; 18</p>
+<p class="label">Formalization</p><p class="model">must(age &gt; 18)</p>
 <p class="stamp fail">✗ REFUTED</p>
 <p class='label'>Counterexample</p><p class='world'>age = 18</p>
-<p class="meta">Certificate c7fd133282421677… · level 2 · certificate itself verifies: yes</p>
+<p class="meta">Certificate ff9f8522d530d774… · level 2 · certificate itself verifies: yes</p>
 </section><section class="card">
 <h2><span class="num">02</span> Deleted exception: guardian</h2>
 <p class="note">The exception for guardians is gone. The Lean statement still type-checks.</p>
@@ -49,7 +49,7 @@
 <p class="label">Formalization</p><p class="model">age ≥ 18 ∨ parent</p>
 <p class="stamp fail">✗ REFUTED</p>
 <p class='label'>Counterexample</p><p class='world'>age = 17, parent = False, guardian = True</p>
-<p class="meta">Certificate 589660788cac487c… · level 2 · certificate itself verifies: yes</p>
+<p class="meta">Certificate d3fc7dc224dcd78b… · level 2 · certificate itself verifies: yes</p>
 </section><section class="card">
 <h2><span class="num">03</span> Deleted exception: parent</h2>
 <p class="note">The exception for parents is gone.</p>
@@ -57,47 +57,47 @@
 <p class="label">Formalization</p><p class="model">age ≥ 18 ∨ guardian</p>
 <p class="stamp fail">✗ REFUTED</p>
 <p class='label'>Counterexample</p><p class='world'>age = 17, parent = True, guardian = False</p>
-<p class="meta">Certificate 2a99efa338ae62dc… · level 2 · certificate itself verifies: yes</p>
+<p class="meta">Certificate 1a4c6bd17eca5c53… · level 2 · certificate itself verifies: yes</p>
 </section><section class="card">
 <h2><span class="num">04</span> Raised threshold</h2>
 <p class="note">The age threshold moved from 18 to 21.</p>
 <p class="label">Source</p><p class="source">A person must be at least 18 years old.</p>
-<p class="label">Formalization</p><p class="model">age ≥ 21</p>
+<p class="label">Formalization</p><p class="model">must(age ≥ 21)</p>
 <p class="stamp fail">✗ REFUTED</p>
 <p class='label'>Counterexample</p><p class='world'>age = 18</p>
-<p class="meta">Certificate 6136001c2c412d31… · level 2 · certificate itself verifies: yes</p>
+<p class="meta">Certificate 5ca4737fae37d023… · level 2 · certificate itself verifies: yes</p>
 </section><section class="card">
 <h2><span class="num">05</span> Reversed comparison</h2>
 <p class="note">The rule now admits exactly the people it should exclude.</p>
 <p class="label">Source</p><p class="source">A person must be at least 18 years old.</p>
-<p class="label">Formalization</p><p class="model">age &lt; 18</p>
+<p class="label">Formalization</p><p class="model">must(age &lt; 18)</p>
 <p class="stamp fail">✗ REFUTED</p>
 <p class='label'>Counterexample</p><p class='world'>age = 18</p>
-<p class="meta">Certificate 905dae4b8476d4d5… · level 2 · certificate itself verifies: yes</p>
+<p class="meta">Certificate 5a68c2262542cc6c… · level 2 · certificate itself verifies: yes</p>
 </section><section class="card">
 <h2><span class="num">06</span> Boundary error, hours</h2>
 <p class="note">Working exactly 44 hours is wrongly excluded.</p>
 <p class="label">Source</p><p class="source">An employee must work at most 44 hours per week.</p>
-<p class="label">Formalization</p><p class="model">hours &lt; 44</p>
+<p class="label">Formalization</p><p class="model">must(hours &lt; 44)</p>
 <p class="stamp fail">✗ REFUTED</p>
 <p class='label'>Counterexample</p><p class='world'>hours = 44</p>
-<p class="meta">Certificate 0fde09ff1ebbe6a5… · level 2 · certificate itself verifies: yes</p>
+<p class="meta">Certificate 992480e0256d4651… · level 2 · certificate itself verifies: yes</p>
 </section><section class="card">
 <h2><span class="num">07</span> Boundary error, overtime</h2>
 <p class="note">Overtime would start one hour early.</p>
 <p class="label">Source</p><p class="source">Overtime applies to hours worked beyond 44 hours per week.</p>
-<p class="label">Formalization</p><p class="model">hours ≥ 44</p>
+<p class="label">Formalization</p><p class="model">must(hours ≥ 44)</p>
 <p class="stamp fail">✗ REFUTED</p>
 <p class='label'>Counterexample</p><p class='world'>hours = 44</p>
-<p class="meta">Certificate ad674e54b7fdac9d… · level 2 · certificate itself verifies: yes</p>
+<p class="meta">Certificate 43f265e618a2b50f… · level 2 · certificate itself verifies: yes</p>
 </section><section class="card">
 <h2><span class="num">08</span> Correct control: age</h2>
 <p class="note">A faithful formalization. It must pass.</p>
 <p class="label">Source</p><p class="source">A person must be at least 18 years old.</p>
-<p class="label">Formalization</p><p class="model">age ≥ 18</p>
+<p class="label">Formalization</p><p class="model">must(age ≥ 18)</p>
 <p class="stamp pass">✓ VERIFIED</p>
 
-<p class="meta">Certificate 276c1c93721d39e3… · level 4 · certificate itself verifies: yes</p>
+<p class="meta">Certificate 442273b33331e459… · level 4 · certificate itself verifies: yes</p>
 </section><section class="card">
 <h2><span class="num">09</span> Correct control: entry rule</h2>
 <p class="note">Both exceptions preserved. It must pass.</p>
@@ -105,37 +105,37 @@
 <p class="label">Formalization</p><p class="model">age ≥ 18 ∨ parent ∨ guardian</p>
 <p class="stamp pass">✓ VERIFIED</p>
 
-<p class="meta">Certificate abaa29e704891ea6… · level 4 · certificate itself verifies: yes</p>
+<p class="meta">Certificate ac5c9fcc564a28eb… · level 4 · certificate itself verifies: yes</p>
 </section><section class="card">
 <h2><span class="num">10</span> Correct control: hours</h2>
 <p class="note">A faithful formalization. It must pass.</p>
 <p class="label">Source</p><p class="source">An employee must work at most 44 hours per week.</p>
-<p class="label">Formalization</p><p class="model">hours ≤ 44</p>
+<p class="label">Formalization</p><p class="model">must(hours ≤ 44)</p>
 <p class="stamp pass">✓ VERIFIED</p>
 
-<p class="meta">Certificate e4ba0e7932f004a0… · level 4 · certificate itself verifies: yes</p>
+<p class="meta">Certificate 797a7f4a64ce262b… · level 4 · certificate itself verifies: yes</p>
 </section><section class="card">
 <h2><span class="num">11</span> Forged reference</h2>
 <p class="note">The attacker rewrites the reference interpretation to match the faulty model, then re-signs the certificate.</p>
-<p class="label">Stated result</p><p class="model">VERIFIED · certificate c7fd133282421677…</p>
+<p class="label">Stated result</p><p class="model">VERIFIED · certificate ff9f8522d530d774…</p>
 <p class="stamp pass">✓ verification REJECTED, expected REJECTED</p>
 <p class='label'>Why it was rejected</p><p class='world'>certificate_id does not match certificate contents (contents were altered after issuance)</p>
 </section><section class="card">
 <h2><span class="num">12</span> Forged result</h2>
 <p class="note">The attacker flips REFUTED to VERIFIED and re-signs.</p>
-<p class="label">Stated result</p><p class="model">VERIFIED · certificate c78621929c3b2303…</p>
+<p class="label">Stated result</p><p class="model">VERIFIED · certificate 58a938d4af96e245…</p>
 <p class="stamp pass">✓ verification REJECTED, expected REJECTED</p>
 <p class='label'>Why it was rejected</p><p class='world'>stated result VERIFIED does not follow: re-running the kernel gives REFUTED</p>
 </section><section class="card">
 <h2><span class="num">13</span> Rewritten scope</h2>
 <p class="note">The attacker upgrades the certificate&#x27;s scope claim and re-signs.</p>
-<p class="label">Stated result</p><p class="model">VERIFIED · certificate 01be8b519244854f…</p>
+<p class="label">Stated result</p><p class="model">VERIFIED · certificate 5de742d8e773633c…</p>
 <p class="stamp pass">✓ verification REJECTED, expected REJECTED</p>
 <p class='label'>Why it was rejected</p><p class='world'>stated scope does not match the certificate protocol&#x27;s scope text</p>
 </section><section class="card">
 <h2><span class="num">14</span> Author swap (positive control)</h2>
 <p class="note">Only the author label changed. Verification must still pass: the kernel ignores who produced a certificate.</p>
-<p class="label">Stated result</p><p class="model">VERIFIED · certificate 276c1c93721d39e3…</p>
+<p class="label">Stated result</p><p class="model">VERIFIED · certificate 442273b33331e459…</p>
 <p class="stamp pass">✓ verification ACCEPTED, expected STILL VALID</p>
 
 </section>

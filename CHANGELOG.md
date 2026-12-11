@@ -2,6 +2,26 @@
 
 ## Unreleased
 
+- Second audit round: Level 5 now requires independent provenance
+  (a competing interpretation with a source text of its own, the
+  EN/FR pair being the canonical case); bare formulas, including
+  integer reformulations and domain-vacuous conjuncts, mint
+  nothing. Certificate re-parse comparisons are associativity
+  insensitive.
+- Deontic SIR: first-class modal operators (must, may, must_not).
+  Grounding records a source's modality, certificates pin it, and
+  the kernel compares deontic force as structure: a permission or
+  bare model of an obligation source is REFUTED on force.
+- Defeasible SIR: an unless operator with priority by nesting.
+- Temporal validity: check_equivalence_at restricts a check to a
+  declared date window.
+- Integrated SMT backend: semantica/smt.py plus
+  `semantica check --backend smt`; verification re-runs the
+  exhaustive kernel and requires the same state. Optional
+  dependencies declared as extras ([smt], [dev]); CI installs the
+  dev extras and runs the SMT cross-check.
+- French remainder audit keeps accented letters; Lean comment
+  lines no longer truncate multi-line definition bodies.
 - External audit response round (docs/criticisms/AUDIT-RESPONSE.md):
   the partial-age rules (G3, G4) refuse negative, disqualifying,
   conditional and permissive force and spelled-out numbers; non-age

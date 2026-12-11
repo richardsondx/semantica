@@ -36,6 +36,29 @@ def _canonical(obj) -> str:
     return json.dumps(obj, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
 
 
+def _assoc_normal(expr: Expr) -> str:
+    """Canonical JSON with nested and/or flattened and arguments
+    sorted. Associativity and argument order are notation, not
+    meaning, so a re-parsed source may differ from a grounded
+    expression in those respects only."""
+    def norm(e: Expr) -> dict:
+        if e.kind in ("and", "or"):
+            flat = []
+            for a in e.args:
+                na = norm(a)
+                if na.get("kind") == e.kind:
+                    flat.extend(na["args"])
+                else:
+                    flat.append(na)
+            flat.sort(key=lambda d: json.dumps(d, sort_keys=True))
+            return {"kind": e.kind, "args": flat}
+        d = e.to_json()
+        if e.args:
+            d["args"] = [norm(a) for a in e.args]
+        return d
+    return _canonical(norm(expr))
+
+
 def _core(cert: dict) -> dict:
     return {k: v for k, v in cert.items()
             if k not in ("certificate_id", "created_by", "created_at")}
@@ -45,13 +68,43 @@ def certificate_id(cert: dict) -> str:
     return hashlib.sha256(_canonical(_core(cert)).encode("utf-8")).hexdigest()
 
 
+METHODS = {
+    "exhaustive": "exhaustive enumeration over the declared finite domain",
+    "smt": "SMT (z3) with witness replay, cross-checked by exhaustive "
+           "enumeration",
+}
+
+
 def _decide(source_text, reference, candidate, domain, assumptions, spans,
-            extras) -> KernelResult:
+            extras, modality=None, backend="exhaustive") -> KernelResult:
     """The one decision procedure, shared by issuance and verification."""
+    if modality:
+        # The source's deontic force is part of the claim. Wrap the
+        # bare reference so the kernel's modal guard compares force
+        # as well as content: a bare or differently-modal candidate
+        # is REFUTED, never silently treated as the same claim.
+        reference = Expr.modal(modality, reference)
     result = check_equivalence(reference, candidate, domain,
                                assumptions=assumptions,
                                source_text=source_text, spans=spans)
+    if backend == "smt" and result.state in ("VERIFIED", "REFUTED",
+                                             "INCONSISTENT"):
+        from .smt import check_equivalence_smt
+        smt_result = check_equivalence_smt(reference, candidate, domain,
+                                           assumptions)
+        if smt_result.state != result.state:
+            return KernelResult(
+                "UNSUPPORTED",
+                [f"backend disagreement: exhaustive enumeration gives "
+                 f"{result.state}, the SMT backend gives "
+                 f"{smt_result.state}; a disagreement between backends "
+                 "is a soundness alarm and no verdict is issued"],
+                worlds_checked=result.worlds_checked,
+                admissible_worlds=result.admissible_worlds)
     if extras and result.state in ("VERIFIED", "REFUTED"):
+        if modality:
+            extras = [e if e.kind == "modal" else Expr.modal(modality, e)
+                      for e in extras]
         amb = check_ambiguity([reference, *extras], domain, assumptions)
         if amb is not None:
             # Ambiguity about the source meaning outranks a verdict about
@@ -65,75 +118,8 @@ def _decide(source_text, reference, candidate, domain, assumptions, spans,
     return result
 
 
-_FLIP_OP = {">": "<=", ">=": "<", "<": ">=", "<=": ">",
-            "==": "!=", "!=": "=="}
-
-
-def _normalize(expr: Expr) -> Expr:
-    """Canonical form under pure rewriting: negations pushed inward
-    (comparator flips, De Morgan, double negation), nested and/or
-    flattened, arguments sorted and deduplicated, constants folded.
-
-    Two expressions with the same normal form are the same reading in
-    different notation. They are one interpretation, not two, and the
-    second adds no robustness evidence toward Level 5.
-    """
-    if expr.kind == "not":
-        inner = expr.args[0]
-        if inner.kind == "compare":
-            return Expr.compare(inner.var, _FLIP_OP[inner.op], inner.value)
-        if inner.kind == "const":
-            return Expr.const(not inner.value)
-        if inner.kind == "not":
-            return _normalize(inner.args[0])
-        if inner.kind == "and":
-            return _normalize(Expr.or_(*[Expr.not_(a) for a in inner.args]))
-        if inner.kind == "or":
-            return _normalize(Expr.and_(*[Expr.not_(a) for a in inner.args]))
-        return Expr.not_(_normalize(inner))
-    if expr.kind in ("and", "or"):
-        flat = []
-        for a in expr.args:
-            na = _normalize(a)
-            if na.kind == expr.kind:
-                flat.extend(na.args)
-            elif na.kind == "const":
-                if expr.kind == "and" and not na.value:
-                    return Expr.const(False)
-                if expr.kind == "or" and na.value:
-                    return Expr.const(True)
-                # identity element: drop it
-            else:
-                flat.append(na)
-        uniq = {_canonical(a.to_json()): a for a in flat}
-        args = [uniq[k] for k in sorted(uniq)]
-        if not args:
-            return Expr.const(expr.kind == "and")
-        if len(args) == 1:
-            return args[0]
-        return Expr(expr.kind, args=tuple(args))
-    return expr
-
-
-def _distinct_extras(reference: Expr, extras) -> list:
-    """Competing interpretations that are not rewrites of the reference.
-
-    A duplicate, or a pure syntactic rewrite such as ¬(age < 18) for
-    age ≥ 18, adds no robustness evidence, so it does not count toward
-    Level 5. A genuinely different formula that agrees with the
-    reference over the domain does count.
-    """
-    ref = _canonical(_normalize(reference).to_json())
-    seen, out = set(), []
-    for e in extras:
-        key = _canonical(_normalize(e).to_json())
-        if key != ref and key not in seen:
-            seen.add(key)
-            out.append(e)
-    return out
-
-
-def _level(state: str, extras, reference: Expr | None = None) -> int:
+def _level(state: str, extras, reference: Expr | None = None,
+           provenance=None, source_text: str | None = None) -> int:
     """Certification hierarchy (README): 0 interpreted, 1 source grounded,
     2 structurally verified, 3 adversarially tested, 4 formally equivalent,
     5 robust across admissible interpretations.
@@ -143,9 +129,19 @@ def _level(state: str, extras, reference: Expr | None = None) -> int:
     property (independent challenge) and is recorded by the challenge
     workflow, not asserted by the kernel. A failed or blocked check is
     level 0: nothing has been established.
+
+    Level 5 rule, stated plainly: a competing interpretation counts
+    toward robustness only when it carries independent provenance, a
+    source text of its own that differs from the main source (the
+    French text of the same provision is the canonical case). A bare
+    formula, however it is written, is one person's rewrite of the
+    same reading and mints nothing. Agreement itself is enforced by
+    the kernel: any competing interpretation that disagrees on an
+    admissible world makes the result AMBIGUOUS, not Level 5.
     """
     if state == "VERIFIED":
-        robust = _distinct_extras(reference, extras) if reference is not None else extras
+        origins = provenance or []
+        robust = any(o and o != source_text for o in origins)
         return 5 if robust else 4
     if state in ("REFUTED", "AMBIGUOUS"):
         return 2
@@ -157,17 +153,24 @@ def build_certificate(source_text: str, interpretation: Interpretation,
                       assumptions: list | None = None,
                       extra_interpretations: list | None = None,
                       extra_interpretation_sources: list | None = None,
-                      created_by: str | None = None) -> dict:
+                      extra_interpretation_provenance: list | None = None,
+                      created_by: str | None = None,
+                      backend: str = "exhaustive") -> dict:
     assumptions = assumptions or []
     extras = extra_interpretations or []
     extra_sources = extra_interpretation_sources or []
+    provenance = extra_interpretation_provenance or [""] * len(extras)
     result = _decide(source_text, interpretation.expr, candidate,
                      interpretation.domain, assumptions,
-                     interpretation.spans, extras)
+                     interpretation.spans, extras,
+                     modality=interpretation.modality, backend=backend)
     cert = {
         "version": CERT_VERSION,
         "scope": SCOPE,
-        "certification_level": _level(result.state, extras, interpretation.expr),
+        "certification_level": _level(result.state, extras,
+                                      interpretation.expr,
+                                      provenance=provenance,
+                                      source_text=source_text),
         "source": {"text": source_text, "sha256": sha256_text(source_text)},
         "reference": interpretation.expr.to_json(),
         "candidate": candidate.to_json(),
@@ -176,13 +179,15 @@ def build_certificate(source_text: str, interpretation: Interpretation,
         "assumptions": [a.to_json() for a in assumptions],
         "extra_interpretations": [e.to_json() for e in extras],
         "extra_interpretation_sources": extra_sources,
+        "extra_interpretation_provenance": provenance,
+        "modality": interpretation.modality,
         "grounding_rules": [
             {"id": r, "description": RULES[r].description,
              "trusted_premise": RULES[r].trusted_premise}
             for r in interpretation.rules_used],
         "evidence_spans": interpretation.spans,
         "interpretation_notes": interpretation.notes,
-        "method": "exhaustive enumeration over the declared finite domain",
+        "method": METHODS[backend],
         "result": {"state": result.state, "reasons": result.reasons,
                    "counterexample": result.counterexample,
                    "worlds_checked": result.worlds_checked,
@@ -240,8 +245,10 @@ def verify_certificate(cert: dict, source_text: str | None = None) -> tuple:
 
         # Re-grounding: the reference must follow from the source under
         # the declared grounding rules, not from the author's say-so.
+        grounded_modality = None
         try:
             grounded = interpret_source(text)
+            grounded_modality = grounded.modality
             if grounded.expr.to_json() != cert["reference"]:
                 problems.append("stated reference interpretation does not "
                                 "follow from the source under the declared "
@@ -258,6 +265,9 @@ def verify_certificate(cert: dict, source_text: str | None = None) -> tuple:
             if grounded.notes != cert.get("interpretation_notes", []):
                 problems.append("stated interpretation notes do not match "
                                 "the notes produced by grounding this source")
+            if grounded.modality != cert.get("modality"):
+                problems.append("stated modality does not match the modality "
+                                "produced by grounding this source")
         except UnsupportedSource as e:
             problems.append(f"source cannot be grounded by the declared rules: {e}")
 
@@ -267,8 +277,9 @@ def verify_certificate(cert: dict, source_text: str | None = None) -> tuple:
         if cert.get("scope") != SCOPE:
             problems.append("stated scope does not match the certificate "
                             "protocol's scope text")
-        if cert.get("method") != "exhaustive enumeration over the declared finite domain":
-            problems.append("stated method does not match the kernel's method")
+        if cert.get("method") not in METHODS.values():
+            problems.append("stated method does not match a method the "
+                            "kernel offers")
         for g in cert.get("grounding_rules", []):
             rule = RULES.get(g.get("id"))
             if rule is None or g.get("description") != rule.description or \
@@ -283,7 +294,7 @@ def verify_certificate(cert: dict, source_text: str | None = None) -> tuple:
         # Re-parsing: the candidate must follow from its stated source.
         try:
             reparsed = _parse_candidate_source(cert["candidate_source"])
-            if reparsed.to_json() != cert["candidate"]:
+            if _assoc_normal(reparsed) != _assoc_normal(candidate):
                 problems.append("stated candidate does not follow from the "
                                 "stated candidate source")
         except Exception as e:
@@ -297,7 +308,7 @@ def verify_certificate(cert: dict, source_text: str | None = None) -> tuple:
                             "source per competing interpretation")
         for i, (e, es) in enumerate(zip(extras, extra_sources)):
             try:
-                if _parse_candidate_source(es).to_json() != e.to_json():
+                if _assoc_normal(_parse_candidate_source(es)) != _assoc_normal(e):
                     problems.append(f"competing interpretation {i} does not "
                                     "follow from its stated source")
             except Exception as ex:
@@ -306,7 +317,7 @@ def verify_certificate(cert: dict, source_text: str | None = None) -> tuple:
 
         # Re-running the kernel: the stated result must follow.
         result = _decide(text, reference, candidate, domain, assumptions,
-                         spans, extras)
+                         spans, extras, modality=grounded_modality)
         stated = cert["result"]["state"]
         if result.state != stated:
             problems.append(
@@ -315,7 +326,15 @@ def verify_certificate(cert: dict, source_text: str | None = None) -> tuple:
         if cert["result"].get("worlds_checked") != result.worlds_checked or \
                 cert["result"].get("admissible_worlds") != result.admissible_worlds:
             problems.append("stated world counts do not match a re-run of the kernel")
-        if cert.get("certification_level") != _level(result.state, extras, reference):
+        provenance = cert.get("extra_interpretation_provenance")
+        if provenance is not None and len(provenance) != len(extras):
+            problems.append("competing interpretation provenance does not "
+                            "match the competing interpretations")
+            provenance = None
+        if cert.get("certification_level") != _level(
+                result.state, extras, reference,
+                provenance=provenance or [""] * len(extras),
+                source_text=text):
             problems.append("stated certification level does not follow from "
                             "the verified result")
         if stated in ("REFUTED", "AMBIGUOUS"):
@@ -331,8 +350,14 @@ def verify_certificate(cert: dict, source_text: str | None = None) -> tuple:
                                     "the declared assumptions (inadmissible)")
                 elif stated == "REFUTED" and \
                         reference.evaluate(ce) == candidate.evaluate(ce):
-                    problems.append("stated counterexample does not actually "
-                                    "distinguish reference from candidate")
+                    # A deontic-force refutation is the one case where
+                    # the contents may agree at the witness: what
+                    # distinguishes the claims there is the mode.
+                    from .kernel import _split_modal
+                    cand_mode = _split_modal(candidate)[0]
+                    if grounded_modality == cand_mode:
+                        problems.append("stated counterexample does not actually "
+                                        "distinguish reference from candidate")
                 elif ce != result.counterexample:
                     problems.append("stated counterexample is not the "
                                     "counterexample the kernel produces")

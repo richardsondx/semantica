@@ -51,6 +51,23 @@ class Expr:
     def not_(x: "Expr") -> "Expr":
         return Expr("not", args=(x,))
 
+    @staticmethod
+    def modal(mode: str, inner: "Expr") -> "Expr":
+        """Deontic modality: mode is obligation, permission or
+        prohibition, carried as structure, never collapsed into the
+        propositional content. must(p), may(p), must_not(p)."""
+        if mode not in ("obligation", "permission", "prohibition"):
+            raise SIRerror(f"unknown modality: {mode}")
+        return Expr("modal", args=(inner,), value=mode)
+
+    @staticmethod
+    def unless_(base: "Expr", exception: "Expr") -> "Expr":
+        """Defeasible rule: base holds unless the exception does.
+        When the exception holds, the rule imposes nothing (True).
+        Nesting gives priority: in (R unless E1) unless E2, the
+        outer exception is consulted first."""
+        return Expr("unless", args=(base, exception))
+
     # -- semantics --------------------------------------------------------
     def evaluate(self, world: dict) -> bool:
         if self.kind == "const":
@@ -74,6 +91,13 @@ class Expr:
             return any(a.evaluate(world) for a in self.args)
         if self.kind == "not":
             return not self.args[0].evaluate(world)
+        if self.kind == "modal":
+            # Propositional content. The deontic force is compared
+            # structurally by the kernel, never by evaluation.
+            return self.args[0].evaluate(world)
+        if self.kind == "unless":
+            base, exception = self.args
+            return True if exception.evaluate(world) else base.evaluate(world)
         raise SIRerror(f"unknown expr kind: {self.kind}")
 
     def variables(self) -> set:
@@ -92,7 +116,7 @@ class Expr:
         if self.kind == "compare":
             d["op"] = self.op
             d["value"] = self.value
-        if self.kind == "const":
+        if self.kind in ("const", "modal"):
             d["value"] = self.value
         if self.args:
             d["args"] = [a.to_json() for a in self.args]
@@ -115,6 +139,12 @@ class Expr:
             return "true" if self.value else "false"
         if self.kind == "not":
             return f"¬({self.args[0]})"
+        if self.kind == "modal":
+            word = {"obligation": "must", "permission": "may",
+                    "prohibition": "must_not"}[self.value]
+            return f"{word}({self.args[0]})"
+        if self.kind == "unless":
+            return f"({self.args[0]} unless {self.args[1]})"
         joiner = " ∧ " if self.kind == "and" else " ∨ "
         return "(" + joiner.join(str(a) for a in self.args) + ")"
 

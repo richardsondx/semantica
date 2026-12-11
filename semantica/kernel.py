@@ -71,6 +71,13 @@ def validate_spans(source_text: str, spans: list) -> list:
     return problems
 
 
+def _split_modal(expr: Expr) -> tuple:
+    """(mode, inner) for a modal expression, (None, expr) otherwise."""
+    if expr.kind == "modal":
+        return expr.value, expr.args[0]
+    return None, expr
+
+
 def check_equivalence(reference: Expr, candidate: Expr, domain: Domain,
                       assumptions: list | None = None,
                       source_text: str | None = None,
@@ -112,6 +119,39 @@ def check_equivalence(reference: Expr, candidate: Expr, domain: Domain,
             return KernelResult(
                 "UNSUPPORTED",
                 [f"assumption uses undeclared variable(s): {sorted(extra_a)}"])
+
+    # Deontic force is structure, not content. A candidate whose
+    # modality differs from the reference's (including stating no
+    # modality against a modal reference) does not say the same
+    # thing, however the propositional contents compare. Collapsing
+    # may into shall is exactly the failure this guard exists for.
+    ref_mode, ref_inner = _split_modal(reference)
+    cand_mode, cand_inner = _split_modal(candidate)
+    if ref_mode != cand_mode:
+        checked = admissible = 0
+        first = None
+        for world in domain.worlds():
+            checked += 1
+            if not all(a.evaluate(world) for a in assumptions):
+                continue
+            admissible += 1
+            if first is None:
+                first = dict(world)
+        if admissible == 0:
+            return KernelResult(
+                "INCONSISTENT",
+                ["declared assumptions admit no world in the domain"],
+                worlds_checked=checked, admissible_worlds=0)
+        return KernelResult(
+            "REFUTED",
+            [f"deontic force differs: the reference is "
+             f"{ref_mode or 'unmodalized (a bare condition)'} and the "
+             f"candidate is {cand_mode or 'unmodalized (a bare condition)'}; "
+             "an obligation, a permission and a prohibition are different "
+             "claims even when their contents agree"],
+            counterexample=first,
+            worlds_checked=checked, admissible_worlds=admissible)
+    reference, candidate = ref_inner, cand_inner
 
     checked = 0
     admissible = 0
@@ -196,6 +236,18 @@ def check_ambiguity(interpretations: list, domain: Domain,
                 "UNSUPPORTED",
                 [f"competing interpretation uses undeclared variable(s): "
                  f"{sorted(extra)}"])
+    modes = {_split_modal(i)[0] for i in interpretations}
+    if len(modes) > 1:
+        for world in domain.worlds():
+            if all(a.evaluate(world) for a in assumptions):
+                return KernelResult(
+                    "AMBIGUOUS",
+                    ["competing interpretations differ in deontic force: "
+                     f"{sorted(str(m) for m in modes)}; a reading that "
+                     "obliges and a reading that permits are not the same "
+                     "interpretation"],
+                    counterexample=dict(world))
+        return None
     for world in domain.worlds():
         if not all(a.evaluate(world) for a in assumptions):
             continue
@@ -208,3 +260,24 @@ def check_ambiguity(interpretations: list, domain: Domain,
                  "preserved, not resolved (invariant 12)"],
                 counterexample=dict(world))
     return None
+
+
+def check_equivalence_at(reference: Expr, candidate: Expr, domain: Domain,
+                         date_var: str, first: int, last: int,
+                         assumptions: list | None = None) -> KernelResult:
+    """Temporal validity: equivalence restricted to a validity window.
+
+    Laws are enacted, amended and repealed. A formalization that is
+    faithful inside a provision's validity window and wrong outside
+    it is a common real pattern, and the honest check is scoped to
+    the window: the date variable (a declared integer, in whatever
+    day-offset units the caller declares) is pinned to [first, last]
+    by assumptions, and the ordinary kernel decides. A claim about
+    all dates is checked by calling this on each window, or by an
+    unrestricted check_equivalence, never by quietly widening one
+    window's verdict.
+    """
+    window = [Expr.compare(date_var, ">=", first),
+              Expr.compare(date_var, "<=", last)]
+    return check_equivalence(reference, candidate, domain,
+                             window + list(assumptions or []))

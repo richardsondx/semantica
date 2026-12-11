@@ -23,6 +23,10 @@ AGE_SOURCE = "A person must be at least 18 years old."
 
 def check(source, model, **kw):
     interp = interpret_source(source)
+    if interp.modality and not model.strip().startswith(("must(", "may(", "must_not(")):
+        word = {"obligation": "must", "permission": "may",
+                "prohibition": "must_not"}[interp.modality]
+        model = f"{word}({model})"
     return build_certificate(source, interp, parse_model_text(model), model, **kw)
 
 
@@ -83,8 +87,10 @@ def test_grounding_premise_tamper_rejected():
     assert not ok and any("grounding rule" in p for p in problems)
 
 
-# Pass-2 finding 3: a duplicate of the reference does not mint Level 5,
-# but a syntactically distinct equivalent interpretation does.
+# Pass-2 finding 3, as amended by the second external audit: a bare
+# competing formula never mints Level 5, duplicate or distinct. Level
+# 5 requires independent provenance (see test_audit_fixes for the
+# triangulation case that does mint it).
 def test_duplicate_competing_does_not_mint_level_5():
     cert = check(AGE_SOURCE, "age ≥ 18",
                  extra_interpretations=[parse_model_text("age ≥ 18")],
@@ -99,7 +105,7 @@ def test_distinct_equivalent_competing_mints_level_5():
                  extra_interpretations=[parse_model_text("age > 17")],
                  extra_interpretation_sources=["age > 17"])
     assert cert["result"]["state"] == "VERIFIED"
-    assert cert["certification_level"] == 5
+    assert cert["certification_level"] == 4
     assert verify_certificate(cert)[0]
 
 

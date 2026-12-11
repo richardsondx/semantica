@@ -103,6 +103,7 @@ class Interpretation:
     spans: list = field(default_factory=list)        # {start, end, text, rule}
     quantity: str = ""
     notes: list = field(default_factory=list)        # declared scope notes
+    modality: str | None = None   # obligation | permission | prohibition | None (a bare condition)
 
 
 class UnsupportedSource(SIRerror):
@@ -312,7 +313,7 @@ def _ground_partial_age(text, pattern, rule_id, get_n, blockers=None,
             remainder = re.sub(rf"\b{pat}\b", " ", remainder, flags=re.IGNORECASE)
     for pat in inert_patterns:
         remainder = re.sub(pat, " ", remainder, flags=re.IGNORECASE)
-    leftover = re.sub(r"[^a-z]+", " ", remainder).strip()
+    leftover = re.sub(r"[^a-zàâäéèêëïîôöùûüÿçœæ]+", " ", remainder).strip()
     if leftover:
         raise UnsupportedSource(
             f"outside the supported fragment: the fragment {leftover!r} is "
@@ -431,7 +432,13 @@ def interpret_source(source_text: str) -> Interpretation:
                 domain=int_domain(quantity, 0, qmax),
                 rules_used=[rule_id],
                 spans=[_span(source_text, start, end, rule_id)],
-                quantity=quantity)
+                quantity=quantity, modality="obligation",
+                notes=["Modality: the source states an obligation "
+                       "(must/shall). The certificate records the "
+                       "deontic force of the source separately from "
+                       "the propositional content; a candidate that "
+                       "states a different force, or none, is a "
+                       "different claim and is REFUTED."])
     raise UnsupportedSource(
         "no declared grounding rule applies to the whole source; the "
         "supported shapes are listed in semantica/grounding.py (G1a, G1b, "

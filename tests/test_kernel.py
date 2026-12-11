@@ -27,6 +27,10 @@ ENTRY_SOURCE = ("A person under 18 shall not enter the premises unless "
 
 def check(source, model, **kw):
     interp = interpret_source(source)
+    if interp.modality and not model.strip().startswith(("must(", "may(", "must_not(")):
+        word = {"obligation": "must", "permission": "may",
+                "prohibition": "must_not"}[interp.modality]
+        model = f"{word}({model})"
     candidate = parse_model_text(model)
     return build_certificate(source, interp, candidate, model, **kw)
 

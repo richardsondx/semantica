@@ -2,7 +2,9 @@
 
 ## What this corpus is
 
-`provisions100.json` holds 100 real provisions from Canadian federal statutes.
+`provisions100.json` holds 139 real provisions from Canadian federal statutes
+(100 core provisions plus a 55-provision extension from the same ten acts,
+with 16 duplicates between the two harvests removed).
 Each entry is one provision: a whole short section, one subsection, or one
 numbered paragraph with its opening words.
 The text is verbatim from the official source.
@@ -14,7 +16,7 @@ All texts come from the Justice Laws website (laws-lois.justice.gc.ca),
 section pages such as
 `https://laws-lois.justice.gc.ca/eng/acts/e-2.01/section-3.html`.
 Texts were fetched and read on December 11, 2026.
-The 100 entries spread across ten acts:
+The entries spread across ten acts:
 
 - Canada Elections Act
 - Criminal Code

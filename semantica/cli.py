@@ -88,11 +88,17 @@ def cmd_check(args) -> int:
         msg = {"state": "UNSUPPORTED", "reason": f"cannot parse assumption or competing model: {e}"}
         print(json.dumps(msg) if args.json else f"SEMANTIC VERIFICATION UNSUPPORTED\nReason: cannot parse assumption or competing model: {e}")
         return 2
-    cert = build_certificate(source_text, interpretation, candidate,
-                             candidate_source, assumptions=assumptions,
-                             extra_interpretations=extras,
-                             extra_interpretation_sources=extra_sources,
-                             created_by=args.created_by)
+    try:
+        cert = build_certificate(source_text, interpretation, candidate,
+                                 candidate_source, assumptions=assumptions,
+                                 extra_interpretations=extras,
+                                 extra_interpretation_sources=extra_sources,
+                                 created_by=args.created_by,
+                                 backend=getattr(args, "backend", "exhaustive"))
+    except Exception as e:  # e.g. SMT backend requested but z3 missing
+        msg = {"state": "UNSUPPORTED", "reason": str(e)}
+        print(json.dumps(msg) if args.json else f"SEMANTIC VERIFICATION UNSUPPORTED\nReason: {e}")
+        return 2
     out = args.output or "certificate.json"
     Path(out).write_text(dumps(cert), encoding="utf-8")
     code = _report(cert, args.json)
@@ -226,8 +232,8 @@ def cmd_challenge(args) -> int:
 
 
 _DEMO_SOURCE = "A person must be at least 18 years old."
-_DEMO_FAULTY = "def eligible (age : Nat) : Prop :=\n  age > 18"
-_DEMO_CORRECT = "def eligible (age : Nat) : Prop :=\n  age ≥ 18"
+_DEMO_FAULTY = "def eligible (age : Nat) : Prop :=\n  must(age > 18)"
+_DEMO_CORRECT = "def eligible (age : Nat) : Prop :=\n  must(age ≥ 18)"
 
 
 def cmd_demo(args) -> int:
@@ -316,6 +322,9 @@ def main(argv=None) -> int:
                         "if it disagrees with the reference anywhere in the "
                         "domain, the result is AMBIGUOUS")
     p.add_argument("--created-by", help="provenance label; ignored by verification")
+    p.add_argument("--backend", choices=["exhaustive", "smt"], default="exhaustive",
+                   help="smt cross-checks the verdict with Z3 (needs z3-solver) "
+                        "and records the method in the certificate")
     p.add_argument("--json", action="store_true")
     p.set_defaults(fn=cmd_check)
 

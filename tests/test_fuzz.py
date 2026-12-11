@@ -109,7 +109,8 @@ def test_grounding_mutations_never_change_meaning(sentence, suffix):
 def test_certificate_tampering_is_rejected(path):
     interp = interpret_source("A person must be at least 18 years old.")
     cert = build_certificate("A person must be at least 18 years old.",
-                             interp, parse_model_text("age ≥ 18"), "age ≥ 18")
+                             interp, parse_model_text("must(age ≥ 18)"),
+                             "must(age ≥ 18)")
     assert verify_certificate(cert) == (True, [])
     bad = copy.deepcopy(cert)
     node = bad

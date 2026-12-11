@@ -48,11 +48,15 @@ does not claim it has been done.
 6. No silent weakening — same check, opposite direction.
 7. Preservation of exceptions — exceptions are part of the reference
    expression (G2); deleting one yields a counterexample.
-8. Preservation of modality — partially enforced in v0. The G2 rule
-   grounds one prohibition-with-exception form. Sources carrying
-   negation, permission ("may") or negative modality outside that form
-   are refused as UNSUPPORTED rather than silently translated. A
-   general deontic modality layer is roadmap, not a v0 claim.
+8. Preservation of modality — enforced since the upgrade round. SIR
+   has first-class modal operators (must, may, must_not). Grounding
+   records the source's modality (G1 sources are obligations), the
+   kernel compares deontic force as structure, and certificates pin
+   the modality and re-derive it at verification. A permission model
+   of an obligation source, or a bare condition standing in for a
+   modal claim, is REFUTED on force even when the contents agree.
+   Sources carrying permission or negation in their own text are
+   still refused at grounding rather than silently translated.
 9. Preservation of scope — scope is part of the declared domain and
    assumptions, printed by `semantica explain`.
 10. Preservation of quantifiers — not modelled in v0. The fragment has
@@ -81,8 +85,11 @@ Coverage, stated plainly after the first independent audit
   grounding layer cannot silently drop a clause, ignore a negation, or
   read a partial meaning. The pass-2 audit's eleven attempted
   partial-reading sources are permanent regression tests.
-- Partially enforced: 8 (modality, see above), 12 (ambiguity is
+- Partially enforced: 12 (ambiguity is
   preserved across the interpretations actually supplied with a check;
-  the kernel cannot preserve an ambiguity nobody declared).
+  the kernel cannot preserve an ambiguity nobody declared), 13 (time:
+  validity windows are checkable with check_equivalence_at, but
+  certificates carry no validity window and amendment versioning is
+  not modelled).
 - Open gaps, recorded rather than claimed: 10 (quantifiers), 11
-  (authority), 13 (time).
+  (authority).

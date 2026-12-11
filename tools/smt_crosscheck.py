@@ -53,6 +53,11 @@ def to_z3(expr, ints, bools):
         return z3.Or(*[to_z3(a, ints, bools) for a in expr.args])
     if expr.kind == "not":
         return z3.Not(to_z3(expr.args[0], ints, bools))
+    if expr.kind == "modal":
+        return to_z3(expr.args[0], ints, bools)
+    if expr.kind == "unless":
+        return z3.Or(to_z3(expr.args[1], ints, bools),
+                     to_z3(expr.args[0], ints, bools))
     raise ValueError(expr.kind)
 
 
@@ -79,7 +84,10 @@ def smt_verdict(ref, cand, domain):
     return "REFUTED", witness
 
 
-def crosscheck(ref, cand, domain, label, failures):
+def crosscheck(ref, cand, domain, label, failures, modality=None):
+    if modality:
+        from semantica.sir import Expr as _E
+        ref = _E.modal(modality, ref)
     kernel = check_equivalence(ref, cand, domain, [])
     smt_state, witness = smt_verdict(ref, cand, domain)
     if kernel.state in ("VERIFIED", "REFUTED") and kernel.state != smt_state:
@@ -103,7 +111,8 @@ def main():
         interp = interpret_source(entry["text"])
         for model in [entry["faithful_model"]] + entry.get("mutations", []):
             crosscheck(interp.expr, parse_model_text(model), interp.domain,
-                       f"{entry['id']}:{model}", failures)
+                       f"{entry['id']}:{model}", failures,
+                       modality=interp.modality)
             checked += 1
     rng = random.Random(20261211)
     domain_vars = {"age": list(range(0, 151))}

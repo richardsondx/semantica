@@ -21,6 +21,10 @@ AGE = "A person must be at least 18 years old."
 
 def check(source, model, **kw):
     interp = interpret_source(source)
+    if interp.modality and not model.strip().startswith(("must(", "may(", "must_not(")):
+        word = {"obligation": "must", "permission": "may",
+                "prohibition": "must_not"}[interp.modality]
+        model = f"{word}({model})"
     return build_certificate(source, interp, parse_model_text(model), model, **kw)
 
 
@@ -78,8 +82,13 @@ def test_unit_binding_probe_is_unsupported():
 
 @pytest.mark.parametrize("rewrite", [
     "¬(age < 18)", "¬¬(age ≥ 18)", "¬(age < 18 ∧ true)",
+    "age > 17", "age ≥ 18 ∧ age ≥ 0",
 ])
-def test_syntactic_rewrite_does_not_mint_level_5(rewrite):
+def test_bare_formula_never_mints_level_5(rewrite):
+    # The second audit's Catch-22: every bare formula is a rewrite of
+    # one reading, including integer reformulations (age > 17) and
+    # domain-vacuous conjuncts (age ≥ 0). None carries independent
+    # provenance, so none mints Level 5.
     cert = check(AGE, "age ≥ 18",
                  extra_interpretations=[parse_model_text(rewrite)],
                  extra_interpretation_sources=[rewrite])
@@ -88,10 +97,21 @@ def test_syntactic_rewrite_does_not_mint_level_5(rewrite):
     assert verify_certificate(cert) == (True, [])
 
 
-def test_distinct_reading_still_mints_level_5():
-    cert = check(AGE, "age ≥ 18",
-                 extra_interpretations=[parse_model_text("age > 17")],
-                 extra_interpretation_sources=["age > 17"])
+def test_independent_provenance_mints_level_5():
+    # The canonical Level 5 case: the same provision in its other
+    # official language, grounded independently, agreeing everywhere.
+    en_text = ("Every person who is a Canadian citizen and who on polling "
+               "day is 18 years of age or older is qualified as an elector.")
+    fr_text = ("Tout citoyen canadien qui, le jour du scrutin, a 18 ans "
+               "ou plus a qualité d'électeur.")
+    en = interpret_source(en_text)
+    fr = interpret_source(fr_text)
+    model = "age ≥ 18 ∧ citizen ∧ on_polling_day"
+    cert = build_certificate(en_text, en, parse_model_text(model), model,
+                             extra_interpretations=[fr.expr],
+                             extra_interpretation_sources=[model],
+                             extra_interpretation_provenance=[fr_text])
+    assert cert["result"]["state"] == "VERIFIED"
     assert cert["certification_level"] == 5
     assert verify_certificate(cert) == (True, [])
 
@@ -102,6 +122,16 @@ def test_flipped_comparator_parses_to_same_expression():
     lean = parse_model_text("def eligible (age : Nat) : Prop := 18 ≤ age")
     plain = parse_model_text("age ≥ 18")
     assert lean.to_json() == plain.to_json()
+
+
+def test_french_disqualification_is_unsupported():
+    # Accented words survive the remainder audit as themselves, so an
+    # unaccounted French condition refuses rather than colliding with
+    # an ASCII inert word.
+    with pytest.raises(UnsupportedSource):
+        interpret_source(
+            "Tout citoyen canadien qui, le jour du scrutin, a 18 ans ou "
+            "plus est inéligible.")
 
 
 # --- Bilingual triangulation seed --------------------------------------

@@ -22,6 +22,10 @@ from semantica.parser import parse_model_text
 
 def check(source, model, **kw):
     interp = interpret_source(source)
+    if interp.modality and not model.strip().startswith(("must(", "may(", "must_not(")):
+        word = {"obligation": "must", "permission": "may",
+                "prohibition": "must_not"}[interp.modality]
+        model = f"{word}({model})"
     cert = build_certificate(source, interp, parse_model_text(model), model, **kw)
     return cert["result"]
 

@@ -120,3 +120,67 @@ Lean": Semantica checks, for a small declared fragment, whether a
 formal statement says what its source says, and refuses everything
 else. The fragment grew by one French shape and one Lean bridge in
 this round. It did not grow by adjectives.
+
+## Second audit and response round (same day)
+
+The second audit re-verified every claim of the first response,
+confirmed all seven original defects closed, and raised the split
+rating to A- (engineering) and C (semantic solution). It found two
+remaining edges, both accepted and fixed:
+
+- **Level 5's structural Catch-22.** Any disagreement with a
+  competing interpretation yields AMBIGUOUS, so Level 5 could only
+  ever be minted by extensionally identical reformulations
+  (age > 17, age ≥ 18 ∧ age ≥ 0). Fixed by changing what Level 5
+  means: a competing interpretation now counts only when it
+  carries independent provenance, a source text of its own that
+  differs from the main source. The canonical case is the same
+  provision in its other official language, grounded independently
+  and agreeing. Bare formulas mint nothing. The certificate
+  records each competing interpretation's provenance, and
+  verification recomputes the level from it.
+- **Minor edges.** A Lean comment line before a definition body no
+  longer truncates the body (both the bridge and the model parser
+  now strip comments per line), and the French remainder audit
+  keeps accented letters instead of splitting words on them.
+
+The same round closed the four items the audit named as the road
+to a higher semantic rating, each at an honestly stated scope:
+
+- **Deontic SIR.** Modal operators (must, may, must_not) are
+  first-class. Grounding records a source's modality, the kernel
+  compares deontic force as structure, certificates pin it. A
+  permission or bare model of an obligation source is REFUTED on
+  force. Hohfeldian power remains unmodelled and is named as such
+  in the register.
+- **Defeasible SIR.** An unless operator with priority by nesting
+  models exceptions that displace a general rule inside their
+  scope, including the lex specialis pattern, checked by the same
+  kernel.
+- **Temporal validity.** check_equivalence_at restricts a check
+  to a declared date window; a formalization faithful inside its
+  window and wrong outside is verified inside and refuted outside.
+  Certificates still carry no validity window of their own, and
+  amendment versioning is not modelled. Register entry 26 is
+  PARTIAL, not closed.
+- **Integrated SMT solver.** semantica/smt.py is a package backend
+  behind `semantica check --backend smt`, with witness replay;
+  verification re-runs the exhaustive kernel and requires the same
+  state. CI installs the dev extras and runs the cross-check.
+- **The 100-provision blind benchmark, run.** benchmark100/: 139
+  real federal provisions (100 core plus a 55-provision extension,
+  duplicates removed), predictions written from reading and
+  committed before the run. Result: 1 grounded, 138 refused, 139
+  of 139 predictions correct, zero false accepts, 3 of 3 mutations
+  refuted. The coverage number, under 1 percent of sampled
+  provisions, is the finding. The fragment is sound where it
+  reaches and refuses where it does not; it reaches very little
+  real statutory text, and the register and README now say so with
+  the measurement attached.
+
+What remains open after this round: Lean elaboration, canons and
+authority hierarchy, precedent, a comparative accuracy study
+against direct LLM reading, the Neon judge pass 3 (still pending
+an OpenRouter credit top-up), and grounding coverage growth, which
+is now a measured problem (gate 3 of the Lean Canadian Law
+integration plan) rather than a rhetorical one.

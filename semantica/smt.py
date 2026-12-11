@@ -1,0 +1,134 @@
+"""Optional SMT backend (Z3), integrated with the kernel protocol.
+
+The exhaustive kernel stays the authority: it is dependency-free
+and decides by enumeration. This backend decides the same question
+with a Z3 encoding, for domains too large to enumerate. Two guards
+keep it honest:
+
+- Every SAT witness is replayed through Expr.evaluate before it is
+  believed. A witness that does not satisfy the assumptions or does
+  not distinguish the two expressions is a backend failure, reported
+  as UNSUPPORTED, never as a verdict.
+- Certificates issued through this backend record the method, and
+  verification re-runs the exhaustive kernel and requires the same
+  state. A disagreement between the two backends is a soundness
+  alarm, surfaced as UNSUPPORTED, never silently resolved.
+
+Requires z3-solver (pip install semantica[smt]). Without it, every
+function here raises SMTUnavailable.
+"""
+from __future__ import annotations
+
+from .kernel import KernelResult, _split_modal
+from .sir import Domain, Expr
+
+
+class SMTUnavailable(RuntimeError):
+    pass
+
+
+def _z3():
+    try:
+        import z3
+    except ImportError as e:
+        raise SMTUnavailable(
+            "z3-solver is not installed; the SMT backend is optional "
+            "(pip install semantica[smt]). The exhaustive kernel "
+            "needs no dependency.") from e
+    return z3
+
+
+_OPS = {">=": lambda a, b: a >= b, ">": lambda a, b: a > b,
+        "<=": lambda a, b: a <= b, "<": lambda a, b: a < b,
+        "==": lambda a, b: a == b, "!=": lambda a, b: a != b}
+
+
+def _to_z3(z3, expr, ints, bools):
+    if expr.kind == "compare":
+        return _OPS[expr.op](ints[expr.var], expr.value)
+    if expr.kind == "var":
+        return bools[expr.var]
+    if expr.kind == "const":
+        return z3.BoolVal(bool(expr.value))
+    if expr.kind == "and":
+        return z3.And(*[_to_z3(z3, a, ints, bools) for a in expr.args])
+    if expr.kind == "or":
+        return z3.Or(*[_to_z3(z3, a, ints, bools) for a in expr.args])
+    if expr.kind == "not":
+        return z3.Not(_to_z3(z3, expr.args[0], ints, bools))
+    if expr.kind == "unless":
+        base, exception = expr.args
+        return z3.Or(_to_z3(z3, exception, ints, bools),
+                     _to_z3(z3, base, ints, bools))
+    if expr.kind == "modal":
+        return _to_z3(z3, expr.args[0], ints, bools)
+    raise SMTUnavailable(f"expression kind {expr.kind} has no SMT encoding")
+
+
+def check_equivalence_smt(reference: Expr, candidate: Expr, domain: Domain,
+                          assumptions: list | None = None) -> KernelResult:
+    """Decide equivalence with Z3, under the same contract as the
+    exhaustive kernel (no spans or source audit: that stays with
+    check_equivalence, which callers run for those guards)."""
+    z3 = _z3()
+    assumptions = assumptions or []
+    declared = set(domain.variables.keys())
+    for e in (reference, candidate, *assumptions):
+        extra = e.variables() - declared
+        if extra:
+            return KernelResult(
+                "UNSUPPORTED",
+                [f"expression uses undeclared variable(s): {sorted(extra)}"])
+    ref_mode, ref_inner = _split_modal(reference)
+    cand_mode, cand_inner = _split_modal(candidate)
+    if ref_mode != cand_mode:
+        return KernelResult(
+            "REFUTED",
+            [f"deontic force differs: the reference is "
+             f"{ref_mode or 'unmodalized (a bare condition)'} and the "
+             f"candidate is {cand_mode or 'unmodalized (a bare condition)'}"])
+
+    ints, bools = {}, {}
+    for name, spec in domain.variables.items():
+        if spec["type"] == "bool":
+            bools[name] = z3.Bool(name)
+        else:
+            ints[name] = z3.Int(name)
+    bounds = []
+    for name, var in ints.items():
+        vals = domain.variables[name]["values"]
+        bounds += [var >= min(vals), var <= max(vals)]
+    asm = [_to_z3(z3, a, ints, bools) for a in assumptions]
+
+    s = z3.Solver()
+    s.add(bounds + asm)
+    if s.check() == z3.unsat:
+        return KernelResult(
+            "INCONSISTENT",
+            ["declared assumptions admit no world in the domain; "
+             "certifying from contradictory premises would be vacuous"])
+    s.add(_to_z3(z3, ref_inner, ints, bools)
+          != _to_z3(z3, cand_inner, ints, bools))
+    if s.check() == z3.unsat:
+        return KernelResult(
+            "VERIFIED",
+            ["SMT: no distinguishing world exists in the declared domain"])
+    m = s.model()
+    witness = {}
+    for name, var in ints.items():
+        witness[name] = m[var].as_long() if m[var] is not None else min(domain.variables[name]["values"])
+    for name, var in bools.items():
+        witness[name] = bool(z3.is_true(m[var])) if m[var] is not None else False
+    # Witness replay: the only reason to believe an SMT model is that
+    # the expressions themselves, evaluated directly, agree it
+    # distinguishes them under the assumptions.
+    if not all(a.evaluate(witness) for a in assumptions) or \
+            ref_inner.evaluate(witness) == cand_inner.evaluate(witness):
+        return KernelResult(
+            "UNSUPPORTED",
+            ["SMT backend produced a witness that failed replay through "
+             "Expr.evaluate; the backend's answer is not believed"])
+    return KernelResult(
+        "REFUTED",
+        [f"SMT counterexample (replayed and confirmed): {witness}"],
+        counterexample=witness)

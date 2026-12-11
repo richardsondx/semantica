@@ -88,6 +88,30 @@ tools/lean_bridge.py type-checks real .lean files with the real Lean
 kernel and reports such bodies as outside the fragment rather than
 approximating them.
 
+Modality: a model may carry deontic force with must(...), may(...)
+or must_not(...). Grounding records the source's own modality (the
+G1 shapes are obligations), certificates pin it, and the kernel
+compares force as structure: a candidate whose force differs from
+the reference's, including a bare condition against a modal source,
+is REFUTED even when the contents agree.
+
+Defeasibility: a model may write (R unless E): the rule imposes R
+only where E does not hold. Nesting gives priority, the outer
+exception being consulted first, which is how a specific provision
+displaces a general one inside its scope.
+
+Temporal validity: check_equivalence_at in semantica/kernel.py
+restricts a check to a declared window over a declared date
+variable. A verdict inside a window says nothing outside it.
+
+Backends: the exhaustive kernel is the authority and needs no
+dependency. An optional SMT backend (semantica/smt.py, needs
+z3-solver) decides the same question for domains too large to
+enumerate; `semantica check --backend smt` cross-checks the two
+backends and records the method in the certificate, and
+verification re-runs the exhaustive kernel and requires the same
+state.
+
 Equivalence method: exhaustive enumeration over the declared finite
 domain. This is decidable and terminating by construction. Domains are
 small by design; a domain whose enumeration is impractical is a scope

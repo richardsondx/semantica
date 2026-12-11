@@ -78,7 +78,7 @@ def check_lean_model(source_text: str, lean_path: Path, symbol: str) -> dict:
     if body is None:
         return {**result, "verdict": "UNSUPPORTED",
                 "reason": f"no definition named {symbol} with a := body"}
-    body = body.split("--")[0].strip()
+    body = "\n".join(line.split("--")[0] for line in body.splitlines()).strip()
     try:
         candidate = parse_expression(body)
     except SIRerror as e:

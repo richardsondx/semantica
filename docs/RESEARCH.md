@@ -44,7 +44,7 @@ independently verified by a formally sound, deterministic kernel?
   Canadian law pre-integration pilot (use-cases/lean-canadian-law/)
   then grounded one of five verbatim provisions under a new rule (G3)
   and recorded the other four as UNSUPPORTED, each for a named reason.
-  The full suite is 65 tests. The planned benchmark —
+  The full suite is 66 tests. The planned benchmark —
   100 real Canadian provisions, independent annotations, mutated
   formalizations, compared against Lean alone, single-AI review and
   multi-AI consensus — has not yet been run. No benchmark result is

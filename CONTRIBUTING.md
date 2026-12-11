@@ -14,7 +14,7 @@ pip install pytest .
 python -m pytest
 ```
 
-All 65 tests must pass. The suite includes the falsification campaign
+All 66 tests must pass. The suite includes the falsification campaign
 and the regression tests from both independent audits in `docs/`.
 
 ## Ground rules

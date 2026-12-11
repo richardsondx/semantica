@@ -77,7 +77,7 @@ No API key required for the demonstration. No LLM is used anywhere in the verifi
 
 ## Verification status
 
-- 65 automated tests pass on every commit to main.
+- 66 automated tests pass on every commit to main.
 - The tests include a falsification campaign: deleted exceptions, forged certificates, fabricated citations, and contradictory premises.
 - Two independent audits by Gemini 4 Neon. The first result was FAIL. The second was PASS WITH FINDINGS. Both reports are in docs/.
 - Every code finding from the audits was fixed and has a regression test.

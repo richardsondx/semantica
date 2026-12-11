@@ -26,11 +26,15 @@ class Expr:
     var: str = ""
     op: str = ""
     value: Any = None
+    # For compare nodes: the unit the constant was written in,
+    # canonicalized at parse time (dollars become cents). None
+    # means the constant is read in the variable's declared unit.
+    unit: str | None = None
 
     # -- constructors -----------------------------------------------------
     @staticmethod
-    def compare(var: str, op: str, value: Any) -> "Expr":
-        return Expr("compare", var=var, op=op, value=value)
+    def compare(var: str, op: str, value: Any, unit: str | None = None) -> "Expr":
+        return Expr("compare", var=var, op=op, value=value, unit=unit)
 
     @staticmethod
     def var(name: str) -> "Expr":
@@ -54,10 +58,15 @@ class Expr:
 
     @staticmethod
     def modal(mode: str, inner: "Expr") -> "Expr":
-        """Deontic modality: mode is obligation, permission or
-        prohibition, carried as structure, never collapsed into the
-        propositional content. must(p), may(p), must_not(p)."""
-        if mode not in ("obligation", "permission", "prohibition"):
+        """Deontic and Hohfeldian modality: obligation, permission,
+        prohibition (deontic), and power, immunity, exemption
+        (Hohfeldian positions), carried as structure, never
+        collapsed into the propositional content. must(p), may(p),
+        must_not(p), power(p), immunity(p), exemption(p). Force is
+        compared structurally: a power is not an obligation, and a
+        model that swaps one for the other is refuted on force."""
+        if mode not in ("obligation", "permission", "prohibition",
+                        "power", "immunity", "exemption"):
             raise SIRerror(f"unknown modality: {mode}")
         return Expr("modal", args=(inner,), value=mode)
 
@@ -131,6 +140,11 @@ class Expr:
             out |= a.variables()
         return out
 
+    def walk(self) -> Iterator["Expr"]:
+        yield self
+        for a in self.args:
+            yield from a.walk()
+
     # -- serialization ----------------------------------------------------
     def to_json(self) -> dict:
         d: dict = {"kind": self.kind}
@@ -138,6 +152,8 @@ class Expr:
             d["var"] = self.var
         if self.kind == "compare":
             d["op"] = self.op
+            if self.unit is not None:
+                d["unit"] = self.unit
             v = self.value
             if isinstance(v, Fraction):
                 # Integral rationals serialize as plain integers, so
@@ -160,12 +176,13 @@ class Expr:
         if isinstance(value, dict) and "fraction" in value:
             value = Fraction(value["fraction"])
         return Expr(kind, args=args, var=d.get("var", ""), op=d.get("op", ""),
-                    value=value)
+                    value=value, unit=d.get("unit"))
 
     def __str__(self) -> str:
         if self.kind == "compare":
             sym = {">=": "≥", "<=": "≤", "!=": "≠", "==": "="}.get(self.op, self.op)
-            return f"{self.var} {sym} {self.value}"
+            unit = f" {self.unit}" if self.unit else ""
+            return f"{self.var} {sym} {self.value}{unit}"
         if self.kind == "var":
             return self.var
         if self.kind == "const":
@@ -174,7 +191,8 @@ class Expr:
             return f"¬({self.args[0]})"
         if self.kind == "modal":
             word = {"obligation": "must", "permission": "may",
-                    "prohibition": "must_not"}[self.value]
+                    "prohibition": "must_not", "power": "power",
+                    "immunity": "immunity", "exemption": "exemption"}[self.value]
             return f"{word}({self.args[0]})"
         if self.kind == "unless":
             return f"({self.args[0]} unless {self.args[1]})"
@@ -232,8 +250,29 @@ class Domain:
         return Domain(variables=d["variables"])
 
 
-def int_domain(var: str, lo: int, hi: int) -> Domain:
-    return Domain(variables={var: {"type": "int", "values": list(range(lo, hi + 1))}})
+def int_domain(var: str, lo: int, hi: int, unit: str | None = None) -> Domain:
+    spec: dict = {"type": "int", "values": list(range(lo, hi + 1))}
+    if unit is not None:
+        spec["unit"] = unit
+    return Domain(variables={var: spec})
+
+
+def date_domain(var: str, first: str, last: str) -> Domain:
+    """A calendar-date variable over an inclusive ISO range. World
+    values are ISO date strings; ISO dates order lexicographically
+    exactly as they order chronologically, so the kernel's
+    comparisons need no conversion."""
+    import datetime as _dt
+    d0 = _dt.date.fromisoformat(first)
+    d1 = _dt.date.fromisoformat(last)
+    if d1 < d0:
+        raise SIRerror("date domain end precedes its start")
+    if (d1 - d0).days > 4000:
+        raise SIRerror("date domain spans more than 4000 days")
+    values = [(d0 + _dt.timedelta(days=i)).isoformat()
+              for i in range((d1 - d0).days + 1)]
+    return Domain(variables={var: {"type": "date", "values": values,
+                                   "unit": "date"}})
 
 
 def merge_domains(*domains: Domain) -> Domain:

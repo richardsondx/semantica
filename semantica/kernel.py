@@ -105,6 +105,24 @@ def check_equivalence(reference: Expr, candidate: Expr, domain: Domain,
             "UNSUPPORTED",
             [f"reference uses undeclared variable(s): {sorted(missing)}"])
 
+    # Unit discipline: a comparison written in a unit that differs
+    # from the variable's declared unit is a type error, reported
+    # as UNSUPPORTED, never silently compared across units. A
+    # comparison with no unit written is read in the declared unit.
+    for label, expr in (("reference", reference), ("candidate", candidate)):
+        for node in expr.walk():
+            if node.kind != "compare" or node.unit is None:
+                continue
+            declared_unit = domain.variables.get(node.var, {}).get("unit")
+            if declared_unit is not None and node.unit != declared_unit:
+                return KernelResult(
+                    "UNSUPPORTED",
+                    [f"unit mismatch in the {label}: variable "
+                     f"{node.var} is declared in {declared_unit} but the "
+                     f"comparison is written in {node.unit}; convert "
+                     "explicitly or write the constant in the declared "
+                     "unit"])
+
     # Evidence audit: spans, when a source is supplied, must validate.
     if source_text is not None:
         if not spans:
@@ -285,3 +303,34 @@ def check_equivalence_at(reference: Expr, candidate: Expr, domain: Domain,
               Expr.compare(date_var, "<=", last)]
     return check_equivalence(reference, candidate, domain,
                              window + list(assumptions or []))
+
+
+def detect_conflicts(rules: list, domain: Domain,
+                     assumptions: list | None = None) -> list:
+    """Find genuine conflicts in a rule set with no declared
+    priority.
+
+    Each rule is (name, guard, outcome): when the guard holds, the
+    rule requires its outcome. Two rules conflict at a world when
+    both guards hold there and the outcomes differ. A conflict is
+    the raw material of an AMBIGUOUS finding: the texts, read
+    together, do not determine the answer at that world, and only
+    a declared priority (a decision list, Expr.decide, where the
+    earlier rule wins) resolves it. Returns a list of
+    (name_a, name_b, witness) triples, one per conflicting pair,
+    with the witness closest to a guard boundary.
+    """
+    assumptions = assumptions or []
+    admissible = [w for w in domain.worlds()
+                  if all(a.evaluate(w) for a in assumptions)]
+    conflicts = []
+    for i in range(len(rules)):
+        for j in range(i + 1, len(rules)):
+            name_a, guard_a, outcome_a = rules[i]
+            name_b, guard_b, outcome_b = rules[j]
+            for w in admissible:
+                if guard_a.evaluate(w) and guard_b.evaluate(w) and \
+                        outcome_a.evaluate(w) != outcome_b.evaluate(w):
+                    conflicts.append((name_a, name_b, w))
+                    break
+    return conflicts

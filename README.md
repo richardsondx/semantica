@@ -88,7 +88,7 @@ No API key required for the demonstration. No LLM is used anywhere in the verifi
 
 ## Evaluation and reproducibility
 
-- **210 automated tests** in the suite; **210 of them run in CI** on Python 3.10 to 3.12 on every commit. CI installs Lean via elan, so the Lean bridge tests and the Lean kernel model tests run there too.
+- **215 automated tests** in the suite; **215 of them run in CI** on Python 3.10 to 3.12 on every commit. CI installs Lean via elan, so the Lean bridge tests and the Lean kernel model tests run there too.
 - Property fuzzing (Hypothesis) and the SMT backend tests run in CI. CI also runs the Z3 cross-check tool against the kernel: 93 model pairs, 0 disagreements.
 - The kernel's decision procedure is modelled in Lean 4 (lean/SemanticaKernel.lean) over the full SIR core, modality and decision lists included, with soundness, counterexample validity, and non-vacuity proved inside Lean's own kernel, no `sorry`. The Python code itself is not verified; the model is the design, proved.
 - Curated benchmark (benchmark/): 32 of 32 entries pass. 13 entries ground, 19 are adversarial refusals, and 20 faulty mutations are all refuted. Expectations were committed before the first run; the baseline run and the final run are both in git history.
@@ -100,7 +100,7 @@ No API key required for the demonstration. No LLM is used anywhere in the verifi
 
 Two external audits of this repository were run in December 2026, plus two judge passes by Gemini 4 Neon (first result FAIL, second PASS WITH FINDINGS). Every reproduced defect was fixed with regression tests. The audit responses, including what remains open, are [docs/criticisms/AUDIT-RESPONSE.md](docs/criticisms/AUDIT-RESPONSE.md) and the judge reports in docs/. The published criticisms of formalizing law in Lean are collected in [docs/criticisms/REGISTER.md](docs/criticisms/REGISTER.md), each with Semantica's verdict on itself: 20 answered, 9 partial, 4 open gaps.
 
-Not yet done: strict dimensional unit types are not in SIR (money units in model text are canonicalized to cents at parse time, which is a parse discipline, not a type system), compositional grounding beyond the eight rules does not exist, and no head-to-head accuracy comparison against direct LLM reading has been run.
+Not yet done: compositional grounding beyond the eight rules does not exist, and no head-to-head accuracy comparison against direct LLM reading has been run.
 
 ## Proof Lab
 

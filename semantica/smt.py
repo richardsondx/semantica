@@ -43,9 +43,13 @@ _OPS = {">=": lambda a, b: a >= b, ">": lambda a, b: a > b,
         "==": lambda a, b: a == b, "!=": lambda a, b: a != b}
 
 
-def _to_z3(z3, expr, ints, bools):
+def _to_z3(z3, expr, ints, bools, dates):
     if expr.kind == "compare":
         from fractions import Fraction
+        if expr.var in dates and isinstance(expr.value, str):
+            import datetime as _dt
+            v = _dt.date.fromisoformat(expr.value).toordinal()
+            return _OPS[expr.op](ints[expr.var], v)
         if isinstance(expr.value, Fraction):
             return _OPS[expr.op](z3.ToReal(ints[expr.var]),
                                  z3.Q(expr.value.numerator,
@@ -56,23 +60,23 @@ def _to_z3(z3, expr, ints, bools):
     if expr.kind == "const":
         return z3.BoolVal(bool(expr.value))
     if expr.kind == "and":
-        return z3.And(*[_to_z3(z3, a, ints, bools) for a in expr.args])
+        return z3.And(*[_to_z3(z3, a, ints, bools, dates) for a in expr.args])
     if expr.kind == "or":
-        return z3.Or(*[_to_z3(z3, a, ints, bools) for a in expr.args])
+        return z3.Or(*[_to_z3(z3, a, ints, bools, dates) for a in expr.args])
     if expr.kind == "not":
-        return z3.Not(_to_z3(z3, expr.args[0], ints, bools))
+        return z3.Not(_to_z3(z3, expr.args[0], ints, bools, dates))
     if expr.kind == "unless":
         base, exception = expr.args
-        return z3.Or(_to_z3(z3, exception, ints, bools),
-                     _to_z3(z3, base, ints, bools))
+        return z3.Or(_to_z3(z3, exception, ints, bools, dates),
+                     _to_z3(z3, base, ints, bools, dates))
     if expr.kind == "modal":
-        return _to_z3(z3, expr.args[0], ints, bools)
+        return _to_z3(z3, expr.args[0], ints, bools, dates)
     if expr.kind == "decide":
         args = expr.args
-        out = _to_z3(z3, args[-1], ints, bools)
+        out = _to_z3(z3, args[-1], ints, bools, dates)
         for i in range(len(args) - 3, -1, -2):
-            out = z3.If(_to_z3(z3, args[i], ints, bools),
-                        _to_z3(z3, args[i + 1], ints, bools), out)
+            out = z3.If(_to_z3(z3, args[i], ints, bools, dates),
+                        _to_z3(z3, args[i + 1], ints, bools, dates), out)
         return out
     raise SMTUnavailable(f"expression kind {expr.kind} has no SMT encoding")
 
@@ -101,16 +105,26 @@ def check_equivalence_smt(reference: Expr, candidate: Expr, domain: Domain,
              f"candidate is {cand_mode or 'unmodalized (a bare condition)'}"])
 
     ints, bools = {}, {}
+    dates = set()
     for name, spec in domain.variables.items():
         if spec["type"] == "bool":
             bools[name] = z3.Bool(name)
         else:
             ints[name] = z3.Int(name)
+            if spec["type"] == "date":
+                dates.add(name)
     bounds = []
     for name, var in ints.items():
+        if name in dates:
+            import datetime as _dt
+            vals = domain.variables[name]["values"]
+            lo = _dt.date.fromisoformat(min(vals)).toordinal()
+            hi = _dt.date.fromisoformat(max(vals)).toordinal()
+            bounds.append(z3.And(var >= lo, var <= hi))
+            continue
         vals = domain.variables[name]["values"]
         bounds += [var >= min(vals), var <= max(vals)]
-    asm = [_to_z3(z3, a, ints, bools) for a in assumptions]
+    asm = [_to_z3(z3, a, ints, bools, dates) for a in assumptions]
 
     s = z3.Solver()
     s.add(bounds + asm)
@@ -119,8 +133,8 @@ def check_equivalence_smt(reference: Expr, candidate: Expr, domain: Domain,
             "INCONSISTENT",
             ["declared assumptions admit no world in the domain; "
              "certifying from contradictory premises would be vacuous"])
-    s.add(_to_z3(z3, ref_inner, ints, bools)
-          != _to_z3(z3, cand_inner, ints, bools))
+    s.add(_to_z3(z3, ref_inner, ints, bools, dates)
+          != _to_z3(z3, cand_inner, ints, bools, dates))
     if s.check() == z3.unsat:
         return KernelResult(
             "VERIFIED",
@@ -128,7 +142,13 @@ def check_equivalence_smt(reference: Expr, candidate: Expr, domain: Domain,
     m = s.model()
     witness = {}
     for name, var in ints.items():
-        witness[name] = m[var].as_long() if m[var] is not None else min(domain.variables[name]["values"])
+        if name in dates:
+            import datetime as _dt
+            ordinal = m[var].as_long() if m[var] is not None else \
+                _dt.date.fromisoformat(min(domain.variables[name]["values"])).toordinal()
+            witness[name] = _dt.date.fromordinal(ordinal).isoformat()
+        else:
+            witness[name] = m[var].as_long() if m[var] is not None else min(domain.variables[name]["values"])
     for name, var in bools.items():
         witness[name] = bool(z3.is_true(m[var])) if m[var] is not None else False
     # Witness replay: the only reason to believe an SMT model is that

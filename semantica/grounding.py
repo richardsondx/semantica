@@ -228,7 +228,7 @@ def _ground_g2(text: str) -> Interpretation | None:
     if not names:
         raise UnsupportedSource("accompaniment exception names nobody")
     domain = merge_domains(
-        int_domain("age", 0, AGE_MAX),
+        int_domain("age", 0, AGE_MAX, unit="years"),
         Domain(variables={name: {"type": "bool", "values": [False, True]}
                           for name in names}))
     expr = Expr.or_(Expr.compare("age", ">=", n), *[Expr.var(nm) for nm in names])
@@ -374,7 +374,7 @@ def _ground_partial_age(text, pattern, rule_id, get_n, blockers=None,
             f"{rule_id} will not drop it silently")
 
     expr = Expr.compare("age", ">=", n)
-    domain = int_domain("age", 0, AGE_MAX)
+    domain = int_domain("age", 0, AGE_MAX, unit="years")
     notes = [_PARTIAL_NOTE.format(rule=rule_id)]
     spans = [_span(text, m.start(), m.end(), rule_id)]
     if opaque:
@@ -482,7 +482,7 @@ def interpret_source(source_text: str) -> Interpretation:
             start, end = m.span("phrase")[0], m.span("n")[1]
             return Interpretation(
                 expr=Expr.compare(quantity, op, n),
-                domain=int_domain(quantity, 0, qmax),
+                domain=int_domain(quantity, 0, qmax, unit="years" if quantity == "age" else "hours"),
                 rules_used=[rule_id],
                 spans=[_span(source_text, start, end, rule_id)],
                 quantity=quantity, modality="obligation",

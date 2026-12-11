@@ -25,8 +25,13 @@ def test_rational_constant_round_trip():
 def test_money_units_canonicalize_to_cents():
     assert parse_model_text("pay ≥ 3000 dollars") == \
         parse_model_text("pay ≥ 300000 cents")
-    assert parse_model_text("pay ≥ $3,000") == \
-        parse_model_text("pay ≥ 300000")
+    # The $ form carries its unit on the node; the bare form does
+    # not, so the trees differ while the claims agree (Milestone 3
+    # unit discipline makes the distinction visible on purpose).
+    domain = int_domain("pay", 0, 1_000_000, unit="cents")
+    assert check_equivalence(parse_model_text("pay ≥ $3,000"),
+                             parse_model_text("pay ≥ 300000"),
+                             domain, []).state == "VERIFIED"
     # The Bommarito trap, defused by units: a model that writes the
     # unit is checked in cents, so 300,000 dollars is not 300,000.
     domain = int_domain("pay", 0, 1_000_000)

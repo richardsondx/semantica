@@ -18,6 +18,7 @@ from .sir import Expr, SIRerror
 _TOKEN_RE = re.compile(r"""
     (?P<op>≥|≤|≠|>=|<=|==|!=|>|<|=)
   | (?P<logic>∧|∨|¬|\(|\))
+  | (?P<date>\d{4}-\d{2}-\d{2})
   | (?P<num>\d[\d,]*(?:\.\d+)?)
   | (?P<money>\$)
   | (?P<arith>[+\-/])
@@ -25,7 +26,21 @@ _TOKEN_RE = re.compile(r"""
   | (?P<ws>\s+)
 """, re.VERBOSE)
 
-_UNIT_SCALE = {"dollars": 100, "dollar": 100, "cents": 1, "cent": 1}
+# Unit words a model may write after a constant, mapped to
+# (canonical unit, scale). Money canonicalizes to cents, so
+# "3000 dollars" and "300000 cents" are the same claim, and the
+# canonical unit rides on the comparison node: when the variable
+# declares a different unit, the kernel reports a unit mismatch
+# instead of comparing across units.
+_UNIT_SCALE = {
+    "dollars": ("cents", 100), "dollar": ("cents", 100),
+    "cents": ("cents", 1), "cent": ("cents", 1),
+    "days": ("days", 1), "day": ("days", 1),
+    "hours": ("hours", 1), "hour": ("hours", 1),
+    "years": ("years", 1), "year": ("years", 1),
+    "percent": ("percent", 1),
+    "mg_per_100ml": ("mg_per_100ml", 1),
+}
 
 _KEYWORDS = {"and": "∧", "or": "∨", "not": "¬", "true": "true", "false": "false"}
 _OP_NORM = {"≥": ">=", "≤": "<=", "≠": "!=", "=": "=="}
@@ -102,14 +117,15 @@ class _Parser:
     def _number(self):
         """Parse one numeric operand: integers, decimals (exact
         rationals), fractions (3/2), thousands separators, an
-        optional $ prefix, and an optional money unit suffix
-        (dollars/cents), canonicalized to cents when a unit or $
-        is present. Returns an int or a Fraction."""
+        optional $ prefix, and an optional unit suffix. Returns
+        (value, unit): value is an int or a Fraction, unit is the
+        canonical unit name or None."""
         from fractions import Fraction
+        unit = None
         scale = 1
         if self.peek()[0] == "money":
             self.next()
-            scale = 100
+            unit, scale = "cents", 100
         kind, val = self.next()
         if kind != "num":
             raise SIRerror("expected a number")
@@ -124,19 +140,23 @@ class _Parser:
         ukind, uval = self.peek()
         if ukind == "ident" and uval in _UNIT_SCALE:
             self.next()
-            scale = _UNIT_SCALE[uval]
+            unit, scale = _UNIT_SCALE[uval]
         if scale != 1:
             value = value * scale
         if isinstance(value, Fraction) and value.denominator == 1:
             value = value.numerator
-        return value
+        return value, unit
 
     def _operand(self):
-        """One side of a comparison: ('const', value) or
+        """One side of a comparison: ('const', value, unit) or
         ('var', name, signed_offset) for var, var + k, var - k."""
         kind, val = self.peek()
+        if kind == "date":
+            self.next()
+            return ("const", val, "date")
         if kind == "num" or kind == "money":
-            return ("const", self._number())
+            value, unit = self._number()
+            return ("const", value, unit)
         if kind != "ident":
             raise SIRerror(f"expected an operand, got {val!r}")
         self.next()
@@ -144,7 +164,7 @@ class _Parser:
         akind, aval = self.peek()
         if akind == "arith" and aval in ("+", "-"):
             self.next()
-            off = self._number()
+            off, _u = self._number()
             offset = off if aval == "+" else -off
         return ("var", val, offset)
 
@@ -156,7 +176,8 @@ class _Parser:
             if self.next() != ("logic", ")"):
                 raise SIRerror("missing closing parenthesis")
             return e
-        if kind == "ident" and val in ("must", "may", "must_not"):
+        if kind == "ident" and val in ("must", "may", "must_not",
+                                       "power", "immunity", "exemption"):
             save = self.i
             self.next()
             if self.peek() == ("logic", "("):
@@ -165,7 +186,9 @@ class _Parser:
                 if self.next() != ("logic", ")"):
                     raise SIRerror("missing closing parenthesis after modality")
                 mode = {"must": "obligation", "may": "permission",
-                        "must_not": "prohibition"}[val]
+                        "must_not": "prohibition", "power": "power",
+                        "immunity": "immunity",
+                        "exemption": "exemption"}[val]
                 return Expr.modal(mode, inner)
             self.i = save
         if (kind, val) == ("logic", "true"):
@@ -188,9 +211,22 @@ class _Parser:
         # variable (age + 1 ≥ 19) is shifted onto the constant, and
         # a constant on the left flips the operator (18 ≤ age).
         if left[0] == "var" and right[0] == "const":
-            return Expr.compare(left[1], op, right[1] - left[2])
+            if isinstance(right[1], str):  # a date constant
+                if left[2] != 0:
+                    raise SIRerror("date constants do not take offsets "
+                                   "in the supported fragment")
+                return Expr.compare(left[1], op, right[1], unit="date")
+            return Expr.compare(left[1], op, right[1] - left[2],
+                                unit=right[2])
         if left[0] == "const" and right[0] == "var":
-            return Expr.compare(right[1], _FLIP_OP[op], left[1] - right[2])
+            if isinstance(left[1], str):
+                if right[2] != 0:
+                    raise SIRerror("date constants do not take offsets "
+                                   "in the supported fragment")
+                return Expr.compare(right[1], _FLIP_OP[op], left[1],
+                                    unit="date")
+            return Expr.compare(right[1], _FLIP_OP[op], left[1] - right[2],
+                                unit=left[2])
         raise SIRerror("a comparison needs a variable on one side and "
                        "a number on the other in the supported fragment")
 

@@ -295,3 +295,20 @@ instead of re-elaborating source text in-process; and the
 exporter pins its own toolchain (v4.36.0, whose Init carries Rat)
 and records the version in every result. The textual bridge
 remains for quick checks and keeps its stated limits.
+
+Milestone 3 (shipped): rich legal SIR. Rational constants were
+already in from stage 1. Added: unit discipline (a comparison
+may carry a canonical unit: cents, days, hours, years, percent,
+mg_per_100ml, date; when the variable declares a different unit
+the kernel returns UNSUPPORTED with a unit-mismatch reason, on
+both the exhaustive and the large-domain SMT paths; money still
+canonicalizes to cents at parse time), calendar dates as a
+first-class domain type (ISO strings, chronological order, in
+both the kernel and the SMT backend with ordinal conversion and
+witness translation), Hohfeldian modality (power, immunity,
+exemption beside must, may, must_not, compared structurally),
+and kernel.detect_conflicts: rule pairs whose guards overlap
+with different outcomes are reported with a witness, which is
+the unprioritized-conflict finding a decision list then resolves
+by declared order. cvc5 proof production declines date domains
+by name rather than mistranslating them.

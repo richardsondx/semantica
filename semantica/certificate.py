@@ -97,6 +97,17 @@ def _decide_smt_large(source_text, reference, candidate, domain,
     problems = validate_spans(source_text, spans)
     if problems:
         return KernelResult("INSUFFICIENT", problems)
+    for label, e in (("candidate", candidate), ("reference", reference)):
+        for node in e.walk():
+            if node.kind != "compare" or node.unit is None:
+                continue
+            declared_unit = domain.variables.get(node.var, {}).get("unit")
+            if declared_unit is not None and node.unit != declared_unit:
+                return KernelResult(
+                    "UNSUPPORTED",
+                    [f"unit mismatch in the {label}: variable "
+                     f"{node.var} is declared in {declared_unit} but the "
+                     f"comparison is written in {node.unit}"])
     result = check_equivalence_smt(reference, candidate, domain, assumptions)
     note = (f"domain has {domain.size()} worlds, above the enumeration "
             f"limit of {SMT_ENUMERATION_LIMIT}; decided by the SMT "

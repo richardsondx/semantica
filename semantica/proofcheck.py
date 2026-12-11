@@ -94,6 +94,9 @@ def unsat_proof(reference: Expr, candidate: Expr, domain,
         raise SMTUnavailable(
             "cvc5 is not installed; proof production unavailable "
             "(pip install cvc5)")
+    if any(spec.get("type") == "date" for spec in domain.variables.values()):
+        raise SMTUnavailable("date variables are not supported in "
+                             "proof production yet")
     from .kernel import _split_modal
     rmode, rinner = _split_modal(reference)
     cmode, cinner = _split_modal(candidate)

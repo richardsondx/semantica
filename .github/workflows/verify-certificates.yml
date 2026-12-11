@@ -1,0 +1,48 @@
+name: certificates
+
+# This workflow demonstrates the product on itself: it generates
+# certificates with the demo, verifies them with the standalone verifier,
+# and regenerates the Proof Lab page to prove it is byte-identical to
+# the committed copy. Anyone can download the certificates artifact and
+# re-verify it on their own machine.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "17 6 * * 1"
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - uses: actions/setup-python@0b93645e9fea7318ecaed2b359559ac225c90a2b # v5.3.0
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: pip install .
+      - name: Run the demo (faulty model must be REFUTED, corrected model VERIFIED)
+        run: semantica demo --output-dir demo-out
+      - name: Verify the corrected certificate standalone
+        run: semantica verify demo-out/certificate-model.lean.json
+      - name: Verify the entry-rule example end to end
+        working-directory: examples/entry-rule
+        run: |
+          semantica check source.txt model.lean
+          semantica verify certificate.json
+      - name: Regenerate the Proof Lab and require byte-identical output
+        run: |
+          python examples/proof-lab/generate_proof_lab.py
+          git diff --exit-code examples/proof-lab/proof-lab.html
+      - name: Upload certificates
+        uses: actions/upload-artifact@b4b15b8c7c6ac21ea08fcf65892d2ee8f75cf882 # v4.4.3
+        with:
+          name: semantica-certificates
+          path: |
+            demo-out/*.json
+            examples/entry-rule/certificate.json

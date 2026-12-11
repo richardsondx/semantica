@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use Semantica in research, please cite it as below."
+title: "Semantica: proof-carrying semantic verification for natural language"
+abstract: >-
+  Semantica checks whether a formal statement faithfully represents its
+  source text. It produces machine-checkable certificates that anyone
+  can verify offline, with no LLM and no network, against declared
+  grounding rules, a declared finite domain, and declared assumptions.
+authors:
+  - family-names: "Dackam"
+    given-names: "Richardson"
+repository-code: "https://github.com/richardsondx/semantica"
+license: MIT
+version: 0.1.0
+date-released: 2026-12-11
+keywords:
+  - semantic verification
+  - formal verification
+  - proof-carrying interpretation
+  - Lean
+  - computational law

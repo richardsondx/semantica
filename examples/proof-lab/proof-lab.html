@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Semantica Proof Lab</title>
+<style>
+  body { background:#F5F5F5; color:#111111; font-family: ui-monospace, Menlo, Consolas, monospace; margin:0; padding:48px 20px; }
+  main { max-width: 860px; margin: 0 auto; }
+  h1 { font-size: 34px; margin: 0 0 6px; }
+  .tag { color:#444; margin: 0 0 8px; }
+  .how { background:#111111; color:#F5F5F5; padding:14px 18px; font-size:14px; line-height:1.7; overflow-x:auto; }
+  .how b { color:#16A34A; }
+  .card { background:#fff; border:1px solid #111111; padding:20px 22px; margin:22px 0; }
+  .card h2 { font-size:19px; margin:0 0 6px; }
+  .num { color:#888; }
+  .note { color:#444; margin:0 0 12px; }
+  .label { font-size:11px; text-transform:uppercase; letter-spacing:1px; color:#888; margin:12px 0 2px; }
+  .source { font-size:17px; margin:0; }
+  .model { font-size:17px; margin:0; }
+  .world { font-size:17px; margin:0; font-weight:700; }
+  .stamp { display:inline-block; margin:14px 0 4px; padding:6px 12px; font-weight:700; border:2px solid #111111; }
+  .stamp.pass { background:#16A34A; color:#fff; border-color:#16A34A; }
+  .stamp.fail { background:#111111; color:#F5F5F5; }
+  .meta { color:#888; font-size:12px; margin:10px 0 0; }
+  footer { color:#888; font-size:13px; margin-top:36px; line-height:1.7; }
+</style>
+</head>
+<body>
+<main>
+<h1>⊨ Semantica Proof Lab</h1>
+<p class="tag">Verify what you mean.</p>
+<p>Every card on this page was produced by the Semantica kernel in this repository. The faulty formalizations are statements Lean would accept: each one is well-formed, and each one says the wrong thing. The attacks are tampered certificates. Nothing on this page is hand-written.</p>
+<pre class="how">Reproduce it yourself, in under two minutes:
+  pip install .
+  python examples/proof-lab/generate_proof_lab.py
+  git diff --exit-code examples/proof-lab/proof-lab.html   <b># byte-identical means the page is honest</b></pre>
+<section class="card">
+<h2><span class="num">01</span> Boundary error</h2>
+<p class="note">The formalization excludes 18 itself. Lean accepts this definition.</p>
+<p class="label">Source</p><p class="source">A person must be at least 18 years old.</p>
+<p class="label">Formalization</p><p class="model">age &gt; 18</p>
+<p class="stamp fail">✗ REFUTED</p>
+<p class='label'>Counterexample</p><p class='world'>age = 18</p>
+<p class="meta">Certificate 06ae586b9e05fa59… · level 2 · certificate itself verifies: yes</p>
+</section><section class="card">
+<h2><span class="num">02</span> Deleted exception: guardian</h2>
+<p class="note">The exception for guardians is gone. The Lean statement still type-checks.</p>
+<p class="label">Source</p><p class="source">A person under 18 shall not enter the premises unless accompanied by a parent or guardian.</p>
+<p class="label">Formalization</p><p class="model">age ≥ 18 ∨ parent</p>
+<p class="stamp fail">✗ REFUTED</p>
+<p class='label'>Counterexample</p><p class='world'>age = 17, parent = False, guardian = True</p>
+<p class="meta">Certificate 60bebe7b358279b8… · level 2 · certificate itself verifies: yes</p>
+</section><section class="card">
+<h2><span class="num">03</span> Deleted exception: parent</h2>
+<p class="note">The exception for parents is gone.</p>
+<p class="label">Source</p><p class="source">A person under 18 shall not enter the premises unless accompanied by a parent or guardian.</p>
+<p class="label">Formalization</p><p class="model">age ≥ 18 ∨ guardian</p>
+<p class="stamp fail">✗ REFUTED</p>
+<p class='label'>Counterexample</p><p class='world'>age = 17, parent = True, guardian = False</p>
+<p class="meta">Certificate 7d08c0d2d000025c… · level 2 · certificate itself verifies: yes</p>
+</section><section class="card">
+<h2><span class="num">04</span> Raised threshold</h2>
+<p class="note">The age threshold moved from 18 to 21.</p>
+<p class="label">Source</p><p class="source">A person must be at least 18 years old.</p>
+<p class="label">Formalization</p><p class="model">age ≥ 21</p>
+<p class="stamp fail">✗ REFUTED</p>
+<p class='label'>Counterexample</p><p class='world'>age = 18</p>
+<p class="meta">Certificate 394e32008b03d7ca… · level 2 · certificate itself verifies: yes</p>
+</section><section class="card">
+<h2><span class="num">05</span> Reversed comparison</h2>
+<p class="note">The rule now admits exactly the people it should exclude.</p>
+<p class="label">Source</p><p class="source">A person must be at least 18 years old.</p>
+<p class="label">Formalization</p><p class="model">age &lt; 18</p>
+<p class="stamp fail">✗ REFUTED</p>
+<p class='label'>Counterexample</p><p class='world'>age = 18</p>
+<p class="meta">Certificate c2fbad0018a50367… · level 2 · certificate itself verifies: yes</p>
+</section><section class="card">
+<h2><span class="num">06</span> Boundary error, hours</h2>
+<p class="note">Working exactly 44 hours is wrongly excluded.</p>
+<p class="label">Source</p><p class="source">An employee must work at most 44 hours per week.</p>
+<p class="label">Formalization</p><p class="model">hours &lt; 44</p>
+<p class="stamp fail">✗ REFUTED</p>
+<p class='label'>Counterexample</p><p class='world'>hours = 44</p>
+<p class="meta">Certificate c9546aa747064559… · level 2 · certificate itself verifies: yes</p>
+</section><section class="card">
+<h2><span class="num">07</span> Boundary error, overtime</h2>
+<p class="note">Overtime would start one hour early.</p>
+<p class="label">Source</p><p class="source">Overtime applies to hours worked beyond 44 hours per week.</p>
+<p class="label">Formalization</p><p class="model">hours ≥ 44</p>
+<p class="stamp fail">✗ REFUTED</p>
+<p class='label'>Counterexample</p><p class='world'>hours = 44</p>
+<p class="meta">Certificate 9f6caaf5c4154f47… · level 2 · certificate itself verifies: yes</p>
+</section><section class="card">
+<h2><span class="num">08</span> Correct control: age</h2>
+<p class="note">A faithful formalization. It must pass.</p>
+<p class="label">Source</p><p class="source">A person must be at least 18 years old.</p>
+<p class="label">Formalization</p><p class="model">age ≥ 18</p>
+<p class="stamp pass">✓ VERIFIED</p>
+
+<p class="meta">Certificate 8fce72b8a2563eaf… · level 4 · certificate itself verifies: yes</p>
+</section><section class="card">
+<h2><span class="num">09</span> Correct control: entry rule</h2>
+<p class="note">Both exceptions preserved. It must pass.</p>
+<p class="label">Source</p><p class="source">A person under 18 shall not enter the premises unless accompanied by a parent or guardian.</p>
+<p class="label">Formalization</p><p class="model">age ≥ 18 ∨ parent ∨ guardian</p>
+<p class="stamp pass">✓ VERIFIED</p>
+
+<p class="meta">Certificate b2934a497bd320dc… · level 4 · certificate itself verifies: yes</p>
+</section><section class="card">
+<h2><span class="num">10</span> Correct control: hours</h2>
+<p class="note">A faithful formalization. It must pass.</p>
+<p class="label">Source</p><p class="source">An employee must work at most 44 hours per week.</p>
+<p class="label">Formalization</p><p class="model">hours ≤ 44</p>
+<p class="stamp pass">✓ VERIFIED</p>
+
+<p class="meta">Certificate a8958d49715f68cc… · level 4 · certificate itself verifies: yes</p>
+</section><section class="card">
+<h2><span class="num">11</span> Forged reference</h2>
+<p class="note">The attacker rewrites the reference interpretation to match the faulty model, then re-signs the certificate.</p>
+<p class="label">Stated result</p><p class="model">VERIFIED · certificate 06ae586b9e05fa59…</p>
+<p class="stamp pass">✓ verification REJECTED, expected REJECTED</p>
+<p class='label'>Why it was rejected</p><p class='world'>certificate_id does not match certificate contents (contents were altered after issuance)</p>
+</section><section class="card">
+<h2><span class="num">12</span> Forged result</h2>
+<p class="note">The attacker flips REFUTED to VERIFIED and re-signs.</p>
+<p class="label">Stated result</p><p class="model">VERIFIED · certificate a2a57b4c792c28a4…</p>
+<p class="stamp pass">✓ verification REJECTED, expected REJECTED</p>
+<p class='label'>Why it was rejected</p><p class='world'>stated result VERIFIED does not follow: re-running the kernel gives REFUTED</p>
+</section><section class="card">
+<h2><span class="num">13</span> Rewritten scope</h2>
+<p class="note">The attacker upgrades the certificate&#x27;s scope claim and re-signs.</p>
+<p class="label">Stated result</p><p class="model">VERIFIED · certificate f3c1cfbc98f0db2e…</p>
+<p class="stamp pass">✓ verification REJECTED, expected REJECTED</p>
+<p class='label'>Why it was rejected</p><p class='world'>stated scope does not match the certificate protocol&#x27;s scope text</p>
+</section><section class="card">
+<h2><span class="num">14</span> Author swap (positive control)</h2>
+<p class="note">Only the author label changed. Verification must still pass: the kernel ignores who produced a certificate.</p>
+<p class="label">Stated result</p><p class="model">VERIFIED · certificate 8fce72b8a2563eaf…</p>
+<p class="stamp pass">✓ verification ACCEPTED, expected STILL VALID</p>
+
+</section>
+<footer>
+Generated by examples/proof-lab/generate_proof_lab.py from the kernel in semantica/.
+Green appears only where a verification passed. A card marked ✗ is the system working: the error was caught, with a counterexample you can check by hand.
+Scope: these certificates establish equivalence to a declared reference interpretation under declared grounding rules. They do not establish absolute legislative intent. See docs/SCOPE.md.
+</footer>
+</main>
+</body>
+</html>

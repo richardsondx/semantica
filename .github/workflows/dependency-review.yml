@@ -1,0 +1,19 @@
+name: dependency-review
+
+# Semantica's kernel has zero runtime dependencies. This workflow keeps
+# it that way on pull requests: any proposed dependency is reviewed for
+# known vulnerabilities and license compatibility before it can land.
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - name: Dependency review
+        uses: actions/dependency-review-action@3c4e3dcb1aa78799d2cab6b3e6dc5a15813a137 # v4.5.0

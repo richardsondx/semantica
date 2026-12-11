@@ -71,11 +71,12 @@ No API key required for the demonstration. No LLM is used anywhere in the verifi
 
 ## Verification status
 
-- 66 automated tests pass on every commit to main.
+- 99 automated tests pass on every commit to main.
 - The tests include a falsification campaign: deleted exceptions, forged certificates, fabricated citations, and contradictory premises.
 - Two independent audits by Gemini 4 Neon. The first result was FAIL. The second was PASS WITH FINDINGS. Both reports are in docs/.
 - Every code finding from the audits was fixed and has a regression test.
 - Certificates from the demo are verified offline in CI on every commit.
+- The published criticisms of formalizing law in Lean are collected in docs/criticisms/, each with Semantica's verdict on itself: 19 answered, 8 partial, 6 open gaps. A third Neon audit of that register is pending an OpenRouter credit top-up.
 - Not yet done: the kernel is not verified in Lean, and the 100-provision benchmark has not been run.
 
 ## Proof Lab

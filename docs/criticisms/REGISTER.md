@@ -1,0 +1,248 @@
+# Criticism register: the charges, and Semantica's answer to each
+
+Every distinct criticism of formalizing law in Lean, collected from
+the public debate (full claims and sources in REGISTER-DRAFT.md,
+kept alongside this file), with Semantica's verdict on itself for
+each one.
+
+Verdict key:
+
+- ANSWERED: a running test or a verified mechanism answers it.
+- ANSWERED BY REFUSAL: the criticism demands that no meaning be
+  invented; Semantica returns UNSUPPORTED there, and a test proves
+  the abstention.
+- PARTIAL: part of the answer exists; the rest is named in the entry.
+- OPEN GAP: not addressed. The gap is named here and, where it
+  applies, in docs/GUARANTEES.md. Nothing in this project claims
+  otherwise.
+
+Tests cited as "battery" live in tests/test_criticism_battery.py.
+Tests cited as "falsification" live in tests/test_falsification.py.
+"Hardest case" is examples/hardest-case/. "Proof Lab" is
+examples/proof-lab/.
+
+## The answers
+
+1. **Law stored as strings, proofs cover bookkeeping.**
+   ANSWERED within the supported fragment. Operative clauses are
+   typed expressions, not strings. A one-symbol meaning change with
+   every structural property unchanged is REFUTED (battery:
+   test_one_symbol_meaning_change_is_caught). Outside the fragment
+   the source is UNSUPPORTED, never string-matched into a verdict.
+
+2. **Findings credited to the checker came from readings.**
+   ANSWERED. Semantica issues no reading findings. Every verdict is
+   computed by the kernel over a declared domain, and the
+   certificate names its method. A forged result field is rejected
+   on re-verification (falsification suite).
+
+3. **Nobody checks the encoding against the statute.**
+   ANSWERED within the fragment, by design. Verification re-grounds
+   the source text independently and compares the reference,
+   domain, rules, spans and notes before re-running the check. The
+   reference interpretation itself is a declared premise, printed
+   in every certificate. That premise is the honest limit of the
+   answer, and the certificate says so.
+
+4. **Several valid parses, silently resolved.**
+   ANSWERED for declared readings. Two readings that disagree
+   produce AMBIGUOUS with the disagreeing world printed (battery:
+   test_competing_readings_produce_ambiguous_with_witness).
+   Enumerating parses automatically is future work; a reader or a
+   challenger declares the competing reading.
+
+5. **Definition scope.**
+   PARTIAL. Definition sentences and scope qualifications
+   ("for the purposes of section 12", "subject to the
+   regulations") are UNSUPPORTED (battery), so no cross-scope term
+   is ever silently unified. Resolving scoped definitions is not
+   implemented.
+
+6. **Open texture: core and penumbra look identical.**
+   PARTIAL. Sentences resting on open words are refused whole
+   (battery open-texture set), so no verdict rests on a contestable
+   judgment without saying so. Marking core and penumbra zones
+   inside a grounded provision is not implemented; the G3
+   partial-scope note in certificates is the first step.
+
+7. **"Sufficient" gets its meaning from outside the text.**
+   ANSWERED BY REFUSAL. The 17 CFR 23.154 sentence shape is in the
+   battery and returns UNSUPPORTED. The standard is recorded as
+   undetermined by abstention, never derived.
+
+8. **Deliberate ambiguity removed during encoding.**
+   ANSWERED BY REFUSAL, plus the AMBIGUOUS state where readings are
+   declared (entry 4). Nothing is resolved silently: a source the
+   rules cannot ground whole is refused whole.
+
+9. **Canons of construction dissolve apparent conflicts.**
+   OPEN GAP. Priority relations between provisions are not
+   modelled (GUARANTEES gap 11). Semantica checks one provision
+   against its formalization; it does not adjudicate between
+   provisions, and says so in docs/SCOPE.md.
+
+10. **The false contradiction.**
+    ANSWERED. The hardest case: the claim "no case satisfies both
+    conditions" is REFUTED with the witness days 5, hours 24, and a
+    genuinely unsatisfiable pair returns INCONSISTENT. A
+    contradiction is only ever reported after the whole declared
+    domain is exhausted.
+
+11. **Comparator flips at the threshold value.**
+    ANSWERED. All four threshold phrases are tested at exactly the
+    threshold, faithful and flipped (battery:
+    test_comparator_flip_at_threshold_is_caught). The flipped model
+    is REFUTED with the threshold value as counterexample.
+
+12. **Unit and scale errors pass formal checks.**
+    PARTIAL. A quantity stated in the wrong unit is refused
+    (battery: test_mismatched_units_are_unsupported), and a grounded
+    number is read from the text itself, so the model cannot drift
+    from the stated figure inside the fragment. A general unit
+    system (dollars vs cents as declared units) is not implemented.
+
+13. **A checker on a wrong spec rewards the wrong thing.**
+    ANSWERED. The faithfulness route (re-grounding from source at
+    verify time) is independent of the consistency route (the
+    equivalence check). A certificate, not a green build, is the
+    artifact a gate should consume, and a certificate cannot be
+    minted for a reference the grounding rules do not produce
+    (falsification suite).
+
+14. **Compiled rules answered worse than direct reading at scale.**
+    OPEN. Semantica publishes no accuracy claim. The Canadian law
+    pilot measured grounding coverage at 1 of 5 real provisions and
+    published that number. The 100-provision benchmark (integration
+    gate 2) has not been run; until it is, no shape carries an
+    accuracy claim.
+
+15. **Missing facts must produce "unknown", with kinds distinguished.**
+    ANSWERED. Three distinct states exist and are tested:
+    UNSUPPORTED (provision not modelled), INSUFFICIENT (evidence
+    span missing; battery:
+    test_missing_evidence_span_is_insufficient_not_refuted),
+    AMBIGUOUS (readings disagree). Undeclared variables return
+    UNSUPPORTED. There are no silent defaults in evaluation.
+
+16. **Level confusion in claims.**
+    ANSWERED as discipline. docs/SCOPE.md names the layer Semantica
+    works at (faithfulness of one formalization to its source).
+    Certificates name their scope and certification level. The
+    README verification status lists what has not been done.
+
+17. **The source text may not be the law (provenance).**
+    PARTIAL. Certificates anchor every grounded clause to exact
+    offsets in the source text they carry, and span tampering is
+    rejected (falsification). Point-in-time provenance against the
+    promulgated source is not tracked.
+
+18. **Contested predicates sit upstream of computation.**
+    PARTIAL. Predicates enter as declared boolean variables and
+    every assumption is printed in the certificate and in explain
+    output, so the settled-by-hand inputs are visible. Recording
+    who settled a predicate is not modelled.
+
+19. **A machine verdict carries no legal weight; outputs must be contestable.**
+    ANSWERED as design. The certificate is the disclosure artifact:
+    source, encoding, domain, assumptions, rules and spans travel
+    with the verdict, and the challenge command opens a verdict to
+    a competing reading. docs/GUARANTEES.md states the verdicts are
+    evidence about a formalization, not rulings about the law.
+
+20. **Published counts do not reconcile.**
+    ANSWERED as practice. Every count in the README is produced by
+    the test suite or by a generated artifact that CI regenerates
+    byte-identically (Proof Lab). No hand-written totals.
+
+21. **Findings withdrawn because the tool was wrong.**
+    PARTIAL. Certificates pin the exact grounding rule texts and
+    method, so a rule change invalidates earlier certificates
+    visibly instead of silently changing their meaning. Semantica
+    runs no findings-publication pipeline yet, so there is nothing
+    to withdraw; the withdrawal discipline is untested in practice.
+
+22. **Grammar scope disputes (the Oxford comma case).**
+    ANSWERED BY REFUSAL, plus AMBIGUOUS for declared readings. G2
+    accepts only a plain disjunction list; a conjunct or complex
+    list is refused, never encoded as one structure without a note
+    (grounding tests).
+
+23. **Quantifier scope transcription errors.**
+    ANSWERED BY REFUSAL in v0. Quantified and multi-condition
+    sentences are UNSUPPORTED (battery:
+    test_multi_condition_sentences_are_unsupported). Inside the
+    fragment, the accounting the criticism asks for is the grounding
+    rule plus its verified span.
+
+24. **Defeasibility: exceptions defeat rules without contradicting them.**
+    ANSWERED within the fragment. The accompaniment exception is
+    part of the grounded meaning; dropping it is REFUTED with a
+    witness (Proof Lab), and an exception stated in a second
+    sentence blocks certification of the first (battery:
+    test_exception_in_second_sentence_blocks_certification).
+
+25. **Deontic modality flattened (may vs must vs power).**
+    PARTIAL. Permissions are refused rather than flattened into
+    obligations (battery:
+    test_permissions_are_not_grounded_as_obligations). A deontic
+    SIR that represents modality is roadmap, named in
+    docs/GUARANTEES.md (invariant 8, partial).
+
+26. **Law changes over time; models prove things about dead text.**
+    OPEN GAP (GUARANTEES gap 13). Certificates carry no validity
+    window. A certificate describes the source text it carries, and
+    nothing more is claimed.
+
+27. **Indexicals and unanchored relative dates.**
+    ANSWERED BY REFUSAL. Temporal sentences are UNSUPPORTED
+    (battery: test_temporal_sentences_are_unsupported), so no
+    anchor is ever picked silently. Anchor modelling is future
+    work, grouped with entry 26.
+
+28. **Vague predicates and borderline zones.**
+    PARTIAL. Same mechanism as entries 6 and 7: refusal, with no
+    invented cutoff. Representing a borderline zone as a zone is
+    not implemented.
+
+29. **Bilingual divergence (EN/FR).**
+    OPEN, named. The pilot's French provision returns UNSUPPORTED:
+    there are no French grounding rules yet, and no EN/FR
+    cross-check. It is integration gate 4 in
+    use-cases/lean-canadian-law/README.md.
+
+30. **Meaning moves through precedent.**
+    OPEN GAP, out of scope by design. A certificate is a claim
+    about a text and a formalization. Certificates carry their
+    scope line ("Declared reference interpretation") so a text-only
+    reading is labelled as one.
+
+31. **Authority hierarchy is not a logic error.**
+    OPEN GAP (GUARANTEES gap 11), same as entry 9. Semantica never
+    compares two provisions, so it cannot misreport a hierarchy
+    event as a contradiction; it also cannot detect one.
+
+32. **Evidence checks too weak to mean anything.**
+    ANSWERED. Evidence spans are verified against the certificate's
+    own source text at exact offsets, and the grounded clause must
+    reproduce from the source at verify time. A non-empty-string
+    check exists nowhere in the system (falsification suite).
+
+33. **Scale claims substitute for accuracy claims.**
+    ANSWERED as discipline. This project publishes coverage as
+    measured samples (pilot: 1 of 5) and lists unrun measurements
+    as not done (README verification status). No corpus totals are
+    claimed anywhere.
+
+## The count
+
+- ANSWERED or ANSWERED BY REFUSAL: 19 of 33
+- PARTIAL: 8 of 33 (entries 5, 6, 12, 17, 18, 21, 25, 28)
+- OPEN GAP: 6 of 33 (entries 9, 14, 26, 29, 30, 31; entry 14 is
+  an unrun measurement, the rest are unmodelled dimensions:
+  priority and authority, time, the second official language,
+  precedent)
+
+The open gaps share one property: each is a place where a verdict
+would require judgement between provisions, across time, or outside
+the text. Semantica's answer at those places is to not issue a
+verdict at all, and to say so wherever its results are presented.

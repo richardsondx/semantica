@@ -70,12 +70,31 @@ def extract_definition(text: str, symbol: str) -> str | None:
     return chunk.split(":=", 1)[1].strip()
 
 
+ALLOWED_AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
+
+
+def _scan_forbidden_constructs(text: str) -> str | None:
+    """A `sorry`, an `admit`, or a custom `axiom` declaration in a
+    statute file is a hard reject, whatever the file's stated
+    meaning is: the proof would rest on an unproved assumption."""
+    if re.search(r"\bsorry\b|\badmit\b", text):
+        return "the file contains sorry or admit"
+    if re.search(r"^\s*axiom\s", text, flags=re.MULTILINE):
+        return "the file declares a custom axiom"
+    return None
+
+
 def check_lean_model(source_text: str, lean_path: Path, symbol: str) -> dict:
     binary = lean_binary()
     if not binary:
         return {"lean": "unavailable", "verdict": "UNSUPPORTED",
                 "reason": "no lean binary found"}
     result = {"lean_version": lean_version(binary)}
+    forbidden = _scan_forbidden_constructs(
+        lean_path.read_text(encoding="utf-8"))
+    if forbidden:
+        return {**result, "lean_compiles": None,
+                "verdict": "UNSUPPORTED", "reason": forbidden}
     ok, output = typecheck(binary, lean_path)
     result["lean_compiles"] = ok
     if not ok:
@@ -183,12 +202,27 @@ def check_lean_model_elaborated(source_text: str, lean_path: Path,
             (td / f.name).write_bytes(f.read_bytes())
         if not (td / lean_path.name).exists():
             (td / lean_path.name).write_bytes(lean_path.read_bytes())
+        # A file may import LawLib, the shared primitives package
+        # at lean/LawLib in this repository. Copy the package's
+        # root module and module folder in, so `import LawLib` and
+        # `import LawLib.Time` resolve in the throwaway project.
+        lawlib_src = Path(__file__).resolve().parents[1] / "lean" / "LawLib"
+        libs_extra = ""
+        if lawlib_src.exists() and \
+                "LawLib" in lean_path.read_text(encoding="utf-8"):
+            (td / "LawLib.lean").write_bytes(
+                (lawlib_src / "LawLib.lean").read_bytes())
+            (td / "LawLib").mkdir(exist_ok=True)
+            for f in (lawlib_src / "LawLib").glob("*.lean"):
+                (td / "LawLib" / f.name).write_bytes(f.read_bytes())
+            libs_extra = "\nlean_lib LawLib where"
         libs = "\n".join(
             f"lean_lib {re.sub(r'[^A-Za-z0-9_]', '_', f.stem)} where"
-            for f in sorted(td.glob("*.lean")))
+            for f in sorted(td.glob("*.lean"))
+            if f.name != "LawLib.lean")
         (td / "lakefile.lean").write_text(
             "import Lake\nopen Lake DSL\npackage bridge where\n"
-            "@[default_target]\n" + libs + "\n", encoding="utf-8")
+            "@[default_target]\n" + libs + libs_extra + "\n", encoding="utf-8")
         (td / "lean-toolchain").write_text(_EXPORT_TOOLCHAIN + "\n",
                                            encoding="utf-8")
         lake = shutil.which("lake") or str(Path.home() / ".elan" / "bin" / "lake")
@@ -216,6 +250,22 @@ def check_lean_model_elaborated(source_text: str, lean_path: Path,
             result["reason"] = "exporter output was not JSON"
             return result
         result["lean_version"] = payload.get("lean_version")
+        # Axiom gate first: the exporter reports every axiom the
+        # target definition transitively uses, on both the ok and
+        # the unsupported path. `sorryAx` (from a `sorry` anywhere
+        # in the chain) and any custom axiom are a hard reject.
+        # Only the three standard axioms are allowed.
+        axioms = payload.get("axioms", [])
+        result["axioms"] = axioms
+        bad = [a for a in axioms if a not in ALLOWED_AXIOMS]
+        if bad:
+            result["verdict"] = "UNSUPPORTED"
+            result["reason"] = (
+                "the definition uses unapproved axioms: "
+                + ", ".join(bad)
+                + " (allowed: propext, Classical.choice, Quot.sound; "
+                  "sorryAx means a sorry is in the dependency chain)")
+            return result
         if payload.get("status") != "ok":
             result["verdict"] = "UNSUPPORTED"
             result["reason"] = payload.get("reason", "outside the fragment")

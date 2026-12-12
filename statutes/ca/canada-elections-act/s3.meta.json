@@ -1,0 +1,13 @@
+{
+ "benchmark_id": "cea-s3",
+ "act": "Canada Elections Act",
+ "section": "3",
+ "symbol": "electorQualified",
+ "source_uri": "https://laws-lois.justice.gc.ca/eng/acts/e-2.01/section-3.html",
+ "text_en": "Every person who is a Canadian citizen and who on polling day is 18 years of age or older is qualified as an elector.",
+ "text_fr": "Tout citoyen canadien qui, le jour du scrutin, a 18 ans ou plus a qualité d'électeur.",
+ "validity_window": {
+  "read_date": "2026-12-11",
+  "note": "Text as published at source_uri on the read date, carried verbatim in benchmark100/provisions100.json entry cea-s3. No amendment window is asserted beyond the read date."
+ }
+}

@@ -1,0 +1,37 @@
+{
+ "rule_id": "en-deontic-force",
+ "premise": "Force is part of a rule's meaning: 'must' and 'shall' oblige, 'may' permits, 'shall not' forbids. A provision that carries two forces for two clauses is refused by the compositional pipeline rather than grounded under the first force it meets, because binding one force to the whole provision changes the rule.",
+ "positive": [
+  {
+   "source": "An employer shall pay the employee within 10 days.",
+   "model": "(days ≤ 10 ∧ employer_pay_employee)",
+   "via": "compositional"
+  }
+ ],
+ "negative_traps": [
+  {
+   "source": "Despite subsection (4), an election officer appointed under section 32 may be under 18 years of age but must be at least 16 years of age.",
+   "why": "Dual modality: 'may be under 18' permits and 'must be at least 16' obliges, in two clauses. The compositional pipeline binds one force per provision and refuses rather than choosing.",
+   "via": "compositional"
+  },
+  {
+   "source": "An officer may grant an extension where the officer is satisfied that the applicant acted in good faith.",
+   "why": "Open-textured terms: 'satisfied that' and 'good faith' delegate the outcome to judgment.",
+   "via": "compositional"
+  }
+ ],
+ "mutations": [
+  {
+   "source": "An employer shall pay the employee within 10 days.",
+   "model": "(days ≤ 11 ∧ employer_pay_employee)",
+   "why": "Raised deadline: payment on day 11 is late under the text.",
+   "via": "compositional"
+  },
+  {
+   "source": "An employer shall pay the employee within 10 days.",
+   "model": "days ≤ 10",
+   "why": "Dropped condition: who pays whom is part of the rule, carried as a named condition.",
+   "via": "compositional"
+  }
+ ]
+}

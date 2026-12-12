@@ -58,6 +58,8 @@ _QUANTITY_DOMAINS = {
     "hours": lambda: int_domain("hours", 0, HOURS_MAX, unit="hours"),
     "days": lambda: int_domain("days", 0, _DAYS_MAX, unit="days"),
     "amount": lambda: int_domain("amount", 0, _AMOUNT_MAX, unit="cents"),
+    "percent": lambda: int_domain("percent", 0, 1000, unit="percent"),
+    "months": lambda: int_domain("months", 0, 1200, unit="months"),
     "years": lambda: int_domain("years", 0, _DAYS_MAX, unit="years"),
     "blood_alcohol_concentration": lambda: int_domain(
         "blood_alcohol_concentration", 0, 1000, unit="mg_per_100ml"),
@@ -81,6 +83,27 @@ def _parse_grouped(text: str) -> int:
 
 
 _CONDITION_PATTERNS = [
+    # Money thresholds: "at least $3,000" grounds on the amount
+    # variable, whose domain is whole cents (see _QUANTITY_DOMAINS),
+    # so the dollar figure is multiplied by 100 at grounding time.
+    # The unit conversion is declared here, never silent: $3,000
+    # is 300000 cents, and a model written in dollars is refuted.
+    (re.compile(r"\bat least \$([\d][\d,]*)\b", re.IGNORECASE),
+     lambda m: ("amount", ">=", _parse_grouped(m.group(1)) * 100)),
+    (re.compile(r"\bat most \$([\d][\d,]*)\b", re.IGNORECASE),
+     lambda m: ("amount", "<=", _parse_grouped(m.group(1)) * 100)),
+    (re.compile(r"\bshall not exceed \$([\d][\d,]*)\b", re.IGNORECASE),
+     lambda m: ("amount", "<=", _parse_grouped(m.group(1)) * 100)),
+    # Percent thresholds: "at least 55%" and "at least 55 percent"
+    # ground on a percent variable counted in whole percent. When
+    # the percent is a share of a named base ("55 percent of
+    # earnings"), the threshold grounds and the base is carried as
+    # an opaque remainder by the residual discipline; the pattern
+    # never invents the base's own quantity.
+    (re.compile(rf"\bat least ({_WNUM})(?:\s?%|\spercent\b)", re.IGNORECASE),
+     lambda m: ("percent", ">=", _parse_number(m.group(1)))),
+    (re.compile(rf"\bat most ({_WNUM})(?:\s?%|\spercent\b)", re.IGNORECASE),
+     lambda m: ("percent", "<=", _parse_number(m.group(1)))),
     # "within N days", negated or not: not-within means the gap
     # must be at least N; a bare within is a deadline, at most N.
     (re.compile(rf"\bwithin ({_WNUM}) (days?|hours?)\b", re.IGNORECASE),
@@ -88,10 +111,11 @@ _CONDITION_PATTERNS = [
     # Comma-grouped numbers first: "at least 1,095 days" must win
     # over the generic pattern, which would otherwise read the
     # leading "1" as the whole number (a silent false grounding).
-    (re.compile(r"\bat least ([\d][\d,]*) (days?|hours?|years?)\b",
+    (re.compile(r"\bat least ([\d][\d,]*) (days?|hours?|years?|months?)\b",
                 re.IGNORECASE),
      lambda m: ({"days": "days", "day": "days", "hours": "hours",
-                 "hour": "hours", "years": "years", "year": "years"}
+                 "hour": "hours", "years": "years", "year": "years",
+                 "months": "months", "month": "months"}
                 [m.group(2).lower()], ">=",
                 _parse_grouped(m.group(1)))),
     # Blood alcohol: "equal to or exceeds 80 mg of alcohol in
@@ -161,9 +185,10 @@ _CONDITION_PATTERNS = [
      lambda m: ("age", ">=", _parse_number(m.group(1)))),
     (re.compile(rf"\bat least ({_WNUM}) years old\b", re.IGNORECASE),
      lambda m: ("age", ">=", _parse_number(m.group(1)))),
-    (re.compile(rf"\bat least ({_WNUM}) (days?|hours?|years?)\b", re.IGNORECASE),
+    (re.compile(rf"\bat least ({_WNUM}) (days?|hours?|years?|months?)\b", re.IGNORECASE),
      lambda m: ({"days": "days", "day": "days", "hours": "hours",
-                 "hour": "hours", "years": "years", "year": "years"}
+                 "hour": "hours", "years": "years", "year": "years",
+                 "months": "months", "month": "months"}
                 [m.group(2).lower()], ">=", _parse_number(m.group(1)))),
     (re.compile(rf"\b({_WNUM}) years of age or older\b", re.IGNORECASE),
      lambda m: ("age", ">=", _parse_number(m.group(1)))),

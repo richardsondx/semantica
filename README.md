@@ -12,6 +12,53 @@
 
 **Meaning should be verifiable.** Semantica aims to make semantic reasoning machine-checkable. A lawyer, an AI or a court can propose a reading. Another reader can inspect the premises, test a rival interpretation and produce a concrete case where the two disagree.
 
+**[Benchmark results](#benchmark-results) · [Quickstart](#quickstart) · [Worked example](#a-worked-example-end-to-end) · [Verification limits](#the-theoretical-limit)**
+
+<!-- assurance:start -->
+## Benchmark results
+
+**What can Semantica check today?** The compositional rules extracted at least one comparison from **60 of 139** Canadian statutory excerpts. The strict checker recognized **2** whole excerpts. The two paths answer different questions.
+
+[![Statutory coverage. 60 of 139 excerpts contain a comparison. 2 match the strict grammar.](assurance/results/coverage.svg)](assurance/results/provisions.json)
+
+Squares follow the [provision data](assurance/results/provisions.json) from left to right, then top to bottom. An opaque clause preserves words as a named condition whose meaning still needs review. A local comparison cannot establish the effect of a whole provision.
+
+### What happens when a reading is wrong?
+
+The strict checker refuted **600 of 600** deliberately faulty models on five controlled templates. On the statutory development set it refuted **6 of 232** edits and declined **226**. Only a refutation supplies a case that shows the error.
+
+[![Fault detection. 6 statutory edits refuted and 226 unsupported.](assurance/results/outcomes.svg)](assurance/results/summary.json)
+
+For example, `age ≥ 18` and `age > 18` contain the same number. A number check accepts both. Semantica can point to the person who is exactly 18. The comparison below uses a deliberately simple baseline on the **same 1,000 controlled candidates**.
+
+[![Controlled benchmark. Semantica accepted 400 faithful models and no faulty models. Number matching accepted 200 faithful and 520 faulty models.](assurance/results/baseline.svg)](assurance/results/candidates.jsonl)
+
+### Can the checker catch its own mistakes?
+
+| Mechanical check | Observed result |
+|---|---:|
+| [Native Lean vs exported arithmetic](assurance/Oracle.lean) · 4 predicates on a finite grid | 1,048,576 comparisons, zero differences |
+| [Exhaustive vs SMT](assurance/results/candidates.jsonl) · controlled candidates | 1,000 matching verdicts |
+| [Modified certificates](assurance/results/summary.json) · public hashes recomputed | 320 of 320 rejected |
+| [Faults injected into temporary copies](assurance/faults.py) | 4 of 4 detected |
+| [Original Lean declarations replayed](examples/lean-condition/) | One verification and one refutation confirmed |
+
+These are reproducible engineering checks on public data. They do not estimate accuracy on unseen legislation or the effect on lawyers' decisions.
+
+**[Reproduce the results](assurance/README.md) · [Read the protocol](assurance/PROTOCOL.md) · [Inspect the raw results](assurance/results/)**
+<!-- assurance:end -->
+
+## Quickstart
+
+```bash
+pip install .
+semantica demo
+```
+
+Run the built-in demonstration to see a rejected formalization, its counterexample, a corrected formalization and a verification certificate.
+
+No API key required for the demonstration. No LLM is used anywhere in the verification path.
+
 ## What VERIFIED means
 
 Given a source, a declared interpretation and a candidate, Semantica checks whether they agree under explicit assumptions. A standard certificate covers the stated domain. A successful Lean bridge result also includes a proof for all inputs of the supported Lean declaration. Both depend on the interpretation rules. The choice of legal meaning remains open to review.
@@ -109,20 +156,9 @@ python benchmark_sclb/run_sclb.py
 
 The smallest case of the same failure is in the demo: a rule that says "at least 18 years old", formalized as `must(age > 18)`, which excludes every 18-year-old the rule includes. `semantica demo` refutes it with the counterexample age 18, then verifies the corrected `must(age ≥ 18)` and issues a certificate anyone can verify offline.
 
-## Quickstart
-
-```bash
-pip install .
-semantica demo
-```
-
-Run the built-in demonstration to see a rejected formalization, its counterexample, a corrected formalization and a verification certificate.
-
-No API key required for the demonstration. No LLM is used anywhere in the verification path.
-
 ## Evaluation and reproducibility
 
-- **335 automated tests** in the suite; **335 of them run in CI** on Python 3.10 to 3.12 on every commit. CI installs Lean via elan, so the Lean bridge tests and the Lean kernel model tests run there too.
+- **344 automated tests** in the suite; **344 of them run in CI** on Python 3.10 to 3.12 on every commit. CI installs Lean via elan, so the Lean bridge tests and the Lean kernel model tests run there too.
 - Property fuzzing (Hypothesis) and the SMT backend tests run in CI. CI also runs the Z3 cross-check tool against the kernel: 96 model pairs, 0 disagreements.
 - The kernel's decision procedure is modelled in Lean 4 (lean/SemanticaKernel.lean) over an integer model of the SIR core, modality and decision lists included, with soundness, counterexample validity, and non-vacuity proved inside Lean's own kernel, no `sorry`. The Python code itself is not verified; the model is the design, proved.
 - Curated benchmark (benchmark/): 32 of 32 entries pass. 13 entries ground, 19 are adversarial refusals, and 20 faulty mutations are all refuted. Expectations were committed before the first run; the baseline run and the final run are both in git history.
@@ -130,11 +166,12 @@ No API key required for the demonstration. No LLM is used anywhere in the verifi
 - Canadian law pilot (use-cases/lean-canadian-law/): 2 of 5 real provisions grounded (the Elections Act in English and French); 3 of 5 refused.
 - A README sync test (tests/test_readme_sync.py) runs in CI and fails the build if the numbers on this page drift from the register, the grounding rules, or the collected test counts.
 
+The [local mutation benchmark](benchmark100/CLIMB.md) tests a different claim. It compares local expressions with repository models using declared phrase maps. The report flags external scope dependencies separately. See the [compositional classifications](benchmark100/COMPOSITIONAL.md) for rule C1 (C1-compositional).
+
 ## Independent audits
 
 Two external audits of this repository were run in December 2026, plus two judge passes by Gemini 4 Neon (first result FAIL, second PASS WITH FINDINGS). Every reproduced defect was fixed with regression tests. The audit responses, including what remains open, are [docs/criticisms/AUDIT-RESPONSE.md](docs/criticisms/AUDIT-RESPONSE.md) and the judge reports in docs/. The published criticisms of formalizing law in Lean are collected in [docs/criticisms/REGISTER.md](docs/criticisms/REGISTER.md), each with Semantica's verdict on itself: 21 answered, 16 partial, 0 open gaps.
 
-Compositional grounding (rule C1, semantica/compositional.py) uses named conditions and opaque predicates. On [139 development provisions](benchmark100/COMPOSITIONAL.md) it finds at least one comparison in 60 (50 classified grounded and 10 partly grounded), with 39 opaque-only and 40 refused. The [local mutation benchmark](benchmark100/CLIMB.md) passes 53 of 80 deterministic models. Twenty of those 53 trigger the external scope guard. A local match does not establish the effect of a whole statute. Phrase maps were developed on this corpus. These numbers measure development coverage, with no estimate for unseen legislation.
 
 ## Proof Lab
 
@@ -267,7 +304,6 @@ semantica init my-project
 ### Tools
 
 - `tools/lean_bridge.py source.txt Model.lean symbol` checks a standalone Lean declaration. Both bridge entry points now require elaboration and proof.
-- The elaboration path, `check_lean_model_elaborated` in the same tool, goes further: the file is built by the real Lean toolchain (v4.36.0) in a throwaway Lake project, and lean/export, a Lean program in this repo, lowers the elaborated definition: helper definitions unfolded, let bindings substituted, if/then/else case-split, linear and rational arithmetic normalized (1.5 * rate ≥ 200 lowers to rate ≥ 400/3), structure projections named (p.age, p.citizen), and bounded Nat quantifiers expanded over their range. The Lean version is recorded in every result. Non-linear and higher-order constructs are UNSUPPORTED, named.
 - `tools/smt_crosscheck.py`: compares the exhaustive kernel against a Z3 encoding on the benchmark corpus plus generated expression pairs, and replays every SMT witness through direct evaluation.
 - Optional dependencies: `pip install ".[smt]"` for z3-solver, `pip install ".[dev]"` for z3-solver plus Hypothesis (the fuzz tests). The package itself has no required dependencies.
 
@@ -393,7 +429,7 @@ It verifies explicitly defined semantic claims against declared evidence, assump
 
 Interpretation remains open to challenge. Certificates remain independently verifiable.
 
-The trusted computing base is small: the kernel (`semantica/kernel.py`), the SIR semantics (`semantica/sir.py`), and the grounding rules named in each certificate (`semantica/grounding.py`). Legal interpretation rules belong in explicit, inspectable libraries outside the kernel, the way Mathlib sits outside Lean's kernel.
+The verification path also depends on parsing, domain construction, certificate replay and any selected solvers. The Lean bridge adds the toolchain, the trusted local module and the code that generates proof statements. See [the trust boundary](docs/VERIFICATION.md) for the remaining assumptions.
 
 ## The theoretical limit
 

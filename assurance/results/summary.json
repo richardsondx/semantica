@@ -1,0 +1,157 @@
+{
+  "attacks": {
+    "assumptions": 40,
+    "candidate": 40,
+    "domain": 40,
+    "reference": 40,
+    "source": 40,
+    "spans": 40,
+    "verdict": 40,
+    "witness": 40
+  },
+  "bridges": {
+    "Fault": {
+      "verdict": "REFUTED",
+      "witness": {
+        "age": 17,
+        "citizen": true,
+        "on_polling_day": true
+      }
+    },
+    "Model": {
+      "verdict": "VERIFIED",
+      "witness": null
+    }
+  },
+  "compositional": {
+    "comparison": 50,
+    "no_comparison": 39,
+    "partial": 10,
+    "refused": 40
+  },
+  "controlled": {
+    "REFUTED": {
+      "accepted": 0,
+      "baseline_accepted": 520,
+      "total": 600
+    },
+    "VERIFIED": {
+      "accepted": 400,
+      "baseline_accepted": 200,
+      "total": 400
+    }
+  },
+  "edits": {
+    "REFUTED": 6,
+    "UNSUPPORTED": 226
+  },
+  "excerpts": 139,
+  "faults": {
+    "disabled digest": {
+      "disabled digest": false,
+      "inclusive boundary": true,
+      "lost alternative": true,
+      "signed subtraction": true
+    },
+    "inclusive boundary": {
+      "disabled digest": true,
+      "inclusive boundary": false,
+      "lost alternative": true,
+      "signed subtraction": true
+    },
+    "lost alternative": {
+      "disabled digest": true,
+      "inclusive boundary": true,
+      "lost alternative": false,
+      "signed subtraction": true
+    },
+    "signed subtraction": {
+      "disabled digest": true,
+      "inclusive boundary": true,
+      "lost alternative": true,
+      "signed subtraction": false
+    },
+    "unchanged": {
+      "disabled digest": true,
+      "inclusive boundary": true,
+      "lost alternative": true,
+      "signed subtraction": true
+    }
+  },
+  "interventions": {
+    "assumptions": {
+      "age != 18": "VERIFIED",
+      "age < 0": "INCONSISTENT",
+      "age >= 1": "REFUTED",
+      "none": "REFUTED"
+    },
+    "authority": {
+      "after": "SCC-contextual",
+      "before": null,
+      "remove_highest": "ONCA-narrow"
+    },
+    "bankruptcy": {
+      "ONCA-narrow": false,
+      "SCC-contextual": true
+    },
+    "boundary_state": "AMBIGUOUS",
+    "boundary_witness": {
+      "age": 18
+    },
+    "canon_effects": {
+      "Canon-Expressio-Unius": true,
+      "Canon-Expressio-Unius + Canon-Remedial-Liberal": true,
+      "Canon-Remedial-Liberal": true,
+      "default expression": false
+    },
+    "unknown": "UNSUPPORTED",
+    "unresolved": "INSUFFICIENT"
+  },
+  "native": {
+    "comparisons": 1048576,
+    "grid_sha256": "b46aa9d5bea4cf98e4a4f38ee4dfd95e557a12c21f188b1910c1c774b0803902",
+    "predicates": {
+      "diff": {
+        "counts": {
+          "False": 214368,
+          "True": 47776
+        },
+        "expression": "max(0, (x - y)) ≥ k"
+      },
+      "nested": {
+        "counts": {
+          "False": 154448,
+          "True": 107696
+        },
+        "expression": "max(0, (x - max(0, (y - k)))) > y"
+      },
+      "shifted": {
+        "counts": {
+          "False": 151376,
+          "True": 110768
+        },
+        "expression": "(max(0, (x - y)) + k) ≤ y"
+      },
+      "signed": {
+        "counts": {
+          "False": 134144,
+          "True": 128000
+        },
+        "expression": "(x - y) < k"
+      }
+    },
+    "toolchain": "leanprover/lean4:v4.36.0"
+  },
+  "original": {
+    "UNSUPPORTED": 76,
+    "VERIFIED": 2
+  },
+  "strict": 2,
+  "templates": {
+    "age": 200,
+    "citizenship": 200,
+    "exception": 200,
+    "hours": 200,
+    "interval": 200
+  }
+}

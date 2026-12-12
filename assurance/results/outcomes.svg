@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 478" width="1000" height="478" role="img"><title>Correctly refuted and unsupported edits by evaluation set</title>
+<rect x="0" y="0" width="1000" height="478" rx="18" fill="#f6f8f6"/>
+<rect x="38" y="27" width="4" height="22" rx="0" fill="#00836b"/>
+<rect x="38" y="33" width="16" height="4" rx="0" fill="#00836b"/>
+<rect x="38" y="41" width="16" height="4" rx="0" fill="#00836b"/>
+<text x="67" y="44" font-family="Menlo,Consolas,monospace" font-size="16" text-anchor="start" font-weight="700" fill="#00836b">SEMANTICA   /   ERROR DETECTION</text>
+<text x="961" y="44" font-family="Menlo,Consolas,monospace" font-size="16" text-anchor="end" font-weight="400" fill="#456268">02 / 03</text>
+<text x="38" y="96" font-family="Helvetica Neue,Arial,sans-serif" font-size="34" text-anchor="start" font-weight="700" fill="#102c31">Which faulty models did the checker catch?</text>
+<text x="38" y="132" font-family="Helvetica Neue,Arial,sans-serif" font-size="20" text-anchor="start" font-weight="400" fill="#456268">Strict checker   ·   Each bar covers all the faulty candidates in that set</text>
+<rect x="39" y="158" width="17" height="17" rx="3" fill="#00836b"/>
+<text x="66" y="173" font-family="Helvetica Neue,Arial,sans-serif" font-size="18" text-anchor="start" font-weight="400" fill="#102c31">Refuted</text>
+<rect x="198" y="158" width="17" height="17" rx="3" fill="#dde5e6"/>
+<text x="225" y="173" font-family="Helvetica Neue,Arial,sans-serif" font-size="18" text-anchor="start" font-weight="400" fill="#102c31">Unsupported</text>
+<rect x="408" y="158" width="17" height="17" rx="3" fill="#d85542"/>
+<text x="435" y="173" font-family="Helvetica Neue,Arial,sans-serif" font-size="18" text-anchor="start" font-weight="400" fill="#102c31">Verified in error</text>
+<text x="39" y="224" font-family="Helvetica Neue,Arial,sans-serif" font-size="21" text-anchor="start" font-weight="700" fill="#102c31">Controlled rules</text>
+<text x="960" y="224" font-family="Menlo,Consolas,monospace" font-size="19" text-anchor="end" font-weight="400" fill="#102c31">600 of 600 refuted   /   100.0%</text>
+<rect x="39" y="239" width="921" height="26" rx="0" fill="#00836b"/>
+<text x="39" y="316" font-family="Helvetica Neue,Arial,sans-serif" font-size="21" text-anchor="start" font-weight="700" fill="#102c31">Statutory excerpts</text>
+<text x="960" y="316" font-family="Menlo,Consolas,monospace" font-size="19" text-anchor="end" font-weight="400" fill="#102c31">6 of 232 refuted   /   2.6%</text>
+<rect x="39" y="331" width="23.819" height="26" rx="0" fill="#00836b"/>
+<rect x="62.819" y="331" width="897.181" height="26" rx="0" fill="#dde5e6"/>
+<rect x="39" y="386" width="921" height="1" rx="0" fill="#cddad9"/>
+<text x="39" y="422" font-family="Helvetica Neue,Arial,sans-serif" font-size="21" text-anchor="start" font-weight="700" fill="#102c31">226 statutory edits were unsupported. 0 were verified in error.</text>
+<text x="39" y="453" font-family="Helvetica Neue,Arial,sans-serif" font-size="19" text-anchor="start" font-weight="400" fill="#456268">A refusal leaves the proposed model unresolved. A refutation supplies a counterexample.</text>
+</svg>

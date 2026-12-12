@@ -38,3 +38,27 @@ jobs:
           git diff --exit-code benchmark_sclb/RESULTS.md
           python benchmark100/transfer.py
           python -m benchmark_sclb.probes
+
+  assurance:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/setup-python@0b93645e9fea7318ecaed2b359559ac225c90a2b
+        with:
+          python-version: "3.11"
+      - name: Install the pinned Lean toolchain and SMT backend
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          "$HOME/.elan/bin/elan" toolchain install "$(cat lean/export/lean-toolchain)"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          python -m pip install -r assurance/requirements.txt
+      - name: Recompute every metric and compare all figures
+        run: python -m assurance.run --output "$RUNNER_TEMP/semantica-evidence"
+      - name: Preserve the measured results or failure record
+        if: always()
+        uses: actions/upload-artifact@b4b15b8c7c6ac21ea08fcf65892d2ee8f75cf882
+        with:
+          name: semantica-evidence-${{ github.sha }}
+          path: ${{ runner.temp }}/semantica-evidence
+          if-no-files-found: error

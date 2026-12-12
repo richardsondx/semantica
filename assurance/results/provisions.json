@@ -1,0 +1,1363 @@
+[
+  {
+    "compositional": "comparison",
+    "id": "cea-s3",
+    "scope_marker": false,
+    "strict": true,
+    "strict_outcomes": [
+      "VERIFIED",
+      "REFUTED",
+      "REFUTED",
+      "REFUTED"
+    ]
+  },
+  {
+    "compositional": "comparison",
+    "id": "cc-s320.14",
+    "scope_marker": true,
+    "strict": false,
+    "strict_outcomes": [
+      "UNSUPPORTED",
+      "UNSUPPORTED",
+      "UNSUPPORTED",
+      "UNSUPPORTED",
+      "UNSUPPORTED"
+    ]
+  },
+  {
+    "compositional": "no_comparison",
+    "id": "cc-s235",
+    "scope_marker": false,
+    "strict": false,
+    "strict_outcomes": []
+  },
+  {
+    "compositional": "no_comparison",
+    "id": "cc-s151",
+    "scope_marker": false,
+    "strict": false,
+    "strict_outcomes": []
+  },
+  {
+    "compositional": "comparison",
+    "id": "cc-s334",
+    "scope_marker": true,
+    "strict": false,
+    "strict_outcomes": [
+      "UNSUPPORTED",
+      "UNSUPPORTED",
+      "UNSUPPORTED",
+      "UNSUPPORTED"
+    ]
+  },
+  {
+    "compositional": "comparison",
+    "id": "cc-s745",
+    "scope_marker": true,
+    "strict": false,
+    "strict_outcomes": [
+      "UNSUPPORTED",
+      "UNSUPPORTED",
+      "UNSUPPORTED",
+      "UNSUPPORTED"
+    ]
+  },
+  {
+    "compositional": "refused",
+    "id": "cc-s380",
+    "scope_marker": false,
+    "strict": false,
+    "strict_outcomes": []
+  },
+  {
+    "compositional": "no_comparison",
+    "id": "cc-s718.2",
+    "scope_marker": false,
+    "strict": false,
+    "strict_outcomes": []
+  },
+  {
+    "compositional": "refused",
+    "id": "cc-s810",
+    "scope_marker": false,
+    "strict": false,
+    "strict_outcomes": []
+  },
+  {
+    "compositional": "comparison",
+    "id": "cit-s5",
+    "scope_marker": false,
+    "strict": false,
+    "strict_outcomes": [
+      "UNSUPPORTED",
+      "UNSUPPORTED",
+      "UNSUPPORTED",
+      "UNSUPPORTED"
+    ]
+  },
+  {
+    "compositional": "refused",
+    "id": "cit-s5-1d",
+    "scope_marker": false,
+    "strict": false,
+    "strict_outcomes": []
+  },
+  {
+    "compositional": "comparison",
+    "id": "cit-s3",
+    "scope_marker": false,
+    "strict": false,
+    "strict_outcomes": [
+      "UNSUPPORTED",
+      "UNSUPPORTED",
+      "UNSUPPORTED",
+      "UNSUPPORTED"
+    ]
+  },
+  {
+    "compositional": "refused",
+    "id": "irpa-s28",
+    "scope_marker": false,
+    "strict": false,
+    "strict_outcomes": []
+  },
+  {
+    "compositional": "comparison",
+    "id": "irpa-s36",
+    "scope_marker": false,
+    "strict": false,
+    "strict_outcomes": [
+      "UNSUPPORTED",
+      "UNSUPPORTED",
+      "UNSUPPORTED",
+      "UNSUPPORTED",
+      "UNSUPPORTED"
+    ]
+  },
+  {
+    "compositional": "refused",
+    "id": "clc-s171",
+    "scope_marker": true,
+    "strict": false,
+    "strict_outcomes": []
+  },
+  {
+    "compositional": "comparison",
+    "id": "clc-s169",
+    "scope_marker": true,
+    "strict": false,
+    "strict_outcomes": [
+      "UNSUPPORTED",
+      "UNSUPPORTED",
+      "UNSUPPORTED",
+      "UNSUPPORTED",
+      "UNSUPPORTED"
+    ]
+  },
+  {
+    "compositional": "comparison",
+    "id": "clc-s174",
+    "scope_marker": true,
+    "strict": false,
+    "strict_outcomes": [
+      "UNSUPPORTED",
+      "UNSUPPORTED",
+      "UNSUPPORTED",
+      "UNSUPPORTED"
+    ]
+  },
+  {
+    "compositional": "refused",
+    "id": "clc-s179",
+    "scope_marker": true,
+    "strict": false,
+    "strict_outcomes": []
+  },
+  {
+    "compositional": "comparison",
+    "id": "clc-s230",
+    "scope_marker": false,
+    "strict": false,
+    "strict_outcomes": [
+      "UNSUPPORTED",
+      "UNSUPPORTED",
+      "UNSUPPORTED",
+      "UNSUPPORTED"
+    ]
+  },
+  {
+    "compositional": "refused",
+    "id": "clc-s124",
+    "scope_marker": false,
+    "strict": false,
+    "strict_outcomes": []
+  },
+  {
+    "compositional": "comparison",
+    "id": "ei-s14",
+    "scope_marker": false,
+    "strict": false,
+    "strict_outcomes": [
+      "UNSUPPORTED",
+      "UNSUPPORTED",
+      "UNSUPPORTED",
+      "UNSUPPORTED"
+    ]
+  },
+  {
+    "compositional": "refused",
+    "id": "ei-s30",
+    "scope_marker": false,
+    "strict": false,
+    "strict_outcomes": []
+  },
+  {
+    "compositional": "no_comparison",
+    "id": "ei-s7",
+    "scope_marker": false,
+    "strict": false,
+    "strict_outcomes": []
+  },
+  {
+    "compositional": "refused",
+    "id": "fda-s3",
+    "scope_marker": false,
+    "strict": false,
+    "strict_outcomes": [
+      "UNSUPPORTED",
+      "UNSUPPORTED",
+      "UNSUPPORTED",
+      "UNSUPPORTED"
+    ]
+  },
+  {
+    "compositional": "no_comparison",
+    "id": "fda-s30",
+    "scope_marker": false,
+    "strict": false,
+    "strict_outcomes": []
+  },
+  {
+    "compositional": "comparison",
+    "id": "ita-s117",
+    "scope_marker": false,
+    "strict": false,
+    "strict_outcomes": [
+      "UNSUPPORTED",
+      "UNSUPPORTED",
+      "UNSUPPORTED",
+      "UNSUPPORTED"
+    ]
+  },
+  {
+    "compositional": "refused",
+    "id": "ita-s2",
+    "scope_marker": false,
+    "strict": false,
+    "strict_outcomes": []
+  },
+  {
+    "compositional": "comparison",
+    "id": "ita-s150",
+    "scope_marker": false,
+    "strict": false,
+    "strict_outcomes": [
+      "UNSUPPORTED",
+      "UNSUPPORTED",
+      "UNSUPPORTED",
+      "UNSUPPORTED"
+    ]
+  },
+  {
+    "compositional": "comparison",
+    "id": "ita-s162",
+    "scope_marker": false,
+    "strict": false,
+    "strict_outcomes": [
+      "UNSUPPORTED",
+      "UNSUPPORTED",
+      "UNSUPPORTED",
+      "UNSUPPORTED"
+    ]
+  },
+  {
+    "compositional": "refused",
+    "id": "cpp-s8",
+    "scope_marker": false,
+    "strict": false,
+    "strict_outcomes": []
+  },
+  {
+    "compositional": "comparison",
+    "id": "cpp-s44",
+    "scope_marker": true,
+    "strict": false,
+    "strict_outcomes": [
+      "UNSUPPORTED",
+      "UNSUPPORTED",
+      "UNSUPPORTED",
+      "UNSUPPORTED"
+    ]
+  },
+  {
+    "compositional": "comparison",
+    "id": "oas-s19",
+    "scope_marker": false,
+    "strict": false,
+    "strict_outcomes": [
+      "UNSUPPORTED",
+      "UNSUPPORTED",
+      "UNSUPPORTED",
+      "UNSUPPORTED"
+    ]
+  },
+  {
+    "compositional": "comparison",
+    "id": "cea-s22",
+    "scope_marker": true,
+    "strict": false,
+    "strict_outcomes": [
+      "UNSUPPORTED",
+      "UNSUPPORTED",
+      "UNSUPPORTED",
+      "UNSUPPORTED"
+    ]
+  },
+  {
+    "compositional": "comparison",
+    "id": "cea-s143",
+    "scope_marker": false,
+    "strict": false,
+    "strict_outcomes": [
+      "UNSUPPORTED",
+      "UNSUPPORTED",
+      "UNSUPPORTED",
+      "UNSUPPORTED"
+    ]
+  },
+  {
+    "compositional": "no_comparison",
+    "id": "cc-s21",
+    "scope_marker": false,
+    "strict": false,
+    "strict_outcomes": []
+  },
+  {
+    "compositional": "refused",
+    "id": "cc-s265",
+    "scope_marker": false,
+    "strict": false,
+    "strict_outcomes": []
+  },
+  {
+    "compositional": "refused",
+    "id": "cc-s322",
+    "scope_marker": false,
+    "strict": false,
+    "strict_outcomes": []
+  },
+  {
+    "compositional": "refused",
+    "id": "cc-s734",
+    "scope_marker": true,
+    "strict": false,
+    "strict_outcomes": []
+  },
+  {
+    "compositional": "refused",
+    "id": "cc-s753",
+    "scope_marker": false,
+    "strict": false,
+    "strict_outcomes": []
+  },
+  {
+    "compositional": "partial",
+    "id": "cc-s787",
+    "scope_marker": true,
+    "strict": false,
+    "strict_outcomes": []
+  },
+  {
+    "compositional": "comparison",
+    "id": "ita-s118",
+    "scope_marker": false,
+    "strict": false,
+    "strict_outcomes": [
+      "UNSUPPORTED",
+      "UNSUPPORTED",
+      "UNSUPPORTED",
+      "UNSUPPORTED"
+    ]
+  },
+  {
+    "compositional": "refused",
+    "id": "ita-s63",
+    "scope_marker": false,
+    "strict": false,
+    "strict_outcomes": []
+  },
+  {
+    "compositional": "refused",
+    "id": "ei-s12",
+    "scope_marker": false,
+    "strict": false,
+    "strict_outcomes": []
+  },
+  {
+    "compositional": "no_comparison",
+    "id": "ei-s18",
+    "scope_marker": false,
+    "strict": false,
+    "strict_outcomes": []
+  },
+  {
+    "compositional": "comparison",
+    "id": "cpp-s9",
+    "scope_marker": false,
+    "strict": false,
+    "strict_outcomes": [
+      "UNSUPPORTED",
+      "UNSUPPORTED",
+      "UNSUPPORTED",
+      "UNSUPPORTED"
+    ]
+  },
+  {
+    "compositional": "refused",
+    "id": "oas-s22",
+    "scope_marker": false,
+    "strict": false,
+    "strict_outcomes": []
+  },
+  {
+    "compositional": "no_comparison",
+    "id": "oas-s33",
+    "scope_marker": false,
+    "strict": false,
+    "strict_outcomes": []
+  },
+  {
+    "compositional": "refused",
+    "id": "irpa-s16",
+    "scope_marker": false,
+    "strict": false,
+    "strict_outcomes": []
+  },
+  {
+    "compositional": "refused",
+    "id": "irpa-s34",
+    "scope_marker": false,
+    "strict": false,
+    "strict_outcomes": []
+  },
+  {
+    "compositional": "no_comparison",
+    "id": "irpa-s38",
+    "scope_marker": false,
+    "strict": false,
+    "strict_outcomes": []
+  },
+  {
+    "compositional": "no_comparison",
+    "id": "irpa-s44",
+    "scope_marker": false,
+    "strict": false,
+    "strict_outcomes": []
+  },
+  {
+    "compositional": "refused",
+    "id": "fda-s5",
+    "scope_marker": false,
+    "strict": false,
+    "strict_outcomes": []
+  },
+  {
+    "compositional": "refused",
+    "id": "fda-s23",
+    "scope_marker": false,
+    "strict": false,
+    "strict_outcomes": [
+      "UNSUPPORTED",
+      "UNSUPPORTED",
+      "UNSUPPORTED",
+      "UNSUPPORTED"
+    ]
+  },
+  {
+    "compositional": "comparison",
+    "id": "fda-s31",
+    "scope_marker": true,
+    "strict": false,
+    "strict_outcomes": [
+      "UNSUPPORTED",
+      "UNSUPPORTED",
+      "UNSUPPORTED",
+      "UNSUPPORTED"
+    ]
+  },
+  {
+    "compositional": "no_comparison",
+    "id": "clc-s186",
+    "scope_marker": false,
+    "strict": false,
+    "strict_outcomes": [
+      "UNSUPPORTED",
+      "UNSUPPORTED",
+      "UNSUPPORTED"
+    ]
+  },
+  {
+    "compositional": "no_comparison",
+    "id": "clc-s182",
+    "scope_marker": false,
+    "strict": false,
+    "strict_outcomes": []
+  },
+  {
+    "compositional": "comparison",
+    "id": "clc-s185",
+    "scope_marker": false,
+    "strict": false,
+    "strict_outcomes": [
+      "UNSUPPORTED",
+      "UNSUPPORTED",
+      "UNSUPPORTED",
+      "UNSUPPORTED"
+    ]
+  },
+  {
+    "compositional": "comparison",
+    "id": "ei-s10",
+    "scope_marker": true,
+    "strict": false,
+    "strict_outcomes": [
+      "UNSUPPORTED",
+      "UNSUPPORTED",
+      "UNSUPPORTED",
+      "UNSUPPORTED"
+    ]
+  },
+  {
+    "compositional": "comparison",
+    "id": "ei-s40",
+    "scope_marker": false,
+    "strict": false,
+    "strict_outcomes": [
+      "UNSUPPORTED",
+      "UNSUPPORTED",
+      "UNSUPPORTED",
+      "UNSUPPORTED"
+    ]
+  },
+  {
+    "compositional": "comparison",
+    "id": "cit-s11",
+    "scope_marker": true,
+    "strict": false,
+    "strict_outcomes": [
+      "UNSUPPORTED",
+      "UNSUPPORTED",
+      "UNSUPPORTED",
+      "UNSUPPORTED"
+    ]
+  },
+  {
+    "compositional": "comparison",
+    "id": "cit-s22",
+    "scope_marker": true,
+    "strict": false,
+    "strict_outcomes": [
+      "UNSUPPORTED",
+      "UNSUPPORTED",
+      "UNSUPPORTED",
+      "UNSUPPORTED"
+    ]
+  },
+  {
+    "compositional": "comparison",
+    "id": "ita-s238",
+    "scope_marker": false,
+    "strict": false,
+    "strict_outcomes": [
+      "UNSUPPORTED",
+      "UNSUPPORTED",
+      "UNSUPPORTED",
+      "UNSUPPORTED"
+    ]
+  },
+  {
+    "compositional": "comparison",
+    "id": "ita-s230",
+    "scope_marker": false,
+    "strict": false,
+    "strict_outcomes": [
+      "UNSUPPORTED",
+      "UNSUPPORTED",
+      "UNSUPPORTED",
+      "UNSUPPORTED"
+    ]
+  },
+  {
+    "compositional": "no_comparison",
+    "id": "ita-s227",
+    "scope_marker": true,
+    "strict": false,
+    "strict_outcomes": []
+  },
+  {
+    "compositional": "no_comparison",
+    "id": "cc-s46",
+    "scope_marker": false,
+    "strict": false,
+    "strict_outcomes": []
+  },
+  {
+    "compositional": "no_comparison",
+    "id": "cc-s122",
+    "scope_marker": false,
+    "strict": false,
+    "strict_outcomes": []
+  },
+  {
+    "compositional": "no_comparison",
+    "id": "cc-s173",
+    "scope_marker": false,
+    "strict": false,
+    "strict_outcomes": []
+  },
+  {
+    "compositional": "no_comparison",
+    "id": "cc-s229",
+    "scope_marker": true,
+    "strict": false,
+    "strict_outcomes": []
+  },
+  {
+    "compositional": "refused",
+    "id": "cc-s348",
+    "scope_marker": false,
+    "strict": false,
+    "strict_outcomes": []
+  },
+  {
+    "compositional": "refused",
+    "id": "cc-s515",
+    "scope_marker": true,
+    "strict": false,
+    "strict_outcomes": []
+  },
+  {
+    "compositional": "no_comparison",
+    "id": "cc-s215",
+    "scope_marker": false,
+    "strict": false,
+    "strict_outcomes": []
+  },
+  {
+    "compositional": "comparison",
+    "id": "cc-s430",
+    "scope_marker": false,
+    "strict": false,
+    "strict_outcomes": [
+      "UNSUPPORTED",
+      "UNSUPPORTED",
+      "UNSUPPORTED",
+      "UNSUPPORTED"
+    ]
+  },
+  {
+    "compositional": "no_comparison",
+    "id": "cc-s131",
+    "scope_marker": true,
+    "strict": false,
+    "strict_outcomes": []
+  },
+  {
+    "compositional": "no_comparison",
+    "id": "ei-s23",
+    "scope_marker": false,
+    "strict": false,
+    "strict_outcomes": [
+      "UNSUPPORTED",
+      "UNSUPPORTED",
+      "UNSUPPORTED",
+      "UNSUPPORTED"
+    ]
+  },
+  {
+    "compositional": "comparison",
+    "id": "cpp-s21",
+    "scope_marker": false,
+    "strict": false,
+    "strict_outcomes": [
+      "UNSUPPORTED",
+      "UNSUPPORTED",
+      "UNSUPPORTED",
+      "UNSUPPORTED"
+    ]
+  },
+  {
+    "compositional": "partial",
+    "id": "irpa-s25",
+    "scope_marker": false,
+    "strict": false,
+    "strict_outcomes": [
+      "UNSUPPORTED",
+      "UNSUPPORTED",
+      "UNSUPPORTED",
+      "UNSUPPORTED"
+    ]
+  },
+  {
+    "compositional": "no_comparison",
+    "id": "clc-s206",
+    "scope_marker": false,
+    "strict": false,
+    "strict_outcomes": [
+      "UNSUPPORTED",
+      "UNSUPPORTED",
+      "UNSUPPORTED",
+      "UNSUPPORTED"
+    ]
+  },
+  {
+    "compositional": "no_comparison",
+    "id": "clc-s242",
+    "scope_marker": false,
+    "strict": false,
+    "strict_outcomes": [
+      "UNSUPPORTED",
+      "UNSUPPORTED",
+      "UNSUPPORTED",
+      "UNSUPPORTED"
+    ]
+  },
+  {
+    "compositional": "comparison",
+    "id": "oas-s12",
+    "scope_marker": true,
+    "strict": false,
+    "strict_outcomes": [
+      "UNSUPPORTED",
+      "UNSUPPORTED",
+      "UNSUPPORTED"
+    ]
+  },
+  {
+    "compositional": "refused",
+    "id": "cit-s28",
+    "scope_marker": false,
+    "strict": false,
+    "strict_outcomes": []
+  },
+  {
+    "compositional": "refused",
+    "id": "cc-s25",
+    "scope_marker": false,
+    "strict": false,
+    "strict_outcomes": []
+  },
+  {
+    "compositional": "no_comparison",
+    "id": "cc-s139",
+    "scope_marker": false,
+    "strict": false,
+    "strict_outcomes": []
+  },
+  {
+    "compositional": "refused",
+    "id": "ei-s54",
+    "scope_marker": false,
+    "strict": false,
+    "strict_outcomes": []
+  },
+  {
+    "compositional": "partial",
+    "id": "ita-s6",
+    "scope_marker": false,
+    "strict": false,
+    "strict_outcomes": [
+      "UNSUPPORTED",
+      "UNSUPPORTED",
+      "UNSUPPORTED",
+      "UNSUPPORTED"
+    ]
+  },
+  {
+    "compositional": "comparison",
+    "id": "cpp-s12",
+    "scope_marker": false,
+    "strict": false,
+    "strict_outcomes": [
+      "UNSUPPORTED",
+      "UNSUPPORTED",
+      "UNSUPPORTED",
+      "UNSUPPORTED"
+    ]
+  },
+  {
+    "compositional": "no_comparison",
+    "id": "irpa-s63",
+    "scope_marker": false,
+    "strict": false,
+    "strict_outcomes": [
+      "UNSUPPORTED",
+      "UNSUPPORTED",
+      "UNSUPPORTED",
+      "UNSUPPORTED"
+    ]
+  },
+  {
+    "compositional": "no_comparison",
+    "id": "cc-s319",
+    "scope_marker": false,
+    "strict": false,
+    "strict_outcomes": []
+  },
+  {
+    "compositional": "comparison",
+    "id": "cc-s462.31",
+    "scope_marker": false,
+    "strict": false,
+    "strict_outcomes": [
+      "UNSUPPORTED",
+      "UNSUPPORTED",
+      "UNSUPPORTED",
+      "UNSUPPORTED"
+    ]
+  },
+  {
+    "compositional": "refused",
+    "id": "ei-s46",
+    "scope_marker": false,
+    "strict": false,
+    "strict_outcomes": []
+  },
+  {
+    "compositional": "partial",
+    "id": "ita-s81",
+    "scope_marker": false,
+    "strict": false,
+    "strict_outcomes": [
+      "UNSUPPORTED",
+      "UNSUPPORTED",
+      "UNSUPPORTED",
+      "UNSUPPORTED"
+    ]
+  },
+  {
+    "compositional": "comparison",
+    "id": "cpp-s10",
+    "scope_marker": false,
+    "strict": false,
+    "strict_outcomes": [
+      "UNSUPPORTED",
+      "UNSUPPORTED",
+      "UNSUPPORTED",
+      "UNSUPPORTED"
+    ]
+  },
+  {
+    "compositional": "comparison",
+    "id": "ei-s67",
+    "scope_marker": true,
+    "strict": false,
+    "strict_outcomes": [
+      "UNSUPPORTED",
+      "UNSUPPORTED",
+      "UNSUPPORTED",
+      "UNSUPPORTED"
+    ]
+  },
+  {
+    "compositional": "comparison",
+    "id": "clc-s239",
+    "scope_marker": true,
+    "strict": false,
+    "strict_outcomes": [
+      "UNSUPPORTED",
+      "UNSUPPORTED",
+      "UNSUPPORTED",
+      "UNSUPPORTED"
+    ]
+  },
+  {
+    "compositional": "partial",
+    "id": "irpa-s72",
+    "scope_marker": true,
+    "strict": false,
+    "strict_outcomes": [
+      "UNSUPPORTED",
+      "UNSUPPORTED",
+      "UNSUPPORTED",
+      "UNSUPPORTED"
+    ]
+  },
+  {
+    "compositional": "comparison",
+    "id": "ita-s38",
+    "scope_marker": true,
+    "strict": false,
+    "strict_outcomes": [
+      "UNSUPPORTED",
+      "UNSUPPORTED",
+      "UNSUPPORTED"
+    ]
+  },
+  {
+    "compositional": "comparison",
+    "id": "ei-s36",
+    "scope_marker": true,
+    "strict": false,
+    "strict_outcomes": [
+      "UNSUPPORTED",
+      "UNSUPPORTED",
+      "UNSUPPORTED"
+    ]
+  },
+  {
+    "compositional": "partial",
+    "id": "clc-s251",
+    "scope_marker": false,
+    "strict": false,
+    "strict_outcomes": [
+      "UNSUPPORTED",
+      "UNSUPPORTED",
+      "UNSUPPORTED",
+      "UNSUPPORTED"
+    ]
+  },
+  {
+    "compositional": "comparison",
+    "id": "irpa-s101",
+    "scope_marker": false,
+    "strict": false,
+    "strict_outcomes": [
+      "UNSUPPORTED",
+      "UNSUPPORTED",
+      "UNSUPPORTED",
+      "UNSUPPORTED"
+    ]
+  },
+  {
+    "compositional": "no_comparison",
+    "id": "ei-s25",
+    "scope_marker": false,
+    "strict": false,
+    "strict_outcomes": []
+  },
+  {
+    "compositional": "refused",
+    "id": "clc-s190",
+    "scope_marker": false,
+    "strict": false,
+    "strict_outcomes": []
+  },
+  {
+    "compositional": "no_comparison",
+    "id": "oas-s11-1",
+    "scope_marker": true,
+    "strict": false,
+    "strict_outcomes": []
+  },
+  {
+    "compositional": "refused",
+    "id": "oas-s11-3-1",
+    "scope_marker": false,
+    "strict": false,
+    "strict_outcomes": []
+  },
+  {
+    "compositional": "partial",
+    "id": "oas-s11-7-c",
+    "scope_marker": false,
+    "strict": false,
+    "strict_outcomes": [
+      "UNSUPPORTED",
+      "UNSUPPORTED",
+      "UNSUPPORTED",
+      "UNSUPPORTED"
+    ]
+  },
+  {
+    "compositional": "no_comparison",
+    "id": "oas-s19-2",
+    "scope_marker": false,
+    "strict": false,
+    "strict_outcomes": [
+      "UNSUPPORTED",
+      "UNSUPPORTED",
+      "UNSUPPORTED",
+      "UNSUPPORTED"
+    ]
+  },
+  {
+    "compositional": "comparison",
+    "id": "oas-s19-6-f",
+    "scope_marker": true,
+    "strict": false,
+    "strict_outcomes": [
+      "UNSUPPORTED",
+      "UNSUPPORTED",
+      "UNSUPPORTED",
+      "UNSUPPORTED"
+    ]
+  },
+  {
+    "compositional": "comparison",
+    "id": "oas-s21-1",
+    "scope_marker": true,
+    "strict": false,
+    "strict_outcomes": [
+      "UNSUPPORTED",
+      "UNSUPPORTED",
+      "UNSUPPORTED",
+      "UNSUPPORTED"
+    ]
+  },
+  {
+    "compositional": "no_comparison",
+    "id": "oas-s21-2",
+    "scope_marker": false,
+    "strict": false,
+    "strict_outcomes": [
+      "UNSUPPORTED",
+      "UNSUPPORTED",
+      "UNSUPPORTED",
+      "UNSUPPORTED"
+    ]
+  },
+  {
+    "compositional": "partial",
+    "id": "oas-s21-8",
+    "scope_marker": false,
+    "strict": false,
+    "strict_outcomes": [
+      "UNSUPPORTED",
+      "UNSUPPORTED",
+      "UNSUPPORTED",
+      "UNSUPPORTED"
+    ]
+  },
+  {
+    "compositional": "no_comparison",
+    "id": "oas-s12-1",
+    "scope_marker": false,
+    "strict": false,
+    "strict_outcomes": [
+      "UNSUPPORTED",
+      "UNSUPPORTED",
+      "UNSUPPORTED",
+      "UNSUPPORTED"
+    ]
+  },
+  {
+    "compositional": "refused",
+    "id": "cit-s5-1-04-b",
+    "scope_marker": false,
+    "strict": false,
+    "strict_outcomes": []
+  },
+  {
+    "compositional": "comparison",
+    "id": "cit-s5-5-c",
+    "scope_marker": false,
+    "strict": false,
+    "strict_outcomes": [
+      "UNSUPPORTED",
+      "UNSUPPORTED",
+      "UNSUPPORTED",
+      "UNSUPPORTED"
+    ]
+  },
+  {
+    "compositional": "refused",
+    "id": "irpa-s28-2-a",
+    "scope_marker": false,
+    "strict": false,
+    "strict_outcomes": []
+  },
+  {
+    "compositional": "no_comparison",
+    "id": "ei-s7-1",
+    "scope_marker": false,
+    "strict": false,
+    "strict_outcomes": []
+  },
+  {
+    "compositional": "no_comparison",
+    "id": "ei-s7-2",
+    "scope_marker": false,
+    "strict": false,
+    "strict_outcomes": []
+  },
+  {
+    "compositional": "no_comparison",
+    "id": "oas-s11-2",
+    "scope_marker": true,
+    "strict": false,
+    "strict_outcomes": [
+      "UNSUPPORTED",
+      "UNSUPPORTED",
+      "UNSUPPORTED",
+      "UNSUPPORTED"
+    ]
+  },
+  {
+    "compositional": "refused",
+    "id": "cpp-s42-1-dependent-child",
+    "scope_marker": false,
+    "strict": false,
+    "strict_outcomes": []
+  },
+  {
+    "compositional": "comparison",
+    "id": "cpp-s44-1-d-i-a",
+    "scope_marker": false,
+    "strict": true,
+    "strict_outcomes": [
+      "VERIFIED",
+      "REFUTED",
+      "REFUTED",
+      "REFUTED"
+    ]
+  },
+  {
+    "compositional": "refused",
+    "id": "cpp-s44-1-h",
+    "scope_marker": false,
+    "strict": false,
+    "strict_outcomes": []
+  },
+  {
+    "compositional": "comparison",
+    "id": "cit-s3-3-a-ii",
+    "scope_marker": false,
+    "strict": false,
+    "strict_outcomes": [
+      "UNSUPPORTED",
+      "UNSUPPORTED",
+      "UNSUPPORTED",
+      "UNSUPPORTED"
+    ]
+  },
+  {
+    "compositional": "comparison",
+    "id": "ei-s8-1",
+    "scope_marker": true,
+    "strict": false,
+    "strict_outcomes": [
+      "UNSUPPORTED",
+      "UNSUPPORTED",
+      "UNSUPPORTED"
+    ]
+  },
+  {
+    "compositional": "comparison",
+    "id": "ei-s8-7",
+    "scope_marker": false,
+    "strict": false,
+    "strict_outcomes": [
+      "UNSUPPORTED",
+      "UNSUPPORTED",
+      "UNSUPPORTED",
+      "UNSUPPORTED"
+    ]
+  },
+  {
+    "compositional": "comparison",
+    "id": "ei-s12-3-a",
+    "scope_marker": false,
+    "strict": false,
+    "strict_outcomes": [
+      "UNSUPPORTED",
+      "UNSUPPORTED",
+      "UNSUPPORTED",
+      "UNSUPPORTED"
+    ]
+  },
+  {
+    "compositional": "partial",
+    "id": "ei-s12-6",
+    "scope_marker": true,
+    "strict": false,
+    "strict_outcomes": [
+      "UNSUPPORTED",
+      "UNSUPPORTED",
+      "UNSUPPORTED",
+      "UNSUPPORTED"
+    ]
+  },
+  {
+    "compositional": "no_comparison",
+    "id": "oas-s14-1",
+    "scope_marker": false,
+    "strict": false,
+    "strict_outcomes": [
+      "UNSUPPORTED",
+      "UNSUPPORTED",
+      "UNSUPPORTED",
+      "UNSUPPORTED"
+    ]
+  },
+  {
+    "compositional": "refused",
+    "id": "fd-s3-2",
+    "scope_marker": false,
+    "strict": false,
+    "strict_outcomes": [
+      "UNSUPPORTED",
+      "UNSUPPORTED",
+      "UNSUPPORTED",
+      "UNSUPPORTED"
+    ]
+  },
+  {
+    "compositional": "no_comparison",
+    "id": "oas-s15-1",
+    "scope_marker": false,
+    "strict": false,
+    "strict_outcomes": [
+      "UNSUPPORTED",
+      "UNSUPPORTED",
+      "UNSUPPORTED",
+      "UNSUPPORTED"
+    ]
+  },
+  {
+    "compositional": "comparison",
+    "id": "oas-s15-2-4",
+    "scope_marker": false,
+    "strict": false,
+    "strict_outcomes": [
+      "UNSUPPORTED",
+      "UNSUPPORTED",
+      "UNSUPPORTED",
+      "UNSUPPORTED"
+    ]
+  },
+  {
+    "compositional": "comparison",
+    "id": "ei-s10-14",
+    "scope_marker": false,
+    "strict": false,
+    "strict_outcomes": [
+      "UNSUPPORTED",
+      "UNSUPPORTED",
+      "UNSUPPORTED",
+      "UNSUPPORTED"
+    ]
+  },
+  {
+    "compositional": "no_comparison",
+    "id": "irpa-s38-2",
+    "scope_marker": false,
+    "strict": false,
+    "strict_outcomes": [
+      "UNSUPPORTED",
+      "UNSUPPORTED",
+      "UNSUPPORTED",
+      "UNSUPPORTED"
+    ]
+  },
+  {
+    "compositional": "refused",
+    "id": "fd-s30-1",
+    "scope_marker": false,
+    "strict": false,
+    "strict_outcomes": []
+  },
+  {
+    "compositional": "no_comparison",
+    "id": "cpp-s63-2",
+    "scope_marker": false,
+    "strict": false,
+    "strict_outcomes": [
+      "UNSUPPORTED",
+      "UNSUPPORTED",
+      "UNSUPPORTED",
+      "UNSUPPORTED"
+    ]
+  },
+  {
+    "compositional": "refused",
+    "id": "cpp-s63-7",
+    "scope_marker": false,
+    "strict": false,
+    "strict_outcomes": []
+  },
+  {
+    "compositional": "refused",
+    "id": "ei-s30-5",
+    "scope_marker": false,
+    "strict": false,
+    "strict_outcomes": []
+  },
+  {
+    "compositional": "refused",
+    "id": "irpa-s44-2",
+    "scope_marker": false,
+    "strict": false,
+    "strict_outcomes": []
+  },
+  {
+    "compositional": "comparison",
+    "id": "ei-s14-1-1",
+    "scope_marker": false,
+    "strict": false,
+    "strict_outcomes": [
+      "UNSUPPORTED",
+      "UNSUPPORTED",
+      "UNSUPPORTED",
+      "UNSUPPORTED"
+    ]
+  },
+  {
+    "compositional": "partial",
+    "id": "cit-s22-1-f",
+    "scope_marker": false,
+    "strict": false,
+    "strict_outcomes": [
+      "UNSUPPORTED",
+      "UNSUPPORTED",
+      "UNSUPPORTED",
+      "UNSUPPORTED"
+    ]
+  },
+  {
+    "compositional": "no_comparison",
+    "id": "cit-s22-2",
+    "scope_marker": true,
+    "strict": false,
+    "strict_outcomes": [
+      "UNSUPPORTED",
+      "UNSUPPORTED",
+      "UNSUPPORTED",
+      "UNSUPPORTED"
+    ]
+  },
+  {
+    "compositional": "refused",
+    "id": "cpp-s66-1",
+    "scope_marker": false,
+    "strict": false,
+    "strict_outcomes": [
+      "UNSUPPORTED",
+      "UNSUPPORTED",
+      "UNSUPPORTED",
+      "UNSUPPORTED"
+    ]
+  },
+  {
+    "compositional": "no_comparison",
+    "id": "irpa-s47",
+    "scope_marker": false,
+    "strict": false,
+    "strict_outcomes": [
+      "UNSUPPORTED",
+      "UNSUPPORTED",
+      "UNSUPPORTED",
+      "UNSUPPORTED"
+    ]
+  }
+]

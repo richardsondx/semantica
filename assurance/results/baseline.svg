@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 429" width="1000" height="429" role="img"><title>Acceptance of equivalent and incorrect models by two methods</title>
+<rect x="0" y="0" width="1000" height="429" rx="18" fill="#f6f8f6"/>
+<rect x="38" y="27" width="4" height="22" rx="0" fill="#00836b"/>
+<rect x="38" y="33" width="16" height="4" rx="0" fill="#00836b"/>
+<rect x="38" y="41" width="16" height="4" rx="0" fill="#00836b"/>
+<text x="67" y="44" font-family="Menlo,Consolas,monospace" font-size="16" text-anchor="start" font-weight="700" fill="#00836b">SEMANTICA   /   CONTROLLED COMPARISON</text>
+<text x="961" y="44" font-family="Menlo,Consolas,monospace" font-size="16" text-anchor="end" font-weight="400" fill="#456268">03 / 03</text>
+<text x="38" y="96" font-family="Helvetica Neue,Arial,sans-serif" font-size="34" text-anchor="start" font-weight="700" fill="#102c31">Matching the numbers misses changes in meaning</text>
+<text x="39" y="132" font-family="Helvetica Neue,Arial,sans-serif" font-size="20" text-anchor="start" font-weight="400" fill="#456268">Acceptance rate   ·   Same source and candidate pairs for both methods</text>
+<text x="39" y="193" font-family="Helvetica Neue,Arial,sans-serif" font-size="22" text-anchor="start" font-weight="700" fill="#102c31">Faithful models  ·  400</text>
+<text x="39" y="220" font-family="Helvetica Neue,Arial,sans-serif" font-size="17" text-anchor="start" font-weight="400" fill="#456268">Higher is better</text>
+<text x="39" y="266" font-family="Helvetica Neue,Arial,sans-serif" font-size="20" text-anchor="start" font-weight="600" fill="#102c31">Semantica</text>
+<text x="477" y="266" font-family="Menlo,Consolas,monospace" font-size="18" text-anchor="end" font-weight="400" fill="#102c31">400  /  100.0%</text>
+<rect x="39" y="280" width="438" height="20" rx="0" fill="#dde5e6"/>
+<rect x="39" y="280" width="438" height="20" rx="0" fill="#00836b"/>
+<text x="39" y="344" font-family="Helvetica Neue,Arial,sans-serif" font-size="20" text-anchor="start" font-weight="600" fill="#102c31">Number matching</text>
+<text x="477" y="344" font-family="Menlo,Consolas,monospace" font-size="18" text-anchor="end" font-weight="400" fill="#102c31">200  /  50.0%</text>
+<rect x="39" y="358" width="438" height="20" rx="0" fill="#dde5e6"/>
+<rect x="39" y="358" width="219" height="20" rx="0" fill="#627e91"/>
+<text x="519" y="193" font-family="Helvetica Neue,Arial,sans-serif" font-size="22" text-anchor="start" font-weight="700" fill="#102c31">Faulty models  ·  600</text>
+<text x="519" y="220" font-family="Helvetica Neue,Arial,sans-serif" font-size="17" text-anchor="start" font-weight="400" fill="#456268">Lower is better</text>
+<text x="519" y="266" font-family="Helvetica Neue,Arial,sans-serif" font-size="20" text-anchor="start" font-weight="600" fill="#102c31">Semantica</text>
+<text x="957" y="266" font-family="Menlo,Consolas,monospace" font-size="18" text-anchor="end" font-weight="400" fill="#102c31">0  /  0.0%</text>
+<rect x="519" y="280" width="438" height="20" rx="0" fill="#dde5e6"/>
+<text x="519" y="344" font-family="Helvetica Neue,Arial,sans-serif" font-size="20" text-anchor="start" font-weight="600" fill="#102c31">Number matching</text>
+<text x="957" y="344" font-family="Menlo,Consolas,monospace" font-size="18" text-anchor="end" font-weight="400" fill="#102c31">520  /  86.7%</text>
+<rect x="519" y="358" width="438" height="20" rx="0" fill="#dde5e6"/>
+<rect x="519" y="358" width="379.6" height="20" rx="0" fill="#627e91"/>
+<rect x="496" y="169" width="1" height="214" rx="0" fill="#cddad9"/>
+<text x="39" y="409" font-family="Helvetica Neue,Arial,sans-serif" font-size="17" text-anchor="start" font-weight="400" fill="#456268">The baseline accepts a pair when the sets of decimal numerals are identical.</text>
+</svg>

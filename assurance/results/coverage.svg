@@ -1,0 +1,447 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 444" width="1000" height="444" role="img"><title>Comparisons extracted from 60 of 139 statutory excerpts</title>
+<rect x="0" y="0" width="1000" height="444" rx="18" fill="#102c31"/>
+<rect x="38" y="27" width="4" height="22" rx="0" fill="#66e5c0"/>
+<rect x="38" y="33" width="16" height="4" rx="0" fill="#66e5c0"/>
+<rect x="38" y="41" width="16" height="4" rx="0" fill="#66e5c0"/>
+<text x="67" y="44" font-family="Menlo,Consolas,monospace" font-size="16" text-anchor="start" font-weight="700" fill="#66e5c0">SEMANTICA   /   STATUTORY COVERAGE</text>
+<text x="961" y="44" font-family="Menlo,Consolas,monospace" font-size="16" text-anchor="end" font-weight="400" fill="#b1ccce">01 / 03</text>
+<text x="38" y="96" font-family="Helvetica Neue,Arial,sans-serif" font-size="34" text-anchor="start" font-weight="700" fill="#f6f8f6">How much of the text can Semantica check?</text>
+<text x="38" y="133" font-family="Helvetica Neue,Arial,sans-serif" font-size="21" text-anchor="start" font-weight="400" fill="#b1ccce">Canadian federal law   ·   Development corpus   ·   One square per excerpt</text>
+<g><title>cea-s3</title>
+<rect x="39" y="168" width="18" height="18" rx="3" fill="#66e5c0"/>
+<rect x="44" y="173" width="8" height="8" rx="4" fill="#102c31"/>
+</g>
+<g><title>cc-s320.14</title>
+<rect x="62" y="168" width="18" height="18" rx="3" fill="#66e5c0"/>
+</g>
+<g><title>cc-s235</title>
+<rect x="85" y="168" width="18" height="18" rx="3" fill="#76969c"/>
+</g>
+<g><title>cc-s151</title>
+<rect x="108" y="168" width="18" height="18" rx="3" fill="#76969c"/>
+</g>
+<g><title>cc-s334</title>
+<rect x="131" y="168" width="18" height="18" rx="3" fill="#66e5c0"/>
+</g>
+<g><title>cc-s745</title>
+<rect x="154" y="168" width="18" height="18" rx="3" fill="#66e5c0"/>
+</g>
+<g><title>cc-s380</title>
+<rect x="177" y="168" width="18" height="18" rx="3" fill="#38555a"/>
+</g>
+<g><title>cc-s718.2</title>
+<rect x="200" y="168" width="18" height="18" rx="3" fill="#76969c"/>
+</g>
+<g><title>cc-s810</title>
+<rect x="223" y="168" width="18" height="18" rx="3" fill="#38555a"/>
+</g>
+<g><title>cit-s5</title>
+<rect x="246" y="168" width="18" height="18" rx="3" fill="#66e5c0"/>
+</g>
+<g><title>cit-s5-1d</title>
+<rect x="269" y="168" width="18" height="18" rx="3" fill="#38555a"/>
+</g>
+<g><title>cit-s3</title>
+<rect x="292" y="168" width="18" height="18" rx="3" fill="#66e5c0"/>
+</g>
+<g><title>irpa-s28</title>
+<rect x="315" y="168" width="18" height="18" rx="3" fill="#38555a"/>
+</g>
+<g><title>irpa-s36</title>
+<rect x="338" y="168" width="18" height="18" rx="3" fill="#66e5c0"/>
+</g>
+<g><title>clc-s171</title>
+<rect x="361" y="168" width="18" height="18" rx="3" fill="#38555a"/>
+</g>
+<g><title>clc-s169</title>
+<rect x="384" y="168" width="18" height="18" rx="3" fill="#66e5c0"/>
+</g>
+<g><title>clc-s174</title>
+<rect x="407" y="168" width="18" height="18" rx="3" fill="#66e5c0"/>
+</g>
+<g><title>clc-s179</title>
+<rect x="430" y="168" width="18" height="18" rx="3" fill="#38555a"/>
+</g>
+<g><title>clc-s230</title>
+<rect x="453" y="168" width="18" height="18" rx="3" fill="#66e5c0"/>
+</g>
+<g><title>clc-s124</title>
+<rect x="476" y="168" width="18" height="18" rx="3" fill="#38555a"/>
+</g>
+<g><title>ei-s14</title>
+<rect x="39" y="191" width="18" height="18" rx="3" fill="#66e5c0"/>
+</g>
+<g><title>ei-s30</title>
+<rect x="62" y="191" width="18" height="18" rx="3" fill="#38555a"/>
+</g>
+<g><title>ei-s7</title>
+<rect x="85" y="191" width="18" height="18" rx="3" fill="#76969c"/>
+</g>
+<g><title>fda-s3</title>
+<rect x="108" y="191" width="18" height="18" rx="3" fill="#38555a"/>
+</g>
+<g><title>fda-s30</title>
+<rect x="131" y="191" width="18" height="18" rx="3" fill="#76969c"/>
+</g>
+<g><title>ita-s117</title>
+<rect x="154" y="191" width="18" height="18" rx="3" fill="#66e5c0"/>
+</g>
+<g><title>ita-s2</title>
+<rect x="177" y="191" width="18" height="18" rx="3" fill="#38555a"/>
+</g>
+<g><title>ita-s150</title>
+<rect x="200" y="191" width="18" height="18" rx="3" fill="#66e5c0"/>
+</g>
+<g><title>ita-s162</title>
+<rect x="223" y="191" width="18" height="18" rx="3" fill="#66e5c0"/>
+</g>
+<g><title>cpp-s8</title>
+<rect x="246" y="191" width="18" height="18" rx="3" fill="#38555a"/>
+</g>
+<g><title>cpp-s44</title>
+<rect x="269" y="191" width="18" height="18" rx="3" fill="#66e5c0"/>
+</g>
+<g><title>oas-s19</title>
+<rect x="292" y="191" width="18" height="18" rx="3" fill="#66e5c0"/>
+</g>
+<g><title>cea-s22</title>
+<rect x="315" y="191" width="18" height="18" rx="3" fill="#66e5c0"/>
+</g>
+<g><title>cea-s143</title>
+<rect x="338" y="191" width="18" height="18" rx="3" fill="#66e5c0"/>
+</g>
+<g><title>cc-s21</title>
+<rect x="361" y="191" width="18" height="18" rx="3" fill="#76969c"/>
+</g>
+<g><title>cc-s265</title>
+<rect x="384" y="191" width="18" height="18" rx="3" fill="#38555a"/>
+</g>
+<g><title>cc-s322</title>
+<rect x="407" y="191" width="18" height="18" rx="3" fill="#38555a"/>
+</g>
+<g><title>cc-s734</title>
+<rect x="430" y="191" width="18" height="18" rx="3" fill="#38555a"/>
+</g>
+<g><title>cc-s753</title>
+<rect x="453" y="191" width="18" height="18" rx="3" fill="#38555a"/>
+</g>
+<g><title>cc-s787</title>
+<rect x="476" y="191" width="18" height="18" rx="3" fill="#f9bc5a"/>
+</g>
+<g><title>ita-s118</title>
+<rect x="39" y="214" width="18" height="18" rx="3" fill="#66e5c0"/>
+</g>
+<g><title>ita-s63</title>
+<rect x="62" y="214" width="18" height="18" rx="3" fill="#38555a"/>
+</g>
+<g><title>ei-s12</title>
+<rect x="85" y="214" width="18" height="18" rx="3" fill="#38555a"/>
+</g>
+<g><title>ei-s18</title>
+<rect x="108" y="214" width="18" height="18" rx="3" fill="#76969c"/>
+</g>
+<g><title>cpp-s9</title>
+<rect x="131" y="214" width="18" height="18" rx="3" fill="#66e5c0"/>
+</g>
+<g><title>oas-s22</title>
+<rect x="154" y="214" width="18" height="18" rx="3" fill="#38555a"/>
+</g>
+<g><title>oas-s33</title>
+<rect x="177" y="214" width="18" height="18" rx="3" fill="#76969c"/>
+</g>
+<g><title>irpa-s16</title>
+<rect x="200" y="214" width="18" height="18" rx="3" fill="#38555a"/>
+</g>
+<g><title>irpa-s34</title>
+<rect x="223" y="214" width="18" height="18" rx="3" fill="#38555a"/>
+</g>
+<g><title>irpa-s38</title>
+<rect x="246" y="214" width="18" height="18" rx="3" fill="#76969c"/>
+</g>
+<g><title>irpa-s44</title>
+<rect x="269" y="214" width="18" height="18" rx="3" fill="#76969c"/>
+</g>
+<g><title>fda-s5</title>
+<rect x="292" y="214" width="18" height="18" rx="3" fill="#38555a"/>
+</g>
+<g><title>fda-s23</title>
+<rect x="315" y="214" width="18" height="18" rx="3" fill="#38555a"/>
+</g>
+<g><title>fda-s31</title>
+<rect x="338" y="214" width="18" height="18" rx="3" fill="#66e5c0"/>
+</g>
+<g><title>clc-s186</title>
+<rect x="361" y="214" width="18" height="18" rx="3" fill="#76969c"/>
+</g>
+<g><title>clc-s182</title>
+<rect x="384" y="214" width="18" height="18" rx="3" fill="#76969c"/>
+</g>
+<g><title>clc-s185</title>
+<rect x="407" y="214" width="18" height="18" rx="3" fill="#66e5c0"/>
+</g>
+<g><title>ei-s10</title>
+<rect x="430" y="214" width="18" height="18" rx="3" fill="#66e5c0"/>
+</g>
+<g><title>ei-s40</title>
+<rect x="453" y="214" width="18" height="18" rx="3" fill="#66e5c0"/>
+</g>
+<g><title>cit-s11</title>
+<rect x="476" y="214" width="18" height="18" rx="3" fill="#66e5c0"/>
+</g>
+<g><title>cit-s22</title>
+<rect x="39" y="237" width="18" height="18" rx="3" fill="#66e5c0"/>
+</g>
+<g><title>ita-s238</title>
+<rect x="62" y="237" width="18" height="18" rx="3" fill="#66e5c0"/>
+</g>
+<g><title>ita-s230</title>
+<rect x="85" y="237" width="18" height="18" rx="3" fill="#66e5c0"/>
+</g>
+<g><title>ita-s227</title>
+<rect x="108" y="237" width="18" height="18" rx="3" fill="#76969c"/>
+</g>
+<g><title>cc-s46</title>
+<rect x="131" y="237" width="18" height="18" rx="3" fill="#76969c"/>
+</g>
+<g><title>cc-s122</title>
+<rect x="154" y="237" width="18" height="18" rx="3" fill="#76969c"/>
+</g>
+<g><title>cc-s173</title>
+<rect x="177" y="237" width="18" height="18" rx="3" fill="#76969c"/>
+</g>
+<g><title>cc-s229</title>
+<rect x="200" y="237" width="18" height="18" rx="3" fill="#76969c"/>
+</g>
+<g><title>cc-s348</title>
+<rect x="223" y="237" width="18" height="18" rx="3" fill="#38555a"/>
+</g>
+<g><title>cc-s515</title>
+<rect x="246" y="237" width="18" height="18" rx="3" fill="#38555a"/>
+</g>
+<g><title>cc-s215</title>
+<rect x="269" y="237" width="18" height="18" rx="3" fill="#76969c"/>
+</g>
+<g><title>cc-s430</title>
+<rect x="292" y="237" width="18" height="18" rx="3" fill="#66e5c0"/>
+</g>
+<g><title>cc-s131</title>
+<rect x="315" y="237" width="18" height="18" rx="3" fill="#76969c"/>
+</g>
+<g><title>ei-s23</title>
+<rect x="338" y="237" width="18" height="18" rx="3" fill="#76969c"/>
+</g>
+<g><title>cpp-s21</title>
+<rect x="361" y="237" width="18" height="18" rx="3" fill="#66e5c0"/>
+</g>
+<g><title>irpa-s25</title>
+<rect x="384" y="237" width="18" height="18" rx="3" fill="#f9bc5a"/>
+</g>
+<g><title>clc-s206</title>
+<rect x="407" y="237" width="18" height="18" rx="3" fill="#76969c"/>
+</g>
+<g><title>clc-s242</title>
+<rect x="430" y="237" width="18" height="18" rx="3" fill="#76969c"/>
+</g>
+<g><title>oas-s12</title>
+<rect x="453" y="237" width="18" height="18" rx="3" fill="#66e5c0"/>
+</g>
+<g><title>cit-s28</title>
+<rect x="476" y="237" width="18" height="18" rx="3" fill="#38555a"/>
+</g>
+<g><title>cc-s25</title>
+<rect x="39" y="260" width="18" height="18" rx="3" fill="#38555a"/>
+</g>
+<g><title>cc-s139</title>
+<rect x="62" y="260" width="18" height="18" rx="3" fill="#76969c"/>
+</g>
+<g><title>ei-s54</title>
+<rect x="85" y="260" width="18" height="18" rx="3" fill="#38555a"/>
+</g>
+<g><title>ita-s6</title>
+<rect x="108" y="260" width="18" height="18" rx="3" fill="#f9bc5a"/>
+</g>
+<g><title>cpp-s12</title>
+<rect x="131" y="260" width="18" height="18" rx="3" fill="#66e5c0"/>
+</g>
+<g><title>irpa-s63</title>
+<rect x="154" y="260" width="18" height="18" rx="3" fill="#76969c"/>
+</g>
+<g><title>cc-s319</title>
+<rect x="177" y="260" width="18" height="18" rx="3" fill="#76969c"/>
+</g>
+<g><title>cc-s462.31</title>
+<rect x="200" y="260" width="18" height="18" rx="3" fill="#66e5c0"/>
+</g>
+<g><title>ei-s46</title>
+<rect x="223" y="260" width="18" height="18" rx="3" fill="#38555a"/>
+</g>
+<g><title>ita-s81</title>
+<rect x="246" y="260" width="18" height="18" rx="3" fill="#f9bc5a"/>
+</g>
+<g><title>cpp-s10</title>
+<rect x="269" y="260" width="18" height="18" rx="3" fill="#66e5c0"/>
+</g>
+<g><title>ei-s67</title>
+<rect x="292" y="260" width="18" height="18" rx="3" fill="#66e5c0"/>
+</g>
+<g><title>clc-s239</title>
+<rect x="315" y="260" width="18" height="18" rx="3" fill="#66e5c0"/>
+</g>
+<g><title>irpa-s72</title>
+<rect x="338" y="260" width="18" height="18" rx="3" fill="#f9bc5a"/>
+</g>
+<g><title>ita-s38</title>
+<rect x="361" y="260" width="18" height="18" rx="3" fill="#66e5c0"/>
+</g>
+<g><title>ei-s36</title>
+<rect x="384" y="260" width="18" height="18" rx="3" fill="#66e5c0"/>
+</g>
+<g><title>clc-s251</title>
+<rect x="407" y="260" width="18" height="18" rx="3" fill="#f9bc5a"/>
+</g>
+<g><title>irpa-s101</title>
+<rect x="430" y="260" width="18" height="18" rx="3" fill="#66e5c0"/>
+</g>
+<g><title>ei-s25</title>
+<rect x="453" y="260" width="18" height="18" rx="3" fill="#76969c"/>
+</g>
+<g><title>clc-s190</title>
+<rect x="476" y="260" width="18" height="18" rx="3" fill="#38555a"/>
+</g>
+<g><title>oas-s11-1</title>
+<rect x="39" y="283" width="18" height="18" rx="3" fill="#76969c"/>
+</g>
+<g><title>oas-s11-3-1</title>
+<rect x="62" y="283" width="18" height="18" rx="3" fill="#38555a"/>
+</g>
+<g><title>oas-s11-7-c</title>
+<rect x="85" y="283" width="18" height="18" rx="3" fill="#f9bc5a"/>
+</g>
+<g><title>oas-s19-2</title>
+<rect x="108" y="283" width="18" height="18" rx="3" fill="#76969c"/>
+</g>
+<g><title>oas-s19-6-f</title>
+<rect x="131" y="283" width="18" height="18" rx="3" fill="#66e5c0"/>
+</g>
+<g><title>oas-s21-1</title>
+<rect x="154" y="283" width="18" height="18" rx="3" fill="#66e5c0"/>
+</g>
+<g><title>oas-s21-2</title>
+<rect x="177" y="283" width="18" height="18" rx="3" fill="#76969c"/>
+</g>
+<g><title>oas-s21-8</title>
+<rect x="200" y="283" width="18" height="18" rx="3" fill="#f9bc5a"/>
+</g>
+<g><title>oas-s12-1</title>
+<rect x="223" y="283" width="18" height="18" rx="3" fill="#76969c"/>
+</g>
+<g><title>cit-s5-1-04-b</title>
+<rect x="246" y="283" width="18" height="18" rx="3" fill="#38555a"/>
+</g>
+<g><title>cit-s5-5-c</title>
+<rect x="269" y="283" width="18" height="18" rx="3" fill="#66e5c0"/>
+</g>
+<g><title>irpa-s28-2-a</title>
+<rect x="292" y="283" width="18" height="18" rx="3" fill="#38555a"/>
+</g>
+<g><title>ei-s7-1</title>
+<rect x="315" y="283" width="18" height="18" rx="3" fill="#76969c"/>
+</g>
+<g><title>ei-s7-2</title>
+<rect x="338" y="283" width="18" height="18" rx="3" fill="#76969c"/>
+</g>
+<g><title>oas-s11-2</title>
+<rect x="361" y="283" width="18" height="18" rx="3" fill="#76969c"/>
+</g>
+<g><title>cpp-s42-1-dependent-child</title>
+<rect x="384" y="283" width="18" height="18" rx="3" fill="#38555a"/>
+</g>
+<g><title>cpp-s44-1-d-i-a</title>
+<rect x="407" y="283" width="18" height="18" rx="3" fill="#66e5c0"/>
+<rect x="412" y="288" width="8" height="8" rx="4" fill="#102c31"/>
+</g>
+<g><title>cpp-s44-1-h</title>
+<rect x="430" y="283" width="18" height="18" rx="3" fill="#38555a"/>
+</g>
+<g><title>cit-s3-3-a-ii</title>
+<rect x="453" y="283" width="18" height="18" rx="3" fill="#66e5c0"/>
+</g>
+<g><title>ei-s8-1</title>
+<rect x="476" y="283" width="18" height="18" rx="3" fill="#66e5c0"/>
+</g>
+<g><title>ei-s8-7</title>
+<rect x="39" y="306" width="18" height="18" rx="3" fill="#66e5c0"/>
+</g>
+<g><title>ei-s12-3-a</title>
+<rect x="62" y="306" width="18" height="18" rx="3" fill="#66e5c0"/>
+</g>
+<g><title>ei-s12-6</title>
+<rect x="85" y="306" width="18" height="18" rx="3" fill="#f9bc5a"/>
+</g>
+<g><title>oas-s14-1</title>
+<rect x="108" y="306" width="18" height="18" rx="3" fill="#76969c"/>
+</g>
+<g><title>fd-s3-2</title>
+<rect x="131" y="306" width="18" height="18" rx="3" fill="#38555a"/>
+</g>
+<g><title>oas-s15-1</title>
+<rect x="154" y="306" width="18" height="18" rx="3" fill="#76969c"/>
+</g>
+<g><title>oas-s15-2-4</title>
+<rect x="177" y="306" width="18" height="18" rx="3" fill="#66e5c0"/>
+</g>
+<g><title>ei-s10-14</title>
+<rect x="200" y="306" width="18" height="18" rx="3" fill="#66e5c0"/>
+</g>
+<g><title>irpa-s38-2</title>
+<rect x="223" y="306" width="18" height="18" rx="3" fill="#76969c"/>
+</g>
+<g><title>fd-s30-1</title>
+<rect x="246" y="306" width="18" height="18" rx="3" fill="#38555a"/>
+</g>
+<g><title>cpp-s63-2</title>
+<rect x="269" y="306" width="18" height="18" rx="3" fill="#76969c"/>
+</g>
+<g><title>cpp-s63-7</title>
+<rect x="292" y="306" width="18" height="18" rx="3" fill="#38555a"/>
+</g>
+<g><title>ei-s30-5</title>
+<rect x="315" y="306" width="18" height="18" rx="3" fill="#38555a"/>
+</g>
+<g><title>irpa-s44-2</title>
+<rect x="338" y="306" width="18" height="18" rx="3" fill="#38555a"/>
+</g>
+<g><title>ei-s14-1-1</title>
+<rect x="361" y="306" width="18" height="18" rx="3" fill="#66e5c0"/>
+</g>
+<g><title>cit-s22-1-f</title>
+<rect x="384" y="306" width="18" height="18" rx="3" fill="#f9bc5a"/>
+</g>
+<g><title>cit-s22-2</title>
+<rect x="407" y="306" width="18" height="18" rx="3" fill="#76969c"/>
+</g>
+<g><title>cpp-s66-1</title>
+<rect x="430" y="306" width="18" height="18" rx="3" fill="#38555a"/>
+</g>
+<g><title>irpa-s47</title>
+<rect x="453" y="306" width="18" height="18" rx="3" fill="#76969c"/>
+</g>
+<rect x="540" y="169" width="17" height="17" rx="3" fill="#66e5c0"/>
+<text x="571" y="185" font-family="Helvetica Neue,Arial,sans-serif" font-size="20" text-anchor="start" font-weight="400" fill="#f6f8f6">Comparison extracted</text>
+<text x="958" y="185" font-family="Menlo,Consolas,monospace" font-size="23" text-anchor="end" font-weight="700" fill="#f6f8f6">50</text>
+<rect x="540" y="211" width="17" height="17" rx="3" fill="#f9bc5a"/>
+<text x="571" y="227" font-family="Helvetica Neue,Arial,sans-serif" font-size="20" text-anchor="start" font-weight="400" fill="#f6f8f6">Comparison + opaque clause</text>
+<text x="958" y="227" font-family="Menlo,Consolas,monospace" font-size="23" text-anchor="end" font-weight="700" fill="#f6f8f6">10</text>
+<rect x="540" y="253" width="17" height="17" rx="3" fill="#76969c"/>
+<text x="571" y="269" font-family="Helvetica Neue,Arial,sans-serif" font-size="20" text-anchor="start" font-weight="400" fill="#f6f8f6">No comparison extracted</text>
+<text x="958" y="269" font-family="Menlo,Consolas,monospace" font-size="23" text-anchor="end" font-weight="700" fill="#f6f8f6">39</text>
+<rect x="540" y="295" width="17" height="17" rx="3" fill="#38555a"/>
+<text x="571" y="311" font-family="Helvetica Neue,Arial,sans-serif" font-size="20" text-anchor="start" font-weight="400" fill="#f6f8f6">Source refused</text>
+<text x="958" y="311" font-family="Menlo,Consolas,monospace" font-size="23" text-anchor="end" font-weight="700" fill="#f6f8f6">40</text>
+<rect x="39" y="351" width="921" height="1" rx="0" fill="#416065"/>
+<text x="38" y="402" font-family="Helvetica Neue,Arial,sans-serif" font-size="34" text-anchor="start" font-weight="700" fill="#66e5c0">60 / 139</text>
+<text x="207" y="400" font-family="Helvetica Neue,Arial,sans-serif" font-size="20" text-anchor="start" font-weight="400" fill="#f6f8f6">contain a comparison (43.2%)</text>
+<rect x="583" y="383" width="18" height="18" rx="3" fill="#66e5c0"/>
+<rect x="588" y="388" width="8" height="8" rx="4" fill="#102c31"/>
+<text x="615" y="400" font-family="Helvetica Neue,Arial,sans-serif" font-size="19" text-anchor="start" font-weight="400" fill="#f6f8f6">2 match the strict grammar</text>
+</svg>

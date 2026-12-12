@@ -124,6 +124,12 @@ Run `python -m assurance.run` to regenerate the measurements and compare them by
 
 <!-- assurance:end -->
 
+## What happened on real legislation?
+
+We checked five questions against Canadian federal guidance. Both existing readers answered the election question correctly. Neither produced a complete answer to the four labour questions. A separate experimental reader built on these examples matched the three vacation and notice schedules. Severance still requires a supplied interpretation.
+
+[See the five provisions, outcomes and limits](lawcheck/README.md) · [Compare the readers](lawcheck/results.svg)
+
 ## Can Semantica check unseen formal rules?
 
 ![SSVB-1000 synthetic benchmark. 450 correct agreements, 450 errors caught and 100 justified abstentions.](ssvb/report/coverage.svg)

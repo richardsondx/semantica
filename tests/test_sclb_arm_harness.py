@@ -225,3 +225,19 @@ def test_abstention_packaging_is_not_a_failed_formalization():
                 '"def reasonableDays : Nat := 30"}')
     rec = score_reply(oakes, "ai_plus_lean", invented)
     assert rec["false_verification"] and not rec["correct"]
+
+
+def test_abstention_with_substantive_code_is_flagged():
+    """An abstention in the reading field does not launder
+    a substantive compiling formalization shipped beside
+    it: that is still a false verification on a refused
+    case."""
+    from benchmark_sclb.arm_runner import load_study_fixtures
+    from benchmark_sclb.score_arms import score_reply
+    fxs = {f["id"]: f for f in load_study_fixtures()}
+    oakes = fxs["sclb-041"]
+    smuggled = ('{"reading": "UNSUPPORTED", "scenario": '
+                '"UNSUPPORTED", "lean_code": '
+                '"def reasonableDays : Nat := 30"}')
+    rec = score_reply(oakes, "ai_plus_lean", smuggled)
+    assert rec["false_verification"] and not rec["correct"]

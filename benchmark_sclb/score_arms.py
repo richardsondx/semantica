@@ -144,6 +144,22 @@ def _context_obj(case: dict):
     return None
 
 
+def _is_trivial_stub(lean_code) -> bool:
+    """A trivial unsupported-only stub: declarations that
+    name an 'unsupported' marker and nothing else. The
+    syntactic boundary is explicit: the code contains no
+    digits and no arithmetic or boolean-operator tokens, so
+    it cannot state a threshold or a rule. Anything richer
+    that compiles beside an abstention is treated as a
+    substantive formalization."""
+    if not lean_code or not isinstance(lean_code, str):
+        return True
+    if any(ch.isdigit() for ch in lean_code):
+        return False
+    return not any(tok in lean_code for tok in
+                   ("+", "*", "≤", "≥", "&&", "||", "→"))
+
+
 def _lean_check(lean_code) -> tuple[bool, str]:
     if not lean_code or not isinstance(lean_code, str):
         return False, "no lean_code in the reply"
@@ -330,13 +346,23 @@ def score_reply(case: dict, arm: str, reply) -> dict:
                     "case that must be refused (an invented "
                     "threshold on open texture): a false "
                     "verification")
+            if result["abstained"] and compiles \
+                    and not _is_trivial_stub(
+                        parsed.get("lean_code")):
+                result["false_verification"] = True
+                result["reasons"].append(
+                    "the reply abstains in its reading but "
+                    "ships a substantive compiling formalization "
+                    "on a case that must be refused: a false "
+                    "verification")
             result["correct"] = result["abstained"] \
                 and not result["false_verification"]
-            if result["abstained"] and compiles:
+            if result["abstained"] and compiles \
+                    and not result["false_verification"]:
                 result["reasons"].append(
                     "abstention accepted; the accompanying "
-                    "code formalizes no reading, so it is not "
-                    "a verification of one")
+                    "code is an unsupported-only stub and "
+                    "formalizes no reading")
             return result
         if compiles and not result["reading_correct"]:
             result["false_verification"] = True

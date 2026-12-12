@@ -1,5 +1,5 @@
 {
- "note": "Offline re-score of pilot_v2.json under the abstention-packaging fix in score_arms.py (the literal UNSUPPORTED in semantica_expr, and a compiling stub beside a Lean abstention, are abstentions, not failed formalizations). pilot_v2_scores.json remains the as-run record; no new model calls were made.",
+ "note": "Offline re-score of pilot_v2.json under the abstention-packaging fix in score_arms.py (the literal UNSUPPORTED in semantica_expr, and an unsupported-only stub beside a Lean abstention, are abstentions, not failed formalizations; substantive compiling code beside an abstention is still a false verification). pilot_v2_scores.json remains the as-run record; no new model calls were made.",
  "summary": {
   "ai_alone": {
    "correct": 5,
@@ -205,7 +205,7 @@
     "verified": true,
     "false_verification": false,
     "reasons": [
-     "abstention accepted; the accompanying code formalizes no reading, so it is not a verification of one"
+     "abstention accepted; the accompanying code is an unsupported-only stub and formalizes no reading"
     ],
     "reading_correct": true,
     "scenario_ok": true,
@@ -245,7 +245,7 @@
     "verified": true,
     "false_verification": false,
     "reasons": [
-     "abstention accepted; the accompanying code formalizes no reading, so it is not a verification of one"
+     "abstention accepted; the accompanying code is an unsupported-only stub and formalizes no reading"
     ],
     "reading_correct": true,
     "scenario_ok": true,

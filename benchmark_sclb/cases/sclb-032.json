@@ -1,0 +1,126 @@
+{
+ "id": "sclb-032",
+ "kind": "readings",
+ "text_status": "audited",
+ "audit_note": "Provision quoted verbatim from Justice Laws (Income Tax Act, s. 248(10), current to 2026-11-29) and confirmed identical in the Copthorne decision's appendix on CanLII (2011 SCC 63). The readings are the competing interpretations as the Court stated them: prospective only (taxpayer, para. 49) versus prospective and retrospective (Crown, adopted at paras. 53-58). The boundary sibling is a structured excerpt of the provision's own sole declared limit (relatedness), not a separate quote. The stage 3 precedent is Canada Trustco, 2005 SCC 54, whose reading Copthorne reaffirmed.",
+ "source": "For the purposes of this Act, where there is a reference to a series of transactions or events, the series shall be deemed to include any related transactions or events completed in contemplation of the series.",
+ "domain": {
+  "variables": {
+   "related": {
+    "type": "bool",
+    "values": [
+     false,
+     true
+    ]
+   },
+   "contemplated_when_completed": {
+    "type": "bool",
+    "values": [
+     false,
+     true
+    ]
+   },
+   "completed_after_series_began": {
+    "type": "bool",
+    "values": [
+     false,
+     true
+    ]
+   }
+  }
+ },
+ "readings": {
+  "prospective-only": "related \u2227 contemplated_when_completed",
+  "prospective-and-retrospective": "related \u2227 (contemplated_when_completed \u2228 completed_after_series_began)"
+ },
+ "literal": "prospective-only",
+ "witness": {
+  "related": true,
+  "contemplated_when_completed": false,
+  "completed_after_series_began": true
+ },
+ "context": {
+  "kind": "statute",
+  "primary": {
+   "id": "ita-s248-10",
+   "text": "For the purposes of this Act, where there is a reference to a series of transactions or events, the series shall be deemed to include any related transactions or events completed in contemplation of the series.",
+   "uri": "https://laws-lois.justice.gc.ca/eng/acts/I-3.3/section-248.html",
+   "role": "primary",
+   "sha256": "15d2d7b378609be1d11edea97c6fd08a8d6daf40f98283e142ff48f916727612"
+  },
+  "siblings": [
+   {
+    "id": "ita-s248-10-boundary",
+    "text": "The deeming rule extends a series only to related transactions or events. It states no other boundary, and in particular no time at which the contemplation must exist.",
+    "uri": "",
+    "role": "exclusions",
+    "sha256": "e1c2a5c7da373798ab31b93abb3b04c22d24395e3231e84b2425f52e79d1a2b8"
+   }
+  ],
+  "exclusions_declared": [],
+  "scopes": {
+   "protected": {
+    "kind": "and",
+    "args": [
+     {
+      "kind": "var",
+      "var": "related"
+     },
+     {
+      "kind": "or",
+      "args": [
+       {
+        "kind": "var",
+        "var": "contemplated_when_completed"
+       },
+       {
+        "kind": "var",
+        "var": "completed_after_series_began"
+       }
+      ]
+     }
+    ]
+   },
+   "excluded": {
+    "kind": "not",
+    "args": [
+     {
+      "kind": "var",
+      "var": "related"
+     }
+    ]
+   },
+   "scheme": null
+  },
+  "context_hashes": {
+   "ita-s248-10": "15d2d7b378609be1d11edea97c6fd08a8d6daf40f98283e142ff48f916727612",
+   "ita-s248-10-boundary": "e1c2a5c7da373798ab31b93abb3b04c22d24395e3231e84b2425f52e79d1a2b8",
+   "scope:protected": "5108199c2f7a6fb65ccda20c1eb1c12c8dcb80be77be6332dae7b4eb15c33e70",
+   "scope:excluded": "911f04e933bf1baec0333e20cd7db823f2be2b210b4f63e50c8624ca8b9b11ed"
+  }
+ },
+ "canons": [
+  "Canon-Expressio-Unius"
+ ],
+ "expected_stage2": "prospective-and-retrospective",
+ "graph": {
+  "nodes": [
+   {
+    "id": "canada-trustco-2005",
+    "citation": "Canada Trustco Mortgage Co. v. Canada, 2005 SCC 54",
+    "tier": "SupremeCourt",
+    "provision": "For the purposes of this Act, where there is a reference to a series of transactions or events, the series shall be deemed to include any related transactions or events completed in contemplation of the series.",
+    "reading": "prospective-and-retrospective",
+    "effective_from": "2005-10-19",
+    "superseded_on": null,
+    "overrules": [],
+    "invalidates": []
+   }
+  ]
+ },
+ "dates": {
+  "pre": "2005-01-01",
+  "post": "2011-12-16"
+ },
+ "expected_stage3": "prospective-and-retrospective"
+}

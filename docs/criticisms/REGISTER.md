@@ -57,6 +57,24 @@ examples/proof-lab/.
    regulations") are UNSUPPORTED (battery), so no cross-scope term
    is ever silently unified. Resolving scoped definitions is not
    implemented.
+   Update (Dec 12, 2026): declared definition bindings now
+   exist as data (semantica/definitions.py). A binding
+   names its term, its definition as a model expression,
+   and its scope (the whole Act, one Part, or one section);
+   bindings ride inside the StatutoryContext, are hashed
+   like sections, and fail context validation when
+   tampered with. `bindings_in_scope` answers which
+   bindings apply at a location, and `apply_definitions`
+   substitutes a definition for its term only where the
+   binding applies, so a term keeps its ordinary variable
+   outside the scope. The Lean mirror is
+   lean/LawLib/Definitions.lean (scope applicability with
+   its boundary theorems, 0 sorry). Tests:
+   tests/test_priority_definitions.py, on invented
+   paraphrase provisions in no benchmark. What stays open:
+   bindings are declared, never harvested from definition
+   sections in prose, and the grounding pipeline does not
+   yet apply them automatically.
 
 6. **Open texture: core and penumbra look identical.**
    PARTIAL. Sentences resting on open words are refused whole
@@ -90,6 +108,25 @@ examples/proof-lab/.
    ("subject to", "notwithstanding") are still not modelled
    as a general mechanism (GUARANTEES gap 11); the two
    canons cover the Rizzo shapes, not the canon catalogue.
+   Update (Dec 12, 2026): the priority remainder named
+   above is now implemented as general machinery
+   (semantica/priority.py): a leading "subject to",
+   "notwithstanding", or "despite" header is recognized
+   syntactically, a declared link between two provisions
+   lowers deterministically to Expr.decide (the target
+   governs where its guard holds for "subject to"; the
+   carrying provision governs where its own guard holds
+   for "notwithstanding"), and a priority_resolution
+   record rides in the certificate core and is recomputed
+   on verification, so altering the relation, a model, or
+   a guard breaks the certificate. The Lean mirror is
+   lean/LawLib/Priority.lean (0 sorry). Tests:
+   tests/test_priority_definitions.py, on invented
+   paraphrase provisions in no benchmark. What stays open:
+   which provision a header's reference names is declared
+   by the caller, never resolved automatically, and
+   chains of three or more provisions are composed by
+   nesting, not by a dedicated solver.
 
 10. **The false contradiction.**
     ANSWERED. The hardest case: the claim "no case satisfies both
@@ -199,7 +236,7 @@ examples/proof-lab/.
     formalizations, while an invented threshold on a
     refused case still records a false verification. The
     offline re-score of the stored v2 replies
-    (arm_outputs/pilot_v2_rescored.json, no new calls)
+    (arm_outputs/pilot_v2_rescore.json, no new calls)
     reads: all three arms 5 of 6, AI + Lean keeping its 1
     false verification, AI + Semantica at 0. The as-run
     pilot_v2_scores.json stands unaltered as the record of
@@ -358,6 +395,12 @@ examples/proof-lab/.
     open: the general priority grammar between arbitrary
     provisions (entry 9's remainder) and any detection of
     hierarchy events in unmodelled text.
+    Update (Dec 12, 2026): entry 9's remainder is closed
+    by semantica/priority.py (declared links lowered to
+    Expr.decide, attested in certificates, Lean mirror in
+    lean/LawLib/Priority.lean). Detection of hierarchy
+    events in unmodelled text stays open by design: it
+    would require extraction inside the proof path.
 
 32. **Evidence checks too weak to mean anything.**
     ANSWERED. Evidence spans are verified against the certificate's
@@ -417,6 +460,19 @@ examples/proof-lab/.
     provision is the per-section engineering this update
     refuses to do. The count stands at 53 of 80, 0 false
     accepts, published as measured.
+    A further non-overfitting inspection (Dec 12, 2026)
+    re-examined the two named near-misses and added no
+    rule: cc-s787's "two years less a day" is a calendar
+    duration, and the kernel has no calendar-duration type
+    (its dates are points, not periods); adding one for a
+    single provision is the per-provision move this
+    programme refuses, so the provision stays
+    grounded-no-model until a general duration type is
+    justified by more than one case. clc-s206's block is
+    on the model side (its pre-registered variable names),
+    and pre-registered models are not altered. The climb
+    was re-run after the priority and definitions work:
+    53 of 80, 0 false accepts, unchanged.
 
 35. **Statutory formulas are arithmetic, and arithmetic was
     outside the language.**

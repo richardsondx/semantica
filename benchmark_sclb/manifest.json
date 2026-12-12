@@ -411,13 +411,13 @@
    "number": 32,
    "name": "Copthorne Holdings Ltd. v. Canada",
    "year": 2011,
-   "citation": null,
+   "citation": "2011 SCC 63",
    "category": 4,
    "challenge": "Meaning of a series of transactions",
    "split": "dev",
    "expected_regime": "RESOLVABLE",
-   "text_status": "awaiting_historical_text_audit",
-   "fixture": null
+   "text_status": "audited",
+   "fixture": "cases/sclb-032.json"
   },
   {
    "id": "sclb-033",

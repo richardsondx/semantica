@@ -129,6 +129,7 @@ CITATIONS = {
     1: "[1998] 1 S.C.R. 27",
     2: "2002 SCC 42",
     21: "2025 SCC 13",
+    32: "2011 SCC 63",
     44: "2015 SCC 5",
     61: "2019 SCC 65",
     66: "2023 SCC 21",
@@ -138,7 +139,10 @@ CITATIONS = {
 
 CONTROL = {1, 2}
 POPULATED = CONTROL | {3, 4, 11, 28, 41, 44, 49, 57, 61, 76,
-                       91, 97}
+                       91, 97, 32}
+# Cases whose fixture texts were audited against Justice
+# Laws / CanLII through a browser session (Dec 12, 2026 on).
+AUDITED = CONTROL | {32}
 DEV = {3, 4, 8, 11, 21, 28, 32, 41, 44, 49, 57, 61, 75, 76,
        83, 91, 97, 98}
 VAL = {5, 6, 9, 12, 19, 22, 23, 29, 30, 33, 42, 43, 47, 52,
@@ -176,7 +180,7 @@ def main() -> None:
             "split": split_of(n),
             "expected_regime": ("EXPECT_REFUSE" if n in REFUSE
                                 else "RESOLVABLE"),
-            "text_status": ("audited" if n in CONTROL
+            "text_status": ("audited" if n in AUDITED
                             else "awaiting_historical_text_audit"),
             "fixture": (f"cases/sclb-{n:03d}.json"
                         if n in POPULATED else None),

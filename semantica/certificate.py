@@ -327,7 +327,8 @@ def build_certificate(source_text: str, interpretation: Interpretation,
                       context=None,
                       authority_chain: dict | None = None,
                       bilingual_pair: dict | None = None,
-                      temporal_application: dict | None = None) -> dict:
+                      temporal_application: dict | None = None,
+                      priority_resolution: dict | None = None) -> dict:
     assumptions = assumptions or []
     extras = extra_interpretations or []
     extra_sources = extra_interpretation_sources or []
@@ -390,6 +391,8 @@ def build_certificate(source_text: str, interpretation: Interpretation,
         cert["bilingual_pair"] = bilingual_pair
     if temporal_application is not None:
         cert["temporal_application"] = temporal_application
+    if priority_resolution is not None:
+        cert["priority_resolution"] = priority_resolution
     cert["certificate_id"] = certificate_id(cert)
     return cert
 
@@ -568,6 +571,40 @@ def verify_certificate(cert: dict, source_text: str | None = None) -> tuple:
             except Exception as e:
                 problems.append(
                     f"temporal record cannot be replayed: {e}")
+
+        # Priority resolution: recompute the resolved model
+        # from the carried link, models, and guards.
+        if cert.get("priority_resolution") is not None:
+            rec = cert["priority_resolution"]
+            try:
+                from .parser import parse_model_text as _pmt
+                from .priority import (PriorityLink,
+                                       resolve_priority as _rp)
+                _link = PriorityLink(
+                    provision=rec["provision"],
+                    relation=rec["relation"],
+                    target=rec["target"])
+                _resolved = _rp(
+                    _link.relation, _pmt(rec["self_model"]),
+                    _pmt(rec["self_guard"]),
+                    _pmt(rec["target_model"]),
+                    _pmt(rec["target_guard"]))
+                if str(_resolved) != rec.get("resolved"):
+                    problems.append(
+                        "priority resolution does not "
+                        "recompute from the carried link, "
+                        "models, and guards")
+                _inputs = {k: rec[k] for k in (
+                    "provision", "relation", "target",
+                    "self_model", "self_guard", "target_model",
+                    "target_guard")}
+                if _record_hash(_inputs) != rec.get("input_hash"):
+                    problems.append(
+                        "priority record input hash does not "
+                        "match its carried inputs")
+            except Exception as e:
+                problems.append(
+                    f"priority record cannot be replayed: {e}")
 
         reference = Expr.from_json(cert["reference"])
         candidate = Expr.from_json(cert["candidate"])

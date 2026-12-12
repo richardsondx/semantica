@@ -89,7 +89,9 @@ def test_populated_fixtures_all_pass_their_stages():
     spec.loader.exec_module(runner)
     fixtures = [json.loads(p.read_text())
                 for p in sorted((SCLB / "cases").glob("*.json"))]
-    assert len(fixtures) == 14
+    manifest = json.loads((SCLB / "manifest.json").read_text())
+    declared = [c for c in manifest["cases"] if c["fixture"]]
+    assert len(fixtures) == len(declared)
     for fx in fixtures:
         stages = runner.evaluate_fixture(fx)
         for stage, value in stages.items():

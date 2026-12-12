@@ -72,6 +72,12 @@ class StatutoryContext:
     # DocumentContext. The guarantees do not depend on it;
     # it records what the primary text is.
     kind: str = "statute"
+    # Declared definition bindings (semantica.definitions
+    # .DefinitionBinding): terms the document defines, each
+    # with its applicability scope. Serialized with the
+    # bundle and hashed like a section, so a tampered
+    # definition fails validation.
+    definitions: list = field(default_factory=list)
 
     def sections(self) -> list:
         return [self.primary, *self.siblings]
@@ -95,6 +101,10 @@ class StatutoryContext:
         for name, expr in self._scopes().items():
             if expr is not None:
                 out[f"scope:{name}"] = _expr_hash(expr)
+        for b in self.definitions:
+            key = (f"definition:{b.term}@{b.scope}"
+                   f":{b.scope_id}")
+            out[key] = _hash(b.canonical())
         return out
 
     def to_json(self) -> dict:
@@ -106,11 +116,14 @@ class StatutoryContext:
             "scopes": {name: (expr.to_json() if expr is not None
                               else None)
                        for name, expr in self._scopes().items()},
+            "definitions": [b.to_json()
+                            for b in self.definitions],
             "context_hashes": self.hashes(),
         }
 
     @staticmethod
     def from_json(d: dict) -> "StatutoryContext":
+        from .definitions import DefinitionBinding
         scopes = d.get("scopes", {})
         def _expr(name):
             raw = scopes.get(name)
@@ -125,7 +138,9 @@ class StatutoryContext:
             protected_scope=_expr("protected"),
             excluded_scope=_expr("excluded"),
             scheme_scope=_expr("scheme"),
-            kind=d.get("kind", "statute"))
+            kind=d.get("kind", "statute"),
+            definitions=[DefinitionBinding.from_json(b)
+                         for b in d.get("definitions", [])])
 
     def validation_problems(self) -> list:
         """Recompute every hash from the carried texts and
@@ -173,4 +188,5 @@ class DocumentContext(StatutoryContext):
             pinned_hashes=base.pinned_hashes,
             protected_scope=base.protected_scope,
             excluded_scope=base.excluded_scope,
-            scheme_scope=base.scheme_scope, kind="contract")
+            scheme_scope=base.scheme_scope, kind="contract",
+            definitions=base.definitions)

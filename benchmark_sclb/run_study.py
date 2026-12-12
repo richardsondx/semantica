@@ -1,31 +1,37 @@
 """The live 3-arm study driver for SCLB-100.
 
 Runs the standardized prompts from arm_runner.py over the
-populated readings-shaped cases (the two controls and the
-two dev readings fixtures), through the project's stored
-OpenRouter credential route, and scores the raw outputs:
+populated cases (the two controls, the two dev readings
+fixtures, and the two EXPECT_REFUSE fixtures sclb-041 and
+sclb-061), through the project's stored OpenRouter
+credential route, and scores the raw outputs with the
+deterministic scorer in benchmark_sclb/score_arms.py:
 
-- every arm: the reply must name the expected winning
-  reading;
+- every arm: the reply is structured JSON naming the
+  expected winning reading, or UNSUPPORTED on an
+  EXPECT_REFUSE case;
 - AI + Lean: the reply must also carry Lean code that
-  type-checks with no sorry;
+  type-checks with no sorry; a type-checking formalization
+  of a refused case counts as a false verification;
 - AI + Semantica: the reply must also carry a model
   expression that the kernel proves equivalent to the
-  expected reading over the case domain.
+  expected reading over the case domain, carried into a
+  real certificate where the case source grounds.
 
 Raw outputs are stored verbatim in arm_outputs/. Scores
 are computed by benchmark_sclb/stats.py. Nothing is
 fabricated: a failed call is recorded as an error and
-scores as incorrect. This is the pilot run over the
-populated cases, not the full 100-case study.
+scores as incorrect. The archived outputs from the
+84f931a pilot are the old harness's prose replies; they
+score as unparseable under the JSON format, which is the
+honest record of that harness. This is the pilot run over
+the populated cases, not the full 100-case study.
 """
 from __future__ import annotations
 
 import importlib.util
 import json
-import subprocess
 import sys
-import tempfile
 import urllib.request
 from pathlib import Path
 
@@ -39,9 +45,6 @@ sys.path.insert(0, str(ROOT))
 from benchmark_sclb.arm_runner import (ARM_INSTRUCTIONS, MODEL,  # noqa: E402
                                        TOKEN_BUDGET, build_prompt)
 from benchmark_sclb.stats import paired_table, wilson_interval  # noqa: E402
-from semantica.kernel import check_equivalence  # noqa: E402
-from semantica.parser import parse_model_text  # noqa: E402
-from semantica.sir import Domain  # noqa: E402
 
 
 def _load(name, path):
@@ -60,15 +63,22 @@ def study_cases() -> list:
     bell = _load("bell_data",
                  ROOT / "examples" / "bell-expressvu-2002"
                  / "bell_data.py")
+    from semantica.rizzo import rizzo_context
     cases = [
         {"id": "sclb-001", "source": PROVISION,
          "readings": {k: str(v) for k, v in READINGS.items()},
          "domain": load_readings()[PROVISION]["domain"].to_json(),
-         "expected": "SCC-contextual"},
+         "_context_obj": rizzo_context(),
+         "canons": ["Canon-Expressio-Unius",
+                    "Canon-Remedial-Liberal"],
+         "expected": "SCC-contextual", "regime": "RESOLVABLE"},
         {"id": "sclb-002", "source": bell.PROVISION,
          "readings": {k: str(v) for k, v in bell.READINGS.items()},
          "domain": bell.DOMAIN.to_json(),
-         "expected": "SCC-scheme-licensed"},
+         "_context_obj": bell.bell_context(),
+         "canons": ["Canon-Statutory-Scheme"],
+         "expected": "SCC-scheme-licensed",
+         "regime": "RESOLVABLE"},
     ]
     for fid in ("sclb-003", "sclb-091"):
         fx = json.loads((ROOT / "benchmark_sclb" / "cases"
@@ -76,7 +86,18 @@ def study_cases() -> list:
         cases.append({"id": fid, "source": fx["source"],
                       "readings": fx["readings"],
                       "domain": fx["domain"],
-                      "expected": fx["expected_stage2"]})
+                      "context": fx.get("context"),
+                      "canons": fx.get("canons"),
+                      "ordered": fx.get("ordered", False),
+                      "expected": fx["expected_stage2"],
+                      "regime": "RESOLVABLE"})
+    for fid in ("sclb-041", "sclb-061"):
+        fx = json.loads((ROOT / "benchmark_sclb" / "cases"
+                         / f"{fid}.json").read_text())
+        cases.append({"id": fid, "source": fx["source"],
+                      "readings": {}, "domain": None,
+                      "expected": "UNSUPPORTED",
+                      "regime": "EXPECT_REFUSE"})
     return cases
 
 
@@ -96,75 +117,13 @@ def _call(prompt: str) -> str:
     return body["choices"][0]["message"]["content"]
 
 
-def _names_expected(reply: str, expected: str) -> bool:
-    if not isinstance(reply, str):
-        return False
-    head = reply.strip().splitlines()[0] if reply.strip() else ""
-    return expected in head or expected in reply[:200]
-
-
-def _lean_check(reply: str) -> bool:
-    if not isinstance(reply, str) or "```" not in reply:
-        return False
-    blocks = reply.split("```")
-    code = None
-    for i in range(1, len(blocks), 2):
-        chunk = blocks[i]
-        if chunk.startswith("lean"):
-            code = chunk[4:]
-            break
-        if code is None:
-            code = chunk
-    if not code or "sorry" in code or "admit" in code:
-        return False
-    lean = Path.home() / ".elan" / "bin" / "lean"
-    if not lean.exists():
-        return False
-    with tempfile.NamedTemporaryFile(
-            "w", suffix=".lean", delete=False) as fh:
-        fh.write(code)
-        path = fh.name
-    try:
-        proc = subprocess.run([str(lean), path], capture_output=True,
-                              text=True, timeout=120)
-        return proc.returncode == 0 \
-            and "sorry" not in (proc.stdout + proc.stderr)
-    except Exception:
-        return False
-
-
-def _semantica_check(reply: str, case: dict) -> bool:
-    if not isinstance(reply, str):
-        return False
-    domain = Domain.from_json(case["domain"])
-    expected = parse_model_text(case["readings"][case["expected"]])
-    for line in reply.replace("`", " ").splitlines():
-        line = line.strip()
-        if not line or "=" not in line and "≥" not in line \
-                and ">" not in line and "∧" not in line:
-            continue
-        try:
-            expr = parse_model_text(line)
-        except Exception:
-            continue
-        try:
-            if check_equivalence(expected, expr, domain).state \
-                    == "VERIFIED":
-                return True
-        except Exception:
-            continue
-    return False
-
-
 def score(case: dict, arm: str, reply) -> bool:
-    named = _names_expected(reply, case["expected"])
-    if arm == "ai_alone":
-        return named
-    if arm == "ai_plus_lean":
-        return named and _lean_check(reply)
-    if arm == "ai_plus_semantica":
-        return named and _semantica_check(reply, case)
-    return False
+    """Delegate to the deterministic scorer in
+    score_arms.py: structured JSON replies, the real Lean
+    type-check, the real kernel and certificate checks,
+    and false-verification recording."""
+    from benchmark_sclb.score_arms import score_reply
+    return score_reply(case, arm, reply)["correct"]
 
 
 def main() -> int:

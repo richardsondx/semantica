@@ -144,6 +144,31 @@ examples/proof-lab/.
     nothing comparative is claimed. The entry stays partial:
     the full study needs the audited corpus (86 entries
     awaiting historical texts) and a prompt decision.
+    The prompt decision is now made and the harness fixed
+    (Dec 12, 2026, after the 0/4 baseline above was read as
+    a harness diagnostic, not a Semantica result): every
+    arm's prompt now carries the full case evidence
+    (context siblings, domain, canons, authority) whose
+    omission sank sclb-091 in the pilot; the Semantica arm
+    is taught the expression syntax in a 10-line reference
+    and replies in one structured JSON format across arms,
+    with no instruction to mint a certificate in chat (the
+    engine issues and verifies the SHA-256 certificate
+    offline from the model's expression, scored by
+    benchmark_sclb/score_arms.py with the real kernel,
+    canons, and certificate replay in the loop); and the
+    study selection now includes the EXPECT_REFUSE cases
+    sclb-041 and sclb-061, where the false-verification
+    contrast is measured (Lean type-checks an invented
+    threshold on open texture and the scorer records it as
+    a false verification; Semantica's grounding refuses
+    the source, so a guessed expression is rejected and
+    never verified). Regression tests:
+    tests/test_sclb_arm_harness.py. The 0/4 pilot stands
+    in arm_outputs/ as the old harness's record, unaltered.
+    The full study has not been rerun: no credits were
+    spent on these fixes, and the entry stays partial
+    until it is.
 
 15. **Missing facts must produce "unknown", with kinds distinguished.**
     ANSWERED. Three distinct states exist and are tested:

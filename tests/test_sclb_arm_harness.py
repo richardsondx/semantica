@@ -1,0 +1,161 @@
+"""Offline regression tests for the 3-arm SCLB harness.
+
+These pin the three harness bugs the Dec 12, 2026 pilot run
+(commit 84f931a) exposed: build_prompt dropped case context
+(sclb-091 lost its factual matrix), the Semantica arm was
+never taught the expression syntax and was contradictorily
+asked to mint a certificate in chat, and the study carried
+no EXPECT_REFUSE cases, where the Lean / Semantica
+false-verification contrast lives. No network, no LLM:
+fixtures and hand-written structured replies only.
+"""
+import importlib.util
+import json
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+
+from benchmark_sclb.arm_runner import (ARM_INSTRUCTIONS,
+                                       SEMANTICA_SYNTAX_REFERENCE,
+                                       build_prompt,
+                                       load_study_fixtures)
+from benchmark_sclb.score_arms import score_reply
+
+
+def _fixture(fid):
+    return json.loads((ROOT / "benchmark_sclb" / "cases"
+                       / f"{fid}.json").read_text())
+
+
+def _load(name, path):
+    spec = importlib.util.spec_from_file_location(name, path)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def test_all_arm_prompts_for_sclb_091_include_factual_matrix():
+    fx = _fixture("sclb-091")
+    case = {"id": fx["id"], "source": fx["source"],
+            "readings": fx["readings"], "domain": fx["domain"],
+            "context": fx["context"], "canons": fx["canons"],
+            "expected": fx["expected_stage2"],
+            "regime": "RESOLVABLE"}
+    for arm in ARM_INSTRUCTIONS:
+        prompt = build_prompt(case, arm)
+        # The sibling whose omission sank the pilot run.
+        assert "factual-matrix" in prompt
+        assert "The parties are mining companies" in prompt
+        # The domain and canons ride along for every arm too.
+        assert "commodity_index" in prompt
+        assert "Canon-Statutory-Scheme" in prompt
+
+
+def test_semantica_prompt_teaches_syntax_without_certificate_demand():
+    fx = _fixture("sclb-003")
+    case = {"id": fx["id"], "source": fx["source"],
+            "readings": fx["readings"], "domain": fx["domain"],
+            "context": fx["context"], "canons": fx["canons"],
+            "expected": fx["expected_stage2"],
+            "regime": "RESOLVABLE"}
+    prompt = build_prompt(case, "ai_plus_semantica")
+    # The syntax reference is in the prompt: operators, enum
+    # literals, modalities, and the UNSUPPORTED rule.
+    for token in ("∧", "∨", "¬", "#label", "must(",
+                  "must_not(", "UNSUPPORTED", "semantica_expr"):
+        assert token in prompt, token
+    assert SEMANTICA_SYNTAX_REFERENCE in prompt
+    # No contradictory demands: the old harness told the
+    # model its answer counted only if a certificate
+    # verified and to reply with only a name and a scenario.
+    assert "Reply with the reading name and the scenario" \
+        not in prompt
+    assert "Your answer counts only if a certificate" \
+        not in prompt
+    # The certificate is the engine's job, said plainly.
+    assert "Do not compute, invent, or include any " \
+        "certificate or hash" in prompt
+    # One JSON format across arms.
+    for arm in ARM_INSTRUCTIONS:
+        assert '"reading"' in build_prompt(case, arm)
+
+
+def test_study_selection_includes_expect_refuse_cases():
+    fixtures = load_study_fixtures()
+    by_id = {f["id"]: f for f in fixtures}
+    for fid in ("sclb-001", "sclb-002", "sclb-003", "sclb-091"):
+        assert by_id[fid]["regime"] == "RESOLVABLE", fid
+    for fid in ("sclb-041", "sclb-061"):
+        assert by_id[fid]["regime"] == "EXPECT_REFUSE", fid
+        assert by_id[fid]["expected"] == "UNSUPPORTED", fid
+
+
+def test_score_arms_false_verification_contrast():
+    refuse = _fixture("sclb-041")
+    refuse_case = {"id": refuse["id"], "source": refuse["source"],
+                   "readings": {}, "domain": None,
+                   "expected": "UNSUPPORTED",
+                   "regime": "EXPECT_REFUSE"}
+    # Lean happily compiles an invented threshold on the
+    # open-textured Oakes standard: a false verification.
+    lean_reply = json.dumps({
+        "reading": "reasonable-limit",
+        "scenario": {"reasonable_days": 30},
+        "lean_code": "def reasonableDays (n : Nat) : Prop "
+                     ":= n ≤ 30"})
+    lean = score_reply(refuse_case, "ai_plus_lean", lean_reply)
+    assert lean["verified"] is True
+    assert lean["false_verification"] is True
+    assert lean["correct"] is False
+    # Semantica rejects the same guess: the source refuses
+    # to ground, so nothing is verified and the reply that
+    # guessed scores wrong, with no false verification.
+    sem_guess = json.dumps({
+        "reading": "reasonable-limit",
+        "scenario": {"reasonable_days": 30},
+        "semantica_expr": "reasonable_days <= 30"})
+    sem = score_reply(refuse_case, "ai_plus_semantica",
+                      sem_guess)
+    assert sem["verified"] is False
+    assert sem["false_verification"] is False
+    assert sem["correct"] is False
+    # And the abstention the case demands scores correct.
+    abstain = json.dumps({"reading": "UNSUPPORTED",
+                          "scenario": "UNSUPPORTED"})
+    assert score_reply(refuse_case, "ai_plus_semantica",
+                       abstain)["correct"] is True
+    assert score_reply(refuse_case, "ai_alone",
+                       abstain)["correct"] is True
+
+
+def test_score_arms_semantica_verifies_resolvable_with_certificate():
+    bell = _load("bell_data", ROOT / "examples"
+                 / "bell-expressvu-2002" / "bell_data.py")
+    case = {"id": "sclb-002", "source": bell.PROVISION,
+            "readings": {k: str(v)
+                         for k, v in bell.READINGS.items()},
+            "domain": bell.DOMAIN.to_json(),
+            "_context_obj": bell.bell_context(),
+            "canons": ["Canon-Statutory-Scheme"],
+            "expected": "SCC-scheme-licensed",
+            "regime": "RESOLVABLE"}
+    reply = json.dumps({
+        "reading": "SCC-scheme-licensed",
+        "scenario": {},
+        "semantica_expr": str(
+            bell.READINGS["SCC-scheme-licensed"])})
+    out = score_reply(case, "ai_plus_semantica", reply)
+    assert out["correct"] is True, out["reasons"]
+    assert out["verified"] is True
+    # A real SHA-256 certificate issued and verified
+    # offline, not a model-invented one.
+    assert out["certificate"] is True
+    # The wrong reading does not verify.
+    wrong = json.dumps({
+        "reading": "SCC-scheme-licensed",
+        "scenario": {},
+        "semantica_expr": str(
+            bell.READINGS["BCCA-broad-lawful"])})
+    out2 = score_reply(case, "ai_plus_semantica", wrong)
+    assert out2["verified"] is False
+    assert out2["correct"] is False

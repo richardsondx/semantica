@@ -192,3 +192,82 @@ Corrections made under this entry:
 Entry 1 stands as written, with this entry as its correction.
 The lesson is recorded plainly: a register entry is only as
 good as the inspection behind it, and this one missed a file.
+
+## Entry 3, 2026-12-12: Prompt 1, verification integrity and falsification
+
+Scope: branch steward/prompt1-false-verification, based on main
+at 0b70dd0. Final code state 8e307d5. The campaign ran on a
+Linux machine with Python 3.12.3, Lean 4.36.0 through elan,
+z3-solver 5.5.0, Hypothesis 6.173.2, and cvc5 installed. The
+machine was heavily loaded by other work throughout; several
+runs took far longer than the same runs take unloaded, and one
+bridge probe timed out on a cold exporter build before the
+exporter was built. Every timeout observed in this campaign
+surfaced as UNSUPPORTED, never as a verdict.
+
+### What was built
+
+An adversarial corpus at tests/adversarial/, 1305 tests in nine
+modules: arithmetic, logical structure, semantic structure,
+verification scope, certificate integrity, backend agreement,
+grounding regressions, the Lean bridge, and a seeded
+differential and metamorphic campaign. A benchmark runner at
+benchmark_adversarial/run.py writes machine-readable results
+to benchmark_adversarial/results.json and has a gate mode that
+fails on any corpus failure and on any skip whose reason is
+not a missing optional dependency. CI gained two named steps:
+the corpus with visible skip reasons, and the gate.
+
+### Results
+
+Corpus at 8e307d5: 1305 cases, 1305 passed, 0 failed, 0
+skipped. Full suite at 8e307d5 in the with-dependencies
+environment: 1663 collected, 1663 passed, 0 failed, 0 skipped.
+Before the campaign the suite collected 358 in the same
+environment. The cvc5 proof-pin test ran and passed, closing
+the skip recorded in entry 1. In a pytest-only environment
+with no z3, Hypothesis, or cvc5, the same tree gives 1238
+passed, 413 skipped with stated reasons, and 2 failed. The two
+failures are the pair entry 1 recorded for that environment:
+tests that exercise the SMT path without guarding on its
+absence, raising SMTUnavailable. They are environment faults,
+documented in docs/KNOWN_LIMITATIONS.md, and they do not occur
+in the with-dependencies environment CI uses.
+
+The differential campaign (seed 20261212, 400 generated pairs;
+seed 20261213, 200 metamorphic cases) failed 91 of 1200 checks
+on its first run, all one class, and passed 1200 of 1200 after
+the fix. Full numbers are in docs/ADVERSARIAL_RESULTS.md.
+
+### Defects found and fixed
+
+Six defects, recorded as FV-21 to FV-26 in
+docs/FALSE_VERIFICATION_REGISTER.md. The largest: the SMT
+backend returned VERIFIED for a pair the kernel refutes on
+nested deontic force, and the large-domain certificate path
+issued that VERIFIED with a cvc5 proof pin, because both solver
+encodings shared the blind spot. The others: an SMT REFUTED
+resting on a witness outside a sparse domain's declared
+values, an SMT encoder crash on rational comparisons, an
+ambiguity check silent on nested force differences, an
+IndexError crash on a domain variable with no values, and an
+SMT root-force REFUTED carrying no witness. All six are fixed
+in general logic and locked by regression tests. None needed
+Prompt 2.
+
+One fix was wrong in its first form. The first ambiguity fix
+compared canonical modal content at the root; the full suite
+failed in seven places because the certificate path wraps
+readings in the source modality and equivalent rewrites then
+drew AMBIGUOUS. The fix was narrowed to mirror
+check_equivalence. The episode is in FV-24.
+
+### What remains open
+
+FV-20, a suspected benchmark model error, stays unresolved by
+design. FV-14, a world-count accounting inconsistency that
+changes no verdict, stays open as a maintenance item. The
+campaign's zero-failure result is a statement about the cases
+run. It is not a proof about future cases, and entry G1.2 of
+the guarantee register keeps that limit in its trust
+assumptions.

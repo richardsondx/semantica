@@ -1,0 +1,80 @@
+{
+  "campaign": "prompt1-adversarial",
+  "commit": "8e307d53eb84bcd5694b8bfb4437e9281671776f",
+  "recorded_at": "2026-12-12T19:21:59.235189+00:00",
+  "environment": {
+    "python": "3.12.3",
+    "z3": true,
+    "hypothesis": true,
+    "cvc5": true
+  },
+  "seeds": {
+    "pairs": 20261212,
+    "metamorphic": 20261213
+  },
+  "totals": {
+    "cases": 1305,
+    "passed": 1305,
+    "failed": 0,
+    "skipped": 0
+  },
+  "classes": {
+    "arithmetic": {
+      "cases": 18,
+      "passed": 18,
+      "failed": 0,
+      "skipped": 0
+    },
+    "backend agreement": {
+      "cases": 10,
+      "passed": 10,
+      "failed": 0,
+      "skipped": 0
+    },
+    "certificate integrity": {
+      "cases": 13,
+      "passed": 13,
+      "failed": 0,
+      "skipped": 0
+    },
+    "differential and metamorphic": {
+      "cases": 1200,
+      "passed": 1200,
+      "failed": 0,
+      "skipped": 0
+    },
+    "grounding regressions": {
+      "cases": 16,
+      "passed": 16,
+      "failed": 0,
+      "skipped": 0
+    },
+    "lean bridge": {
+      "cases": 20,
+      "passed": 20,
+      "failed": 0,
+      "skipped": 0
+    },
+    "logical structure": {
+      "cases": 10,
+      "passed": 10,
+      "failed": 0,
+      "skipped": 0
+    },
+    "verification scope": {
+      "cases": 7,
+      "passed": 7,
+      "failed": 0,
+      "skipped": 0
+    },
+    "semantic structure": {
+      "cases": 11,
+      "passed": 11,
+      "failed": 0,
+      "skipped": 0
+    }
+  },
+  "failures": [],
+  "unexpected_skips": [],
+  "pytest_exit_code": 0
+}

@@ -290,8 +290,8 @@ non-positive kind. The comparison was narrowed to mirror
 check_equivalence, and both the nested-force case and the
 equivalent-rewrite cases pass. Regression tests:
 tests/adversarial/test_backend_agreement.py and the existing
-level 5 suites. Status: RESOLVED. Commits 2f5a1ce and the
-narrowing commit that follows it on this branch.
+level 5 suites. Status: RESOLVED. Commits 2f5a1ce and
+8e307d5.
 
 ### FV-25. Empty-values domain crash (crash)
 

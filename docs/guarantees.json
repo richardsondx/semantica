@@ -7,17 +7,19 @@
       "guarantee_id": "G1.1",
       "independent_tests": [
         "tests/test_nat_subtraction.py::test_nat_subtraction, parametrized over both bridge entry points",
-        "tests/test_nat_subtraction.py::test_replay_requires_original_module_and_independent_proof"
+        "tests/test_nat_subtraction.py::test_replay_requires_original_module_and_independent_proof",
+        "tests/adversarial/test_lean_bridge.py::test_historical_nat_subtraction_refuted_on_both_paths",
+        "tests/adversarial/test_lean_bridge.py::test_replay_rejects_tampered_results"
       ],
       "known_counterexamples": [
         "The historical defect itself: elector 17 true true is a Lean theorem by decide under truncated Nat subtraction. It is preserved as the release-blocking regression in tests/test_nat_subtraction.py and examples/lean-condition/Fault.lean."
       ],
-      "last_verified_commit": "f5065ddb8199f2e3713e6c7d0bbec742d58ad72e",
+      "last_verified_commit": "8e307d53eb84bcd5694b8bfb4437e9281671776f",
       "scope": "tools/lean_bridge.py entry points check_lean_model and check_lean_model_elaborated, and the replay path for examples/lean-condition.",
       "supporting_evidence": [
-        "Fresh bridge run on examples/lean-condition/Fault.lean returned REFUTED with counterexample age 17, citizen true, on_polling_day true, exit code 1.",
-        "Replay of examples/lean-condition/Fault.json passed. Replay of examples/lean-condition/Model.json passed with stored verdict VERIFIED.",
-        "docs/RESEARCH_REGISTER.md entry 1, claim 2."
+        "Prompt 1 campaign, commit 8e307d5: both bridge entry points returned REFUTED for the Nat subtraction elector with counterexample age 17, citizen true, on_polling_day true; the stored Fault.json and Model.json replays pass.",
+        "The bridge corpus (tests/adversarial/test_lean_bridge.py, 20 cases) passed in full at 8e307d5, including replay rejection of verdict, counterexample, toolchain, module hash, and proof tampers.",
+        "docs/RESEARCH_REGISTER.md entry 1, claim 2, and the Prompt 1 entry."
       ],
       "trust_assumptions": [
         "Lean 4.36.0 through elan evaluates the original declaration faithfully.",
@@ -36,26 +38,31 @@
         "tests/test_criticism_battery.py",
         "tests/test_judge_findings.py",
         "tests/test_pass2_findings.py",
-        "tests/test_audit_fixes.py"
+        "tests/test_audit_fixes.py",
+        "tests/adversarial/ (1305 cases: arithmetic, logical structure, semantic structure, verification scope, certificate integrity, backend agreement, grounding regressions, Lean bridge, differential and metamorphic campaigns)",
+        "benchmark_adversarial/run.py --gate (fails on any corpus failure or any skip not caused by a missing optional dependency)"
       ],
       "known_counterexamples": [
-        "None currently unresolved. Resolved counterexamples are preserved in the test files listed here and in docs/judge-report-gemini-4-neon.md."
+        "None currently unresolved. Every demonstrated false verification is recorded in docs/FALSE_VERIFICATION_REGISTER.md: twenty historical entries (FV-01 to FV-20) and six found by the Prompt 1 campaign (FV-21 to FV-26), each with its resolution and regression test.",
+        "FV-20 in the register is a suspected benchmark model error left unresolved by design. It concerns a benchmark case; no Semantica verdict rests on it.",
+        "FV-14 in the register is a world-count accounting inconsistency on one UNSUPPORTED path. It changes no verdict and stays open as a maintenance item."
       ],
-      "last_verified_commit": "f5065ddb8199f2e3713e6c7d0bbec742d58ad72e",
+      "last_verified_commit": "8e307d53eb84bcd5694b8bfb4437e9281671776f",
       "scope": "All verification paths: the Python kernel, grounding, compositional grounding, the SMT backend, the Lean bridge, and certificate replay.",
       "supporting_evidence": [
-        "Full suite at f5065dd with z3-solver and Hypothesis installed: 335 collected, 334 passed, 1 skipped (tests/test_round3.py line 184 needs cvc5), 0 failed.",
-        "Historical defects from two external audits and two judge passes are recorded in docs/criticisms/REGISTER.md as 21 answered, 16 partial, 0 open gaps, each with regression tests.",
-        "docs/RESEARCH_REGISTER.md entry 1, claims 1 and 2."
+        "Full suite at 8e307d5 with z3-solver, Hypothesis, and cvc5 installed: 1663 collected, 1663 passed, 0 skipped, 0 failed. The cvc5 proof-pin test ran and passed in this environment.",
+        "Adversarial corpus at 8e307d5 (benchmark_adversarial/results.json): 1305 cases, 1305 passed, 0 failed, 0 skipped. Classes: arithmetic 18, backend agreement 10, certificate integrity 13, differential and metamorphic 1200, grounding regressions 16, Lean bridge 20, logical structure 10, semantic structure 11, verification scope 7.",
+        "Differential campaign: seed 20261212, 400 generated pairs comparing the kernel and the SMT backend; seed 20261213, 200 metamorphic cases. First run found 91 failures of one class (register FV-26, SMT REFUTED without a witness); after the fix the campaign passed 1200 of 1200.",
+        "The campaign found and fixed the first documented kernel and SMT disagreements: register entries FV-21 to FV-26, including one false VERIFIED from the SMT backend on nested deontic force, issued at certificate level with a cvc5 proof pin before the fix.",
+        "Historical defects from two external audits and two judge passes are recorded in docs/criticisms/REGISTER.md and re-tested on this tree in docs/FALSE_VERIFICATION_REGISTER.md.",
+        "docs/RESEARCH_REGISTER.md, the Prompt 1 entry; docs/ADVERSARIAL_RESULTS.md."
       ],
       "trust_assumptions": [
-        "The adversarial tests in the suite cover the demonstrated defect classes: arithmetic semantics, grounding partial readings, certificate forgery, ambiguity round trips, and benchmark accounting.",
+        "The adversarial tests in the suite cover the demonstrated defect classes: arithmetic semantics, grounding partial readings, certificate forgery, ambiguity round trips, backend disagreement, and benchmark accounting.",
+        "The differential campaign's independence is cross-backend and metamorphic: the kernel check and the campaign both read SIR semantics through Expr.evaluate, so the campaign does not independently establish SIR evaluation itself. That claim rests on the Lean kernel model (G2.4) and the hand-built corpus cases.",
         "A defect class nobody has demonstrated yet can still exist. This entry records demonstrated defects only."
       ],
-      "unresolved_dependencies": [
-        "One suite test needs cvc5 and was skipped on the assessing machine, so that test contributes no evidence here.",
-        "Prompt 1 of the programme, a dedicated falsification campaign, has not run yet. This entry rests on the existing suite and audits."
-      ],
+      "unresolved_dependencies": [],
       "verification_status": "PARTIALLY_ESTABLISHED"
     },
     {

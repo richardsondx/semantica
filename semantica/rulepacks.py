@@ -53,10 +53,17 @@ def default_rules_dir() -> Path:
 
 
 def load_packs(rules_dir: Path | None = None) -> list[dict]:
-    """Load every *.json pack under rules/<lang>/, sorted by path."""
+    """Load every *.json pack under rules/<lang>/, sorted by path.
+
+    Only two-letter language directories (en, fr, ...) hold packs.
+    Other data directories under rules/ (canons/, readings/) use
+    their own schemas and are not packs.
+    """
     rules_dir = rules_dir or default_rules_dir()
     packs = []
-    for path in sorted(rules_dir.glob("*/*.json")):
+    lang_dirs = [d for d in sorted(rules_dir.iterdir())
+                 if d.is_dir() and len(d.name) == 2]
+    for path in sorted(p for d in lang_dirs for p in d.glob("*.json")):
         pack = json.loads(path.read_text(encoding="utf-8"))
         pack["_path"] = str(path.relative_to(rules_dir.parent))
         packs.append(pack)

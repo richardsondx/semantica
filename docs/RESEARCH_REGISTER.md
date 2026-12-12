@@ -1,0 +1,160 @@
+# Research register
+
+This register records each programme step in order. Each entry states
+what was checked, what was observed, and what remains open. Entries are
+appended. Entries are never rewritten to improve a result.
+
+## Entry 1, 2026-12-12: Master Prompt opening, inspection and reproduction
+
+Scope: commit f5065ddb8199f2e3713e6c7d0bbec742d58ad72e, branch
+verification-integrity, one commit on top of main at 7f2e804. The work
+ran on a Linux machine with Python 3.12.3, Lean 4.36.0 through elan,
+pytest 9.1.1, z3-solver 5.5.0 and Hypothesis 6.173.2 where stated.
+No code was changed during this entry. Every result below comes from a
+command run on this machine.
+
+### Inspection
+
+The full tree was read before any reproduction run: README.md, docs/
+(VERIFICATION.md, ADVERSARIAL_REVIEW.md, GUARANTEES.md, SCOPE.md,
+RESEARCH.md, BENCHMARK_METHOD.md, criticisms/REGISTER.md),
+semantica/, lean/, tools/, tests/, benchmark/, benchmark100/,
+benchmark_sclb/, the CI workflows, and examples/lean-condition.
+
+Facts established by inspection:
+
+- docs/GUARANTEES.md already exists. It states six design properties
+  and 15 invariants. It says plainly that these properties are argued
+  from the construction of the kernel and guarded by tests. It does
+  not claim machine-checked proofs about the kernel itself.
+- The kernel verdict vocabulary in semantica/ is VERIFIED, REFUTED,
+  AMBIGUOUS, INCONSISTENT, INSUFFICIENT and UNSUPPORTED. The kernel
+  has no separate abstention verdict and no separate implementation
+  failure verdict. Abstention is recorded in the benchmark arm
+  scoring and in benchmark_sclb/pilot_metrics.py.
+- The strengthened Lean bridge in tools/lean_bridge.py supports
+  trusted standalone Lean modules. It declines sibling project
+  imports. docs/VERIFICATION.md states this limit.
+- lean/LawLib in this tree holds its modules at the top level, for
+  example lean/LawLib/Bilingual.lean and lean/LawLib/Priority.lean.
+  The package layout at lean/LawLib/LawLib/ exists only on the
+  parallel PR #1 branch, steward/lawlib-contributor-architecture at
+  242ee38. That branch is a sibling of this tree. It is not an
+  ancestor of f5065dd. Guarantees that depend on the package layout
+  are recorded as unresolved dependencies in docs/guarantees.json.
+
+### Reproduction results
+
+Claim 1: the full test suite passes, 335 tests.
+
+- With z3-solver and Hypothesis installed: 335 collected, 334 passed,
+  1 skipped, 0 failed. The skipped test is tests/test_round3.py
+  line 184. It needs cvc5. cvc5 is absent on this machine.
+- Without z3-solver and Hypothesis, with elan on PATH: 317 passed,
+  5 skipped, 3 failed. Two failures raise SMTUnavailable because
+  z3-solver is absent: tests/test_enums.py and one test in
+  tests/test_integrity.py. The third failure is
+  tests/test_readme_sync.py. It collected 323 tests in that
+  environment and compared them with the README count of 335.
+- Without elan on PATH, the Lean bridge tests also fail. The error
+  is a missing lake executable. That is an environment fault. The
+  same tests pass with elan on PATH.
+- Finding: the collected total of 335 is exact. The phrase 335
+  passed is exact only on a machine that also has cvc5. On this
+  machine the exact result is 334 passed and 1 skipped.
+
+Claim 2: the Nat subtraction false verification is fixed.
+
+- Fresh run of the bridge on examples/lean-condition/Fault.lean:
+  verdict REFUTED. Counterexample age 17, citizen true,
+  on_polling_day true. Exit code 1, as the example README states.
+- Replay of examples/lean-condition/Fault.json: passed. The replay
+  confirms the refutation.
+- Replay of examples/lean-condition/Model.json: passed. The stored
+  verdict in Model.json is VERIFIED. The stored verdict in
+  Fault.json is REFUTED with the same counterexample.
+- tests/test_nat_subtraction.py covers both bridge entry points,
+  check_lean_model and check_lean_model_elaborated. Both returned
+  REFUTED. The full parametrized file passed in the z3 environment,
+  including the division and modulo refusals, the finite domain
+  cases at age 150 and age 1000000, and the sorry refusal.
+- Finding: the claim reproduces in full on this machine.
+
+Claim 3: the SMT cross-check checks 96 pairs with 0 disagreements.
+
+- Command: python tools/smt_crosscheck.py, with z3-solver 5.5.0.
+- Output: SMT cross-check: 96 pairs checked, 0 disagreements.
+- Finding: the claim reproduces. The z3 version on this machine is
+  5.5.0. The commit was prepared against an earlier z3 line. The
+  result held under 5.5.0.
+
+Claim 4: SCLB-100 evaluates 15 populated cases, executes 15
+certificate attacks with 0 accepted, and refuses 7 of 7 registered
+development refusal cases.
+
+- Command: python benchmark_sclb/run_sclb.py. Exit code 0.
+- Output: coverage 15 of 100 cases populated and evaluated. Stage
+  passes 15 of 15, 14 of 14, 11 of 11, 15 of 15. Refusal accuracy
+  7 of 7. Invalid certificate acceptance 0 of 15 attacks.
+- Split coverage from benchmark_sclb/RESULTS.md: control 2 of 2,
+  dev 13 of 18, val 0 of 20, holdout 0 of 60.
+- Finding: the claim reproduces in full. The run left the tree
+  unchanged. RESULTS.md regenerated byte-identical.
+
+Claim 5: the benchmark100 climb passes 53 of 80 deterministic
+models with 0 false accepts.
+
+- Command: python benchmark100/run_climb.py, with z3-solver present.
+  The runner needs the SMT backend and stops without it.
+- Output: local models passing mutation checks 53 of 80. False
+  accepts 0. Twenty of the 53 trigger the unresolved scope guard.
+- The regenerated CLIMB.md differed from the committed file only in
+  the ordering of keys inside printed counterexample dictionaries.
+  The committed file was restored after the run.
+- Finding: the claim reproduces. The dictionary ordering difference
+  is a reproducibility defect in the report generator. It is
+  recorded here and in docs/KNOWN_LIMITATIONS.md.
+
+Claim 6: the transfer evaluation in benchmark100/transfer.py.
+
+- Synthetic set: Semantica accepts 16 of 16 correct models and
+  refutes 64 of 64 faulty models. The number-matching baseline
+  accepts 16 of 16 correct models and 48 of 64 faulty models.
+- Development set: Semantica accepts 2 of 78 correct models and
+  refutes 6 of 232 faulty models. It declines the rest. The
+  baseline accepts 14 of 78 correct models and 26 of 232 faulty
+  models.
+- Finding: the numbers in docs/VERIFICATION.md reproduce. The
+  synthetic set exercises the age-interval grammar built in the
+  same commit. It is development evidence. It is not evidence
+  about unseen legislation.
+
+### Discrepancies and gaps recorded by this entry
+
+1. The 335 passed claim needs a cvc5-equipped machine to hold
+   exactly. This machine gives 334 passed and 1 skipped.
+2. Test collection depends on optional dependencies. The README
+   count of 335 matches collection only when z3-solver and
+   Hypothesis are installed. The readme sync test fails in the
+   default environment for that reason. This behaviour predates
+   f5065dd.
+3. The climb runner needs z3-solver and stops with an
+   SMTUnavailable error when it is absent. Its headline result
+   cannot be reproduced in the default environment.
+4. The climb report generator prints counterexample dictionaries
+   in varying key order. Two runs of the same code can produce
+   different CLIMB.md bytes for the same results.
+5. Validation and holdout evaluation stand at 0 of 20 and 0 of 60.
+   The blind runner and its guards exist and are tested. No blind
+   result exists.
+6. The strengthened bridge dropped sibling project import support.
+   Such modules now receive a conservative refusal. The previous
+   behaviour is gone and the limit is documented in
+   docs/VERIFICATION.md.
+
+### What this entry establishes
+
+The verification-integrity commit does what it claims on the cases
+it names, with the single correction in item 1 above. The guarantee
+register in docs/guarantees.json records the status of each
+guarantee with this entry as its evidence base.

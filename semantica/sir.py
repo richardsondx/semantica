@@ -26,6 +26,13 @@ class Expr:
     var: str = ""
     op: str = ""
     value: Any = None
+
+    def __post_init__(self):
+        # The staticmethod Expr.var shadows the field's class
+        # default, so an Expr built without var= would carry the
+        # function object in the field. Normalize it to "".
+        if not isinstance(self.var, str):
+            object.__setattr__(self, "var", "")
     # For compare nodes: the unit the constant was written in,
     # canonicalized at parse time (dollars become cents). None
     # means the constant is read in the variable's declared unit.
@@ -35,6 +42,33 @@ class Expr:
     @staticmethod
     def compare(var: str, op: str, value: Any, unit: str | None = None) -> "Expr":
         return Expr("compare", var=var, op=op, value=value, unit=unit)
+
+    @staticmethod
+    def num(value: Any) -> "Expr":
+        """A numeric term: an exact rational constant."""
+        return Expr("num", value=Fraction(value))
+
+    @staticmethod
+    def arith(op: str, *terms: "Expr") -> "Expr":
+        """An arithmetic term over variables and rational
+        constants: add, sub, mul (exact rational arithmetic),
+        and min / max over two terms (the lesser-of and cap
+        shapes statutory formulas use). Terms are not boolean
+        expressions; they appear only inside a generalized
+        comparison."""
+        if op not in ("add", "sub", "mul", "min", "max"):
+            raise SIRerror(f"unknown arithmetic operator: {op}")
+        return Expr("arith", args=tuple(terms), value=op)
+
+    @staticmethod
+    def compare_terms(lhs: "Expr", op: str, rhs: "Expr") -> "Expr":
+        """A generalized comparison between two arithmetic
+        terms (each a variable, a rational constant, or an
+        arith node). This is the form statutory formulas take:
+        a product of a rate and an amount, a difference of two
+        amounts, a lesser-of cap. The plain var OP constant
+        form stays the canonical special case."""
+        return Expr("compare", args=(lhs, rhs), op=op)
 
     @staticmethod
     def var(name: str) -> "Expr":
@@ -95,6 +129,36 @@ class Expr:
         return Expr("decide", args=tuple(flat))
 
     # -- semantics --------------------------------------------------------
+    def eval_term(self, world: dict):
+        """Evaluate an arithmetic term (var, num, arith) to an
+        exact rational. World values for term variables are ints
+        or Fractions; date strings are not terms."""
+        if self.kind == "var":
+            if self.var not in world:
+                raise SIRerror(f"unbound variable: {self.var}")
+            return world[self.var]
+        if self.kind == "num":
+            return self.value
+        if self.kind == "arith":
+            vals = [a.eval_term(world) for a in self.args]
+            if self.value == "add":
+                out = vals[0]
+                for v in vals[1:]:
+                    out = out + v
+                return out
+            if self.value == "sub":
+                return vals[0] - vals[1]
+            if self.value == "mul":
+                out = vals[0]
+                for v in vals[1:]:
+                    out = out * v
+                return out
+            if self.value == "min":
+                return min(vals)
+            if self.value == "max":
+                return max(vals)
+        raise SIRerror(f"not an arithmetic term: {self.kind}")
+
     def evaluate(self, world: dict) -> bool:
         if self.kind == "const":
             return bool(self.value)
@@ -103,10 +167,14 @@ class Expr:
                 raise SIRerror(f"unbound variable: {self.var}")
             return bool(world[self.var])
         if self.kind == "compare":
-            if self.var not in world:
-                raise SIRerror(f"unbound variable: {self.var}")
-            lhs = world[self.var]
-            rhs = self.value
+            if self.args:  # generalized term comparison
+                lhs = self.args[0].eval_term(world)
+                rhs = self.args[1].eval_term(world)
+            else:
+                if self.var not in world:
+                    raise SIRerror(f"unbound variable: {self.var}")
+                lhs = world[self.var]
+                rhs = self.value
             return {
                 ">": lhs > rhs, ">=": lhs >= rhs, "<": lhs < rhs,
                 "<=": lhs <= rhs, "==": lhs == rhs, "!=": lhs != rhs,
@@ -134,7 +202,9 @@ class Expr:
 
     def variables(self) -> set:
         out = set()
-        if self.kind in ("compare", "var"):
+        if self.kind == "var":
+            out.add(self.var)
+        if self.kind == "compare" and not self.args:
             out.add(self.var)
         for a in self.args:
             out |= a.variables()
@@ -162,7 +232,11 @@ class Expr:
                     {"fraction": f"{v.numerator}/{v.denominator}"}
             else:
                 d["value"] = v
-        if self.kind in ("const", "modal"):
+        if self.kind == "num":
+            v = self.value
+            d["value"] = v.numerator if v.denominator == 1 else \
+                {"fraction": f"{v.numerator}/{v.denominator}"}
+        if self.kind in ("const", "modal", "arith"):
             d["value"] = self.value
         if self.args:
             d["args"] = [a.to_json() for a in self.args]
@@ -179,8 +253,20 @@ class Expr:
                     value=value, unit=d.get("unit"))
 
     def __str__(self) -> str:
+        if self.kind == "num":
+            v = self.value
+            return str(v.numerator) if v.denominator == 1 else \
+                f"{v.numerator}/{v.denominator}"
+        if self.kind == "arith":
+            sym = {"add": "+", "sub": "-", "mul": "*"}[self.value] \
+                if self.value in ("add", "sub", "mul") else None
+            if sym:
+                return "(" + f" {sym} ".join(str(a) for a in self.args) + ")"
+            return f"{self.value}({', '.join(str(a) for a in self.args)})"
         if self.kind == "compare":
             sym = {">=": "≥", "<=": "≤", "!=": "≠", "==": "="}.get(self.op, self.op)
+            if self.args:
+                return f"{self.args[0]} {sym} {self.args[1]}"
             unit = f" {self.unit}" if self.unit else ""
             return f"{self.var} {sym} {self.value}{unit}"
         if self.kind == "var":
@@ -243,11 +329,33 @@ class Domain:
         return n
 
     def to_json(self) -> dict:
-        return {"variables": self.variables}
+        # Rational values ride as {"num": n, "den": d}, the same
+        # encoding Expr uses for rational constants, so a domain
+        # survives a JSON round trip exactly.
+        from fractions import Fraction
+        out = {}
+        for name, spec in self.variables.items():
+            s = dict(spec)
+            s["values"] = [
+                {"num": v.numerator, "den": v.denominator}
+                if isinstance(v, Fraction) else v
+                for v in spec["values"]]
+            out[name] = s
+        return {"variables": out}
 
     @staticmethod
     def from_json(d: dict) -> "Domain":
-        return Domain(variables=d["variables"])
+        from fractions import Fraction
+        variables = {}
+        for name, spec in d["variables"].items():
+            s = dict(spec)
+            s["values"] = [
+                Fraction(v["num"], v["den"])
+                if isinstance(v, dict) and set(v) == {"num", "den"}
+                else v
+                for v in spec["values"]]
+            variables[name] = s
+        return Domain(variables=variables)
 
 
 def int_domain(var: str, lo: int, hi: int, unit: str | None = None) -> Domain:

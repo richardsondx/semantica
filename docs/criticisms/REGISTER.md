@@ -285,12 +285,42 @@ examples/proof-lab/.
     outside the harvested text (cit-s22-1-f), and one suspected
     model error (ita-s81, reported and left as pre-registered).
     The count is published at 36, not rounded up to the target.
+    Update (Dec 11, 2026, later the same day): the SIR
+    arithmetic extension landed (entry 35), models were
+    written for the 20, and 17 of them grounded. The count
+    now stands at 53 of 80, still with 0 false accepts. The
+    three that did not ground: oas-s12-1 (its model covers
+    one case of a three-case text; the sibling cases state
+    their own amounts, and a builder returning only the
+    modelled case would misstate its span), cpp-s8 (the
+    harvested text ends inside paragraph (a); the formula's
+    second limb is not in the text), cc-s787 ("two years
+    less a day" is a calendar duration, not a fixed day
+    count, and the fragment has no calendar-duration term).
+
+35. **Statutory formulas are arithmetic, and arithmetic was
+    outside the language.**
+    PARTIAL (Dec 11, 2026). SIR terms now cover variables
+    and exact rational constants with +, -, * and division
+    by a constant, plus min and max over two terms, compared
+    term against term, in the parser, the kernel, the SMT
+    backend (rational-valued domains included), and the
+    certificate encoding (rational values ride as exact
+    numerator/denominator pairs in domains and counterexample
+    worlds). cvc5 proof production covers the linear integer
+    fragment of terms and declines the rest by name. The
+    Lean kernel model mirrors the integer fragment of terms;
+    rational-valued terms have no Lean counterpart, stated
+    in the Lean file's header. The Lean elaboration exporter
+    still refuses non-linear Lean bodies by name; it does
+    not yet emit term comparisons. 17 of the 20 provisions
+    that waited on arithmetic are grounded (entry 34).
 
 ## The count
 
-- ANSWERED or ANSWERED BY REFUSAL: 20 of 34
-- PARTIAL: 10 of 34 (entries 5, 6, 12, 17, 18, 21, 26, 28, 29, 34)
-- OPEN GAP: 4 of 34 (entries 9, 14, 30, 31; entry 14 is
+- ANSWERED or ANSWERED BY REFUSAL: 20 of 35
+- PARTIAL: 11 of 35 (entries 5, 6, 12, 17, 18, 21, 26, 28, 29, 34, 35)
+- OPEN GAP: 4 of 35 (entries 9, 14, 30, 31; entry 14 is
   an unrun measurement, the rest are unmodelled dimensions:
   priority and authority, precedent)
 

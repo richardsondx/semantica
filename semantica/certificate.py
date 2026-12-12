@@ -36,6 +36,38 @@ def _canonical(obj) -> str:
     return json.dumps(obj, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
 
 
+def _encode_world(world):
+    """Counterexample worlds may hold exact rational values;
+    JSON cannot. A Fraction rides as {"num": n, "den": d} and
+    _decode_world restores it, so a certificate round trip
+    keeps the exact value."""
+    if world is None:
+        return None
+    from fractions import Fraction
+    out = {}
+    for k, v in world.items():
+        if isinstance(v, Fraction):
+            out[k] = {"num": v.numerator, "den": v.denominator}
+        else:
+            out[k] = v
+    return out
+
+
+def _decode_world(ce):
+    if not isinstance(ce, dict):
+        return ce
+    from fractions import Fraction
+    out = {}
+    for k, v in ce.items():
+        if isinstance(v, dict) and set(v) == {"num", "den"} \
+                and isinstance(v["num"], int) \
+                and isinstance(v["den"], int):
+            out[k] = Fraction(v["num"], v["den"])
+        else:
+            out[k] = v
+    return out
+
+
 def _assoc_normal(expr: Expr) -> str:
     """Canonical JSON with nested and/or flattened and arguments
     sorted. Associativity and argument order are notation, not
@@ -332,7 +364,7 @@ def build_certificate(source_text: str, interpretation: Interpretation,
         "interpretation_notes": interpretation.notes,
         "method": METHODS[backend],
         "result": {"state": result.state, "reasons": result.reasons,
-                   "counterexample": result.counterexample,
+                   "counterexample": _encode_world(result.counterexample),
                    "worlds_checked": result.worlds_checked,
                    "admissible_worlds": result.admissible_worlds,
                    "unsat_proof": result.proof},
@@ -522,7 +554,7 @@ def verify_certificate(cert: dict, source_text: str | None = None) -> tuple:
             problems.append("stated certification level does not follow from "
                             "the verified result")
         if stated in ("REFUTED", "AMBIGUOUS"):
-            ce = cert["result"].get("counterexample")
+            ce = _decode_world(cert["result"].get("counterexample"))
             if ce is None:
                 problems.append(f"{stated} certificate carries no counterexample/witness")
             else:

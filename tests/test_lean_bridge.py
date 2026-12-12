@@ -59,11 +59,14 @@ def test_linear_offset_body_is_now_inside_the_fragment(tmp_path):
     assert r["verdict"] == "VERIFIED"
 
 
-def test_multiplication_body_is_outside_the_fragment_not_faked(tmp_path):
+def test_multiplication_body_is_inside_the_fragment_since_arith(tmp_path):
+    # Since the SIR arithmetic extension (Commit 4 of the climb),
+    # a product of a variable and a constant is inside the
+    # fragment: age * 2 ≥ 36 is the same claim as age ≥ 18, and
+    # the bridge verifies it instead of refusing.
     r = run(tmp_path, "age * 2 ≥ 36")
     assert r["lean_compiles"] is True
-    assert r["verdict"] == "UNSUPPORTED"
-    assert "outside the supported expression fragment" in r["reason"]
+    assert r["verdict"] == "VERIFIED"
 
 
 def test_comment_line_before_body_does_not_truncate(tmp_path):

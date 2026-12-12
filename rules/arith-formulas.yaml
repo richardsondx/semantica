@@ -1,0 +1,35 @@
+id: arith-formulas
+premise: >
+  Some provisions state an amount as an exact formula: a
+  product of a quantity and a rate, a per-day amount with a
+  cap, a fraction of another amount. Since the SIR arithmetic
+  extension, a declared pattern in a phrase-maps file may
+  return the whole formula as one expression (products,
+  sums, differences, min and max over terms, exact rational
+  constants), and each formula variable carries a declared
+  boundary-focused value set, not a full range, so the
+  equivalence check stays enumerable. The declaration is
+  the premise; a formula shape with no declaration gets no
+  formula. The positive examples are benchmark100 provisions
+  ita-s162 and ei-s67, verbatim. Money is in cents, the
+  canonical unit.
+grounds:
+  - source: "Every person who fails to file a return as required by subsection 150(3) is liable to a penalty of $10 for each day of default but not exceeding $50."
+    model: "penalty = min(1000 * days_of_default, 5000)"
+  - source: "Subject to section 70, a person employed in insurable employment shall pay, by deduction as provided in subsection 82(1), a premium equal to their insurable earnings multiplied by the premium rate set under section 66 or 66.32, as the case may be."
+    model: "premium = insurable_earnings * premium_rate"
+refuses:
+  - source: "Every person who fails to file a return is liable to a penalty that the Minister considers reasonable for each day of default."
+    why: "Open texture: 'reasonable' delegates judgment; a formula shape around it does not rescue it."
+  - source: "A premium equal to their insurable earnings multiplied by the premium rate may be waived and shall be paid in full."
+    why: "Scope shift: two forces in one provision with no clause separation; the pipeline refuses rather than choosing a force."
+mutations:
+  - source: "Every person who fails to file a return as required by subsection 150(3) is liable to a penalty of $10 for each day of default but not exceeding $50."
+    model: "penalty = min(1000 * days_of_default, 50000)"
+    why: "Cap slip: $50 read as $500, the cents error this pack exists to catch."
+  - source: "Every person who fails to file a return as required by subsection 150(3) is liable to a penalty of $10 for each day of default but not exceeding $50."
+    model: "penalty = 1000 * days_of_default"
+    why: "Dropped cap: the 'but not exceeding $50' limb is part of the claim."
+  - source: "Subject to section 70, a person employed in insurable employment shall pay, by deduction as provided in subsection 82(1), a premium equal to their insurable earnings multiplied by the premium rate set under section 66 or 66.32, as the case may be."
+    model: "premium = insurable_earnings + premium_rate"
+    why: "Wrong operation: the text says multiplied, not added."

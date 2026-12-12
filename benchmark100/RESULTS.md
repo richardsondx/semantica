@@ -271,3 +271,28 @@ Results at the climb commit:
   income rule; it is reported, not worked around, and the
   model stays as pre-registered until a versioned correction
   is approved).
+
+## Addendum, the arithmetic extension (Dec 11, 2026)
+
+- SIR gained exact rational arithmetic terms (products, sums,
+  differences, min and max, division by a constant), compared
+  term against term, across the parser, kernel, SMT backend,
+  certificate encoding, and the Lean kernel model (integer
+  fragment; the difference is named in the Lean file).
+- Faithful models and mutations were written for the 20
+  provisions that had none (18 models; cpp-s8 and cc-s787
+  stay model-less for the reasons in their notes).
+- Climb result after the extension: 53 of 80 deterministic
+  provisions grounded to the full standard, 0 false accepts
+  among the 59 mixed and open_or_delegated provisions.
+- Compositional classes over the 139: 50 grounded, 9 partly,
+  55 opaque-only, 25 refused; at least one real grounded
+  condition on 59 of 139.
+- The three arithmetic-group provisions that did not ground:
+  oas-s12-1 (the model covers one case of a three-case text),
+  cpp-s8 (the harvested text is truncated before the
+  formula's second limb), cc-s787 (a calendar duration, not
+  a day count).
+- The 24 provisions blocked at the earlier stage stay blocked
+  on the same named mechanisms, and ita-s81 stays as
+  pre-registered.

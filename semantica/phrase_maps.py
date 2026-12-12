@@ -104,7 +104,7 @@ EXTRA_PATTERNS = []
 # comparison on it would be vacuous.
 EXTRA_DOMAINS = {}
 
-for _suffix in ("a", "b", "c"):
+for _suffix in ("a", "b", "c", "d1", "d2", "d3"):
     try:
         _mod = __import__(f"semantica.phrase_maps_extra_{_suffix}",
                           fromlist=["PREDICATES", "SCAFFOLD",

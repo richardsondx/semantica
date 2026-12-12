@@ -108,10 +108,18 @@ def _canon(expr: Expr):
     if expr.kind in ("not", "unless"):
         return (expr.kind, tuple(_canon(a) for a in expr.args))
     if expr.kind == "compare":
+        if expr.args:  # generalized term comparison
+            return ("compare", expr.op, _canon(expr.args[0]),
+                    _canon(expr.args[1]))
         return ("compare", expr.var, expr.op, str(expr.value),
                 expr.unit)
     if expr.kind == "var":
         return ("var", expr.var)
+    if expr.kind == "num":
+        return ("num", str(expr.value))
+    if expr.kind == "arith":
+        return ("arith", expr.value,
+                tuple(_canon(a) for a in expr.args))
     return (expr.kind, str(getattr(expr, "value", "")))
 
 
@@ -273,7 +281,7 @@ def check_equivalence(reference: Expr, candidate: Expr, domain: Domain,
         r = reference.evaluate(first_diff)
         c = candidate.evaluate(first_diff)
         reasons.append(
-            f"counterexample: world {json.dumps(first_diff, sort_keys=True)} "
+            f"counterexample: world {json.dumps(first_diff, sort_keys=True, default=str)} "
             f"gives reference={r} but candidate={c}")
         return KernelResult("REFUTED", reasons, counterexample=first_diff,
                             worlds_checked=checked, admissible_worlds=admissible)
@@ -351,7 +359,7 @@ def check_ambiguity(interpretations: list, domain: Domain,
             return KernelResult(
                 "AMBIGUOUS",
                 [f"admissible interpretations disagree at world "
-                 f"{json.dumps(world, sort_keys=True)}; the ambiguity is "
+                 f"{json.dumps(world, sort_keys=True, default=str)}; the ambiguity is "
                  "preserved, not resolved (invariant 12)"],
                 counterexample=dict(world))
     return None

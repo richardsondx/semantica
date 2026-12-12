@@ -1,0 +1,30 @@
+id: case-splits
+premise: >
+  Some provisions state their claim as a case split: an
+  amount that depends on the year, a penalty whose caps
+  depend on the conviction posture, a classification whose
+  cap depends on a value band. The claim is a disjunction
+  of cases, each case a conjunction of its posture
+  predicates and its caps or formula. A declared pattern
+  in a phrase-maps file may return the whole split as one
+  expression when the split's shape is not a flat join of
+  clause leaves. The declaration is the premise. The
+  positive examples are benchmark100 provisions ei-s14-1-1
+  and fda-s31, verbatim. Money is in cents.
+grounds:
+  - source: "The maximum weekly insurable earnings is (a) $750 if the claimant's benefit period begins during the years 1997 to 2000; and (b) if the claimant's benefit period begins in a subsequent year, the maximum yearly insurable earnings divided by 52."
+    model: "(benefit_period_year ≤ 2000 ∧ max_weekly_insurable_earnings = 75000) ∨ (benefit_period_year > 2000 ∧ max_weekly_insurable_earnings = max_yearly_insurable_earnings / 52)"
+  - source: "Subject to sections 31.1, 31.2 and 31.4, every person who contravenes any of the provisions of this Act or of the regulations, or fails to do anything the person was ordered to do by an inspector under section 25 or 27.2, is guilty of an offence and liable (a) on summary conviction for a first offence to a fine not exceeding five hundred dollars or to imprisonment for a term not exceeding three months or to both and, for a subsequent offence, to a fine not exceeding one thousand dollars or to imprisonment for a term not exceeding six months or to both; and (b) on conviction on indictment to a fine not exceeding five thousand dollars or to imprisonment for a term not exceeding three years or to both."
+    model: "(summary_conviction ∧ first_offence ∧ fine ≤ 50000 ∧ term_months ≤ 3) ∨ (summary_conviction ∧ ¬first_offence ∧ fine ≤ 100000 ∧ term_months ≤ 6) ∨ (¬summary_conviction ∧ fine ≤ 500000 ∧ term_months ≤ 36)"
+refuses:
+  - source: "Every person who contravenes this Act is guilty of an offence and liable to a fine the court considers reasonable for a first offence."
+    why: "Open texture: 'reasonable' delegates the amount to judgment; the tier shape does not rescue it."
+  - source: "The maximum weekly amount is $750 if the period begins in 1997 and the amount shall be paid and may be withheld in a subsequent year."
+    why: "Scope shift: two forces in one provision with no clause separation; the pipeline refuses rather than choosing a force."
+mutations:
+  - source: "The maximum weekly insurable earnings is (a) $750 if the claimant's benefit period begins during the years 1997 to 2000; and (b) if the claimant's benefit period begins in a subsequent year, the maximum yearly insurable earnings divided by 52."
+    model: "(benefit_period_year ≤ 2001 ∧ max_weekly_insurable_earnings = 75000) ∨ (benefit_period_year > 2001 ∧ max_weekly_insurable_earnings = max_yearly_insurable_earnings / 52)"
+    why: "Boundary change: the $750 case ends with the year 2000, not 2001."
+  - source: "Subject to sections 31.1, 31.2 and 31.4, every person who contravenes any of the provisions of this Act or of the regulations, or fails to do anything the person was ordered to do by an inspector under section 25 or 27.2, is guilty of an offence and liable (a) on summary conviction for a first offence to a fine not exceeding five hundred dollars or to imprisonment for a term not exceeding three months or to both and, for a subsequent offence, to a fine not exceeding one thousand dollars or to imprisonment for a term not exceeding six months or to both; and (b) on conviction on indictment to a fine not exceeding five thousand dollars or to imprisonment for a term not exceeding three years or to both."
+    model: "(summary_conviction ∧ first_offence ∧ fine ≤ 500000 ∧ term_months ≤ 3) ∨ (summary_conviction ∧ ¬first_offence ∧ fine ≤ 100000 ∧ term_months ≤ 6) ∨ (¬summary_conviction ∧ fine ≤ 500000 ∧ term_months ≤ 36)"
+    why: "Cap slip: the first-offence summary fine is five hundred dollars, not five thousand."

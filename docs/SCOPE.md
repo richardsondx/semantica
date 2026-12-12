@@ -83,10 +83,19 @@ integer constant, boolean variables, ∧ ∨ ¬, parentheses, in Lean-style
 definitions, plain expressions, or SIR JSON. A comparison may be
 written with the constant on the left (18 ≤ age), as real Lean code
 often writes it; the parser normalizes it to the same expression.
-Arithmetic, quantifiers and if/then/else are outside the fragment:
-tools/lean_bridge.py type-checks real .lean files with the real Lean
-kernel and reports such bodies as outside the fragment rather than
-approximating them.
+Since the arithmetic extension, a comparison may also state a
+formula: terms built from variables and exact rational constants
+with +, -, * and division by a constant, plus min and max over two
+terms, compared against another term (premium = earnings * rate,
+penalty = min(1000 * days, 5000)). Term values are exact
+rationals, never floats. Quantifiers and if/then/else in model
+text remain outside the fragment: tools/lean_bridge.py
+type-checks real .lean files with the real Lean kernel and
+reports such bodies as outside the fragment rather than
+approximating them. The Lean kernel model mirrors the integer
+fragment of the term language; rational-valued terms have no
+Lean counterpart, and that difference is stated in the Lean
+file's header.
 
 Modality: a model may carry deontic force with must(...), may(...)
 or must_not(...). Grounding records the source's own modality (the

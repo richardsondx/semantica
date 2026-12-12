@@ -399,8 +399,30 @@ def interpret_source_compositional(text: str) -> Interpretation:
                 (centre + _dt.timedelta(days=1999)).isoformat()))
             used_vars.add(var)
         elif var in _EXTRA_DOMAINS and var not in used_vars:
-            unit, maxv = _EXTRA_DOMAINS[var]
-            domains.append(int_domain(var, 0, maxv, unit=unit))
+            _spec = _EXTRA_DOMAINS[var]
+            if isinstance(_spec, dict):
+                # An explicit value set: {"values": [...],
+                # "unit": ...}. Formula variables (amounts that
+                # multiply, rates) declare boundary-focused value
+                # sets, not full ranges, so equivalence checks
+                # stay enumerable.
+                from fractions import Fraction as _F
+                if _spec.get("type") == "date":
+                    domains.append(date_domain(
+                        var, _spec["values"][0], _spec["values"][1]))
+                    used_vars.add(var)
+                    return
+                _vals = list(_spec["values"])
+                _type = "rational" if any(
+                    isinstance(v, _F) and v.denominator != 1
+                    for v in _vals) else "int"
+                _d = {"type": _type, "values": _vals}
+                if _spec.get("unit"):
+                    _d["unit"] = _spec["unit"]
+                domains.append(Domain(variables={var: _d}))
+            else:
+                unit, maxv = _spec
+                domains.append(int_domain(var, 0, maxv, unit=unit))
             used_vars.add(var)
         elif var in _QUANTITY_DOMAINS and var not in used_vars:
             domains.append(_QUANTITY_DOMAINS[var]())
@@ -460,7 +482,8 @@ def interpret_source_compositional(text: str) -> Interpretation:
             r"\([\d.]+\)|subject to (?:section|subsection|"
             r"paragraph) [\d.]+|notwithstanding (?:subsection|"
             r"section) \([\d.]+\)|except as otherwise provided "
-            r"by or under this (?:division|part|act|section))\b",
+            r"by or under this (?:division|part|act|section)"
+            r"|except where otherwise provided by law)\b",
             re.IGNORECASE)
         _hm = _HEADER_RE.match(clause)
         header_span = None
@@ -624,6 +647,17 @@ def interpret_source_compositional(text: str) -> Interpretation:
                     built = [(var, op, value)]
                 else:
                     built = build(m)
+                    if isinstance(built, Expr):
+                        # A builder may return a complete leaf
+                        # (an arithmetic comparison, a formula):
+                        # its variables get their declared
+                        # domains through add_domain.
+                        for _v in built.variables():
+                            add_domain(_v)
+                        candidates.append(
+                            (m.start(), m.end(), None, None,
+                             built, False, _match_id))
+                        continue
                     if not isinstance(built, list):
                         built = [built]
                 for var, op, value in built:
@@ -643,11 +677,24 @@ def interpret_source_compositional(text: str) -> Interpretation:
             accepted.append((start, end, var, value, expr,
                              is_within, mid))
         for start, end, var, value, expr, _w, _m in sorted(accepted):
-            add_domain(var, value)
+            if var is not None:
+                add_domain(var, value)
             covered.append((start, end))
             spans.append(_span(text, base + start, base + end,
                                "C1-compositional"))
             found.append((start, end, expr))
+        # An Expr-builder leaf (a formula or a whole-claim case
+        # split) already represents every phrase inside its
+        # span: an opaque or canonical-predicate leaf strictly
+        # inside that span would double-count the phrase as a
+        # separate conjunct. Drop those inner leaves; their
+        # spans stay covered, by the builder leaf.
+        _expr_spans = [(s, e) for s, e, v, _val, _x, _w, _m
+                       in accepted if v is None]
+        if _expr_spans:
+            found = [f for f in found if not any(
+                s <= f[0] and f[1] <= e and (f[0], f[1]) != (s, e)
+                for s, e in _expr_spans)]
         if found:
             found.sort(key=lambda pair: pair[0])
             out = found[0][2]

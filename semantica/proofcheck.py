@@ -29,18 +29,62 @@ from .sir import Expr
 from .smt import SMTUnavailable
 
 
+def _term_to_cvc5(cvc5, tm, term: Expr, ints: dict):
+    """Encode a linear integer arithmetic term for cvc5.
+    Anything outside linear integer arithmetic (a product of
+    two variables, a non-integral rational) raises
+    SMTUnavailable: proof production declines rather than
+    approximates."""
+    from fractions import Fraction
+    k = cvc5.Kind
+    if term.kind == "var":
+        return ints[term.var]
+    if term.kind == "num":
+        v = term.value
+        if isinstance(v, Fraction):
+            if v.denominator != 1:
+                raise SMTUnavailable(
+                    "non-integral rational in a term; cvc5 proof "
+                    "production covers linear integer terms only")
+            v = v.numerator
+        return tm.mkInteger(v)
+    if term.kind == "arith":
+        vals = [_term_to_cvc5(cvc5, tm, a, ints) for a in term.args]
+        if term.value == "add":
+            return tm.mkTerm(k.ADD, *vals)
+        if term.value == "sub":
+            return tm.mkTerm(k.SUB, vals[0], vals[1])
+        if term.value == "mul":
+            if sum(1 for a in term.args if a.kind != "num") > 1:
+                raise SMTUnavailable(
+                    "a product of two variables is outside linear "
+                    "integer proof production")
+            return tm.mkTerm(k.MULT, *vals)
+        if term.value == "min":
+            return tm.mkTerm(k.ITE, tm.mkTerm(k.LEQ, vals[0], vals[1]),
+                             vals[0], vals[1])
+        if term.value == "max":
+            return tm.mkTerm(k.ITE, tm.mkTerm(k.GEQ, vals[0], vals[1]),
+                             vals[0], vals[1])
+    raise SMTUnavailable(f"term kind {term.kind} has no cvc5 encoding")
+
+
 def _to_cvc5(cvc5, tm, expr: Expr, ints: dict, bools: dict):
     k = cvc5.Kind
     if expr.kind == "compare":
         from fractions import Fraction
+        op = {">=": k.GEQ, ">": k.GT, "<=": k.LEQ, "<": k.LT,
+              "==": k.EQUAL, "!=": k.DISTINCT}[expr.op]
+        if expr.args:  # generalized term comparison
+            return tm.mkTerm(op,
+                             _term_to_cvc5(cvc5, tm, expr.args[0], ints),
+                             _term_to_cvc5(cvc5, tm, expr.args[1], ints))
         x = ints[expr.var]
         if isinstance(expr.value, Fraction):
             v = tm.mkRational(expr.value.numerator, expr.value.denominator)
             x = tm.mkTerm(k.INT_TO_REAL, x)
         else:
             v = tm.mkInteger(expr.value)
-        op = {">=": k.GEQ, ">": k.GT, "<=": k.LEQ, "<": k.LT,
-              "==": k.EQUAL, "!=": k.DISTINCT}[expr.op]
         return tm.mkTerm(op, x, v)
     if expr.kind == "var":
         return bools[expr.var]
@@ -97,6 +141,10 @@ def unsat_proof(reference: Expr, candidate: Expr, domain,
     if any(spec.get("type") == "date" for spec in domain.variables.values()):
         raise SMTUnavailable("date variables are not supported in "
                              "proof production yet")
+    if any(spec.get("type") not in ("int", "bool")
+           for spec in domain.variables.values()):
+        raise SMTUnavailable("only int and bool variables are "
+                             "supported in proof production yet")
     from .kernel import _split_modal
     rmode, rinner = _split_modal(reference)
     cmode, cinner = _split_modal(candidate)

@@ -72,10 +72,15 @@
    "text_fr": null,
    "predicted": "REFUSE",
    "reason": "money threshold ($5,000) inside a branching penalty provision with an exception opener; money is not a groundable variable",
-   "faithful_model": null,
-   "model_note": "Missing: a case split (decide/implication) assigning different penalty classes to different value bands. The text gives indictable-or-summary alternatives for value over $5,000 and a second class at or under $5,000; the model language has no conditional that selects a consequence class per band.",
+   "faithful_model": "((stolen_value > 500000 ∨ testamentary_instrument) ∧ indictable_max_years = 10) ∨ (stolen_value ≤ 500000 ∧ ¬testamentary_instrument ∧ indictable_max_years = 2)",
    "slice": "deterministic",
-   "slice_reason": "Value above or not above $5,000 selects the class. Term caps are numeric."
+   "slice_reason": "Value above or not above $5,000 selects the class. Term caps are numeric.",
+   "model_note_v1": "Missing: a case split (decide/implication) assigning different penalty classes to different value bands. The text gives indictable-or-summary alternatives for value over $5,000 and a second class at or under $5,000; the model language has no conditional that selects a consequence class per band.",
+   "mutations": [
+    "((stolen_value ≥ 500000 ∨ testamentary_instrument) ∧ indictable_max_years = 10) ∨ (stolen_value < 500000 ∧ ¬testamentary_instrument ∧ indictable_max_years = 2)",
+    "((stolen_value > 500000 ∨ testamentary_instrument) ∧ indictable_max_years = 2) ∨ (stolen_value ≤ 500000 ∧ ¬testamentary_instrument ∧ indictable_max_years = 10)",
+    "(stolen_value > 500000 ∧ indictable_max_years = 10) ∨ (stolen_value ≤ 500000 ∧ indictable_max_years = 2)"
+   ]
   },
   {
    "id": "cc-s745",
@@ -259,11 +264,16 @@
    "text_fr": null,
    "predicted": "REFUSE",
    "reason": "paragraph (1)(a) with the subsection intro; the number is a spelled-out wage-rate multiplier (one and one-half times), not an age/hours threshold, and the provision is subject to regulations",
-   "faithful_model": null,
-   "model_note": "Missing: arithmetic over variables. The overtime rate is one and one-half times the employee's regular rate, a product of a constant and a variable; comparisons in the model language are variable against constant only.",
+   "faithful_model": "overtime_rate ≥ 3/2 * regular_rate",
    "note": "Paragraph (1)(a) only, with the subsection (1) introductory words.",
    "slice": "deterministic",
-   "slice_reason": "Overtime pay at not less than one and one-half times the regular rate."
+   "slice_reason": "Overtime pay at not less than one and one-half times the regular rate.",
+   "model_note_v1": "Missing: arithmetic over variables. The overtime rate is one and one-half times the employee's regular rate, a product of a constant and a variable; comparisons in the model language are variable against constant only.",
+   "mutations": [
+    "overtime_rate ≥ 1 * regular_rate",
+    "overtime_rate ≥ 2 * regular_rate",
+    "overtime_rate = 3/2 * regular_rate"
+   ]
   },
   {
    "id": "clc-s179",
@@ -317,11 +327,16 @@
    "text_fr": null,
    "predicted": "REFUSE",
    "reason": "subsection (1) only; a benefit-rate formula in percentages with cross-references, not an age/hours threshold",
-   "faithful_model": null,
-   "model_note": "Missing: arithmetic over variables. The benefit rate is 55 percent (or 33 percent in the section 23 case) of the claimant's weekly insurable earnings, a percentage of a variable amount, and the choice between the two rates is a case split.",
+   "faithful_model": "(¬section_23_weeks_case ∧ benefit_rate = 55/100 * weekly_insurable_earnings) ∨ (section_23_weeks_case ∧ benefit_rate = 33/100 * weekly_insurable_earnings)",
    "note": "Subsection (1) only.",
    "slice": "deterministic",
-   "slice_reason": "Benefit rate is 55 percent, or 33 percent in the stated section 23 case, of weekly insurable earnings."
+   "slice_reason": "Benefit rate is 55 percent, or 33 percent in the stated section 23 case, of weekly insurable earnings.",
+   "model_note_v1": "Missing: arithmetic over variables. The benefit rate is 55 percent (or 33 percent in the section 23 case) of the claimant's weekly insurable earnings, a percentage of a variable amount, and the choice between the two rates is a case split.",
+   "mutations": [
+    "(¬section_23_weeks_case ∧ benefit_rate = 50/100 * weekly_insurable_earnings) ∨ (section_23_weeks_case ∧ benefit_rate = 33/100 * weekly_insurable_earnings)",
+    "(¬section_23_weeks_case ∧ benefit_rate = 33/100 * weekly_insurable_earnings) ∨ (section_23_weeks_case ∧ benefit_rate = 55/100 * weekly_insurable_earnings)",
+    "benefit_rate = 55/100 * weekly_insurable_earnings"
+   ]
   },
   {
    "id": "ei-s30",
@@ -390,11 +405,16 @@
    "text_fr": null,
    "predicted": "REFUSE",
    "reason": "paragraph (2)(a) with the subsection intro; a tax-bracket formula (percentage of a money amount, indexed threshold, defined term 'amount taxable'), not an age/hours threshold",
-   "faithful_model": null,
-   "model_note": "Missing: arithmetic over variables. The tax is 14 percent of the amount taxable when that amount is at or under $57,375; a percentage of a variable is outside the variable-against-constant fragment.",
+   "faithful_model": "amount_taxable > 5737500 ∨ tax = 14/100 * amount_taxable",
    "note": "Paragraph (2)(a) only, with the subsection (2) introductory words.",
    "slice": "deterministic",
-   "slice_reason": "Tax is 14 percent of the amount taxable at or below the $57,375 bracket amount."
+   "slice_reason": "Tax is 14 percent of the amount taxable at or below the $57,375 bracket amount.",
+   "model_note_v1": "Missing: arithmetic over variables. The tax is 14 percent of the amount taxable when that amount is at or under $57,375; a percentage of a variable is outside the variable-against-constant fragment.",
+   "mutations": [
+    "amount_taxable > 5737500 ∨ tax = 15/100 * amount_taxable",
+    "amount_taxable > 57375000 ∨ tax = 14/100 * amount_taxable",
+    "amount_taxable ≥ 5737500 ∨ tax = 14/100 * amount_taxable"
+   ]
   },
   {
    "id": "ita-s2",
@@ -437,11 +457,16 @@
    "text_fr": null,
    "predicted": "REFUSE",
    "reason": "subsection (3) only; a per-day money penalty with a cap and a cross-reference, not an age/hours threshold",
-   "faithful_model": null,
-   "model_note": "Missing: arithmetic over variables with a cap (minimum of a product and a constant). The penalty is $10 multiplied by the days of default, capped at $50; multiplication of two variables and min() are not in the model language.",
+   "faithful_model": "penalty = min(1000 * days_of_default, 5000)",
    "note": "Subsection (3) only.",
    "slice": "deterministic",
-   "slice_reason": "A penalty of $10 for each day of default, capped at $50."
+   "slice_reason": "A penalty of $10 for each day of default, capped at $50.",
+   "model_note_v1": "Missing: arithmetic over variables with a cap (minimum of a product and a constant). The penalty is $10 multiplied by the days of default, capped at $50; multiplication of two variables and min() are not in the model language.",
+   "mutations": [
+    "penalty = min(1000 * days_of_default, 50000)",
+    "penalty = min(100 * days_of_default, 5000)",
+    "penalty = 1000 * days_of_default"
+   ]
   },
   {
    "id": "cpp-s8",
@@ -453,7 +478,7 @@
    "predicted": "REFUSE",
    "reason": "paragraph (1)(a) with the subsection intro; a contribution formula (rate multiplied by the lesser of two computed amounts, one prescribed), arithmetic rather than a threshold comparison",
    "faithful_model": null,
-   "model_note": "Missing: arithmetic over variables. The contribution is the contribution rate multiplied by the lesser of two computed amounts (contributory salary minus the prescribed basic exemption, and a second paragraph amount); products, subtraction of variables, and lesser-of are not expressible.",
+   "model_note": "Still no model: the harvested text ends inside paragraph (a); the lesser-of's second limb (paragraph (b)) is not in the harvested text, and a model of half the formula would not be faithful. The arithmetic construct it needs now exists.",
    "note": "Subsection (1) introductory words plus paragraph (a) only.",
    "slice": "deterministic",
    "slice_reason": "Contribution equals the contribution rate times the lesser of two stated amounts. Rate and exemption are named inputs."
@@ -609,7 +634,7 @@
    "predicted": "REFUSE",
    "reason": "subsection (1) only; a general penalty cap in money and time under an 'unless otherwise provided' opener; caps are not age/hours thresholds",
    "faithful_model": null,
-   "model_note": "Missing: exact duration arithmetic. The imprisonment cap is two years less a day, a duration computed from another duration; the model language has no duration subtraction, and the fine-or-imprisonment-or-both alternatives are a penalty case split.",
+   "model_note": "Still no model: 'two years less a day' is a calendar duration, not a fixed day count (leap years change its length in days). The fragment has no calendar-duration term; writing 729 days would fake the meaning.",
    "note": "Subsection (1) only.",
    "slice": "deterministic",
    "slice_reason": "Summary conviction cap of a $5,000 fine or two years less a day, unless otherwise provided."
@@ -623,11 +648,16 @@
    "text_fr": null,
    "predicted": "REFUSE",
    "reason": "subsection (2) only (the age credit); a near miss: it contains 'has attained the age of 65 years' in digits, but the sentence is a formula-deduction provision, the age clause is subordinate to a purpose clause, the timing words are 'before the end of the year' rather than the taxation-year-end form, and money amounts follow",
-   "faithful_model": null,
-   "model_note": "Missing: arithmetic over variables. The deduction is the formula A x ($6,408 - B), where B is 15 percent of the amount by which income exceeds $25,921; products, differences, and percentages of variables are not expressible.",
+   "faithful_model": "age < 65 ∨ deduction = appropriate_percentage * (640800 - 15/100 * max(0, income - 2592100))",
    "note": "Subsection (2) only, including the formula variable descriptions.",
    "slice": "deterministic",
-   "slice_reason": "A formula with fixed numbers: $6,408, 15 percent, and the $25,921 income line, plus age 65."
+   "slice_reason": "A formula with fixed numbers: $6,408, 15 percent, and the $25,921 income line, plus age 65.",
+   "model_note_v1": "Missing: arithmetic over variables. The deduction is the formula A x ($6,408 - B), where B is 15 percent of the amount by which income exceeds $25,921; products, differences, and percentages of variables are not expressible.",
+   "mutations": [
+    "age < 65 ∨ deduction = appropriate_percentage * (640800 - 15/100 * (income - 2592100))",
+    "age < 65 ∨ deduction = appropriate_percentage * (64080 - 15/100 * max(0, income - 2592100))",
+    "age < 65 ∨ deduction = appropriate_percentage * (640800 - 16/100 * max(0, income - 2592100))"
+   ]
   },
   {
    "id": "ita-s63",
@@ -677,11 +707,16 @@
    "text_fr": null,
    "predicted": "REFUSE",
    "reason": "subsection (1) only; the employer's contribution is a product-and-lesser-of formula over prescribed amounts; no age/hours threshold",
-   "faithful_model": null,
-   "model_note": "Missing: arithmetic over variables. The employer contribution is the contribution rate multiplied by the lesser of two computed amounts involving subtractions of prescribed amounts; products, variable subtraction, and lesser-of are not expressible.",
+   "faithful_model": "employer_contribution = contribution_rate * min(contributory_salary - basic_exemption, max_contributory_earnings - provincial_plan_salary)",
    "note": "Subsection (1) only, including paragraphs (a) and (b).",
    "slice": "deterministic",
-   "slice_reason": "Employer contribution equals the contribution rate times the lesser of two stated amounts. Rate and exemption are named inputs."
+   "slice_reason": "Employer contribution equals the contribution rate times the lesser of two stated amounts. Rate and exemption are named inputs.",
+   "model_note_v1": "Missing: arithmetic over variables. The employer contribution is the contribution rate multiplied by the lesser of two computed amounts involving subtractions of prescribed amounts; products, variable subtraction, and lesser-of are not expressible.",
+   "mutations": [
+    "employer_contribution = contribution_rate * max(contributory_salary - basic_exemption, max_contributory_earnings - provincial_plan_salary)",
+    "employer_contribution = contribution_rate * min(contributory_salary, max_contributory_earnings - provincial_plan_salary)",
+    "employer_contribution = contribution_rate * (contributory_salary - basic_exemption)"
+   ]
   },
   {
    "id": "oas-s22",
@@ -802,11 +837,16 @@
    "text_fr": null,
    "predicted": "REFUSE",
    "reason": "the whole section; a general offence provision with spelled-out fine and imprisonment caps in branching paragraphs and cross-references; no age/hours threshold",
-   "faithful_model": null,
-   "model_note": "Missing: a case split (decide/implication) over penalty tiers. The text assigns different fine and imprisonment caps by first versus subsequent offence and by summary conviction versus indictment; the model language cannot select a penalty tier per case.",
+   "faithful_model": "(summary_conviction ∧ first_offence ∧ fine ≤ 50000 ∧ term_months ≤ 3) ∨ (summary_conviction ∧ ¬first_offence ∧ fine ≤ 100000 ∧ term_months ≤ 6) ∨ (¬summary_conviction ∧ fine ≤ 500000 ∧ term_months ≤ 36)",
    "note": "The whole section, including paragraphs (a) and (b).",
    "slice": "deterministic",
-   "slice_reason": "Fine and term caps are numeric and split by first or later offence and by procedure."
+   "slice_reason": "Fine and term caps are numeric and split by first or later offence and by procedure.",
+   "model_note_v1": "Missing: a case split (decide/implication) over penalty tiers. The text assigns different fine and imprisonment caps by first versus subsequent offence and by summary conviction versus indictment; the model language cannot select a penalty tier per case.",
+   "mutations": [
+    "(summary_conviction ∧ first_offence ∧ fine ≤ 500000 ∧ term_months ≤ 3) ∨ (summary_conviction ∧ ¬first_offence ∧ fine ≤ 100000 ∧ term_months ≤ 6) ∨ (¬summary_conviction ∧ fine ≤ 500000 ∧ term_months ≤ 36)",
+    "(summary_conviction ∧ first_offence ∧ fine ≤ 50000 ∧ term_months ≤ 3) ∨ (summary_conviction ∧ ¬first_offence ∧ fine ≤ 100000 ∧ term_months ≤ 3) ∨ (¬summary_conviction ∧ fine ≤ 500000 ∧ term_months ≤ 36)",
+    "(summary_conviction ∧ first_offence ∧ fine ≤ 50000 ∧ term_months ≤ 3) ∨ (summary_conviction ∧ ¬first_offence ∧ fine ≤ 100000 ∧ term_months ≤ 6) ∨ (¬summary_conviction ∧ fine ≤ 50000 ∧ term_months ≤ 36)"
+   ]
   },
   {
    "id": "clc-s186",
@@ -817,11 +857,15 @@
    "text_fr": null,
    "predicted": "REFUSE",
    "reason": "the whole section; a one-sentence deeming rule with no number or threshold",
-   "faithful_model": null,
-   "model_note": "Missing: a definitional deeming construct. The provision declares vacation pay to be wages for all purposes; it states no condition, threshold, or consequence that a boolean or comparison model could express without inventing one.",
+   "faithful_model": "vacation_pay_deemed_wages",
    "note": "The whole section.",
    "slice": "deterministic",
-   "slice_reason": "Vacation pay is deemed to be wages. A definitional rule with no discretion."
+   "slice_reason": "Vacation pay is deemed to be wages. A definitional rule with no discretion.",
+   "model_note_v1": "Missing: a definitional deeming construct. The provision declares vacation pay to be wages for all purposes; it states no condition, threshold, or consequence that a boolean or comparison model could express without inventing one.",
+   "mutations": [
+    "¬vacation_pay_deemed_wages",
+    "vacation_pay_deemed_wages_for_some_purposes"
+   ]
   },
   {
    "id": "clc-s182",
@@ -1209,11 +1253,15 @@
    "text_fr": null,
    "predicted": "REFUSE",
    "reason": "subsection (3) only; a no-decrease floor for the supplement stated comparatively against a prior period, under a 'notwithstanding' opener and a cross-reference; no number stated",
-   "faithful_model": null,
-   "model_note": "Missing: a comparison between two variables. The supplement maximum for a month in the payment quarter must be not less than the maximum for a month in the preceding three-month period; both sides are variables, and the model language compares a variable against a constant only.",
+   "faithful_model": "supplement_max_current_quarter ≥ supplement_max_previous_period",
    "note": "Subsection (3) only.",
    "slice": "deterministic",
-   "slice_reason": "The monthly supplement floor is the highest supplement amount from the three month period before the payment quarter."
+   "slice_reason": "The monthly supplement floor is the highest supplement amount from the three month period before the payment quarter.",
+   "model_note_v1": "Missing: a comparison between two variables. The supplement maximum for a month in the payment quarter must be not less than the maximum for a month in the preceding three-month period; both sides are variables, and the model language compares a variable against a constant only.",
+   "mutations": [
+    "supplement_max_current_quarter ≤ supplement_max_previous_period",
+    "supplement_max_current_quarter > supplement_max_previous_period"
+   ]
   },
   {
    "id": "cit-s28",
@@ -1295,11 +1343,16 @@
    "text_fr": null,
    "predicted": "REFUSE",
    "reason": "subsection (1) opening words with paragraph (d); a computation rule whose exclusion list uses spelled-out ages ('seventy years'); ages inside a list in a formula provision are not whole-clause thresholds",
-   "faithful_model": null,
-   "model_note": "Missing: arithmetic over variables in a definition. The contributory salary is income computed under the Income Tax Act plus certain deductions, with paragraph (d) excluding income received after age 70; the amount is a computed sum defined by reference, not a threshold condition.",
+   "faithful_model": "contributory_salary = pensionable_income + other_deductions - income_received_after_age_70",
    "note": "Subsection (1) opening words with paragraph (d) only.",
    "slice": "deterministic",
-   "slice_reason": "Contributory salary is income computed under the Income Tax Act plus stated deductions, and income after age seventy is excluded."
+   "slice_reason": "Contributory salary is income computed under the Income Tax Act plus stated deductions, and income after age seventy is excluded.",
+   "model_note_v1": "Missing: arithmetic over variables in a definition. The contributory salary is income computed under the Income Tax Act plus certain deductions, with paragraph (d) excluding income received after age 70; the amount is a computed sum defined by reference, not a threshold condition.",
+   "mutations": [
+    "contributory_salary = pensionable_income + other_deductions",
+    "contributory_salary = pensionable_income - other_deductions - income_received_after_age_70",
+    "contributory_salary = pensionable_income + other_deductions + income_received_after_age_70"
+   ]
   },
   {
    "id": "irpa-s63",
@@ -1393,11 +1446,16 @@
    "text_fr": null,
    "predicted": "REFUSE",
    "reason": "subsection (1) only; the self-employed contribution is a product-and-lesser-of formula over prescribed amounts, with residency defined by cross-reference to the Income Tax Act; no age/hours threshold",
-   "faithful_model": null,
-   "model_note": "Missing: arithmetic over variables. The contribution is the rate multiplied by the lesser of two amounts, each built from subtractions of exemptions and of salary on which contributions were already made; products, variable subtraction, and lesser-of are not expressible.",
+   "faithful_model": "self_employed_contribution = contribution_rate * min(contributory_earnings - (basic_exemption - aggregate_exemption_deductions), max_contributory_earnings - salary_with_contribution - provincial_salary_with_contribution)",
    "note": "Subsection (1) only, including paragraphs (a) and (b).",
    "slice": "deterministic",
-   "slice_reason": "Self-employed contribution equals the contribution rate times the lesser of two stated amounts. Rate and exemptions are named inputs."
+   "slice_reason": "Self-employed contribution equals the contribution rate times the lesser of two stated amounts. Rate and exemptions are named inputs.",
+   "model_note_v1": "Missing: arithmetic over variables. The contribution is the rate multiplied by the lesser of two amounts, each built from subtractions of exemptions and of salary on which contributions were already made; products, variable subtraction, and lesser-of are not expressible.",
+   "mutations": [
+    "self_employed_contribution = contribution_rate * min(contributory_earnings - (basic_exemption + aggregate_exemption_deductions), max_contributory_earnings - salary_with_contribution - provincial_salary_with_contribution)",
+    "self_employed_contribution = contribution_rate * min(contributory_earnings - (basic_exemption - aggregate_exemption_deductions), max_contributory_earnings - salary_with_contribution)",
+    "self_employed_contribution = contribution_rate * max(contributory_earnings - (basic_exemption - aggregate_exemption_deductions), max_contributory_earnings - salary_with_contribution - provincial_salary_with_contribution)"
+   ]
   },
   {
    "id": "ei-s67",
@@ -1408,11 +1466,16 @@
    "text_fr": null,
    "predicted": "REFUSE",
    "reason": "the whole section; a premium computed as earnings times a rate set elsewhere, under a 'subject to' opener and cross-references; no threshold stated",
-   "faithful_model": null,
-   "model_note": "Missing: arithmetic over variables. The premium is insurable earnings multiplied by the premium rate set under another section; a product of two variables is outside the fragment.",
+   "faithful_model": "premium = insurable_earnings * premium_rate",
    "note": "The whole section.",
    "slice": "deterministic",
-   "slice_reason": "The premium equals insurable earnings multiplied by the premium rate set under the named sections. The rate is a named input."
+   "slice_reason": "The premium equals insurable earnings multiplied by the premium rate set under the named sections. The rate is a named input.",
+   "model_note_v1": "Missing: arithmetic over variables. The premium is insurable earnings multiplied by the premium rate set under another section; a product of two variables is outside the fragment.",
+   "mutations": [
+    "premium = insurable_earnings * premium_rate + 1",
+    "premium = insurable_earnings + premium_rate",
+    "premium = insurable_earnings"
+   ]
   },
   {
    "id": "clc-s239",
@@ -1461,11 +1524,15 @@
    "text_fr": null,
    "predicted": "REFUSE",
    "reason": "section opening words with paragraph (a); a definitional fraction (one-half inclusion rate) under a 'subject to' qualifier; a fraction of a gain is not an age/hours threshold",
-   "faithful_model": null,
-   "model_note": "Missing: arithmetic over variables. A taxable capital gain is one-half of the taxpayer's capital gain for the year, a fraction of a variable amount; the model language has no multiplication of a variable.",
+   "faithful_model": "taxable_capital_gain = 1/2 * capital_gain",
    "note": "Section opening words with paragraph (a) only.",
    "slice": "deterministic",
-   "slice_reason": "A taxable capital gain is one-half of the capital gain, subject to the stated paragraphs."
+   "slice_reason": "A taxable capital gain is one-half of the capital gain, subject to the stated paragraphs.",
+   "model_note_v1": "Missing: arithmetic over variables. A taxable capital gain is one-half of the taxpayer's capital gain for the year, a fraction of a variable amount; the model language has no multiplication of a variable.",
+   "mutations": [
+    "taxable_capital_gain = capital_gain",
+    "taxable_capital_gain = 1/4 * capital_gain"
+   ]
   },
   {
    "id": "ei-s36",
@@ -1476,11 +1543,15 @@
    "text_fr": null,
    "predicted": "REFUSE",
    "reason": "subsection (1) only; a disentitlement that runs until the earlier of two events, under a 'subject to the regulations' opener; no number or threshold",
-   "faithful_model": null,
-   "model_note": "Missing: an earlier-of-two-events temporal construct. Benefits resume at the earlier of the end of the work stoppage and the day the claimant becomes regularly engaged elsewhere; the model language cannot take the minimum of two event dates.",
+   "faithful_model": "¬lost_employment_due_to_stoppage ∨ benefits_resume_date = min(stoppage_end_date, engaged_elsewhere_date)",
    "note": "Subsection (1) only, including paragraphs (a) and (b).",
    "slice": "deterministic",
-   "slice_reason": "Benefits stop until the earlier of the end of the work stoppage or the day the claimant is regularly engaged elsewhere."
+   "slice_reason": "Benefits stop until the earlier of the end of the work stoppage or the day the claimant is regularly engaged elsewhere.",
+   "model_note_v1": "Missing: an earlier-of-two-events temporal construct. Benefits resume at the earlier of the end of the work stoppage and the day the claimant becomes regularly engaged elsewhere; the model language cannot take the minimum of two event dates.",
+   "mutations": [
+    "¬lost_employment_due_to_stoppage ∨ benefits_resume_date = max(stoppage_end_date, engaged_elsewhere_date)",
+    "benefits_resume_date = min(stoppage_end_date, engaged_elsewhere_date)"
+   ]
   },
   {
    "id": "clc-s251",
@@ -1687,10 +1758,15 @@
    "text_fr": null,
    "predicted": "REFUSE",
    "reason": "Money amounts spelled out in a case-split formula; money is not a grounded quantity.",
-   "faithful_model": null,
-   "model_note": "Missing: arithmetic over variables. Paragraph (b)(ii) sets the supplement at $366.67 minus one dollar for each full two dollars of monthly base income, a subtraction computed from a variable; the amount is not a constant even though paragraph (a) is.",
+   "faithful_model": "¬spouse_pension_case ∨ (supplement = 36667 - 100 * full_two_dollar_units ∧ 200 * full_two_dollar_units ≤ monthly_base_income ∧ monthly_base_income < 200 * full_two_dollar_units + 200)",
    "slice": "deterministic",
-   "slice_reason": "Fixed monthly amounts of $562.93 and $366.67, less one dollar for each full two dollars of monthly base income."
+   "slice_reason": "Fixed monthly amounts of $562.93 and $366.67, less one dollar for each full two dollars of monthly base income.",
+   "model_note_v1": "Missing: arithmetic over variables. Paragraph (b)(ii) sets the supplement at $366.67 minus one dollar for each full two dollars of monthly base income, a subtraction computed from a variable; the amount is not a constant even though paragraph (a) is.",
+   "mutations": [
+    "¬spouse_pension_case ∨ (supplement = 36667 - 100 * full_two_dollar_units ∧ 100 * full_two_dollar_units ≤ monthly_base_income ∧ monthly_base_income < 100 * full_two_dollar_units + 100)",
+    "¬spouse_pension_case ∨ (supplement = 36667 - 100 * full_two_dollar_units ∧ 200 * full_two_dollar_units ≤ monthly_base_income)",
+    "¬spouse_pension_case ∨ (supplement = 36668 - 100 * full_two_dollar_units ∧ 200 * full_two_dollar_units ≤ monthly_base_income ∧ monthly_base_income < 200 * full_two_dollar_units + 200)"
+   ]
   },
   {
    "id": "cit-s5-1-04-b",
@@ -1845,10 +1921,14 @@
    "text_fr": null,
    "predicted": "REFUSE",
    "reason": "Definition choosing the shorter of two periods; weeks are not a grounded quantity and there is no obligation threshold.",
-   "faithful_model": null,
-   "model_note": "Missing: a shorter-of (minimum) construct over two variable periods. The qualifying period is the shorter of the 52-week period and the period since the preceding benefit period began; both candidate lengths are defined by events, not constants.",
+   "faithful_model": "qualifying_period_weeks = min(52, weeks_since_preceding_benefit_period)",
    "slice": "deterministic",
-   "slice_reason": "The qualifying period is the shorter of the 52-week period and the period since the preceding benefit period began."
+   "slice_reason": "The qualifying period is the shorter of the 52-week period and the period since the preceding benefit period began.",
+   "model_note_v1": "Missing: a shorter-of (minimum) construct over two variable periods. The qualifying period is the shorter of the 52-week period and the period since the preceding benefit period began; both candidate lengths are defined by events, not constants.",
+   "mutations": [
+    "qualifying_period_weeks = max(52, weeks_since_preceding_benefit_period)",
+    "qualifying_period_weeks = min(51, weeks_since_preceding_benefit_period)"
+   ]
   },
   {
    "id": "ei-s8-7",
@@ -2087,10 +2167,15 @@
    "text_fr": null,
    "predicted": "REFUSE",
    "reason": "Money maximum with a date-conditioned alternative and a division formula; money is not a grounded quantity.",
-   "faithful_model": null,
-   "model_note": "Missing: arithmetic over variables and a case split. Paragraph (b) sets the maximum weekly insurable earnings as the maximum yearly insurable earnings divided by 52, a division of a variable, and the applicable branch depends on the year the benefit period begins.",
+   "faithful_model": "(benefit_period_year ≤ 2000 ∧ max_weekly_insurable_earnings = 75000) ∨ (benefit_period_year > 2000 ∧ max_weekly_insurable_earnings = max_yearly_insurable_earnings / 52)",
    "slice": "deterministic",
-   "slice_reason": "Maximum weekly insurable earnings are $750 for benefit periods in 1997 to 2000, or the yearly maximum divided by 52 after that."
+   "slice_reason": "Maximum weekly insurable earnings are $750 for benefit periods in 1997 to 2000, or the yearly maximum divided by 52 after that.",
+   "model_note_v1": "Missing: arithmetic over variables and a case split. Paragraph (b) sets the maximum weekly insurable earnings as the maximum yearly insurable earnings divided by 52, a division of a variable, and the applicable branch depends on the year the benefit period begins.",
+   "mutations": [
+    "(benefit_period_year ≤ 2000 ∧ max_weekly_insurable_earnings = 75000) ∨ (benefit_period_year > 2000 ∧ max_weekly_insurable_earnings = max_yearly_insurable_earnings / 51)",
+    "(benefit_period_year ≤ 2001 ∧ max_weekly_insurable_earnings = 75000) ∨ (benefit_period_year > 2001 ∧ max_weekly_insurable_earnings = max_yearly_insurable_earnings / 52)",
+    "(benefit_period_year ≤ 2000 ∧ max_weekly_insurable_earnings = 750) ∨ (benefit_period_year > 2000 ∧ max_weekly_insurable_earnings = max_yearly_insurable_earnings / 52)"
+   ]
   },
   {
    "id": "cit-s22-1-f",

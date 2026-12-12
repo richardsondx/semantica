@@ -6,13 +6,23 @@ core soundness theorems proved inside Lean's own kernel.
 
 Scope, stated plainly: this models the decision procedure of the
 Python kernel (semantica/kernel.py) over the SIR fragment:
-comparisons of integer variables against constants, boolean
+comparisons of integer variables against constants, generalized
+comparisons between two arithmetic terms (`cmpT`, built from
+variables, integer constants, and add/sub/mul/min/max), boolean
 variables, constants, and/or/not, the `unless` suspension form,
 prioritized decision lists (modelled as right-nested `branch`
 chains, which is exactly the Python flat list in nesting order),
 and deontic modality (obligation, permission, prohibition, or a
 bare claim). The procedure is decided by exhaustive enumeration
 over an explicit list of worlds under explicit assumptions.
+
+One named difference from the Python semantics: Python terms are
+exact rationals (fractional constants, percentages, and division
+by a constant folded into multiplication by its reciprocal),
+while this mirror is the integer fragment only. `Term.const`
+takes an `Int`, and `Term` has no division constructor, so a
+Python term whose value can be non-integral has no counterpart
+here. On terms whose values stay integral the two agree.
 
 It does not model the Python code itself, the grounding layer, or
 certificates. What it proves is that the *decision procedure's
@@ -49,11 +59,29 @@ inductive Mode where
   | prohibition
 deriving DecidableEq, Repr
 
+/-- Arithmetic terms, mirroring the Python SIR term grammar
+(`Expr.arith` over variables and constants) restricted to the
+integer fragment: a term is a variable, an integer constant, or
+add/sub/mul/min/max over terms. Python terms range over exact
+rationals; see the header comment for the named difference. -/
+inductive Term where
+  | var (name : String)
+  | const (n : Int)
+  | add (a b : Term)
+  | sub (a b : Term)
+  | mul (a b : Term)
+  | min (a b : Term)
+  | max (a b : Term)
+deriving DecidableEq, Repr
+
 /-- The modelled SIR fragment. A decision list is a right-nested
 chain of `branch guard outcome rest`, ending in a default
-expression: the first guard that holds decides. -/
+expression: the first guard that holds decides. `cmpT` is the
+generalized comparison of two arithmetic terms; the older `cmp`
+is a variable against a constant. -/
 inductive Expr where
   | cmp (var : String) (op : CmpOp) (value : Int)
+  | cmpT (lhs rhs : Term) (op : CmpOp)
   | var (name : String)
   | const (b : Bool)
   | and (a b : Expr)
@@ -72,8 +100,22 @@ structure World where
 
 instance : Inhabited World := ⟨⟨fun _ => 0, fun _ => false⟩⟩
 
+/-- Term evaluation: variables read the world's integer
+assignment, constants are themselves, and the operators are the
+integer operations. On integer-valued terms this agrees with the
+Python kernel's exact rational `eval_term`. -/
+def Term.eval : Term → World → Int
+  | .var name, w => w.ints name
+  | .const n, _ => n
+  | .add a b, w => Term.eval a w + Term.eval b w
+  | .sub a b, w => Term.eval a w - Term.eval b w
+  | .mul a b, w => Term.eval a w * Term.eval b w
+  | .min a b, w => if Term.eval a w ≤ Term.eval b w then Term.eval a w else Term.eval b w
+  | .max a b, w => if Term.eval a w ≤ Term.eval b w then Term.eval b w else Term.eval a w
+
 def eval : Expr → World → Bool
   | .cmp v op n, w => op.apply (w.ints v) n
+  | .cmpT lhs rhs op, w => op.apply (Term.eval lhs w) (Term.eval rhs w)
   | .var name, w => w.bools name
   | .const b, _ => b
   | .and a b, w => eval a w && eval b w
@@ -83,6 +125,13 @@ def eval : Expr → World → Bool
   | .branch guard outcome rest, w =>
       if eval guard w then eval outcome w else eval rest w
   | .modal _ inner, w => eval inner w
+
+/-- The legacy variable-against-constant comparison is exactly
+the generalized term comparison of a variable term against a
+constant term, so every result proved over `eval` covers both
+forms with no separate argument. -/
+theorem eval_cmp_eq_cmpT (v : String) (op : CmpOp) (n : Int) (w : World) :
+    eval (.cmp v op n) w = eval (.cmpT (.var v) (.const n) op) w := rfl
 
 /-- The deontic force of a claim and its propositional content.
 Force is compared structurally by the kernel, never by

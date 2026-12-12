@@ -54,7 +54,8 @@ def evaluate(p):
         out["reason"] = p.get("model_note", "")[:110]
         return out
     model = parse_model_text(model_text)
-    numeric_vars = {n.var for n in model.walk() if n.kind == "compare"}
+    numeric_vars = {v for n in model.walk() if n.kind == "compare"
+                    for v in n.variables()}
     missing = sorted(v for v in numeric_vars
                      if v not in interp.domain.variables)
     if missing:
@@ -86,6 +87,18 @@ def evaluate(p):
     model_is_modal = parse_model_text(model_text).kind == "modal"
     for mut in p.get("mutations", []):
         m = parse_model_text(mut)
+        # A mutation may name a predicate the model does not
+        # (a renamed claim): it gets a bool domain of its own,
+        # so the kernel judges the claim the mutation actually
+        # makes instead of reporting the name undeclared.
+        mdomain = merge_domains(domain, model_domain(m, interp))
+        if mdomain.size() != domain.size():
+            check_m = _check_for(mdomain)
+            if any(n.kind == "modal" for n in m.walk()):
+                check_m = lambda a, b, d: check_equivalence(
+                    a, b, d, [])
+        else:
+            mdomain, check_m = domain, check
         # Mutations inherit the model's own convention: when the
         # faithful model carries its own modality, a mutation is a
         # complete claim as written (a force-drop mutation is the
@@ -97,7 +110,7 @@ def evaluate(p):
                 and not model_is_modal:
             from semantica.sir import Expr
             m = Expr.modal(interp.modality, m)
-        rm = check(ref, m, domain)
+        rm = check_m(ref, m, mdomain)
         # A mutation that differs from the model only by writing
         # a comparison in a unit that conflicts with the declared
         # unit is refuted as a reading of the provision: the
@@ -136,10 +149,12 @@ def model_domain(model, interp):
     variable the text never grounded is a mismatch, surfaced by
     the kernel as UNSUPPORTED)."""
     from semantica.sir import Domain
+    numeric = {v for n in model.walk() if n.kind == "compare"
+               for v in n.variables()}
     vars_needed = {}
     have = set(interp.domain.variables)
     for v in model.variables():
-        if v not in have:
+        if v not in have and v not in numeric:
             vars_needed[v] = {"type": "bool", "values": [False, True]}
     return Domain(variables=vars_needed)
 

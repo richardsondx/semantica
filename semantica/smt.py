@@ -43,9 +43,49 @@ _OPS = {">=": lambda a, b: a >= b, ">": lambda a, b: a > b,
         "==": lambda a, b: a == b, "!=": lambda a, b: a != b}
 
 
-def _to_z3(z3, expr, ints, bools, dates):
+def _term_to_z3(z3, term, ints, reals=None):
+    """Encode an arithmetic term over the real sort: integer
+    variables coerce, rational constants are exact, products
+    of variables are nonlinear (Z3 may answer unknown, which
+    the caller reports as UNSUPPORTED, never as a verdict)."""
+    from fractions import Fraction
+    if term.kind == "var":
+        if reals and term.var in reals:
+            return reals[term.var]
+        return z3.ToReal(ints[term.var])
+    if term.kind == "num":
+        v = term.value
+        if isinstance(v, Fraction):
+            return z3.Q(v.numerator, v.denominator)
+        return z3.RealVal(v)
+    if term.kind == "arith":
+        vals = [_term_to_z3(z3, a, ints, reals) for a in term.args]
+        if term.value == "add":
+            out = vals[0]
+            for v in vals[1:]:
+                out = out + v
+            return out
+        if term.value == "sub":
+            return vals[0] - vals[1]
+        if term.value == "mul":
+            out = vals[0]
+            for v in vals[1:]:
+                out = out * v
+            return out
+        if term.value == "min":
+            return z3.If(vals[0] <= vals[1], vals[0], vals[1])
+        if term.value == "max":
+            return z3.If(vals[0] >= vals[1], vals[0], vals[1])
+    raise SMTUnavailable(f"term kind {term.kind} has no SMT encoding")
+
+
+def _to_z3(z3, expr, ints, bools, dates, reals=None):
     if expr.kind == "compare":
         from fractions import Fraction
+        if expr.args:  # generalized term comparison
+            return _OPS[expr.op](
+                _term_to_z3(z3, expr.args[0], ints, reals),
+                _term_to_z3(z3, expr.args[1], ints, reals))
         if expr.var in dates and isinstance(expr.value, str):
             import datetime as _dt
             v = _dt.date.fromisoformat(expr.value).toordinal()
@@ -60,23 +100,23 @@ def _to_z3(z3, expr, ints, bools, dates):
     if expr.kind == "const":
         return z3.BoolVal(bool(expr.value))
     if expr.kind == "and":
-        return z3.And(*[_to_z3(z3, a, ints, bools, dates) for a in expr.args])
+        return z3.And(*[_to_z3(z3, a, ints, bools, dates, reals) for a in expr.args])
     if expr.kind == "or":
-        return z3.Or(*[_to_z3(z3, a, ints, bools, dates) for a in expr.args])
+        return z3.Or(*[_to_z3(z3, a, ints, bools, dates, reals) for a in expr.args])
     if expr.kind == "not":
-        return z3.Not(_to_z3(z3, expr.args[0], ints, bools, dates))
+        return z3.Not(_to_z3(z3, expr.args[0], ints, bools, dates, reals))
     if expr.kind == "unless":
         base, exception = expr.args
-        return z3.Or(_to_z3(z3, exception, ints, bools, dates),
-                     _to_z3(z3, base, ints, bools, dates))
+        return z3.Or(_to_z3(z3, exception, ints, bools, dates, reals),
+                     _to_z3(z3, base, ints, bools, dates, reals))
     if expr.kind == "modal":
-        return _to_z3(z3, expr.args[0], ints, bools, dates)
+        return _to_z3(z3, expr.args[0], ints, bools, dates, reals)
     if expr.kind == "decide":
         args = expr.args
-        out = _to_z3(z3, args[-1], ints, bools, dates)
+        out = _to_z3(z3, args[-1], ints, bools, dates, reals)
         for i in range(len(args) - 3, -1, -2):
-            out = z3.If(_to_z3(z3, args[i], ints, bools, dates),
-                        _to_z3(z3, args[i + 1], ints, bools, dates), out)
+            out = z3.If(_to_z3(z3, args[i], ints, bools, dates, reals),
+                        _to_z3(z3, args[i + 1], ints, bools, dates, reals), out)
         return out
     raise SMTUnavailable(f"expression kind {expr.kind} has no SMT encoding")
 
@@ -104,11 +144,13 @@ def check_equivalence_smt(reference: Expr, candidate: Expr, domain: Domain,
              f"{ref_mode or 'unmodalized (a bare condition)'} and the "
              f"candidate is {cand_mode or 'unmodalized (a bare condition)'}"])
 
-    ints, bools = {}, {}
+    ints, bools, reals = {}, {}, {}
     dates = set()
     for name, spec in domain.variables.items():
         if spec["type"] == "bool":
             bools[name] = z3.Bool(name)
+        elif spec["type"] == "rational":
+            reals[name] = z3.Real(name)
         else:
             ints[name] = z3.Int(name)
             if spec["type"] == "date":
@@ -124,7 +166,13 @@ def check_equivalence_smt(reference: Expr, candidate: Expr, domain: Domain,
             continue
         vals = domain.variables[name]["values"]
         bounds += [var >= min(vals), var <= max(vals)]
-    asm = [_to_z3(z3, a, ints, bools, dates) for a in assumptions]
+    for name, var in reals.items():
+        from fractions import Fraction
+        vals = domain.variables[name]["values"]
+        lo, hi = min(vals), max(vals)
+        bounds += [var >= z3.Q(lo.numerator, lo.denominator),
+                   var <= z3.Q(hi.numerator, hi.denominator)]
+    asm = [_to_z3(z3, a, ints, bools, dates, reals) for a in assumptions]
 
     s = z3.Solver()
     s.add(bounds + asm)
@@ -133,14 +181,28 @@ def check_equivalence_smt(reference: Expr, candidate: Expr, domain: Domain,
             "INCONSISTENT",
             ["declared assumptions admit no world in the domain; "
              "certifying from contradictory premises would be vacuous"])
-    s.add(_to_z3(z3, ref_inner, ints, bools, dates)
-          != _to_z3(z3, cand_inner, ints, bools, dates))
+    s.add(_to_z3(z3, ref_inner, ints, bools, dates, reals)
+          != _to_z3(z3, cand_inner, ints, bools, dates, reals))
     if s.check() == z3.unsat:
         return KernelResult(
             "VERIFIED",
             ["SMT: no distinguishing world exists in the declared domain"])
+    if s.check() != z3.sat:
+        return KernelResult(
+            "UNSUPPORTED",
+            ["SMT backend could not decide the arithmetic "
+             "comparison (nonlinear or otherwise undecided); "
+             "no verdict is issued"])
     m = s.model()
     witness = {}
+    for name, var in reals.items():
+        from fractions import Fraction
+        v = m[var]
+        if v is None:
+            witness[name] = min(domain.variables[name]["values"])
+        else:
+            witness[name] = Fraction(v.numerator_as_long(),
+                                     v.denominator_as_long())
     for name, var in ints.items():
         if name in dates:
             import datetime as _dt

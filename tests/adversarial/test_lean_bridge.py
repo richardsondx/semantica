@@ -104,9 +104,27 @@ def test_helper_definitions_carry_their_own_meaning(tmp_path):
     assert r["verdict"] == "REFUTED", r.get("reason")
 
 
-def test_custom_axiom_rejected_on_both_paths(tmp_path):
+def test_let_binding_unfolds_to_its_value(tmp_path):
+    # Oracle: let t := 18; age >= t is age >= 18. An earlier
+    # probe against a pre-merge tree reported REFUTED with no
+    # counterexample for this shape. That result does not
+    # reproduce on this tree: the bridge unfolds the binding
+    # and verifies. The case stays in the corpus so the shape
+    # is watched.
     path = _write(tmp_path,
-                  "axiom trustMe : ∀ n : Nat, n ≥ 18\n"
+                  "def voter (age : Nat) : Prop := let t := 18; age ≥ t\n")
+    r = check_lean_model("A person must be at least 18 years old.",
+                         path, "voter")
+    assert r["verdict"] == "VERIFIED", r.get("reason")
+
+
+def test_custom_axiom_rejected_on_both_paths(tmp_path):
+    # The axiom is a Prop-valued function so the definition
+    # typechecks and genuinely depends on it: the textual gate
+    # rejects the declared axiom, and the elaboration path's
+    # transitive axiom gate rejects the dependency.
+    path = _write(tmp_path,
+                  "axiom trustMe : Nat → Prop\n"
                   "def adult (age : Nat) : Prop := trustMe age\n")
     for entry in (check_lean_model, check_lean_model_elaborated):
         r = entry(AGE_SOURCE, path, "adult")

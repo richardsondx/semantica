@@ -296,3 +296,16 @@ Results at the climb commit:
 - The 24 provisions blocked at the earlier stage stay blocked
   on the same named mechanisms, and ita-s81 stays as
   pre-registered.
+## Addendum, Dec 11 (later): the contributor architecture
+
+The contributor architecture landed on top of the climb:
+LawLib as a real Lean package, declarative JSON rule packs, the
+first migrated statute files, community traps, and a zero-trust
+CI gate. Its benchmark effect is measured with the repository's
+own pipelines after the rebase onto the climb commits; the
+climb and arithmetic addendums above hold, and the slice gate
+is now enforced by a test (tests/test_slice_gate.py): the
+strict pipeline refuses all 24 mixed and all 35
+open_or_delegated provisions, and the compositional pipeline
+grounds no condition in any of them. Fresh counts from the
+rebased tree are recorded in the pull request report.

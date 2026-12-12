@@ -408,6 +408,33 @@ def paramKind (env : Environment) (type : Expr) : String :=
       else if (getStructureFields? env type).isSome then "struct"
       else "prop"
 
+/-- The axioms a definition may use. Anything else, including
+`sorryAx` from a `sorry` anywhere in the file's dependency chain,
+is rejected by the bridge: a proof that rests on an unlisted axiom
+is not a proof this repository accepts. -/
+def allowedAxioms : List String :=
+  ["propext", "Classical.choice", "Quot.sound"]
+
+/-- Run `#print axioms` for `defName` in `env` and parse the names
+Lean reports. Returns the axiom names, empty when Lean reports
+that the definition depends on no axioms. -/
+def axiomsOf (env : Environment) (defName : String) : IO (List String) := do
+  let input := s!"#print axioms {defName}\n"
+  let (_, msgs) ← process input env {} "axioms.lean"
+  let mut names : List String := []
+  for msg in msgs.toList do
+    let s ← msg.toString
+    if s.contains "does not depend on any axioms" then
+      continue
+    match s.splitOn "[" with
+    | _ :: rest :: _ =>
+        let inner := (rest.splitOn "]").headD ""
+        for part in inner.splitOn "," do
+          let n := (part.replace " " "").replace "\n" ""
+          if !n.isEmpty then names := names ++ [n]
+    | _ => continue
+  return names
+
 def exportFrom (env : Environment) (defName : String) : IO UInt32 := do
   let name := defName.toName
   match env.find? name with
@@ -437,6 +464,8 @@ def exportFrom (env : Environment) (defName : String) : IO UInt32 := do
         IO.eprintln s!"BODY: {body}"
       let ctx : LowerCtx := { env := env, vars := params, depth := 0 }
       locals := params.map fun (pname, _) => (pname, .fvar (⟨pname.toName⟩ : FVarId))
+      let axioms ← axiomsOf env defName
+      let axiomJson := jArr (axioms.map jStr)
       match lowerProp ctx locals body with
       | .ok sir =>
           let paramJson := jArr (params.map fun (p, k) =>
@@ -444,10 +473,12 @@ def exportFrom (env : Environment) (defName : String) : IO UInt32 := do
           IO.println (jObj [("status", jStr "ok"),
                             ("sir", sir),
                             ("params", paramJson),
+                            ("axioms", axiomJson),
                             ("lean_version", jStr Lean.versionString)])
           return 0
       | .error msg =>
           IO.println (jObj [("status", jStr "unsupported"),
+                            ("axioms", axiomJson),
                             ("reason", jStr msg)])
           return 0
   | _ =>

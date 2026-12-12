@@ -136,10 +136,8 @@ def decide_lowering(graph: AuthorityGraph, provision: str,
     nodes = sorted(graph.for_provision(provision),
                    key=lambda n: (TIERS[n.tier], n.effective_from),
                    reverse=True)
-    pairs = []
-    for n in nodes:
-        pairs.append(Expr.var(f"precedent_{n.id}_active"))
-        pairs.append(readings[n.reading])
+    pairs = [(Expr.var(f"precedent_{n.id}_active"),
+              readings[n.reading]) for n in nodes]
     default = next(iter(readings.values()))
     return Expr.decide(pairs, default)
 

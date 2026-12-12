@@ -76,10 +76,20 @@ examples/proof-lab/.
    rules cannot ground whole is refused whole.
 
 9. **Canons of construction dissolve apparent conflicts.**
-   OPEN GAP. Priority relations between provisions are not
-   modelled (GUARANTEES gap 11). Semantica checks one provision
-   against its formalization; it does not adjudicate between
-   provisions, and says so in docs/SCOPE.md.
+   PARTIAL (Dec 11, 2026). Two canons now exist as declared,
+   inspectable rules (semantica/canons.py, packs in
+   rules/canons/, Lean mirror lean/LawLib/Canons.lean):
+   expressio unius over a context bundle's declared
+   exclusion list, and remedial liberal construction under
+   a carried interpretation-act directive. Applied canons
+   are recorded on the interpretation and pinned in the
+   certificate; verification re-derives the selection from
+   the carried context. The Rizzo demonstration
+   (examples/rizzo-1998/) runs both. What stays open:
+   priority relations between provisions in general
+   ("subject to", "notwithstanding") are still not modelled
+   as a general mechanism (GUARANTEES gap 11); the two
+   canons cover the Rizzo shapes, not the canon catalogue.
 
 10. **The false contradiction.**
     ANSWERED. The hardest case: the claim "no case satisfies both
@@ -245,15 +255,33 @@ examples/proof-lab/.
     use-cases/lean-canadian-law/README.md.
 
 30. **Meaning moves through precedent.**
-    OPEN GAP, out of scope by design. A certificate is a claim
-    about a text and a formalization. Certificates carry their
-    scope line ("Declared reference interpretation") so a text-only
-    reading is labelled as one.
+    PARTIAL (Dec 11, 2026). Precedent is now modelled as
+    declared data (semantica/authority.py, Lean mirror
+    lean/LawLib/Authority.lean): nodes with court tier,
+    effective window, governed provision, adopted reading,
+    and overruling links, resolved deterministically at a
+    query date and lowered to Expr.decide. The resolution
+    rides in the certificate as an authority_chain, and
+    verification replays it from the carried graph snapshot.
+    The Rizzo demonstration shows the same phrase AMBIGUOUS
+    in 1996 and resolved in 1998. What stays open: the graph
+    is declared by hand for the demonstrated case; there is
+    no harvesting of precedent, no treatment of distinguishing
+    or obiter, and certificates still carry their scope line
+    so a text-only reading is labelled as one.
 
 31. **Authority hierarchy is not a logic error.**
-    OPEN GAP (GUARANTEES gap 11), same as entry 9. Semantica never
-    compares two provisions, so it cannot misreport a hierarchy
-    event as a contradiction; it also cannot detect one.
+    PARTIAL (Dec 11, 2026). Semantica now compares readings
+    across provisions in the declared structures above: a
+    statutory context bundle (semantica/context.py) carries
+    sibling sections with pinned hashes into the
+    certificate, and the authority graph ranks the courts
+    that settled the reading. A hierarchy event is therefore
+    represented as a resolution with its premises pinned,
+    not as a contradiction and not as silence. What stays
+    open: the general priority grammar between arbitrary
+    provisions (entry 9's remainder) and any detection of
+    hierarchy events in unmodelled text.
 
 32. **Evidence checks too weak to mean anything.**
     ANSWERED. Evidence spans are verified against the certificate's
@@ -319,12 +347,14 @@ examples/proof-lab/.
 ## The count
 
 - ANSWERED or ANSWERED BY REFUSAL: 20 of 35
-- PARTIAL: 11 of 35 (entries 5, 6, 12, 17, 18, 21, 26, 28, 29, 34, 35)
-- OPEN GAP: 4 of 35 (entries 9, 14, 30, 31; entry 14 is
-  an unrun measurement, the rest are unmodelled dimensions:
-  priority and authority, precedent)
+- PARTIAL: 14 of 35 (entries 5, 6, 9, 12, 17, 18, 21, 26, 28, 29, 30, 31, 34, 35)
+- OPEN GAP: 1 of 35 (entry 14, an unrun measurement: the
+  head-to-head accuracy comparison)
 
-The open gaps share one property: each is a place where a verdict
-would require judgement between provisions, across time, or outside
-the text. Semantica's answer at those places is to not issue a
-verdict at all, and to say so wherever its results are presented.
+The one remaining open gap is an unrun measurement, not an
+unmodelled dimension. The partial entries share one property:
+each is a place where the machinery now exists for a declared,
+demonstrated scope, and the register entry names what lies
+beyond that scope. Semantica's answer beyond the declared
+scope is still to not issue a verdict at all, and to say so
+wherever its results are presented.

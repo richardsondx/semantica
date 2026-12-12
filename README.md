@@ -73,6 +73,12 @@ Run all six checks:
 python examples/hardest-case/run_hardest_case.py
 ```
 
+A decided case, end to end: in Rizzo & Rizzo Shoes Ltd. (Re), [1998] 1 S.C.R. 27, two courts read "terminated by an employer" two ways. On the bare phrase Semantica returns AMBIGUOUS and exhibits the bankruptcy world the courts divided on. With the Act's exclusion list and Ontario's remedial construction directive carried as a declared context, two declared canons select the Supreme Court's reading. With the precedent graph added, the same phrase is AMBIGUOUS at a 1996 query date and resolved at 1998, the Court of Appeal reading REFUTED at the same bankruptcy world. Every stage is a certificate that verifies offline, with the context hashes, canon premises, and authority chain pinned inside it:
+
+```bash
+python examples/rizzo-1998/run_rizzo.py
+```
+
 The smallest case of the same failure is in the demo: a rule that says "at least 18 years old", formalized as `must(age > 18)`, which excludes every 18-year-old the rule includes. `semantica demo` refutes it with the counterexample age 18, then verifies the corrected `must(age ≥ 18)` and issues a certificate anyone can verify offline.
 
 ## Quickstart
@@ -88,7 +94,7 @@ No API key required for the demonstration. No LLM is used anywhere in the verifi
 
 ## Evaluation and reproducibility
 
-- **245 automated tests** in the suite; **245 of them run in CI** on Python 3.10 to 3.12 on every commit. CI installs Lean via elan, so the Lean bridge tests and the Lean kernel model tests run there too.
+- **268 automated tests** in the suite; **268 of them run in CI** on Python 3.10 to 3.12 on every commit. CI installs Lean via elan, so the Lean bridge tests and the Lean kernel model tests run there too.
 - Property fuzzing (Hypothesis) and the SMT backend tests run in CI. CI also runs the Z3 cross-check tool against the kernel: 93 model pairs, 0 disagreements.
 - The kernel's decision procedure is modelled in Lean 4 (lean/SemanticaKernel.lean) over the full SIR core, modality and decision lists included, with soundness, counterexample validity, and non-vacuity proved inside Lean's own kernel, no `sorry`. The Python code itself is not verified; the model is the design, proved.
 - Curated benchmark (benchmark/): 32 of 32 entries pass. 13 entries ground, 19 are adversarial refusals, and 20 faulty mutations are all refuted. Expectations were committed before the first run; the baseline run and the final run are both in git history.
@@ -98,7 +104,7 @@ No API key required for the demonstration. No LLM is used anywhere in the verifi
 
 ## Independent audits
 
-Two external audits of this repository were run in December 2026, plus two judge passes by Gemini 4 Neon (first result FAIL, second PASS WITH FINDINGS). Every reproduced defect was fixed with regression tests. The audit responses, including what remains open, are [docs/criticisms/AUDIT-RESPONSE.md](docs/criticisms/AUDIT-RESPONSE.md) and the judge reports in docs/. The published criticisms of formalizing law in Lean are collected in [docs/criticisms/REGISTER.md](docs/criticisms/REGISTER.md), each with Semantica's verdict on itself: 20 answered, 11 partial, 4 open gaps.
+Two external audits of this repository were run in December 2026, plus two judge passes by Gemini 4 Neon (first result FAIL, second PASS WITH FINDINGS). Every reproduced defect was fixed with regression tests. The audit responses, including what remains open, are [docs/criticisms/AUDIT-RESPONSE.md](docs/criticisms/AUDIT-RESPONSE.md) and the judge reports in docs/. The published criticisms of formalizing law in Lean are collected in [docs/criticisms/REGISTER.md](docs/criticisms/REGISTER.md), each with Semantica's verdict on itself: 20 answered, 14 partial, 1 open gap.
 
 Compositional grounding (rule C1, semantica/compositional.py) exists beside the strict rules: it grounds clause by clause with span-pinned Opaque predicates for the parts it cannot ground, carries any ungrounded remainder of a clause as Opaque instead of dropping it, and refuses provisions carrying a printed open-texture blocker term (reasonable, adequate, sufficient, satisfied that, fraudulent, infirmity, and more) or conflicting modalities. Declared phrase maps (semantica/phrase_maps.py) standardize predicate names, blank rule heads and subjects as scaffolding, name interval variables, and declare conditional heads whose claim form is a disjunction or an unless. On benchmark100 it reaches 59 of 139 provisions with at least one real grounded condition (50 grounded, 9 partly, 55 opaque-only, 25 refused), against 2 of 139 for the strict pipeline alone. Under the climb standard (benchmark100/run_climb.py: the pre-registered faithful model must verify and every mutation must be refuted), 53 of the 80 deterministic provisions are grounded. The SIR arithmetic extension (exact rational terms: products, sums, differences, min and max, compared term against term) and the whole-claim case-split patterns grounded 17 of the 20 provisions whose models the earlier SIR could not express; the other three stay blocked on named reasons (a sibling-case model gap, a truncated harvest, a calendar duration). No mixed or open_or_delegated provision is grounded, partly grounded, or carries a grounded condition. An opaque-only reference is not semantic coverage of a provision's substance. Not yet done: no head-to-head accuracy comparison against direct LLM reading has been run.
 

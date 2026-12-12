@@ -186,7 +186,13 @@ class Expr:
                 lhs = world[self.var]
                 rhs = self.value
                 if isinstance(rhs, str) and self.unit != "date" \
-                        and self.op not in ("==", "!="):
+                        and self.op not in ("==", "!=") \
+                        and not (len(rhs) == 10 and rhs[4] == "-"
+                                 and rhs[7] == "-"):
+                    # A non-date string constant is an enum
+                    # label; labels have no order. (Date
+                    # constants are ISO strings and order
+                    # lexicographically, unit or not.)
                     raise SIRerror(
                         "enum labels compare by equality only; "
                         f"{self.op} has no meaning for a label")

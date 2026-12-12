@@ -31,7 +31,7 @@ def _counts(text):
 
 def test_register_counts_match_readme():
     expected = _counts(REGISTER)
-    m = re.search(r"(\d+) answered, (\d+) partial, (\d+) open gaps", README)
+    m = re.search(r"(\d+) answered, (\d+) partial, (\d+) open gaps?", README)
     assert m, "README carries no register count line"
     assert tuple(int(x) for x in m.groups()) == expected
 

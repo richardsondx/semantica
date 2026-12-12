@@ -64,8 +64,14 @@ does not claim it has been done.
     kernel's own check over the declared domain, which is a property of
     the verification, not a translation of a quantifier in the source.
     Recorded as a gap.
-11. Preservation of authority — not yet modelled in v0; certificates
-    record source hash and spans only. Recorded as a gap, not a claim.
+11. Preservation of authority — modelled for declared structures
+    since the Rizzo extension: a certificate may carry a statutory
+    context bundle (sibling sections with pinned hashes) and an
+    authority chain (a precedent graph snapshot, a query date, and
+    the resolution), and verification re-validates the hashes and
+    replays the resolution. Outside a declared bundle or graph,
+    authority is still not modelled. A partial guarantee, with the
+    scope stated.
 12. Preservation of ambiguity — competing interpretations produce
     AMBIGUOUS, never a silent choice.
 13. Preservation of time — not yet modelled in v0. Recorded as a gap.

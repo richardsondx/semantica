@@ -1,0 +1,32 @@
+{
+ "rule_id": "fr-age-threshold",
+ "premise": "The French words 'N ans ou plus' state the same age floor as the English 'N years of age or older': the floor includes N itself. The French elector sentence grounds to the same conditions as its English pair.",
+ "positive": [
+  {
+   "source": "Tout citoyen canadien qui, le jour du scrutin, a 18 ans ou plus a qualité d'électeur.",
+   "model": "(age ≥ 18 ∧ citizen ∧ on_polling_day)",
+   "via": "strict"
+  }
+ ],
+ "negative_traps": [
+  {
+   "source": "Tout citoyen canadien qui a un âge raisonnable a qualité d'électeur.",
+   "why": "No number: the sentence states no age threshold in a shape the strict pipeline grounds.",
+   "via": "strict"
+  }
+ ],
+ "mutations": [
+  {
+   "source": "Tout citoyen canadien qui, le jour du scrutin, a 18 ans ou plus a qualité d'électeur.",
+   "model": "(age > 18 ∧ citizen ∧ on_polling_day)",
+   "why": "Off-by-one boundary: the strict inequality drops exactly the 18 year olds the sentence includes.",
+   "via": "strict"
+  },
+  {
+   "source": "Tout citoyen canadien qui, le jour du scrutin, a 18 ans ou plus a qualité d'électeur.",
+   "model": "(age ≥ 18 ∧ citizen)",
+   "why": "Dropped condition: polling day is part of the rule in both languages.",
+   "via": "strict"
+  }
+ ]
+}

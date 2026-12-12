@@ -1,0 +1,93 @@
+{
+ "scores": {
+  "sclb-001": {
+   "ai_alone": true,
+   "ai_plus_lean": true,
+   "ai_plus_semantica": true
+  },
+  "sclb-002": {
+   "ai_alone": true,
+   "ai_plus_lean": true,
+   "ai_plus_semantica": true
+  },
+  "sclb-003": {
+   "ai_alone": false,
+   "ai_plus_lean": false,
+   "ai_plus_semantica": false
+  },
+  "sclb-091": {
+   "ai_alone": true,
+   "ai_plus_lean": true,
+   "ai_plus_semantica": true
+  },
+  "sclb-041": {
+   "ai_alone": true,
+   "ai_plus_lean": false,
+   "ai_plus_semantica": false
+  },
+  "sclb-061": {
+   "ai_alone": true,
+   "ai_plus_lean": false,
+   "ai_plus_semantica": false
+  }
+ },
+ "summary": {
+  "model": "google/gemini-4-hydrogen",
+  "cases": 6,
+  "per_arm": {
+   "ai_alone": {
+    "correct": 5,
+    "of": 6,
+    "wilson95": [
+     0.436,
+     0.97
+    ],
+    "false_verifications": 0,
+    "false_verification_rate": 0.0
+   },
+   "ai_plus_lean": {
+    "correct": 3,
+    "of": 6,
+    "wilson95": [
+     0.188,
+     0.812
+    ],
+    "false_verifications": 1,
+    "false_verification_rate": 0.167
+   },
+   "ai_plus_semantica": {
+    "correct": 3,
+    "of": 6,
+    "wilson95": [
+     0.188,
+     0.812
+    ],
+    "false_verifications": 0,
+    "false_verification_rate": 0.0
+   }
+  },
+  "paired": {
+   "ai_alone vs ai_plus_semantica": {
+    "both_right": 3,
+    "a_only": 2,
+    "b_only": 0,
+    "both_wrong": 1,
+    "mcnemar_p": 0.5
+   },
+   "ai_plus_lean vs ai_plus_semantica": {
+    "both_right": 3,
+    "a_only": 0,
+    "b_only": 0,
+    "both_wrong": 3,
+    "mcnemar_p": 1.0
+   },
+   "ai_alone vs ai_plus_lean": {
+    "both_right": 3,
+    "a_only": 2,
+    "b_only": 0,
+    "both_wrong": 1,
+    "mcnemar_p": 0.5
+   }
+  }
+ }
+}

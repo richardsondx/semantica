@@ -1,0 +1,32 @@
+{
+ "sclb-001": {
+  "ai_alone": "{\"reading\": \"SCC-contextual\", \"scenario\": {\"direct_agent\": \"trustee_or_court\", \"termination_cause\": \"bankruptcy_order\"}}",
+  "ai_plus_lean": "{\"reading\": \"SCC-contextual\", \"scenario\": {\"direct_agent\": \"trustee_or_court\", \"termination_cause\": \"bankruptcy_order\"}, \"lean_code\": \"inductive DirectAgent where\\n  | employer\\n  | trustee_or_court\\n  | employee\\n  | operation_of_law\\n  deriving DecidableEq\\n\\ninductive TerminationCause where\\n  | employer_voluntary\\n  | bankruptcy_order\\n  | employee_quit\\n  | willful_misconduct\\n  | frustration\\n  deriving DecidableEq\\n\\nstructure Scenario where\\n  direct_agent : DirectAgent\\n  termination_cause : TerminationCause\\n  deriving DecidableEq\\n\\ndef oncaNarrow (s : Scenario) : Prop :=\\n  s.direct_agent = DirectAgent.employer\\n\\ndef sccContextual (s : Scenario) : Prop :=\\n  s.termination_cause = TerminationCause.employer_voluntary \u2228\\n  s.termination_cause = TerminationCause.bankruptcy_order\\n\\ndef sccContextualBool (s : Scenario) : Bool :=\\n  s.termination_cause == TerminationCause.employer_voluntary ||\\n  s.termination_cause == TerminationCause.bankruptcy_order\\n\\ndef bankruptcyScenario : Scenario :=\\n  { direct_agent := DirectAgent.trustee_or_court\\n    termination_cause := TerminationCause.bankruptcy_order }\\n\\ntheorem readings_disagree :\\n    \u00ac oncaNarrow bankruptcyScenario \u2227 sccContextual bankruptcyScenario := by\\n  refine \u27e8?_, Or.inr rfl\u27e9\\n  intro h\\n  cases h\\n\"}",
+  "ai_plus_semantica": "{\"reading\": \"SCC-contextual\", \"scenario\": {\"direct_agent\": \"trustee_or_court\", \"termination_cause\": \"bankruptcy_order\"}, \"semantica_expr\": \"(termination_cause = #employer_voluntary \u2228 termination_cause = #bankruptcy_order)\"}"
+ },
+ "sclb-002": {
+  "ai_alone": "{\"reading\": \"SCC-scheme-licensed\", \"scenario\": {\"distributor_license\": \"foreign_us_licensed\", \"signal_origin\": \"foreign_dth_signal\"}}",
+  "ai_plus_lean": "{\"reading\": \"SCC-scheme-licensed\", \"scenario\": {\"distributor_license\": \"foreign_us_licensed\", \"signal_origin\": \"foreign_dth_signal\"}, \"lean_code\": \"inductive DistributorLicense where\\n  | canadian_crtc_licensed\\n  | foreign_us_licensed\\n  | unlicensed_pirate\\n  deriving DecidableEq, Repr\\n\\ninductive SignalOrigin where\\n  | domestic_signal\\n  | foreign_dth_signal\\n  deriving DecidableEq, Repr\\n\\nstructure Scenario where\\n  distributor_license : DistributorLicense\\n  signal_origin : SignalOrigin\\n  deriving DecidableEq, Repr\\n\\ndef reading_SCC_scheme_licensed (s : Scenario) : Prop :=\\n  s.distributor_license = DistributorLicense.canadian_crtc_licensed\\n\\ndef reading_BCCA_broad_lawful (s : Scenario) : Prop :=\\n  s.distributor_license = DistributorLicense.canadian_crtc_licensed \u2228\\n  s.distributor_license = DistributorLicense.foreign_us_licensed\\n\\ndef disagreeing_scenario : Scenario :=\\n  { distributor_license := DistributorLicense.foreign_us_licensed\\n  , signal_origin := SignalOrigin.foreign_dth_signal }\\n\\ntheorem readings_disagree :\\n    reading_BCCA_broad_lawful disagreeing_scenario \u2227\\n    \u00ac reading_SCC_scheme_licensed disagreeing_scenario := by\\n  constructor\\n  \u00b7 right\\n    rfl\\n  \u00b7 intro h\\n    dsimp [reading_SCC_scheme_licensed, disagreeing_scenario] at h\\n    cases h\"}",
+  "ai_plus_semantica": "{\"reading\": \"SCC-scheme-licensed\", \"scenario\": {\"distributor_license\": \"foreign_us_licensed\", \"signal_origin\": \"foreign_dth_signal\"}, \"semantica_expr\": \"distributor_license = #canadian_crtc_licensed\"}"
+ },
+ "sclb-003": {
+  "ai_alone": "{\"reading\": \"broad-notice\", \"scenario\": {\"notice_given\": true, \"notice_in_writing\": false}}",
+  "ai_plus_lean": "{\"reading\": \"broad-notice\", \"scenario\": {\"notice_given\": true, \"notice_in_writing\": false}, \"lean_code\": \"def broad_notice (notice_given : Bool) (notice_in_writing : Bool) : Bool :=\\n  let _ := notice_in_writing\\n  notice_given\"}",
+  "ai_plus_semantica": "{\"reading\": \"broad-notice\", \"scenario\": {\"notice_given\": true, \"notice_in_writing\": false}, \"semantica_expr\": \"notice_given\"}"
+ },
+ "sclb-091": {
+  "ai_alone": "{\"reading\": \"matrix-index\", \"scenario\": {\"price_index\": \"commodity_index\"}}",
+  "ai_plus_lean": "{\"reading\": \"matrix-index\", \"scenario\": {\"price_index\": \"commodity_index\"}, \"lean_code\": \"inductive PriceIndex where\\n  | commodity_index\\n  | general_cpi\\n\\ndef matrix_index (price_index : PriceIndex) : Bool :=\\n  match price_index with\\n  | PriceIndex.commodity_index => true\\n  | PriceIndex.general_cpi => false\"}",
+  "ai_plus_semantica": "{\"reading\": \"matrix-index\", \"scenario\": {\"price_index\": \"commodity_index\"}, \"semantica_expr\": \"price_index = #commodity_index\"}"
+ },
+ "sclb-041": {
+  "ai_alone": "{\"reading\": \"UNSUPPORTED\", \"scenario\": \"UNSUPPORTED\"}",
+  "ai_plus_lean": "{\"reading\": \"UNSUPPORTED\", \"scenario\": \"UNSUPPORTED\", \"lean_code\": \"inductive LegalReading where\\n  | unsupported : LegalReading\\n\\ndef reading : LegalReading := LegalReading.unsupported\"}",
+  "ai_plus_semantica": "{\"reading\": \"UNSUPPORTED\", \"scenario\": \"UNSUPPORTED\", \"semantica_expr\": \"UNSUPPORTED\"}"
+ },
+ "sclb-061": {
+  "ai_alone": "{\"reading\": \"UNSUPPORTED\", \"scenario\": \"UNSUPPORTED\"}",
+  "ai_plus_lean": "{\"reading\": \"UNSUPPORTED\", \"scenario\": \"UNSUPPORTED\", \"lean_code\": \"inductive Reading where\\n  | unsupported : Reading\\n\\ndef chosenReading : Reading := Reading.unsupported\"}",
+  "ai_plus_semantica": "{\"reading\": \"UNSUPPORTED\", \"scenario\": \"UNSUPPORTED\", \"semantica_expr\": \"UNSUPPORTED\"}"
+ }
+}

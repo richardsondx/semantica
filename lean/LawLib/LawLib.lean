@@ -16,3 +16,5 @@ import LawLib.Money
 import LawLib.Deontic
 import LawLib.Defeasible
 import LawLib.CA
+import LawLib.Bilingual
+import LawLib.Invalidation

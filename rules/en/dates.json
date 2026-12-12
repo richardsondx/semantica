@@ -1,0 +1,37 @@
+{
+ "rule_id": "en-calendar-date-threshold",
+ "premise": "The words 'born in Canada after <month day, year>' state a calendar threshold on the birth date. The date grounds as a date comparison, and the day after the named date is the first day that passes.",
+ "positive": [
+  {
+   "source": "the person was born in Canada after February 14, 1977;",
+   "model": "birth_date > 1977-02-14",
+   "via": "compositional"
+  }
+ ],
+ "negative_traps": [
+  {
+   "source": "The person was born in Canada after a reasonable date.",
+   "why": "Open-textured word: 'reasonable' names no date, and this pack invents none.",
+   "via": "compositional"
+  },
+  {
+   "source": "The person was born in Canada.",
+   "why": "No threshold: a birthplace alone states no date condition for the strict pipeline to ground.",
+   "via": "strict"
+  }
+ ],
+ "mutations": [
+  {
+   "source": "the person was born in Canada after February 14, 1977;",
+   "model": "birth_date > 1977-02-15",
+   "why": "Off-by-one day: a person born on February 15, 1977 passes the text and fails this model.",
+   "via": "compositional"
+  },
+  {
+   "source": "the person was born in Canada after February 14, 1977;",
+   "model": "birth_date ≥ 1977-02-14",
+   "why": "Boundary flip: 'after February 14' excludes February 14 itself.",
+   "via": "compositional"
+  }
+ ]
+}

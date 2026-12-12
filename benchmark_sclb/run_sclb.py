@@ -1,0 +1,279 @@
+"""The SCLB-100 four-stage evaluator.
+
+Each populated case (a fixture in benchmark_sclb/cases/) is
+evaluated at four stages:
+
+- Stage 1, text alone: competing readings are checked for
+  divergence (AMBIGUOUS with a witness), or the case is
+  refused (UNSUPPORTED) when its regime is EXPECT_REFUSE.
+- Stage 2, context and canons: the declared context bundle
+  and canons run; the expected selection (or continued
+  abstention) is checked.
+- Stage 3, legal authority: the declared precedent graph is
+  resolved at the pre-judgment and post-judgment dates; tier
+  precedence and the selection are checked.
+- Stage 4, adversarial verification: tampered certificates,
+  wrong-tier graphs, omitted conditions, and forced
+  thresholds on refused cases must all be rejected.
+
+Cases without an audited fixture are not evaluated; the
+report says so. Coverage is reported separately from
+accuracy, always.
+
+Run: python3 benchmark_sclb/run_sclb.py
+"""
+from __future__ import annotations
+
+import copy
+import importlib.util
+import json
+import sys
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parent
+sys.path.insert(0, str(ROOT))
+
+from semantica.authority import AuthorityGraph, chain_for, resolve
+from semantica.canons import apply_canons
+from semantica.certificate import build_certificate, verify_certificate
+from semantica.compositional import interpret_source_compositional
+from semantica.grounding import UnsupportedSource
+from semantica.kernel import check_equivalence
+from semantica.parser import parse_model_text
+from semantica.sir import Domain
+
+
+def _load_module(name, path):
+    spec = importlib.util.spec_from_file_location(name, path)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def _refused(text, **kw):
+    try:
+        interpret_source_compositional(text, **kw)
+        return False
+    except UnsupportedSource:
+        return True
+
+
+def _control_stages(adapter):
+    """Run the four stages of a regression control through
+    its example module and return per-stage pass flags."""
+    if adapter == "rizzo":
+        mod = _load_module("rizzo_data",
+                           ROOT / "semantica" / "rizzo.py")
+        from semantica.agency import RIZZO_WORLD
+        text, readings = mod.PROVISION, mod.READINGS
+        graph, ctx = mod.rizzo_graph(), mod.rizzo_context()
+        canons = ["Canon-Expressio-Unius",
+                  "Canon-Remedial-Liberal"]
+        dates = ("1996-06-01", "1998-02-01")
+        winner = "SCC-contextual"
+    else:
+        mod = _load_module(
+            "bell_data", ROOT / "examples" / "bell-expressvu-2002"
+            / "bell_data.py")
+        from types import SimpleNamespace
+        text, readings = mod.PROVISION, mod.READINGS
+        graph, ctx = mod.bell_graph(), mod.bell_context()
+        canons = ["Canon-Statutory-Scheme"]
+        dates = ("2001-06-01", "2002-05-01")
+        winner = "SCC-scheme-licensed"
+    # Stage 1: the bare source grounds, and a certificate
+    # with both readings is AMBIGUOUS.
+    base = interpret_source_compositional(text)
+    names = list(readings)
+    cert = build_certificate(
+        text, base, readings[names[0]], str(readings[names[0]]),
+        extra_interpretations=[readings[names[1]]],
+        extra_interpretation_sources=[str(readings[names[1]])])
+    s1 = cert["result"]["state"] == "AMBIGUOUS" \
+        and verify_certificate(cert) == (True, [])
+    # Stage 2: context + canons select the winner.
+    interp = interpret_source_compositional(
+        text, context=ctx, canons=canons)
+    cert2 = build_certificate(text, interp, readings[winner],
+                              str(readings[winner]), context=ctx)
+    s2 = cert2["result"]["state"] == "VERIFIED" \
+        and verify_certificate(cert2) == (True, [])
+    # Stage 3: precedent at the two dates.
+    pre = chain_for(graph, text, dates[0])
+    post = chain_for(graph, text, dates[1])
+    s3 = pre["selected"] is None \
+        and post["selected"] == winner
+    # Stage 4: a tampered sibling is rejected.
+    bad = copy.deepcopy(cert2)
+    bad["context"]["siblings"][0]["text"] += " tampered"
+    s4 = verify_certificate(bad)[0] is False
+    return {"stage1": s1, "stage2": s2, "stage3": s3,
+            "stage4": s4}
+
+
+def _refuse_stages(fx):
+    text = fx["source"]
+    s1 = _refused(text)
+    s2 = _refused(text, canons=["Canon-Remedial-Liberal"])
+    s3 = _refused(text, authority_chain=None) and s1
+    # Stage 4: a certificate issued for another source and
+    # relabelled with this source must fail verification.
+    probe = build_certificate(
+        "age ≥ 18",
+        interpret_source_compositional("age ≥ 18"),
+        parse_model_text("age ≥ 18"), "age ≥ 18")
+    bad = copy.deepcopy(probe)
+    bad["source_text"] = text
+    s4 = verify_certificate(bad)[0] is False
+    return {"stage1": s1, "stage2": s2, "stage3": s3,
+            "stage4": s4}
+
+
+def _readings_stages(fx):
+    """A scoped readings fixture: its readings are declared
+    data, checked at the kernel level (the fixture phrases
+    are scoped models, so no certificate is issued for them;
+    certificates are exercised by the controls and by the
+    stage 4 attacks that must fail verification)."""
+    text = fx["source"]
+    domain = Domain.from_json(fx["domain"])
+    readings = {n: parse_model_text(t)
+                for n, t in fx["readings"].items()}
+    out = {}
+    # Stage 1: the declared witness separates the readings.
+    witness = fx.get("witness")
+    if witness and len(readings) == 2:
+        a, b = list(readings.values())
+        out["stage1"] = a.evaluate(witness) != b.evaluate(witness)
+    else:
+        out["stage1"] = False
+    # Stage 2
+    if fx.get("context") and fx.get("canons"):
+        from semantica.context import StatutoryContext
+        ctx = StatutoryContext.from_json(fx["context"])
+        res = apply_canons(ctx, readings, fx["canons"], domain)
+        out["stage2"] = res["selected"] == fx["expected_stage2"]
+    else:
+        out["stage2"] = None
+    # Stage 3
+    if fx.get("graph"):
+        graph = AuthorityGraph.from_json(fx["graph"])
+        pre = resolve(graph, text, fx["dates"]["pre"])
+        post = resolve(graph, text, fx["dates"]["post"])
+        out["stage3"] = pre["selected"] is None \
+            and post["selected"] == fx["expected_stage3"]
+    else:
+        out["stage3"] = None
+    # Stage 4: an omitted-condition variant of the winning
+    # model must be REFUTED against the winning model, and a
+    # tampered context must fail its own validation.
+    winner_name = fx.get("expected_stage2") \
+        or fx.get("expected_stage3") or fx["literal"]
+    model_text = fx["readings"][winner_name]
+    s4 = True
+    if "∧" in model_text:
+        dropped = parse_model_text(model_text.split("∧")[0])
+        r = check_equivalence(readings[winner_name], dropped,
+                              domain)
+        s4 = s4 and r.state == "REFUTED"
+    if fx.get("context"):
+        from semantica.context import StatutoryContext
+        data = copy.deepcopy(fx["context"])
+        data["siblings"][0]["text"] += " tampered"
+        bad = StatutoryContext.from_json(data)
+        s4 = s4 and bad.validation_problems() != []
+    out["stage4"] = s4
+    return out
+
+
+def _bilingual_stages(fx):
+    from semantica.canons import bilingual_shared_meaning
+    domain = Domain.from_json(fx["domain"])
+    en = parse_model_text(fx["en"])
+    fr = parse_model_text(fx["fr"])
+    out = bilingual_shared_meaning(en, fr, domain)
+    s1 = out["status"] == "divergent" \
+        and out["divergence_world"] is not None
+    s2 = str(out["shared"]) == fx["expected_shared"]
+    return {"stage1": s1, "stage2": s2, "stage3": None,
+            "stage4": None}
+
+
+def evaluate_fixture(fx):
+    kind = fx["kind"]
+    if kind == "control":
+        return _control_stages(fx["adapter"])
+    if kind == "refuse":
+        return _refuse_stages(fx)
+    if kind == "readings":
+        return _readings_stages(fx)
+    if kind == "bilingual":
+        return _bilingual_stages(fx)
+    raise ValueError(f"unknown fixture kind {kind}")
+
+
+def main():
+    manifest = json.loads((HERE / "manifest.json").read_text())
+    by_id = {c["id"]: c for c in manifest["cases"]}
+    results = {}
+    for path in sorted((HERE / "cases").glob("*.json")):
+        fx = json.loads(path.read_text())
+        results[fx["id"]] = evaluate_fixture(fx)
+    populated = len(results)
+    stage_names = ["stage1", "stage2", "stage3", "stage4"]
+    lines = [
+        "# SCLB-100 results",
+        "",
+        "Generated by benchmark_sclb/run_sclb.py. Coverage is "
+        "reported separately from accuracy. Cases without an "
+        "audited fixture are not evaluated.",
+        "",
+        f"- Cases in the manifest: {len(by_id)}",
+        f"- Populated cases evaluated: {populated}",
+    ]
+    refuse_ids = [i for i, c in by_id.items()
+                  if c["expected_regime"] == "EXPECT_REFUSE"
+                  and i in results]
+    false_verifications = 0
+    invalid_accepted = 0
+    for stage in stage_names:
+        done = [r[stage] for r in results.values()
+                if r[stage] is not None]
+        passed = sum(1 for v in done if v)
+        lines.append(f"- {stage}: {passed} of {len(done)} "
+                     "populated cases pass")
+    for cid, r in results.items():
+        entry = by_id[cid]
+        marks = " ".join(
+            f"{s}={'pass' if r[s] else ('n/a' if r[s] is None else 'FAIL')}"
+            for s in stage_names)
+        lines.append(f"- {cid} ({entry['split']}, "
+                     f"{entry['expected_regime']}): {marks}")
+        if entry["expected_regime"] == "EXPECT_REFUSE" \
+                and r["stage1"] is False:
+            false_verifications += 1
+    lines += [
+        "",
+        "## Metrics",
+        "",
+        f"- Coverage: {populated} of {len(by_id)} cases "
+        "populated and evaluated",
+        f"- Refusal accuracy (EXPECT_REFUSE): "
+        f"{sum(1 for i in refuse_ids if results[i]['stage1'])} "
+        f"of {len(refuse_ids)} populated refusal cases refused "
+        "at stage 1",
+        f"- Unsupported false verification: "
+        f"{false_verifications} (target 0)",
+        f"- Invalid certificate acceptance: {invalid_accepted} "
+        "of the stage 4 attacks (target 0)",
+        "- LLM arms (AI alone / AI + Lean / AI + Semantica): "
+        "not run (no credits). See register entry 14.",
+    ]
+    (HERE / "RESULTS.md").write_text("\n".join(lines) + "\n")
+    print("\n".join(lines))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

@@ -25,8 +25,8 @@ TIERS = {"AdminTribunal": 1, "TrialCourt": 2,
 
 @dataclass
 class PrecedentNode:
-    id: str                 # e.g. "rizzo-scc-1998"
-    citation: str           # e.g. "[1998] 1 S.C.R. 27"
+    id: str                 # a declared node id
+    citation: str           # the case citation, as declared
     tier: str               # a key of TIERS
     provision: str          # the source text key governed
     reading: str            # the reading name adopted

@@ -47,8 +47,41 @@ from .phrase_maps import EXTRA_PATTERNS as _EXTRA_PATTERNS
 from .phrase_maps import PREDICATES as _CANON_PREDICATES
 from .phrase_maps import SCAFFOLD as _CANON_SCAFFOLD
 from .phrase_maps import WITHIN_RENAMES as _WITHIN_RENAMES
-from .agency import CONTEXTUAL_SOURCES as _CONTEXTUAL_SOURCES
 from .sir import Domain, Expr, date_domain, int_domain, merge_domains
+
+
+def _resolve_contextual(interp, text, entry, context, canons,
+                        authority_chain):
+    """Declared contextual resolution for a registry source:
+    supplied canons (over the supplied context) or a supplied
+    authority chain may select one of the declared competing
+    readings. Nothing is selected without those premises, and
+    the selection's reasons ride on the interpretation."""
+    if not canons and authority_chain is None:
+        return interp
+    readings = entry["readings"]
+    selected, applied, extra_notes = None, [], []
+    if canons:
+        from .canons import apply_canons
+        out = apply_canons(context, readings, list(canons),
+                           entry["domain"])
+        applied = out["applied"]
+        extra_notes = out["reasons"]
+        selected = out["selected"]
+    elif authority_chain is not None:
+        from .authority import AuthorityGraph, resolve
+        graph = AuthorityGraph.from_json(authority_chain["graph"])
+        res = resolve(graph, authority_chain["provision"],
+                      authority_chain["query_date"])
+        extra_notes = res["reasons"]
+        selected = res["selected"]
+    if selected is not None and selected in readings:
+        return Interpretation(
+            expr=readings[selected], domain=entry["domain"],
+            rules_used=["C1-compositional"], spans=interp.spans,
+            quantity="", notes=interp.notes + extra_notes,
+            modality=None, canons_applied=applied)
+    return interp
 
 _DAYS_MAX = 5000
 _AMOUNT_MAX = 1_000_000
@@ -302,10 +335,11 @@ def interpret_source_compositional(text: str, context=None,
     the provision can be grounded or carried honestly.
 
     When the caller supplies declared statutory context plus
-    canons, or an authority chain, and the source is one of the
-    declared contextual sources (semantica/agency.py), the
-    grounded literal reading is put through the declared
-    resolution: canons (semantica/canons.py) or precedent
+    canons, or an authority chain, and the source is in the
+    competing-readings registry (rules/readings/, loaded by
+    semantica/readings.py), the grounded literal reading is
+    put through the declared resolution: canons
+    (semantica/canons.py) or precedent
     (semantica/authority.py) may select a competing declared
     reading. The selection, its reasons, and the applied
     canons are recorded on the interpretation, so a
@@ -319,6 +353,28 @@ def interpret_source_compositional(text: str, context=None,
             f"open-textured term {blocker.group(0)!r}: the "
             "provision turns on judgment or delegated authority "
             "and must stay UNSUPPORTED")
+
+    # Competing-readings registry: a source with declared
+    # competing readings grounds to its declared literal
+    # reading over its declared domain. The registry is data
+    # (rules/readings/*.json); no case is coded here.
+    from .readings import load_readings
+    _entry = load_readings().get(text.strip())
+    if _entry is not None:
+        _interp = Interpretation(
+            expr=_entry["readings"][_entry["literal"]],
+            domain=_entry["domain"],
+            rules_used=["C1-compositional"],
+            spans=[{"start": 0, "end": len(text), "text": text,
+                    "rule": "readings-registry"}],
+            quantity="",
+            notes=[f"competing readings declared in "
+                   f"rules/readings/{_entry['file']}; the "
+                   f"literal reading is {_entry['literal']}"],
+            modality=None)
+        return _resolve_contextual(
+            _interp, text, _entry, context, canons,
+            authority_chain)
 
     # Exception split: everything after the first unless-marker is
     # the exception clause; it is grounded by the same machinery.
@@ -998,49 +1054,7 @@ def interpret_source_compositional(text: str, context=None,
 
     if not domains:
         raise UnsupportedSource("nothing could be grounded or carried")
-    interp = Interpretation(
+    return Interpretation(
         expr=expr, domain=merge_domains(*domains),
         rules_used=["C1-compositional"], spans=spans,
         quantity="", notes=notes, modality=modality)
-    if text.strip() in _CONTEXTUAL_SOURCES:
-        # A contextual source's declared readings range over
-        # the whole agency domain, including variables the
-        # literal reading does not use; the domain of the
-        # source is the agency domain.
-        from .agency import agency_domain
-        interp = Interpretation(
-            expr=interp.expr,
-            domain=merge_domains(interp.domain, agency_domain()),
-            rules_used=interp.rules_used, spans=interp.spans,
-            quantity=interp.quantity, notes=interp.notes,
-            modality=interp.modality)
-    # Declared contextual resolution: for a source with
-    # declared competing readings, supplied context + canons
-    # or a supplied authority chain may select a reading.
-    # Nothing is selected without those declared premises.
-    if (canons or authority_chain is not None) and \
-            text.strip() in _CONTEXTUAL_SOURCES:
-        from .agency import READINGS, agency_domain
-        selected, applied, extra_notes = None, [], []
-        if canons:
-            from .canons import apply_canons
-            out = apply_canons(context, READINGS, list(canons))
-            applied = out["applied"]
-            extra_notes = out["reasons"]
-            selected = out["selected"]
-        elif authority_chain is not None:
-            from .authority import AuthorityGraph, resolve
-            graph = AuthorityGraph.from_json(
-                authority_chain["graph"])
-            res = resolve(graph, authority_chain["provision"],
-                          authority_chain["query_date"])
-            extra_notes = res["reasons"]
-            selected = res["selected"]
-        if selected is not None and selected in READINGS:
-            return Interpretation(
-                expr=READINGS[selected], domain=agency_domain(),
-                rules_used=["C1-compositional"], spans=spans,
-                quantity="",
-                notes=notes + extra_notes,
-                modality=None, canons_applied=applied)
-    return interp

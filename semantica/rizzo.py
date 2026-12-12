@@ -13,10 +13,21 @@ date, January 22, 1998, is the reported decision date.
 """
 from __future__ import annotations
 
+from .agency import FAULT_OR_QUIT, INVOLUNTARY_LOSSES
 from .authority import AuthorityGraph, PrecedentNode
 from .context import ContextSection, StatutoryContext
+from .readings import load_readings
+from .sir import Expr
 
 PROVISION = "terminated by an employer"
+
+# The competing readings, from the registry data file.
+READINGS = load_readings()[PROVISION]["readings"]
+
+
+def _cause_in(labels) -> Expr:
+    return Expr.or_(*[Expr.compare("termination_cause", "==", c)
+                      for c in labels])
 
 INTERPRETATION_ACT_S10 = (
     "Every Act shall be deemed remedial, and shall receive "
@@ -49,7 +60,10 @@ def rizzo_context() -> StatutoryContext:
         ],
         exclusions_declared=frozenset(
             {"employee_quit", "willful_misconduct",
-             "frustration"}))
+             "frustration"}),
+        protected_scope=_cause_in(INVOLUNTARY_LOSSES),
+        excluded_scope=_cause_in(
+            FAULT_OR_QUIT + ("frustration",)))
 
 
 def rizzo_graph() -> AuthorityGraph:

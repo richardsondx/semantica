@@ -23,4 +23,4 @@ refuses:
 mutations:
   - source: "terminated by an employer"
     model: "direct_agent = #employer"
-    why: "The narrow agency reading covers one involuntary loss (a voluntary employer termination by the employer); the contextual reading covers two. Under a remedial directive the canon selects the wider coverage, so this reading is not selected."
+    why: "The narrow agency reading covers 3 of the 12 protected-scope worlds (the involuntary causes, only where the employer is the direct agent); the contextual reading covers 8. Under a remedial directive the canon selects the wider coverage, so this reading is not selected."

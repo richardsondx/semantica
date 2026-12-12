@@ -34,13 +34,13 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
-from semantica.agency import READINGS, RIZZO_WORLD
+from semantica.agency import RIZZO_WORLD
 from semantica.authority import chain_for, decide_lowering
 from semantica.certificate import build_certificate, verify_certificate
 from semantica.compositional import interpret_source_compositional
 from semantica.kernel import check_equivalence
 from semantica.agency import agency_domain
-from semantica.rizzo import PROVISION, rizzo_context, rizzo_graph
+from semantica.rizzo import PROVISION, READINGS, rizzo_context, rizzo_graph
 from semantica.sir import Expr
 
 FAILURES = []

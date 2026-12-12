@@ -1,0 +1,25 @@
+id: canon-statutory-scheme
+premise: >
+  A provision is read in the context of the whole scheme of
+  the Act, and of the Acts the scheme joins: a disputed term
+  takes the scope the scheme assigns it. In
+  semantica/canons.py the canon triggers only when a
+  StatutoryContext carries a sibling with the role scheme
+  and a declared scheme_scope predicate, and it rejects any
+  reading that covers a world outside that scope. The
+  positive example is the Bell ExpressVu context: lawful
+  distributor in the Radiocommunication Act takes its scope
+  from the Canadian broadcasting scheme, under which a
+  distributor is authorized in Canada.
+grounds:
+  - source: "authorization from a lawful distributor"
+    model: "distributor_license = #canadian_crtc_licensed"
+refuses:
+  - source: "authorization from a lawful distributor"
+    why: "Without a scheme sibling and a declared scheme_scope in the context, the canon does not trigger and selects nothing; the two readings stay AMBIGUOUS."
+  - source: "No person shall decode an encoded signal without authorization the person considers sufficient from a distributor."
+    why: "Open texture: 'considers sufficient' delegates judgment; a scheme directive does not convert it into a decidable condition."
+mutations:
+  - source: "authorization from a lawful distributor"
+    model: "distributor_license = #canadian_crtc_licensed ∨ distributor_license = #foreign_us_licensed"
+    why: "The broad reading covers foreign-licensed distributors, a world outside the scheme scope the context declares; the canon rejects this reading in the Bell ExpressVu context."

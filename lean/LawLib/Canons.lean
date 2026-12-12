@@ -15,7 +15,9 @@ integer codes that `TerminationCause.code` assigns there:
 0 employer voluntary, 1 bankruptcy order, 2 employee quit,
 3 willful misconduct, 4 frustration. The involuntary losses
 are codes [0, 1, 4], the same grouping as
-`INVOLUNTARY_LOSSES` in `semantica/canons.py`.
+`INVOLUNTARY_LOSSES` in `semantica/agency.py`, which the
+Rizzo context builder (`semantica/rizzo.py`) turns into the
+protected scope predicate the general canons quantify over.
 
 No imports beyond Init. No `sorry`.
 -/

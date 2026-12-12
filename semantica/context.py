@@ -17,9 +17,16 @@ import hashlib
 import json
 from dataclasses import dataclass, field
 
+from .sir import Expr
+
 
 def _hash(text: str) -> str:
     return hashlib.sha256(text.encode("utf-8")).hexdigest()
+
+
+def _expr_hash(expr) -> str:
+    return hashlib.sha256(json.dumps(
+        expr.to_json(), sort_keys=True).encode("utf-8")).hexdigest()
 
 
 @dataclass
@@ -50,6 +57,16 @@ class StatutoryContext:
     siblings: list = field(default_factory=list)
     exclusions_declared: frozenset = frozenset()
     pinned_hashes: dict = field(default_factory=dict)
+    # Declared scope predicates over the case domain, used by
+    # the canons: the protected scope (the coverage class the
+    # statute protects), the excluded scope (what the sibling
+    # exclusions carve out), and the scheme scope (the scope
+    # the Act's scheme assigns the disputed term). Each is an
+    # Expr, serialized with the bundle and hashed like a
+    # section.
+    protected_scope: object = None    # Expr | None
+    excluded_scope: object = None     # Expr | None
+    scheme_scope: object = None       # Expr | None
 
     def sections(self) -> list:
         return [self.primary, *self.siblings]
@@ -60,27 +77,48 @@ class StatutoryContext:
                 return s
         raise KeyError(section_id)
 
+    def _scopes(self) -> dict:
+        return {"protected": self.protected_scope,
+                "excluded": self.excluded_scope,
+                "scheme": self.scheme_scope}
+
     def hashes(self) -> dict:
-        """section id -> sha256 of its verbatim text."""
-        return {s.id: _hash(s.text) for s in self.sections()}
+        """section id -> sha256 of its verbatim text, plus
+        scope:<name> -> sha256 of each declared scope
+        predicate's canonical JSON."""
+        out = {s.id: _hash(s.text) for s in self.sections()}
+        for name, expr in self._scopes().items():
+            if expr is not None:
+                out[f"scope:{name}"] = _expr_hash(expr)
+        return out
 
     def to_json(self) -> dict:
         return {
             "primary": self.primary.to_json(),
             "siblings": [s.to_json() for s in self.siblings],
             "exclusions_declared": sorted(self.exclusions_declared),
+            "scopes": {name: (expr.to_json() if expr is not None
+                              else None)
+                       for name, expr in self._scopes().items()},
             "context_hashes": self.hashes(),
         }
 
     @staticmethod
     def from_json(d: dict) -> "StatutoryContext":
+        scopes = d.get("scopes", {})
+        def _expr(name):
+            raw = scopes.get(name)
+            return Expr.from_json(raw) if raw is not None else None
         return StatutoryContext(
             primary=ContextSection.from_json(d["primary"]),
             siblings=[ContextSection.from_json(s)
                       for s in d["siblings"]],
             exclusions_declared=frozenset(
                 d.get("exclusions_declared", [])),
-            pinned_hashes=dict(d.get("context_hashes", {})))
+            pinned_hashes=dict(d.get("context_hashes", {})),
+            protected_scope=_expr("protected"),
+            excluded_scope=_expr("excluded"),
+            scheme_scope=_expr("scheme"))
 
     def validation_problems(self) -> list:
         """Recompute every hash from the carried texts and

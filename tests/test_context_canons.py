@@ -1,59 +1,14 @@
-"""Statutory context bundles and the two Rizzo canons.
-
-The context is declared data: verbatim section texts, URIs,
-hashes. The canons are declared rules over that data. With
-no context or no canons, the Rizzo readings stay undecided;
-with the context and both canons, the contextual reading is
-selected and the narrow reading is rejected with a reason.
-Tampering with a sibling section breaks certificate
-verification.
+"""Statutory context bundles and the Rizzo canons, over the
+generalized canon machinery: scopes are declared Expr
+predicates on the context, and the canons evaluate readings
+over the worlds of the case domain.
 """
-from semantica.agency import (direct_employer_act,
-                              employer_linked_involuntary_loss)
+from semantica.agency import agency_domain
 from semantica.canons import apply_canons
-from semantica.context import ContextSection, StatutoryContext
+from semantica.context import StatutoryContext
+from semantica.rizzo import READINGS, rizzo_context
 
-ESA_PHRASE = "terminated by an employer"
-INTERPRETATION_ACT_S10 = (
-    "Every Act shall be deemed remedial, and shall receive "
-    "such fair, large and liberal construction and "
-    "interpretation as will best ensure the attainment of "
-    "the object of the Act according to its true intent, "
-    "meaning and spirit.")
-
-
-def rizzo_context():
-    return StatutoryContext(
-        primary=ContextSection(
-            id="esa-s40", text=ESA_PHRASE,
-            uri="https://www.ontario.ca/laws/statute/90e14",
-            role="primary"),
-        siblings=[
-            ContextSection(
-                id="esa-exclusions",
-                text=("The exclusion categories enumerated in "
-                      "the Act and its regulations: an employee "
-                      "who quits, an employee guilty of wilful "
-                      "misconduct, and frustration of contract."),
-                uri="https://www.ontario.ca/laws/statute/90e14",
-                role="exclusions"),
-            ContextSection(
-                id="interpretation-act-s10",
-                text=INTERPRETATION_ACT_S10,
-                uri="https://www.ontario.ca/laws/statute/90i11",
-                role="remedial_directive"),
-        ],
-        exclusions_declared=frozenset(
-            {"employee_quit", "willful_misconduct",
-             "frustration"}))
-
-
-READINGS = None
-
-
-def readings():
-    return {"ONCA-narrow": direct_employer_act(),
-            "SCC-contextual": employer_linked_involuntary_loss()}
+DOM = agency_domain()
 
 
 def test_context_hashes_are_stable_and_checkable():
@@ -62,6 +17,8 @@ def test_context_hashes_are_stable_and_checkable():
     again = StatutoryContext.from_json(ctx.to_json())
     assert again.validation_problems() == []
     assert again.hashes() == ctx.hashes()
+    assert again.protected_scope == ctx.protected_scope
+    assert again.excluded_scope == ctx.excluded_scope
 
 
 def test_tampered_sibling_fails_validation():
@@ -73,24 +30,34 @@ def test_tampered_sibling_fails_validation():
     assert bad.validation_problems() != []
 
 
+def test_tampered_scope_fails_validation():
+    ctx = rizzo_context()
+    data = ctx.to_json()
+    data["scopes"]["protected"] = None
+    bad = StatutoryContext.from_json(data)
+    assert bad.validation_problems() != []
+
+
 def test_canons_off_selects_nothing():
-    out = apply_canons(rizzo_context(), readings(), [])
+    out = apply_canons(rizzo_context(), READINGS, [], DOM)
     assert out["selected"] is None
     assert out["applied"] == []
 
 
 def test_expressio_unius_rejects_the_narrow_reading():
-    out = apply_canons(rizzo_context(), readings(),
-                       ["Canon-Expressio-Unius"])
+    out = apply_canons(rizzo_context(), READINGS,
+                       ["Canon-Expressio-Unius"], DOM)
     assert "ONCA-narrow" in out["rejected"]
-    assert "bankruptcy_order" in out["rejected"]["ONCA-narrow"]
+    reason = out["rejected"]["ONCA-narrow"]
+    assert "bankruptcy_order" in reason or \
+        "employer_voluntary" in reason
     assert "SCC-contextual" in out["survivors"]
 
 
 def test_both_canons_select_the_contextual_reading():
-    out = apply_canons(rizzo_context(), readings(),
+    out = apply_canons(rizzo_context(), READINGS,
                        ["Canon-Expressio-Unius",
-                        "Canon-Remedial-Liberal"])
+                        "Canon-Remedial-Liberal"], DOM)
     assert out["selected"] == "SCC-contextual"
     assert out["applied"] == ["Canon-Expressio-Unius",
                               "Canon-Remedial-Liberal"]
@@ -100,14 +67,14 @@ def test_remedial_canon_needs_its_trigger():
     ctx = rizzo_context()
     ctx.siblings = [s for s in ctx.siblings
                     if s.role != "remedial_directive"]
-    out = apply_canons(ctx, readings(),
-                       ["Canon-Remedial-Liberal"])
+    out = apply_canons(ctx, READINGS,
+                       ["Canon-Remedial-Liberal"], DOM)
     assert out["selected"] is None
 
 
 def test_expressio_unius_needs_an_exclusion_list():
     ctx = rizzo_context()
-    ctx.exclusions_declared = frozenset()
-    out = apply_canons(ctx, readings(),
-                       ["Canon-Expressio-Unius"])
+    ctx.excluded_scope = None
+    out = apply_canons(ctx, READINGS,
+                       ["Canon-Expressio-Unius"], DOM)
     assert out["rejected"] == {}

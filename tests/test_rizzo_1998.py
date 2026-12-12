@@ -5,11 +5,11 @@ on them.
 """
 import copy
 
-from semantica.agency import READINGS, RIZZO_WORLD
+from semantica.agency import RIZZO_WORLD
 from semantica.authority import chain_for
 from semantica.certificate import build_certificate, verify_certificate
 from semantica.compositional import interpret_source_compositional
-from semantica.rizzo import PROVISION, rizzo_context, rizzo_graph
+from semantica.rizzo import PROVISION, READINGS, rizzo_context, rizzo_graph
 from semantica.sir import Expr
 
 TEXT = PROVISION

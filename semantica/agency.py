@@ -53,13 +53,10 @@ def employer_linked_involuntary_loss() -> Expr:
 RIZZO_WORLD = {"termination_cause": "bankruptcy_order",
                "direct_agent": "trustee_or_court"}
 
-# The declared competing readings of the disputed phrase,
-# by name. The compositional pipeline grounds the phrase to
-# the literal reading; the contextual reading enters only
-# through declared context, canons, or precedent (see
-# semantica/compositional.py, semantica/canons.py,
-# semantica/authority.py).
-READINGS = {"ONCA-narrow": direct_employer_act(),
-            "SCC-contextual": employer_linked_involuntary_loss()}
-LITERAL_READING = "ONCA-narrow"
-CONTEXTUAL_SOURCES = {"terminated by an employer"}
+# The declared groupings over the cause labels, used by the
+# Rizzo context builder (semantica/rizzo.py) to build its
+# scope predicates. The competing readings themselves are
+# registry data (rules/readings/rizzo-termination.json).
+INVOLUNTARY_LOSSES = ("employer_voluntary", "bankruptcy_order",
+                      "frustration")
+FAULT_OR_QUIT = ("employee_quit", "willful_misconduct")

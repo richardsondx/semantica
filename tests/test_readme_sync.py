@@ -9,10 +9,13 @@ that have each happened once already:
 - the test counts in the README vs what pytest actually collects
   (total, and the count that runs without a Lean toolchain).
 """
+import importlib.util
 import re
 import subprocess
 import sys
 from pathlib import Path
+
+import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
 README = (ROOT / "README.md").read_text(encoding="utf-8")
@@ -51,6 +54,18 @@ def _collected(*paths):
 
 
 def test_test_counts_match_readme():
+    # Two test modules are collected only when the optional dev
+    # dependencies are installed: tests/test_fuzz.py needs hypothesis
+    # and tests/test_smt_backend.py needs z3. The README count states
+    # the total with those dependencies installed, which is the
+    # environment CI runs. Without them the collected total is
+    # smaller by construction, so this check skips instead of
+    # failing on a count the environment cannot produce.
+    missing = [name for name in ("z3", "hypothesis")
+               if importlib.util.find_spec(name) is None]
+    if missing:
+        pytest.skip(
+            "optional dependencies not installed: " + ", ".join(missing))
     total = _collected("tests")
     m = re.search(r"(\d+) automated tests", README)
     assert m and int(m.group(1)) == total, (

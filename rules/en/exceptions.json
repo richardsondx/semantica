@@ -1,0 +1,37 @@
+{
+ "rule_id": "en-exception-wrappers",
+ "premise": "'Except as otherwise provided' and 'Despite' and 'Subject to' are priority wrappers: they state that another rule can displace this one. The compositional pipeline records the wrapper as a scope note on the interpretation, never conjoins it as if it were an ordinary requirement, and never lets it change the limits the clause itself states.",
+ "positive": [
+  {
+   "source": "Except as otherwise provided by or under this Division (a) the standard hours of work of an employee shall not exceed eight hours in a day and forty hours in a week; and",
+   "model": "(hours_per_day ≤ 8 ∧ hours_per_week ≤ 40)",
+   "via": "compositional"
+  }
+ ],
+ "negative_traps": [
+  {
+   "source": "If the court is satisfied that the offence for which the offender is convicted is a primary designated offence for which it would be appropriate to impose a sentence of imprisonment of two years or more and that the offender was convicted previously at least twice of a primary designated offence and was sentenced to at least two years of imprisonment for each of those convictions, the conditions in paragraph (1)(a) or (b), as the case may be, are presumed to have been met unless the contrary is proved on a balance of probabilities.",
+   "why": "Open-textured term: the presumption turns on what the court is 'satisfied that', a judgment the text delegates.",
+   "via": "compositional"
+  },
+  {
+   "source": "Except where a reasonable excuse exists, a claim must be filed within 30 days.",
+   "why": "Open-textured term inside the exception: 'reasonable excuse' delegates the outcome, so the whole provision stays UNSUPPORTED.",
+   "via": "compositional"
+  }
+ ],
+ "mutations": [
+  {
+   "source": "Except as otherwise provided by or under this Division (a) the standard hours of work of an employee shall not exceed eight hours in a day and forty hours in a week; and",
+   "model": "(hours_per_day ≤ 8)",
+   "why": "Dropped limit: the forty-hour week is part of the rule, stated in the same clause.",
+   "via": "compositional"
+  },
+  {
+   "source": "Except as otherwise provided by or under this Division (a) the standard hours of work of an employee shall not exceed eight hours in a day and forty hours in a week; and",
+   "model": "(hours_per_day ≤ 7 ∧ hours_per_week ≤ 40)",
+   "why": "Lowered cap: eight hours in a day is permitted by the text.",
+   "via": "compositional"
+  }
+ ]
+}

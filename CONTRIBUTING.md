@@ -14,7 +14,7 @@ pip install pytest .
 python -m pytest
 ```
 
-All 66 tests must pass. The suite includes the falsification campaign
+All tests must pass. The suite includes the falsification campaign
 and the regression tests from both independent audits in `docs/`.
 
 ## Ground rules
@@ -49,18 +49,24 @@ Three routes, split by what you bring.
 
 **Lawyers and readers of statutes: traps and classifications.**
 Submit a deceptive sentence, an ambiguous English and French
-pair, or an open-textured failure case to `traps/`, in plain
-text, with the expected verdict and why. No code. The format is
-in `traps/README.md`. Classifying provisions in benchmark100 as
+pair, or an open-textured failure case to `traps/` as one small
+JSON file per trap, with the expected verdict and why. No code.
+The format is in `traps/README.md`, and
+`tests/test_community_traps.py` runs every trap on every pull
+request. Classifying provisions in benchmark100 as
 deterministic, mixed, or open-textured is the same kind of
 contribution: it needs legal reading, not programming.
 
 **Engineers: rule packs and statute files.** A grounding rule
-goes in `rules/` as a declarative pack that declares its
-premise, its positive examples, its traps, and its mutations
-(`rules/SCHEMA.md`). A formalized section goes in `statutes/`
-as a small Lean file importing `lean/LawLib/`, pinned to the
-official source text in its header (`statutes/README.md`).
+goes in `rules/` as a declarative JSON pack that declares its
+premise, its positive examples, its negative traps, and its
+mutations (`rules/SCHEMA.md` for the YAML example format,
+`semantica/rulepacks.py` for the JSON pack schema and runner).
+A formalized section goes in `statutes/` as a small Lean file
+importing `LawLib`, with a `.meta.json` file beside it holding
+the official source URI, the verbatim English and French text,
+the attested validity window, and the Lean symbol
+(`statutes/README.md`).
 
 **The zero-trust CI gate.** No contribution is trusted because
 of who sent it. Every pull request passes the same checks:

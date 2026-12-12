@@ -1,0 +1,9 @@
+{
+ "id": "fr-en-age-divergence",
+ "kind": "pair-divergence",
+ "source_a": "Every person who is 18 years of age or older is qualified.",
+ "source_b": "Tout citoyen canadien qui, le jour du scrutin, a 16 ans ou plus a qualité d'électeur.",
+ "expected": "DIFFERENT",
+ "why": "An English and French pair whose floors differ: 18 in the English sentence, 16 in the French one. A check that treats the pair as one rule misses the divergence.",
+ "source_citation": "constructed, after Canada Elections Act s.3"
+}

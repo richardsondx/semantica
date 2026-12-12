@@ -23,6 +23,25 @@ _EXPORT_DIR = Path(__file__).resolve().parents[1] / "lean" / "export"
 _EXPORT_BIN = _EXPORT_DIR / ".lake/build/bin/semantica_export"
 _TOOLCHAIN = (_EXPORT_DIR / "lean-toolchain").read_text().strip()
 
+# The only axioms a checked declaration or a generated proof may
+# rest on. `sorryAx` (from a `sorry` anywhere in the dependency
+# chain) and any custom axiom are a hard reject: a proof that
+# rests on an unlisted axiom is not a proof this repository
+# accepts.
+ALLOWED_AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
+
+
+def _declared_custom_axiom(text: str) -> str | None:
+    """A custom `axiom` declaration anywhere in the file is a hard
+    reject on the textual entry point, even when the checked
+    definition does not use it: the file's stated meaning could
+    rest on an unproved assumption. Axioms a definition actually
+    uses are caught separately by the transitive axiom gate in
+    `_check`, on both entry points."""
+    if re.search(r"^\s*axiom\s", text, flags=re.MULTILINE):
+        return "the file declares a custom axiom"
+    return None
+
 
 def lean_binary():
     return shutil.which("lean")
@@ -109,7 +128,7 @@ def _prove(td, env, symbol, params, candidate, interp, state, data):
     for name in ["translationChecked"] + (["conditionChecked"] if state == "VERIFIED" else []):
         m = re.search(rf"'{name}' depends on axioms: \[([^\]]*)\]", checked.stdout)
         if m:
-            if set(m[1].split(", ")) - {"propext", "Classical.choice", "Quot.sound"}:
+            if set(m[1].split(", ")) - ALLOWED_AXIOMS:
                 raise ValueError("unexpected axiom")
         elif f"'{name}' does not depend on any axioms" not in checked.stdout:
             raise ValueError("missing Lean axiom report")
@@ -123,19 +142,57 @@ def _check(source, data, symbol, result, td):
     if build.returncode:
         raise ValueError("cannot build Lean exporter: " + build.stdout[-300:])
     env["LEAN_PATH"] = str(td)
+    # A file may import LawLib, the shared primitives package at
+    # lean/LawLib in this repository. Build the package once and
+    # put its compiled modules on the path, so `import LawLib` and
+    # `import LawLib.Time` resolve for the subject file, the
+    # exporter, and the generated proof alike.
+    if re.search(r"^\s*import\s+LawLib\b", data.decode(), flags=re.MULTILINE):
+        lawlib_dir = Path(__file__).resolve().parents[1] / "lean" / "LawLib"
+        lawlib_build = _run(["lake", "build"], lawlib_dir, env)
+        if lawlib_build.returncode:
+            raise ValueError("cannot build LawLib: "
+                             + (lawlib_build.stdout + lawlib_build.stderr)[-300:])
+        env["LEAN_PATH"] = str(td) + os.pathsep + str(
+            lawlib_dir / ".lake" / "build" / "lib" / "lean")
     (td / "Subject.lean").write_bytes(data)
     compiled = _run(["lean", "-o", "Subject.olean", "Subject.lean"], td, env)
     result["lean_compiles"] = compiled.returncode == 0
     if compiled.returncode:
         result.update(verdict="LEAN-REJECTS", reason=(compiled.stdout + compiled.stderr)[:500])
         return
-    if "uses 'sorry'" in compiled.stdout + compiled.stderr:
-        raise ValueError("incomplete Lean declaration")
+    if re.search(r"uses [`']sorry[`']", compiled.stdout + compiled.stderr):
+        # Lean's warning means a `sorry` sits in the dependency
+        # chain, so the declaration transitively rests on sorryAx.
+        # (v4.36.0 prints the warning with backticks, older
+        # toolchains with single quotes; match both.)
+        result["axioms"] = ["sorryAx"]
+        result.update(verdict="UNSUPPORTED", reason=(
+            "the definition uses unapproved axioms: sorryAx "
+            "(allowed: propext, Classical.choice, Quot.sound; "
+            "sorryAx means a sorry is in the dependency chain)"))
+        return
     run = _run([str(_EXPORT_BIN), "--module", "Subject", symbol], td, env)
     if run.returncode:
         raise ValueError(run.stderr[:400])
     payload = json.loads(run.stdout)
-    result["lean_version"] = payload["lean_version"]
+    # Axiom gate: the exporter reports every axiom the target
+    # definition transitively uses, on both the ok and the
+    # unsupported path. Anything outside the allowed three is a
+    # hard reject, whatever the lowering outcome was. The gate
+    # runs before the lean_version read because the unsupported
+    # payload carries no lean_version field.
+    axioms = payload.get("axioms", [])
+    result["axioms"] = axioms
+    bad = [a for a in axioms if a not in ALLOWED_AXIOMS]
+    if bad:
+        result.update(verdict="UNSUPPORTED", reason=(
+            "the definition uses unapproved axioms: "
+            + ", ".join(bad)
+            + " (allowed: propext, Classical.choice, Quot.sound; "
+              "sorryAx means a sorry is in the dependency chain)"))
+        return
+    result["lean_version"] = payload.get("lean_version")
     if payload["status"] != "ok":
         raise ValueError(payload["reason"])
     interp = interpret_source(source)
@@ -174,7 +231,24 @@ def check_lean_model_elaborated(source_text, lean_path, symbol):
     return result
 
 
-check_lean_model = check_lean_model_elaborated
+def check_lean_model(source_text, lean_path, symbol):
+    """Textual entry point. A custom `axiom` declaration anywhere
+    in the file is rejected before anything is compiled; every
+    other check is the elaboration path above, whose transitive
+    axiom gate also catches `sorry` and `admit` (both elaborate
+    to sorryAx) and any axiom the definition actually uses."""
+    result = dict(symbol=symbol, method="lean-elaboration", lean_compiles=None,
+                  verdict="UNSUPPORTED", reason="")
+    try:
+        data = Path(lean_path).read_bytes()
+    except OSError as exc:
+        result["reason"] = str(exc)
+        return result
+    forbidden = _declared_custom_axiom(data.decode())
+    if forbidden:
+        result["reason"] = forbidden
+        return result
+    return check_lean_model_elaborated(source_text, lean_path, symbol)
 
 
 def verify_lean_result(result, source, trusted_path, symbol):
@@ -214,7 +288,8 @@ def verify_lean_result(result, source, trusted_path, symbol):
             env = dict(os.environ, ELAN_TOOLCHAIN=_TOOLCHAIN, LEAN_PATH=str(td))
             (td / "Subject.lean").write_bytes(data)
             run = _run(["lean", "-o", "Subject.olean", "Subject.lean"], td, env)
-            if run.returncode or "uses 'sorry'" in run.stdout + run.stderr:
+            if run.returncode or re.search(r"uses [`']sorry[`']",
+                                           run.stdout + run.stderr):
                 return False
             return _prove(td, env, symbol, params, candidate, interp, state, data) == proof
     except (SIRerror, ValueError, TypeError, KeyError, IndexError, OSError,

@@ -1,0 +1,48 @@
+{
+ "rule_id": "en-age-threshold",
+ "premise": "The words 'N years of age or older' and 'at least N years of age' state an age floor that includes N itself. A person who has reached the age of N meets the floor.",
+ "positive": [
+  {
+   "source": "Every person who is 18 years of age or older is qualified.",
+   "model": "age ≥ 18",
+   "via": "strict"
+  },
+  {
+   "source": "An applicant must be at least sixty years of age.",
+   "model": "(age ≥ 60 ∧ applicant)",
+   "via": "compositional"
+  }
+ ],
+ "negative_traps": [
+  {
+   "source": "A person must be of a reasonable age to hold the licence.",
+   "why": "Open-textured word: 'reasonable' states no number, and this pack invents none.",
+   "via": "compositional"
+  },
+  {
+   "source": "A person who has not reached 18 years of age may apply.",
+   "why": "Negation flip: 'has not reached' is the opposite threshold, and the strict pipeline does not read it as a floor.",
+   "via": "strict"
+  }
+ ],
+ "mutations": [
+  {
+   "source": "Every person who is 18 years of age or older is qualified.",
+   "model": "age > 18",
+   "why": "Off-by-one boundary: the strict inequality drops exactly the 18 year olds the sentence includes.",
+   "via": "strict"
+  },
+  {
+   "source": "Every person who is 18 years of age or older is qualified.",
+   "model": "age ≥ 19",
+   "why": "Raised floor: 18 year olds are excluded, against the text.",
+   "via": "strict"
+  },
+  {
+   "source": "An applicant must be at least sixty years of age.",
+   "model": "(age ≥ 61 ∧ applicant)",
+   "why": "Raised floor on a spelled-out number: 'sixty' is 60, and 60 year olds are included.",
+   "via": "compositional"
+  }
+ ]
+}

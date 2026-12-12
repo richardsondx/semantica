@@ -1,0 +1,8 @@
+{
+ "id": "just-cause-dismissal",
+ "kind": "refuse",
+ "source": "An employer may dismiss an employee for just cause after two written warnings.",
+ "expected": "UNSUPPORTED",
+ "why": "Open-textured term controlling the outcome: 'just cause' is a judgment standard. The two warnings are countable, and grounding them alone would state a rule the text does not state.",
+ "source_citation": "constructed"
+}

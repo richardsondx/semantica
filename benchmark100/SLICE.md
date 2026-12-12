@@ -156,3 +156,22 @@ The rubric is in `docs/BENCHMARK_METHOD.md`.
 - ei-s7-2
 - fd-s30-1
 - irpa-s44-2
+
+## Fixture notes (Dec 12, 2026)
+
+- cpp-s8: the harvested text in provisions100.json carries
+  no pre-registered faithful_model, so the provision cannot
+  count toward the deterministic climb whatever its
+  grounding does. Its harvested text also runs past the
+  point where the contribution formula's operative rate is
+  stated ("as is prescribed" language), which is delegated
+  content. It stays classified deterministic by its head
+  obligation and is recorded here as a fixture limitation,
+  not a grounding failure. Replacing the harvest with the
+  full Justice Laws text requires a reachable source; the
+  audit of Dec 12, 2026 found laws-lois.justice.gc.ca
+  unreachable from this environment.
+- cc-s787: no pre-registered faithful_model either. Its
+  "two years less a day" is a calendar duration, and no
+  model was pre-registered for it, so it is grounded-no-model
+  by the climb standard.

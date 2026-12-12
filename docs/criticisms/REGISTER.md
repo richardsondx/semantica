@@ -325,6 +325,22 @@ examples/proof-lab/.
     second limb is not in the text), cc-s787 ("two years
     less a day" is a calendar duration, not a fixed day
     count, and the fragment has no calendar-duration term).
+    Update (Dec 12, 2026): two of the named mechanisms were
+    fixed in their general form, under an explicit
+    anti-overfitting constraint (no provision-named builders;
+    every mechanism tested on paraphrases that appear in no
+    benchmark). A leading "Unless otherwise provided ..."
+    header no longer empties the main text at the exception
+    split, and cc-s787 now grounds compositionally (it has
+    no pre-registered model, so it counts as
+    grounded-no-model, not toward the 53). Clause-scoped
+    modality now covers subordinate relative clauses, not
+    only the "but" path, and clc-s206 grounds; it stays
+    not-verified because its model's numeric variables are
+    named for its own dates, and supplying those names per
+    provision is the per-section engineering this update
+    refuses to do. The count stands at 53 of 80, 0 false
+    accepts, published as measured.
 
 35. **Statutory formulas are arithmetic, and arithmetic was
     outside the language.**

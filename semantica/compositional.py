@@ -382,11 +382,20 @@ def interpret_source_compositional(text: str, context=None,
 
     # Exception split: everything after the first unless-marker is
     # the exception clause; it is grounded by the same machinery.
+    # A leading "Unless otherwise provided ..." is not an
+    # exception marker: it is a scope header at the head of the
+    # provision, and splitting there would leave the main text
+    # empty. The clause machinery handles the header as a
+    # header (step 3b), so the split is skipped for it.
     exception_text = None
     main_text = text
     for marker in _EXCEPTION_MARKERS:
         m = marker.search(text)
         if m:
+            if m.start() == 0 and re.match(
+                    r"unless\s+otherwise\s+provided",
+                    text, flags=re.IGNORECASE):
+                continue
             main_text = text[:m.start()].rstrip(" ,;")
             exception_text = text[m.end():].strip()
             break
@@ -441,6 +450,43 @@ def interpret_source_compositional(text: str, context=None,
         # listed cases carries the Hohfeldian exemption force.
         modes_found = ["exemption"]
     multi_modal = len(modes_found) > 1
+    subordinate_scoped = False
+    if multi_modal and not re.search(r"\s+but\s+", main_text):
+        # Clause-scoped modality for subordinate clauses: a
+        # force that appears only inside a relative clause
+        # (", which ..." / ", that ...") binds that clause,
+        # not the provision. Mask the subordinate spans and
+        # re-detect: if exactly one force remains at the root,
+        # the provision grounds under the root force and the
+        # subordinate clause's content grounds as conditions
+        # of its own clause. This is the general form of the
+        # "but" rule, for the subordination statutes actually
+        # use.
+        _rel = list(re.finditer(r",\s+(?:which|that)\s+",
+                                main_text_modes))
+        if _rel:
+            _masked = list(main_text_modes)
+            for _m in _rel:
+                _end = len(main_text_modes)
+                _next = re.search(r",\s+(?:if|where|when)\s+",
+                                  main_text_modes[_m.end():])
+                if _next:
+                    _end = _m.end() + _next.start()
+                for _i in range(_m.start(), _end):
+                    _masked[_i] = " "
+            _masked_text = "".join(_masked)
+            _m2 = _CAP_RE.sub(r"\1", _masked_text)
+            _mm = _MODALITY_PATTERNS[0][0].sub(" ", _m2)
+            _root_modes = []
+            if _MODALITY_PATTERNS[0][0].search(_m2):
+                _root_modes.append("prohibition")
+            for _pat, _mode in _MODALITY_PATTERNS[1:]:
+                if _pat.search(_mm):
+                    _root_modes.append(_mode)
+            if len(_root_modes) == 1:
+                modes_found = _root_modes
+                multi_modal = False
+                subordinate_scoped = True
     if multi_modal and not re.search(r"\s+but\s+", main_text):
         raise UnsupportedSource(
             "conflicting modalities in one provision: "
@@ -461,6 +507,12 @@ def interpret_source_compositional(text: str, context=None,
             "Scaffold blanked (declared in phrase_maps, not a "
             "condition of this rule): "
             + "; ".join(repr(h) for h in scaffold_hits) + ".")
+    if subordinate_scoped:
+        notes.append(
+            "Clause-scoped modality: a modal verb inside a "
+            "subordinate relative clause binds that clause "
+            "only; the provision grounds under its root force, "
+            f"{modes_found[0]}.")
     domains: list = []
     used_vars: set = set()
 
@@ -863,7 +915,8 @@ def interpret_source_compositional(text: str, context=None,
         # computed at the top of this clause and is already in
         # the covered list).
         if re.match(r"(despite|subject to|notwithstanding|"
-                    r"except as otherwise provided)\b",
+                    r"except as otherwise provided|"
+                    r"unless otherwise provided)\b",
                     clause, flags=re.IGNORECASE):
             notes.append(
                 f"Scope header: the words {clause!r} set priority "

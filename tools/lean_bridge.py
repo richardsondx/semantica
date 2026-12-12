@@ -161,9 +161,11 @@ def _check(source, data, symbol, result, td):
     if compiled.returncode:
         result.update(verdict="LEAN-REJECTS", reason=(compiled.stdout + compiled.stderr)[:500])
         return
-    if "uses 'sorry'" in compiled.stdout + compiled.stderr:
+    if re.search(r"uses [`']sorry[`']", compiled.stdout + compiled.stderr):
         # Lean's warning means a `sorry` sits in the dependency
         # chain, so the declaration transitively rests on sorryAx.
+        # (v4.36.0 prints the warning with backticks, older
+        # toolchains with single quotes; match both.)
         result["axioms"] = ["sorryAx"]
         result.update(verdict="UNSUPPORTED", reason=(
             "the definition uses unapproved axioms: sorryAx "
@@ -174,11 +176,12 @@ def _check(source, data, symbol, result, td):
     if run.returncode:
         raise ValueError(run.stderr[:400])
     payload = json.loads(run.stdout)
-    result["lean_version"] = payload["lean_version"]
     # Axiom gate: the exporter reports every axiom the target
     # definition transitively uses, on both the ok and the
     # unsupported path. Anything outside the allowed three is a
-    # hard reject, whatever the lowering outcome was.
+    # hard reject, whatever the lowering outcome was. The gate
+    # runs before the lean_version read because the unsupported
+    # payload carries no lean_version field.
     axioms = payload.get("axioms", [])
     result["axioms"] = axioms
     bad = [a for a in axioms if a not in ALLOWED_AXIOMS]
@@ -189,6 +192,7 @@ def _check(source, data, symbol, result, td):
             + " (allowed: propext, Classical.choice, Quot.sound; "
               "sorryAx means a sorry is in the dependency chain)"))
         return
+    result["lean_version"] = payload.get("lean_version")
     if payload["status"] != "ok":
         raise ValueError(payload["reason"])
     interp = interpret_source(source)
@@ -284,7 +288,8 @@ def verify_lean_result(result, source, trusted_path, symbol):
             env = dict(os.environ, ELAN_TOOLCHAIN=_TOOLCHAIN, LEAN_PATH=str(td))
             (td / "Subject.lean").write_bytes(data)
             run = _run(["lean", "-o", "Subject.olean", "Subject.lean"], td, env)
-            if run.returncode or "uses 'sorry'" in run.stdout + run.stderr:
+            if run.returncode or re.search(r"uses [`']sorry[`']",
+                                           run.stdout + run.stderr):
                 return False
             return _prove(td, env, symbol, params, candidate, interp, state, data) == proof
     except (SIRerror, ValueError, TypeError, KeyError, IndexError, OSError,

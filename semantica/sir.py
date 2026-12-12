@@ -342,6 +342,11 @@ class Domain:
         if not names:
             yield {}
             return
+        if any(len(v) == 0 for v in value_lists):
+            # A variable with no declared values admits no world.
+            # (This previously fell through to the index walk and
+            # raised IndexError. Prompt 1 campaign.)
+            return
         idx = [0] * len(names)
         while True:
             yield {n: value_lists[i][idx[i]] for i, n in enumerate(names)}

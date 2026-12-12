@@ -149,11 +149,19 @@ def unsat_proof(reference: Expr, candidate: Expr, domain,
            for spec in domain.variables.values()):
         raise SMTUnavailable("only int, bool and enum variables "
                              "are supported in proof production yet")
-    from .kernel import _split_modal
+    from .kernel import _modal_subterms, _split_modal
     rmode, rinner = _split_modal(reference)
     cmode, cinner = _split_modal(candidate)
     if rmode != cmode:
         return None  # force differs: REFUTED territory, no UNSAT claim
+    if _modal_subterms(rinner) != _modal_subterms(cinner):
+        # The cvc5 encoding, like the Z3 encoding, reads a modal
+        # node as its content, so it cannot see force inside a
+        # compound claim. A pair that differs only there is
+        # REFUTED territory as well: no UNSAT claim arises, and
+        # this proof must not be offered as agreement with a
+        # VERIFIED verdict. (Prompt 1 campaign.)
+        return None
     tm = cvc5.TermManager()
     slv = cvc5.Solver(tm)
     slv.setLogic("QF_LIA")

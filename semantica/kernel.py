@@ -323,6 +323,17 @@ def _most_illustrative(diffs: list, reference: Expr, candidate: Expr) -> dict:
     return best
 
 
+def _modal_signature(expr: Expr):
+    """The multiset of (force, canonical content) over every modal
+    node in the expression, the root included. Two expressions with
+    different signatures do not carry the same deontic structure."""
+    from collections import Counter
+    return tuple(sorted(
+        Counter((node.value, _canon(node.args[0]))
+                for node in expr.walk() if node.kind == "modal").items(),
+        key=repr))
+
+
 def check_ambiguity(interpretations: list, domain: Domain,
                     assumptions: list | None = None) -> KernelResult | None:
     """Ambiguity soundness: if two declared admissible interpretations
@@ -340,16 +351,32 @@ def check_ambiguity(interpretations: list, domain: Domain,
                 [f"competing interpretation uses undeclared variable(s): "
                  f"{sorted(extra)}"])
     modes = {_split_modal(i)[0] for i in interpretations}
-    if len(modes) > 1:
+    # Force is compared over the whole claim, not only at the root:
+    # check_equivalence refutes a candidate whose nested modal
+    # subterms differ in force from the reference, so two readings
+    # that differ only in nested force are different readings here
+    # too. (Prompt 1 campaign: this function previously looked at
+    # root modes only and stayed silent on a nested force
+    # difference, where check_equivalence returns REFUTED.)
+    signatures = {_modal_signature(i) for i in interpretations}
+    if len(modes) > 1 or len(signatures) > 1:
         for world in domain.worlds():
             if all(a.evaluate(world) for a in assumptions):
+                if len(modes) > 1:
+                    reason = ("competing interpretations differ in "
+                              "deontic force: "
+                              f"{sorted(str(m) for m in modes)}; a reading that "
+                              "obliges and a reading that permits are not the same "
+                              "interpretation")
+                else:
+                    reason = ("competing interpretations differ in "
+                              "deontic force inside the claim: their "
+                              "modal subterms do not match in force "
+                              "and content; a reading that obliges and "
+                              "a reading that permits are not the same "
+                              "interpretation")
                 return KernelResult(
-                    "AMBIGUOUS",
-                    ["competing interpretations differ in deontic force: "
-                     f"{sorted(str(m) for m in modes)}; a reading that "
-                     "obliges and a reading that permits are not the same "
-                     "interpretation"],
-                    counterexample=dict(world))
+                    "AMBIGUOUS", [reason], counterexample=dict(world))
         return None
     for world in domain.worlds():
         if not all(a.evaluate(world) for a in assumptions):

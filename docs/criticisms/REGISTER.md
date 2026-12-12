@@ -120,14 +120,30 @@ examples/proof-lab/.
     (falsification suite).
 
 14. **Compiled rules answered worse than direct reading at scale.**
-    OPEN. Semantica publishes no comparative accuracy claim. The
-    coverage side is now measured: the pilot grounds 2 of 5 real
-    provisions, and the blind benchmark (benchmark100/, 139 real
-    federal provisions, expectations committed before the run)
-    grounds 2 of 139, refuses 137, predicts 138 of 139 outcomes
-    correctly, and accepts zero faulty models. What this entry
-    names, a head-to-head accuracy comparison against direct LLM
-    reading on the same questions, has still not been run.
+    PARTIAL (Dec 12, 2026). Semantica publishes no comparative
+    accuracy claim. The coverage side is now measured: the
+    pilot grounds 2 of 5 real provisions, and the blind
+    benchmark (benchmark100/, 139 real provisions, expectations
+    committed before the run) grounds 2 of 139, refuses 137,
+    predicts 138 of 139 outcomes correctly, and accepts zero
+    faulty models. The head-to-head comparison has now run at
+    pilot scale: the 3-arm harness (AI alone, AI + Lean,
+    AI + Semantica) ran live on the 4 populated readings cases
+    with Gemini 4 Hydrogen, raw outputs stored in
+    benchmark_sclb/arm_outputs/. AI alone named the winning
+    reading in 2 of 4 cases; AI + Lean in 1 of 4 (its extra
+    requirement, Lean code that type-checks with no sorry,
+    was met once); AI + Semantica in 0 of 4, because in all
+    four cases the model declined the formal part, stating
+    the prompt never specified the Semantica expression
+    syntax or certificate format. The readings in the prompt
+    are written in that syntax, so the refusal is a harness
+    design fact the full study must either fix in the prompt
+    or report as the arm's behaviour. At 4 cases no paired
+    difference is significant (McNemar p = 0.5 to 1.0), and
+    nothing comparative is claimed. The entry stays partial:
+    the full study needs the audited corpus (86 entries
+    awaiting historical texts) and a prompt decision.
 
 15. **Missing facts must produce "unknown", with kinds distinguished.**
     ANSWERED. Three distinct states exist and are tested:
@@ -421,11 +437,8 @@ examples/proof-lab/.
 ## The count
 
 - ANSWERED or ANSWERED BY REFUSAL: 21 of 37
-- PARTIAL: 15 of 37 (entries 5, 6, 9, 12, 17, 18, 21, 26, 28, 29, 30, 31, 34, 35, 37)
-- OPEN GAP: 1 of 37 (entry 14, an unrun measurement: the
-  head-to-head accuracy comparison; the SCLB arm harness is
-  built and fixture-tested, and the entry stays open until
-  a live run exists)
+- PARTIAL: 16 of 37 (entries 5, 6, 9, 12, 14, 17, 18, 21, 26, 28, 29, 30, 31, 34, 35, 37)
+- OPEN GAP: 0 of 37
 
 The one remaining open gap is an unrun measurement, not an
 unmodelled dimension. The partial entries share one property:

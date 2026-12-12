@@ -312,6 +312,24 @@ def evaluate_fixture(fx):
     raise ValueError(f"unknown fixture kind {kind}")
 
 
+def _llm_line() -> str:
+    scores_path = HERE / "arm_outputs" / "scores.json"
+    if not scores_path.exists():
+        return ("- LLM arms (AI alone / AI + Lean / "
+                "AI + Semantica): not run (no credits). See "
+                "register entry 14.")
+    summary = json.loads(scores_path.read_text())["summary"]
+    per = summary["per_arm"]
+    parts = ", ".join(
+        f"{arm} {per[arm]['correct']} of {per[arm]['of']}"
+        for arm in ("ai_alone", "ai_plus_lean",
+                    "ai_plus_semantica"))
+    return (f"- LLM arms pilot run ({summary['model']}, "
+            f"{summary['cases']} populated readings cases): "
+            f"{parts}. Raw outputs in arm_outputs/. "
+            "See register entry 14.")
+
+
 def main():
     manifest = json.loads((HERE / "manifest.json").read_text())
     by_id = {c["id"]: c for c in manifest["cases"]}
@@ -366,8 +384,7 @@ def main():
         f"{false_verifications} (target 0)",
         f"- Invalid certificate acceptance: {invalid_accepted} "
         "of the stage 4 attacks (target 0)",
-        "- LLM arms (AI alone / AI + Lean / AI + Semantica): "
-        "not run (no credits). See register entry 14.",
+        _llm_line(),
     ]
     (HERE / "RESULTS.md").write_text("\n".join(lines) + "\n")
     print("\n".join(lines))

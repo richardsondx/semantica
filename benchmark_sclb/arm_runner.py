@@ -27,7 +27,7 @@ import urllib.request
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-MODEL = "google/gemini-4-neon"
+MODEL = "google/gemini-4-hydrogen"
 TOKEN_BUDGET = 4000
 
 ARM_INSTRUCTIONS = {

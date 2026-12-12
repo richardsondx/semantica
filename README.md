@@ -12,7 +12,7 @@
 
 **Meaning should be verifiable.** Semantica aims to make semantic reasoning machine-checkable. A lawyer, an AI or a court can propose a reading. Another reader can inspect the premises, test a rival interpretation and produce a concrete case where the two disagree.
 
-**[Benchmark results](#benchmark-results) · [Quickstart](#quickstart) · [Worked example](#a-worked-example-end-to-end) · [Verification limits](#the-theoretical-limit)**
+**[1,000 formal comparisons](#can-semantica-check-unseen-formal-rules) · [Benchmark results](#benchmark-results) · [Quickstart](#quickstart) · [Worked example](#a-worked-example-end-to-end) · [Verification limits](#the-theoretical-limit)**
 
 <!-- assurance:start -->
 ## What can Semantica check today?
@@ -123,6 +123,16 @@ Run `python -m assurance.run` to regenerate the measurements and compare them by
 [Reproduce the results](assurance/README.md) · [Download shareable figures](assurance/social/) · [Raw measurements](assurance/results/summary.json)
 
 <!-- assurance:end -->
+
+## Can Semantica check unseen formal rules?
+
+![SSVB-1000 synthetic benchmark. 450 correct agreements, 450 errors caught and 100 justified abstentions.](ssvb/report/coverage.svg)
+
+**Semantica gave 900 correct decisive answers on 1,000 synthetic problems.** It flagged conflicting premises on the other 100. Those earned zero credit, so 90% was the highest possible score on this mix. We observed no false verifications.
+
+A separate agent generated the cases after the code freeze. Another independently checked the decisions and witnesses against the original formal specifications. The study measures comparison over declared inputs. Reading an unfamiliar statute and deciding which premises govern are separate tasks.
+
+[Results by family and limitations](ssvb/report/README.md) · [One error in just four of 1,280 combinations](ssvb/report/example.svg) · [Study protocol](ssvb/PROTOCOL.md)
 
 ## Quickstart
 

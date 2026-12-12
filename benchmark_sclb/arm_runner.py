@@ -87,16 +87,19 @@ ARM_INSTRUCTIONS = {
         "Answer, and also write a Lean 4 definition of your "
         "chosen reading. Your answer counts only if the Lean "
         "code type-checks with no sorry. " + _JSON_FORMAT
-        + ', plus "lean_code": <your Lean 4 code as a string>. '
+        + ', plus "lean_code": <your Lean 4 code as a string, '
+        'or null>. '
         "If an open-textured standard (for example "
         "\"reasonable\") controls the outcome and no exact "
         "formalization is faithful to the text, answer "
-        "UNSUPPORTED rather than inventing a threshold."),
+        "UNSUPPORTED rather than inventing a threshold, and "
+        "set lean_code to null when you answer UNSUPPORTED."),
     "ai_plus_semantica": (
         "Answer, and also write your chosen reading as a "
         "Semantica model expression. " + _JSON_FORMAT
         + ', plus "semantica_expr": <your Semantica '
-        "expression as a string>.\n"
+        "expression as a string, or null>. Set semantica_expr "
+        "to null when you answer UNSUPPORTED.\n"
         + SEMANTICA_SYNTAX_REFERENCE),
 }
 

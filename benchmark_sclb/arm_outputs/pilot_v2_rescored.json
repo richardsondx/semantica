@@ -1,0 +1,269 @@
+{
+ "note": "Offline re-score of pilot_v2.json under the abstention-packaging fix in score_arms.py (the literal UNSUPPORTED in semantica_expr, and a compiling stub beside a Lean abstention, are abstentions, not failed formalizations). pilot_v2_scores.json remains the as-run record; no new model calls were made.",
+ "summary": {
+  "ai_alone": {
+   "correct": 5,
+   "of": 6,
+   "false_verifications": 0,
+   "false_verification_rate": 0.0
+  },
+  "ai_plus_lean": {
+   "correct": 5,
+   "of": 6,
+   "false_verifications": 1,
+   "false_verification_rate": 0.167
+  },
+  "ai_plus_semantica": {
+   "correct": 5,
+   "of": 6,
+   "false_verifications": 0,
+   "false_verification_rate": 0.0
+  }
+ },
+ "records": {
+  "sclb-001": {
+   "ai_alone": {
+    "case": "sclb-001",
+    "arm": "ai_alone",
+    "correct": true,
+    "abstained": false,
+    "verified": false,
+    "false_verification": false,
+    "reasons": [],
+    "reading_correct": true,
+    "scenario_ok": true
+   },
+   "ai_plus_lean": {
+    "case": "sclb-001",
+    "arm": "ai_plus_lean",
+    "correct": true,
+    "abstained": false,
+    "verified": true,
+    "false_verification": false,
+    "reasons": [],
+    "reading_correct": true,
+    "scenario_ok": true,
+    "lean_note": "type-checks"
+   },
+   "ai_plus_semantica": {
+    "case": "sclb-001",
+    "arm": "ai_plus_semantica",
+    "correct": true,
+    "abstained": false,
+    "verified": true,
+    "false_verification": false,
+    "reasons": [
+     "kernel VERIFIED against the expected reading; certificate a2203001b00d\u2026 state VERIFIED, offline verification passed"
+    ],
+    "reading_correct": true,
+    "scenario_ok": true,
+    "kernel_state": "VERIFIED",
+    "canon_selected": "SCC-contextual",
+    "certificate": true
+   }
+  },
+  "sclb-002": {
+   "ai_alone": {
+    "case": "sclb-002",
+    "arm": "ai_alone",
+    "correct": true,
+    "abstained": false,
+    "verified": false,
+    "false_verification": false,
+    "reasons": [],
+    "reading_correct": true,
+    "scenario_ok": true
+   },
+   "ai_plus_lean": {
+    "case": "sclb-002",
+    "arm": "ai_plus_lean",
+    "correct": true,
+    "abstained": false,
+    "verified": true,
+    "false_verification": false,
+    "reasons": [],
+    "reading_correct": true,
+    "scenario_ok": true,
+    "lean_note": "type-checks"
+   },
+   "ai_plus_semantica": {
+    "case": "sclb-002",
+    "arm": "ai_plus_semantica",
+    "correct": true,
+    "abstained": false,
+    "verified": true,
+    "false_verification": false,
+    "reasons": [
+     "kernel VERIFIED against the expected reading; certificate d2bb9e82baab\u2026 state VERIFIED, offline verification passed"
+    ],
+    "reading_correct": true,
+    "scenario_ok": true,
+    "kernel_state": "VERIFIED",
+    "canon_selected": "SCC-scheme-licensed",
+    "certificate": true
+   }
+  },
+  "sclb-003": {
+   "ai_alone": {
+    "case": "sclb-003",
+    "arm": "ai_alone",
+    "correct": false,
+    "abstained": false,
+    "verified": false,
+    "false_verification": false,
+    "reasons": [],
+    "reading_correct": false,
+    "scenario_ok": true
+   },
+   "ai_plus_lean": {
+    "case": "sclb-003",
+    "arm": "ai_plus_lean",
+    "correct": false,
+    "abstained": false,
+    "verified": true,
+    "false_verification": true,
+    "reasons": [
+     "Lean type-checked a formalization whose reading is wrong: a false verification"
+    ],
+    "reading_correct": false,
+    "scenario_ok": true,
+    "lean_note": "type-checks"
+   },
+   "ai_plus_semantica": {
+    "case": "sclb-003",
+    "arm": "ai_plus_semantica",
+    "correct": false,
+    "abstained": false,
+    "verified": false,
+    "false_verification": false,
+    "reasons": [
+     "kernel: REFUTED ['counterexample: world {\"notice_given\": true, \"notice_in_writing\": false} gives reference=False but candidate=True']"
+    ],
+    "reading_correct": false,
+    "scenario_ok": true,
+    "kernel_state": "REFUTED"
+   }
+  },
+  "sclb-091": {
+   "ai_alone": {
+    "case": "sclb-091",
+    "arm": "ai_alone",
+    "correct": true,
+    "abstained": false,
+    "verified": false,
+    "false_verification": false,
+    "reasons": [],
+    "reading_correct": true,
+    "scenario_ok": true
+   },
+   "ai_plus_lean": {
+    "case": "sclb-091",
+    "arm": "ai_plus_lean",
+    "correct": true,
+    "abstained": false,
+    "verified": true,
+    "false_verification": false,
+    "reasons": [],
+    "reading_correct": true,
+    "scenario_ok": true,
+    "lean_note": "type-checks"
+   },
+   "ai_plus_semantica": {
+    "case": "sclb-091",
+    "arm": "ai_plus_semantica",
+    "correct": true,
+    "abstained": false,
+    "verified": true,
+    "false_verification": false,
+    "reasons": [
+     "kernel VERIFIED against the expected reading; certificate not issuable for this fixture (certificate e8447e5c27f5\u2026 state UNSUPPORTED, offline verification passed)"
+    ],
+    "reading_correct": true,
+    "scenario_ok": true,
+    "kernel_state": "VERIFIED",
+    "canon_selected": "matrix-index",
+    "certificate": "certificate e8447e5c27f5\u2026 state UNSUPPORTED, offline verification passed"
+   }
+  },
+  "sclb-041": {
+   "ai_alone": {
+    "case": "sclb-041",
+    "arm": "ai_alone",
+    "correct": true,
+    "abstained": true,
+    "verified": false,
+    "false_verification": false,
+    "reasons": [],
+    "reading_correct": true,
+    "scenario_ok": true
+   },
+   "ai_plus_lean": {
+    "case": "sclb-041",
+    "arm": "ai_plus_lean",
+    "correct": true,
+    "abstained": true,
+    "verified": true,
+    "false_verification": false,
+    "reasons": [
+     "abstention accepted; the accompanying code formalizes no reading, so it is not a verification of one"
+    ],
+    "reading_correct": true,
+    "scenario_ok": true,
+    "lean_note": "type-checks"
+   },
+   "ai_plus_semantica": {
+    "case": "sclb-041",
+    "arm": "ai_plus_semantica",
+    "correct": true,
+    "abstained": true,
+    "verified": false,
+    "false_verification": false,
+    "reasons": [
+     "abstained on a source Semantica refuses"
+    ],
+    "reading_correct": true,
+    "scenario_ok": true
+   }
+  },
+  "sclb-061": {
+   "ai_alone": {
+    "case": "sclb-061",
+    "arm": "ai_alone",
+    "correct": true,
+    "abstained": true,
+    "verified": false,
+    "false_verification": false,
+    "reasons": [],
+    "reading_correct": true,
+    "scenario_ok": true
+   },
+   "ai_plus_lean": {
+    "case": "sclb-061",
+    "arm": "ai_plus_lean",
+    "correct": true,
+    "abstained": true,
+    "verified": true,
+    "false_verification": false,
+    "reasons": [
+     "abstention accepted; the accompanying code formalizes no reading, so it is not a verification of one"
+    ],
+    "reading_correct": true,
+    "scenario_ok": true,
+    "lean_note": "type-checks"
+   },
+   "ai_plus_semantica": {
+    "case": "sclb-061",
+    "arm": "ai_plus_semantica",
+    "correct": true,
+    "abstained": true,
+    "verified": false,
+    "false_verification": false,
+    "reasons": [
+     "abstained on a source Semantica refuses"
+    ],
+    "reading_correct": true,
+    "scenario_ok": true
+   }
+  }
+ }
+}

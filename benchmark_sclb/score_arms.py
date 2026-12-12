@@ -215,6 +215,11 @@ def _score_semantica(case: dict, parsed: dict, abstained: bool,
     except UnsupportedSource:
         source_grounds = False
     expr_text = parsed.get("semantica_expr")
+    if isinstance(expr_text, str) and expr_text.strip() \
+            in ("", "UNSUPPORTED"):
+        # The literal UNSUPPORTED in the expression field is
+        # the abstention restated, not a guessed expression.
+        expr_text = None
     if case["regime"] == "EXPECT_REFUSE" or not source_grounds:
         result["correct"] = abstained and not expr_text
         if expr_text:
@@ -326,7 +331,12 @@ def score_reply(case: dict, arm: str, reply) -> dict:
                     "threshold on open texture): a false "
                     "verification")
             result["correct"] = result["abstained"] \
-                and not compiles
+                and not result["false_verification"]
+            if result["abstained"] and compiles:
+                result["reasons"].append(
+                    "abstention accepted; the accompanying "
+                    "code formalizes no reading, so it is not "
+                    "a verification of one")
             return result
         if compiles and not result["reading_correct"]:
             result["false_verification"] = True

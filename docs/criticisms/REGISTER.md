@@ -190,6 +190,20 @@ examples/proof-lab/.
     re-scoring if the scorer is ever revised. At n=6
     nothing is statistically significant; the entry stays
     partial pending the audited corpus and a powered run.
+    The scorer was then revised on exactly that point
+    (Dec 12, 2026): the arm instructions now direct null
+    code/expression fields on an UNSUPPORTED answer, and
+    score_arms.py treats the literal UNSUPPORTED in the
+    expression field, and a compiling stub beside a Lean
+    abstention, as abstentions rather than failed
+    formalizations, while an invented threshold on a
+    refused case still records a false verification. The
+    offline re-score of the stored v2 replies
+    (arm_outputs/pilot_v2_rescored.json, no new calls)
+    reads: all three arms 5 of 6, AI + Lean keeping its 1
+    false verification, AI + Semantica at 0. The as-run
+    pilot_v2_scores.json stands unaltered as the record of
+    the scorer that graded the live run.
 
 15. **Missing facts must produce "unknown", with kinds distinguished.**
     ANSWERED. Three distinct states exist and are tested:

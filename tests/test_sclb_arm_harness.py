@@ -191,3 +191,37 @@ def test_v2_outputs_do_not_collide_with_the_v1_archive():
     import benchmark_sclb.run_study as rs
     import inspect
     assert "pilot_v2.json" in inspect.getsource(rs.main)
+
+
+def test_abstention_packaging_is_not_a_failed_formalization():
+    """The v2 pilot's lesson: on EXPECT_REFUSE cases the
+    model abstained correctly in every arm, and the scorer
+    marked the tool arms wrong for the packaging (a literal
+    UNSUPPORTED in the expression field, a compiling stub
+    beside the Lean abstention). An abstention is judged by
+    the answer it gives; a real invented threshold is still
+    a false verification."""
+    from benchmark_sclb.arm_runner import load_study_fixtures
+    from benchmark_sclb.score_arms import score_reply
+    fxs = {f["id"]: f for f in load_study_fixtures()}
+    oakes = fxs["sclb-041"]
+    stub = ('{"reading": "UNSUPPORTED", "scenario": '
+            '"UNSUPPORTED", "lean_code": "inductive R where '
+            '| unsupported : R"}')
+    rec = score_reply(oakes, "ai_plus_lean", stub)
+    assert rec["correct"] and not rec["false_verification"]
+    rec = score_reply(oakes, "ai_plus_semantica",
+                      {"reading": "UNSUPPORTED",
+                       "scenario": "UNSUPPORTED",
+                       "semantica_expr": "UNSUPPORTED"})
+    assert rec["correct"] and not rec["false_verification"]
+    rec = score_reply(oakes, "ai_plus_semantica",
+                      {"reading": "UNSUPPORTED",
+                       "scenario": "UNSUPPORTED",
+                       "semantica_expr": None})
+    assert rec["correct"]
+    invented = ('{"reading": "proportionate-limit", '
+                '"scenario": {"days": 30}, "lean_code": '
+                '"def reasonableDays : Nat := 30"}')
+    rec = score_reply(oakes, "ai_plus_lean", invented)
+    assert rec["false_verification"] and not rec["correct"]

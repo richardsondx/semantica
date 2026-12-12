@@ -8,7 +8,7 @@ import platform
 
 import z3
 
-from . import checks, faults
+from . import checks, faults, evidence
 from .checks import ROOT, require
 
 BASE = ROOT / 'assurance'
@@ -27,7 +27,10 @@ def inputs():
     patterns = ['assurance/*.py', 'assurance/*.lean', 'assurance/PROTOCOL.md', 'assurance/requirements.txt',
                 'semantica/**/*.py', 'semantica/**/*.json', 'rules/**/*.json',
                 'lean/export/*.lean', 'lean/export/lake-manifest.json', 'lean/export/lean-toolchain', 'tools/lean_bridge.py',
-                'examples/lean-condition/*', 'benchmark100/provisions100.json']
+                'examples/lean-condition/*', 'benchmark100/run_climb.py',
+                'benchmark_sclb/run_sclb.py', 'benchmark_sclb/hypotheticals.py',
+                'benchmark_sclb/scenarios/*.tsv', 'benchmark_sclb/arm_outputs/pilot_v2_rescore.json', 'benchmark_sclb/cases/*.json',
+                'benchmark_sclb/manifest.json', 'examples/bell-expressvu-2002/bell_data.py', 'benchmark100/provisions100.json']
     return {str(p.relative_to(ROOT)): digest(p.read_bytes())
             for pattern in patterns for p in sorted(ROOT.glob(pattern)) if p.is_file()}
 
@@ -70,6 +73,7 @@ def measure():
     rows = list(checks.controlled())
     excerpts = list(checks.statutory())
     report.update(summary(rows, excerpts))
+    report.update(election=evidence.election(), legal=evidence.legal(), scope=evidence.scope(excerpts))
     require(len(report['attacks']) == 8 and sum(report['attacks'].values()) == 320,
             'missing attacks')
     require(len(report['faults']) == 5 and report['native']['comparisons'] == 4*64**3,
@@ -86,6 +90,7 @@ def publish(data, update):
     from .charts import render, readme
     files = {SNAPSHOT / k: v for k, v in data.items()}
     files.update(render(json.loads(data['summary.json']), json.loads(data['provisions.json'])))
+    files[SNAPSHOT / 'roadmap.md'] = evidence.ledger(json.loads(data['provisions.json']))
     page = ROOT / 'README.md'
     before, start, rest = page.read_text().partition('<!-- assurance:start -->')
     _, end, after = rest.partition('<!-- assurance:end -->')

@@ -22,6 +22,14 @@ def test_evidence_matches_public_tables_and_charts():
     for path, svg in render(data, excerpts).items():
         assert path.read_bytes() == svg
         assert ElementTree.fromstring(svg).find('{http://www.w3.org/2000/svg}title') is not None
+    assert data['scope'] == run.evidence.scope(excerpts)
+    assert data['election'] == run.evidence.election()
+    assert data['legal'] == run.evidence.legal()
+    hashes = json.loads((run.BASE / 'social/hashes.json').read_text())
+    for svg in render(data, excerpts):
+        if svg.stem != 'baseline':
+            for name in (f'results/{svg.name}', f'social/{svg.stem}.png'):
+                assert run.digest((run.BASE / name).read_bytes()) == hashes[name]
     run.publish({p.name: p.read_bytes() for p in run.SNAPSHOT.glob('*.json*')}, False)
 
 

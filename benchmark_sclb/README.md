@@ -1,16 +1,53 @@
 # SCLB-100: the Semantica Canadian Legal Benchmark
 
-100 Supreme Court of Canada cases across 10 categories of
-semantic reasoning, split 2 regression controls, 18 dev,
-20 validation, and 60 frozen holdout. Splits and expected
-regimes are pre-registered in manifest.json (built by
-build_manifest.py); HOLDOUT_LOCK.json pins a SHA-256 of
-every holdout entry, and CI fails if a frozen entry
-changes.
+![Cases tested and split coverage](../assurance/results/sclb.svg)
 
-- run_sclb.py: the 4-stage evaluator. It evaluates only
-  populated cases (fixtures in cases/) and reports coverage
-  separately from accuracy in RESULTS.md.
+[What the stages measure](../README.md#canadian-legal-benchmark-sclb-100) · [Results by case](RESULTS.md)
+
+## Run the 100 case tests
+
+From the repository root with the development dependencies installed, run
+
+```sh
+python -m pytest tests/test_case_coverage.py -v
+python -m pytest tests/test_case_coverage.py -k sclb-006 -v
+python benchmark_sclb/run_sclb.py
+```
+
+The first command runs one test for every registered ID plus four checks that reject invalid scenarios. The second selects a single case. The third rebuilds the [case explorer](RESULTS.md#case-explorer).
+
+| Evidence | IDs | What counts as success |
+|---|---:|---|
+| Staged fixtures | 15 | Pass the applicable tests of readings, refusal, context, authority or tampering. Includes two controls and thirteen development examples. |
+| Public hypothetical comparisons | 85 | Reproduce a supplied disagreement on two rules, find agreement elsewhere and check the entire declared Boolean domain. |
+
+The [scenarios](scenarios/) take their topics from the [manifest](manifest.json). Each row supplies the case number, a hypothetical question, readings A and B, facts and expected answers (1 for yes, 0 for no). These are invented alternatives for software testing. They contain no quotations or reference decisions. A judgment such as reasonableness is a supplied fact. A hypothetical attached to a refusal topic does **not** test whether the original question should be refused.
+
+The [scenario runner](hypotheticals.py) compares both readings with a separate Boolean evaluator at every assignment. It checks the exhaustive kernel and Z3 witnesses, asks the ambiguity checker for a separating case and removes a declared variable to test refusal. It reports which single fact changes restore agreement. Agreement between implementations does not validate the modeling choices.
+
+## Split integrity
+
+The original split remains 2 controls, 18 development, 20 validation and 60 holdout cases. [HOLDOUT_LOCK.json](HOLDOUT_LOCK.json) still pins the original entries. The hypothetical track uses public challenge descriptions, including the 20 validation and 60 holdout topics. **Treat all 100 topics as exposed.** No blind outcome was tested. Use a newly sequestered set for unseen-topic claims. When promoting a case to the staged track, remove its synthetic row from the active TSV in the same change. Missing or overlapping IDs fail the run.
+
+## Why only 15 staged tests?
+
+The manifest records names, citations, issues and expected regimes. It cannot by itself tell us which words applied at the time, which facts distinguish rival readings or why a particular authority should control. The project labels three fixtures audited, five scoped models and seven operative phrases. Even the staged tests differ in depth.
+
+| Split | Staged | Hypotheticals only |
+|---|---:|---:|
+| Controls | 2 | 0 |
+| Development | 13 | 5 |
+| Validation | 0 | 20 |
+| Holdout | 0 | 60 |
+
+Run `python benchmark_sclb/validate_bundle.py --missing` to list the development and validation gaps. The [external evaluator](blind.py) checks separately supplied bundles against the frozen manifest. A pinned list of case names cannot stand in for the required source, reference readings, effective dates, review records and expected outcomes.
+
+### Have we measured performance on 100 unseen topics?
+
+No. To run a programmatic transfer test, freeze the code, test generator, scoring rules and exclusions first. Sample new topic families from an external source after that freeze. Deduplicate against all public examples by issue, statute and rule structure. Use independently executable reference rules for mechanical questions, keep refusals and missing labels visible, and publish the first run before tuning. Record how many sampled topics lack usable reference rules. This measures transfer of formal checks. A source's absence from the repository cannot prove that an external AI never encountered it.
+
+## Other tools
+
 - stats.py: exact McNemar tests and Wilson intervals for
   the paired arm comparison.
 - arm_runner.py: the 3-arm study harness (AI alone,

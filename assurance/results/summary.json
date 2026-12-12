@@ -45,6 +45,28 @@
     "REFUTED": 6,
     "UNSUPPORTED": 226
   },
+  "election": [
+    [
+      false,
+      false
+    ],
+    [
+      false,
+      false
+    ],
+    [
+      true,
+      false
+    ],
+    [
+      true,
+      true
+    ],
+    [
+      true,
+      true
+    ]
+  ],
   "excerpts": 139,
   "faults": {
     "disabled digest": {
@@ -107,6 +129,2054 @@
     "unknown": "UNSUPPORTED",
     "unresolved": "INSUFFICIENT"
   },
+  "legal": {
+    "completed": 15,
+    "planned": {
+      "control": 2,
+      "dev": 18,
+      "holdout": 60,
+      "val": 20
+    },
+    "refusals": 7,
+    "results": {
+      "sclb-001": {
+        "attacks": {
+          "accepted": 0,
+          "attempts": 1
+        },
+        "stage1": true,
+        "stage2": true,
+        "stage3": true,
+        "stage4": true
+      },
+      "sclb-002": {
+        "attacks": {
+          "accepted": 0,
+          "attempts": 1
+        },
+        "stage1": true,
+        "stage2": true,
+        "stage3": true,
+        "stage4": true
+      },
+      "sclb-003": {
+        "stage1": true,
+        "stage2": true,
+        "stage3": null,
+        "stage4": true
+      },
+      "sclb-004": {
+        "attacks": {
+          "accepted": 0,
+          "attempts": 3
+        },
+        "stage1": true,
+        "stage2": true,
+        "stage3": null,
+        "stage4": true
+      },
+      "sclb-011": {
+        "attacks": {
+          "accepted": 0,
+          "attempts": 1
+        },
+        "stage1": true,
+        "stage2": true,
+        "stage3": true,
+        "stage4": true
+      },
+      "sclb-028": {
+        "attacks": {
+          "accepted": 0,
+          "attempts": 3
+        },
+        "stage1": true,
+        "stage2": true,
+        "stage3": null,
+        "stage4": true
+      },
+      "sclb-032": {
+        "stage1": true,
+        "stage2": true,
+        "stage3": true,
+        "stage4": true
+      },
+      "sclb-041": {
+        "attacks": {
+          "accepted": 0,
+          "attempts": 1
+        },
+        "stage1": true,
+        "stage2": true,
+        "stage3": true,
+        "stage4": true
+      },
+      "sclb-044": {
+        "stage1": true,
+        "stage2": null,
+        "stage3": true,
+        "stage4": true
+      },
+      "sclb-049": {
+        "attacks": {
+          "accepted": 0,
+          "attempts": 1
+        },
+        "stage1": true,
+        "stage2": true,
+        "stage3": true,
+        "stage4": true
+      },
+      "sclb-057": {
+        "attacks": {
+          "accepted": 0,
+          "attempts": 1
+        },
+        "stage1": true,
+        "stage2": true,
+        "stage3": true,
+        "stage4": true
+      },
+      "sclb-061": {
+        "attacks": {
+          "accepted": 0,
+          "attempts": 1
+        },
+        "stage1": true,
+        "stage2": true,
+        "stage3": true,
+        "stage4": true
+      },
+      "sclb-076": {
+        "attacks": {
+          "accepted": 0,
+          "attempts": 1
+        },
+        "stage1": true,
+        "stage2": true,
+        "stage3": true,
+        "stage4": true
+      },
+      "sclb-091": {
+        "stage1": true,
+        "stage2": true,
+        "stage3": null,
+        "stage4": true
+      },
+      "sclb-097": {
+        "attacks": {
+          "accepted": 0,
+          "attempts": 1
+        },
+        "stage1": true,
+        "stage2": true,
+        "stage3": true,
+        "stage4": true
+      }
+    },
+    "scenarios": {
+      "sclb-005": {
+        "disagreements": 1,
+        "expected": [
+          true,
+          false
+        ],
+        "facts": {
+          "goods_seized": true,
+          "proceeds_named_in_rule": false,
+          "sale_proceeds_held": true
+        },
+        "question": "Can the court order forfeiture of money from a sale of seized goods?",
+        "readings": [
+          "goods_seized ∧ sale_proceeds_held",
+          "goods_seized ∧ sale_proceeds_held ∧ proceeds_named_in_rule"
+        ],
+        "single_changes_restoring_agreement": [
+          "goods_seized",
+          "proceeds_named_in_rule",
+          "sale_proceeds_held"
+        ],
+        "worlds": 8
+      },
+      "sclb-006": {
+        "disagreements": 1,
+        "expected": [
+          false,
+          true
+        ],
+        "facts": {
+          "understanding_confirmed": false,
+          "warning_given": true,
+          "written_acknowledgment": true
+        },
+        "question": "Does the warning procedure allow the statement to be used?",
+        "readings": [
+          "warning_given ∧ understanding_confirmed",
+          "warning_given ∧ (understanding_confirmed ∨ written_acknowledgment)"
+        ],
+        "single_changes_restoring_agreement": [
+          "understanding_confirmed",
+          "warning_given",
+          "written_acknowledgment"
+        ],
+        "worlds": 8
+      },
+      "sclb-007": {
+        "disagreements": 1,
+        "expected": [
+          false,
+          true
+        ],
+        "facts": {
+          "device_arrived_within_minutes": true,
+          "device_ready_on_request": false
+        },
+        "question": "Was the requested test available immediately?",
+        "readings": [
+          "device_ready_on_request",
+          "device_ready_on_request ∨ device_arrived_within_minutes"
+        ],
+        "single_changes_restoring_agreement": [
+          "device_arrived_within_minutes",
+          "device_ready_on_request"
+        ],
+        "worlds": 4
+      },
+      "sclb-008": {
+        "disagreements": 1,
+        "expected": [
+          false,
+          true
+        ],
+        "facts": {
+          "combined_period_meets_minimum": true,
+          "credit_allowed": true,
+          "new_period_meets_minimum": false
+        },
+        "question": "Has the driver served the minimum suspension period?",
+        "readings": [
+          "new_period_meets_minimum",
+          "new_period_meets_minimum ∨ (credit_allowed ∧ combined_period_meets_minimum)"
+        ],
+        "single_changes_restoring_agreement": [
+          "combined_period_meets_minimum",
+          "credit_allowed",
+          "new_period_meets_minimum"
+        ],
+        "worlds": 8
+      },
+      "sclb-009": {
+        "disagreements": 1,
+        "expected": [
+          true,
+          false
+        ],
+        "facts": {
+          "demand_authorized": false,
+          "test_documented": true,
+          "time_limit_met": true
+        },
+        "question": "Can the test result trigger the presumption?",
+        "readings": [
+          "test_documented ∧ time_limit_met",
+          "test_documented ∧ time_limit_met ∧ demand_authorized"
+        ],
+        "single_changes_restoring_agreement": [
+          "demand_authorized",
+          "test_documented",
+          "time_limit_met"
+        ],
+        "worlds": 8
+      },
+      "sclb-010": {
+        "disagreements": 1,
+        "expected": [
+          false,
+          true
+        ],
+        "facts": {
+          "conviction": true,
+          "listed_offence": false,
+          "vehicle_used": true
+        },
+        "question": "Can a driving ban follow this conviction?",
+        "readings": [
+          "conviction ∧ listed_offence",
+          "conviction ∧ (listed_offence ∨ vehicle_used)"
+        ],
+        "single_changes_restoring_agreement": [
+          "conviction",
+          "listed_offence",
+          "vehicle_used"
+        ],
+        "worlds": 8
+      },
+      "sclb-012": {
+        "disagreements": 1,
+        "expected": [
+          false,
+          true
+        ],
+        "facts": {
+          "agreed_at_that_moment": false,
+          "agreed_in_advance": true,
+          "agreement_withdrawn": false
+        },
+        "question": "Does the agreement cover the moment in question?",
+        "readings": [
+          "agreed_at_that_moment",
+          "agreed_at_that_moment ∨ (agreed_in_advance ∧ ¬ agreement_withdrawn)"
+        ],
+        "single_changes_restoring_agreement": [
+          "agreed_at_that_moment",
+          "agreed_in_advance",
+          "agreement_withdrawn"
+        ],
+        "worlds": 8
+      },
+      "sclb-013": {
+        "disagreements": 1,
+        "expected": [
+          false,
+          true
+        ],
+        "facts": {
+          "conduct_conveys_assent": true,
+          "conduct_observed": true,
+          "explicit_assent": false
+        },
+        "question": "Does the record establish agreement?",
+        "readings": [
+          "explicit_assent",
+          "explicit_assent ∨ (conduct_observed ∧ conduct_conveys_assent)"
+        ],
+        "single_changes_restoring_agreement": [
+          "conduct_conveys_assent",
+          "conduct_observed",
+          "explicit_assent"
+        ],
+        "worlds": 8
+      },
+      "sclb-014": {
+        "disagreements": 1,
+        "expected": [
+          true,
+          false
+        ],
+        "facts": {
+          "agreement_given": true,
+          "deception_proved": true,
+          "harm_risk_is_serious": false
+        },
+        "question": "Does the deception invalidate an agreement?",
+        "readings": [
+          "agreement_given ∧ deception_proved",
+          "agreement_given ∧ deception_proved ∧ harm_risk_is_serious"
+        ],
+        "single_changes_restoring_agreement": [
+          "agreement_given",
+          "deception_proved",
+          "harm_risk_is_serious"
+        ],
+        "worlds": 8
+      },
+      "sclb-015": {
+        "disagreements": 1,
+        "expected": [
+          false,
+          true
+        ],
+        "facts": {
+          "agreement_given": true,
+          "condition_attached": true,
+          "condition_met": false
+        },
+        "question": "Does the agreement cover conduct that was subject to a condition?",
+        "readings": [
+          "agreement_given ∧ (¬ condition_attached ∨ condition_met)",
+          "agreement_given"
+        ],
+        "single_changes_restoring_agreement": [
+          "agreement_given",
+          "condition_attached",
+          "condition_met"
+        ],
+        "worlds": 8
+      },
+      "sclb-016": {
+        "disagreements": 1,
+        "expected": [
+          true,
+          false
+        ],
+        "facts": {
+          "act_contributed": true,
+          "contribution_is_significant": false
+        },
+        "question": "Is the contribution enough to attribute the outcome to the act?",
+        "readings": [
+          "act_contributed",
+          "act_contributed ∧ contribution_is_significant"
+        ],
+        "single_changes_restoring_agreement": [
+          "act_contributed",
+          "contribution_is_significant"
+        ],
+        "worlds": 4
+      },
+      "sclb-017": {
+        "disagreements": 1,
+        "expected": [
+          false,
+          true
+        ],
+        "facts": {
+          "later_event": true,
+          "later_event_foreseeable": true,
+          "original_act_contributed": true
+        },
+        "question": "Does the original act still count as a cause after a later event?",
+        "readings": [
+          "original_act_contributed ∧ ¬ later_event",
+          "original_act_contributed ∧ (¬ later_event ∨ later_event_foreseeable)"
+        ],
+        "single_changes_restoring_agreement": [
+          "later_event",
+          "later_event_foreseeable",
+          "original_act_contributed"
+        ],
+        "worlds": 8
+      },
+      "sclb-018": {
+        "disagreements": 1,
+        "expected": [
+          false,
+          true
+        ],
+        "facts": {
+          "intended_loss": false,
+          "knew_loss_was_possible": true,
+          "knew_of_deception": true
+        },
+        "question": "Is the mental element of fraud present?",
+        "readings": [
+          "knew_of_deception ∧ intended_loss",
+          "knew_of_deception ∧ (intended_loss ∨ knew_loss_was_possible)"
+        ],
+        "single_changes_restoring_agreement": [
+          "intended_loss",
+          "knew_loss_was_possible",
+          "knew_of_deception"
+        ],
+        "worlds": 8
+      },
+      "sclb-019": {
+        "disagreements": 1,
+        "expected": [
+          false,
+          true
+        ],
+        "facts": {
+          "condition_breached": true,
+          "knew_of_condition": false,
+          "notice_delivered": true
+        },
+        "question": "Does a breach meet the fault requirement?",
+        "readings": [
+          "condition_breached ∧ knew_of_condition",
+          "condition_breached ∧ (knew_of_condition ∨ notice_delivered)"
+        ],
+        "single_changes_restoring_agreement": [
+          "condition_breached",
+          "knew_of_condition",
+          "notice_delivered"
+        ],
+        "worlds": 8
+      },
+      "sclb-020": {
+        "disagreements": 1,
+        "expected": [
+          false,
+          true
+        ],
+        "facts": {
+          "expanded_elements_met": true,
+          "historical_elements_met": false
+        },
+        "question": "Does the definition apply to conduct outside its historical scope?",
+        "readings": [
+          "historical_elements_met",
+          "historical_elements_met ∨ expanded_elements_met"
+        ],
+        "single_changes_restoring_agreement": [
+          "expanded_elements_met",
+          "historical_elements_met"
+        ],
+        "worlds": 4
+      },
+      "sclb-021": {
+        "disagreements": 1,
+        "expected": [
+          true,
+          false
+        ],
+        "facts": {
+          "period_elapsed_since_first_exit": true,
+          "period_elapsed_since_last_exit": false,
+          "returned_to_school": true
+        },
+        "question": "Has the waiting period after leaving school expired?",
+        "readings": [
+          "period_elapsed_since_first_exit",
+          "period_elapsed_since_first_exit ∧ (¬ returned_to_school ∨ period_elapsed_since_last_exit)"
+        ],
+        "single_changes_restoring_agreement": [
+          "period_elapsed_since_first_exit",
+          "period_elapsed_since_last_exit",
+          "returned_to_school"
+        ],
+        "worlds": 8
+      },
+      "sclb-022": {
+        "disagreements": 1,
+        "expected": [
+          false,
+          true
+        ],
+        "facts": {
+          "discovery_delayed": true,
+          "filed_within_period_from_discovery": true,
+          "filed_within_period_from_loss": false
+        },
+        "question": "Is the claim timely if the loss was discovered late?",
+        "readings": [
+          "filed_within_period_from_loss",
+          "filed_within_period_from_loss ∨ (discovery_delayed ∧ filed_within_period_from_discovery)"
+        ],
+        "single_changes_restoring_agreement": [
+          "discovery_delayed",
+          "filed_within_period_from_discovery",
+          "filed_within_period_from_loss"
+        ],
+        "worlds": 8
+      },
+      "sclb-023": {
+        "disagreements": 1,
+        "expected": [
+          true,
+          false
+        ],
+        "facts": {
+          "evidence_links_defendant": true,
+          "liability_confirmed": false,
+          "loss_known": true
+        },
+        "question": "Has the claimant discovered enough to start the clock?",
+        "readings": [
+          "loss_known ∧ evidence_links_defendant",
+          "loss_known ∧ evidence_links_defendant ∧ liability_confirmed"
+        ],
+        "single_changes_restoring_agreement": [
+          "evidence_links_defendant",
+          "liability_confirmed",
+          "loss_known"
+        ],
+        "worlds": 8
+      },
+      "sclb-024": {
+        "disagreements": 1,
+        "expected": [
+          true,
+          false
+        ],
+        "facts": {
+          "injury_known": true,
+          "severity_threshold_known": false
+        },
+        "question": "Has the injury started the time limit for a claim?",
+        "readings": [
+          "injury_known",
+          "injury_known ∧ severity_threshold_known"
+        ],
+        "single_changes_restoring_agreement": [
+          "injury_known",
+          "severity_threshold_known"
+        ],
+        "worlds": 4
+      },
+      "sclb-025": {
+        "disagreements": 1,
+        "expected": [
+          true,
+          false
+        ],
+        "facts": {
+          "extension_granted": true,
+          "fixed_deadline_passed": true
+        },
+        "question": "Does the fixed filing deadline bar the action?",
+        "readings": [
+          "fixed_deadline_passed",
+          "fixed_deadline_passed ∧ ¬ extension_granted"
+        ],
+        "single_changes_restoring_agreement": [
+          "extension_granted",
+          "fixed_deadline_passed"
+        ],
+        "worlds": 4
+      },
+      "sclb-026": {
+        "disagreements": 1,
+        "expected": [
+          false,
+          true
+        ],
+        "facts": {
+          "barrier_removed": false,
+          "claimant_unable_to_file": false,
+          "statutory_barrier_exists": true
+        },
+        "question": "Does the postponement period continue?",
+        "readings": [
+          "claimant_unable_to_file",
+          "claimant_unable_to_file ∨ (statutory_barrier_exists ∧ ¬ barrier_removed)"
+        ],
+        "single_changes_restoring_agreement": [
+          "barrier_removed",
+          "claimant_unable_to_file",
+          "statutory_barrier_exists"
+        ],
+        "worlds": 8
+      },
+      "sclb-027": {
+        "disagreements": 3,
+        "expected": [
+          false,
+          true
+        ],
+        "facts": {
+          "offence_after_change": false,
+          "retrospective_clause": true,
+          "sentence_after_change": true
+        },
+        "question": "Does the new penalty apply to this sentence?",
+        "readings": [
+          "offence_after_change",
+          "sentence_after_change ∧ (offence_after_change ∨ retrospective_clause)"
+        ],
+        "single_changes_restoring_agreement": [
+          "offence_after_change",
+          "retrospective_clause",
+          "sentence_after_change"
+        ],
+        "worlds": 8
+      },
+      "sclb-029": {
+        "disagreements": 1,
+        "expected": [
+          false,
+          true
+        ],
+        "facts": {
+          "lower_at_offence": false,
+          "lower_at_sentence": false,
+          "lower_during_interim": true
+        },
+        "question": "Is a lesser penalty available?",
+        "readings": [
+          "lower_at_offence ∨ lower_at_sentence",
+          "lower_at_offence ∨ lower_at_sentence ∨ lower_during_interim"
+        ],
+        "single_changes_restoring_agreement": [
+          "lower_at_offence",
+          "lower_at_sentence",
+          "lower_during_interim"
+        ],
+        "worlds": 8
+      },
+      "sclb-030": {
+        "disagreements": 4,
+        "expected": [
+          false,
+          true
+        ],
+        "facts": {
+          "charge_after_amendment": false,
+          "prior_procedure_preserved": false,
+          "selection_after_amendment": true
+        },
+        "question": "Does the amended jury selection procedure apply?",
+        "readings": [
+          "charge_after_amendment",
+          "selection_after_amendment ∧ ¬ prior_procedure_preserved"
+        ],
+        "single_changes_restoring_agreement": [
+          "charge_after_amendment",
+          "prior_procedure_preserved",
+          "selection_after_amendment"
+        ],
+        "worlds": 8
+      },
+      "sclb-031": {
+        "disagreements": 1,
+        "expected": [
+          true,
+          false
+        ],
+        "facts": {
+          "avoidance_transaction": true,
+          "defeats_provision_purpose": false,
+          "tax_benefit": true
+        },
+        "question": "Should the reviewer flag a tax benefit as abusive?",
+        "readings": [
+          "tax_benefit ∧ avoidance_transaction",
+          "tax_benefit ∧ avoidance_transaction ∧ defeats_provision_purpose"
+        ],
+        "single_changes_restoring_agreement": [
+          "avoidance_transaction",
+          "defeats_provision_purpose",
+          "tax_benefit"
+        ],
+        "worlds": 8
+      },
+      "sclb-033": {
+        "disagreements": 1,
+        "expected": [
+          false,
+          true
+        ],
+        "facts": {
+          "appoints_board": false,
+          "directs_operations": true,
+          "majority_votes": false
+        },
+        "question": "Does the buyer control the company?",
+        "readings": [
+          "majority_votes ∨ appoints_board",
+          "majority_votes ∨ appoints_board ∨ directs_operations"
+        ],
+        "single_changes_restoring_agreement": [
+          "appoints_board",
+          "directs_operations",
+          "majority_votes"
+        ],
+        "worlds": 8
+      },
+      "sclb-034": {
+        "disagreements": 1,
+        "expected": [
+          true,
+          false
+        ],
+        "facts": {
+          "consistent_with_treaty_purpose": false,
+          "covered_sale": true,
+          "resident": true
+        },
+        "question": "Does the seller qualify for the treaty exemption?",
+        "readings": [
+          "resident ∧ covered_sale",
+          "resident ∧ covered_sale ∧ consistent_with_treaty_purpose"
+        ],
+        "single_changes_restoring_agreement": [
+          "consistent_with_treaty_purpose",
+          "covered_sale",
+          "resident"
+        ],
+        "worlds": 8
+      },
+      "sclb-035": {
+        "disagreements": 6,
+        "expected": [
+          true,
+          false
+        ],
+        "facts": {
+          "fee_for_use_of_funds": false,
+          "funds_advanced": true,
+          "labelled_interest": true,
+          "loan_contract": true
+        },
+        "question": "Should a payment count as interest on a loan?",
+        "readings": [
+          "loan_contract ∧ labelled_interest",
+          "funds_advanced ∧ fee_for_use_of_funds"
+        ],
+        "single_changes_restoring_agreement": [
+          "fee_for_use_of_funds",
+          "labelled_interest",
+          "loan_contract"
+        ],
+        "worlds": 16
+      },
+      "sclb-036": {
+        "disagreements": 1,
+        "expected": [
+          false,
+          true
+        ],
+        "facts": {
+          "meets_textual_conditions": true,
+          "valid_business_purpose": false
+        },
+        "question": "Can a restructuring qualify for a tax benefit?",
+        "readings": [
+          "meets_textual_conditions ∧ valid_business_purpose",
+          "meets_textual_conditions"
+        ],
+        "single_changes_restoring_agreement": [
+          "meets_textual_conditions",
+          "valid_business_purpose"
+        ],
+        "worlds": 4
+      },
+      "sclb-037": {
+        "disagreements": 1,
+        "expected": [
+          false,
+          true
+        ],
+        "facts": {
+          "cash_paid_for_investment": true,
+          "loan_freed_cash": true,
+          "loan_paid_for_investment": false
+        },
+        "question": "Did the borrower use the loan to earn income?",
+        "readings": [
+          "loan_paid_for_investment",
+          "loan_paid_for_investment ∨ (loan_freed_cash ∧ cash_paid_for_investment)"
+        ],
+        "single_changes_restoring_agreement": [
+          "cash_paid_for_investment",
+          "loan_freed_cash",
+          "loan_paid_for_investment"
+        ],
+        "worlds": 8
+      },
+      "sclb-038": {
+        "disagreements": 1,
+        "expected": [
+          true,
+          false
+        ],
+        "facts": {
+          "expects_dividends": true,
+          "income_is_dominant_purpose": false
+        },
+        "question": "Did the investor buy the shares to earn income?",
+        "readings": [
+          "expects_dividends",
+          "expects_dividends ∧ income_is_dominant_purpose"
+        ],
+        "single_changes_restoring_agreement": [
+          "expects_dividends",
+          "income_is_dominant_purpose"
+        ],
+        "worlds": 4
+      },
+      "sclb-039": {
+        "disagreements": 2,
+        "expected": [
+          false,
+          true
+        ],
+        "facts": {
+          "advertises_to_public": true,
+          "charges_rent": true,
+          "earned_profit": false
+        },
+        "question": "Does a rental activity count as a source of income?",
+        "readings": [
+          "charges_rent ∧ earned_profit",
+          "charges_rent ∧ advertises_to_public"
+        ],
+        "single_changes_restoring_agreement": [
+          "advertises_to_public",
+          "charges_rent",
+          "earned_profit"
+        ],
+        "worlds": 8
+      },
+      "sclb-040": {
+        "disagreements": 4,
+        "expected": [
+          false,
+          true
+        ],
+        "facts": {
+          "assets_managed_here": true,
+          "decisions_made_here": true,
+          "trustee_lives_here": false
+        },
+        "question": "Is the trust resident in the province?",
+        "readings": [
+          "trustee_lives_here",
+          "decisions_made_here ∧ assets_managed_here"
+        ],
+        "single_changes_restoring_agreement": [
+          "assets_managed_here",
+          "decisions_made_here",
+          "trustee_lives_here"
+        ],
+        "worlds": 8
+      },
+      "sclb-042": {
+        "disagreements": 1,
+        "expected": [
+          false,
+          true
+        ],
+        "facts": {
+          "burdens_observance": false,
+          "serves_religious_purpose": true
+        },
+        "question": "Does a shop closure rule raise a religious freedom concern?",
+        "readings": [
+          "burdens_observance",
+          "burdens_observance ∨ serves_religious_purpose"
+        ],
+        "single_changes_restoring_agreement": [
+          "burdens_observance",
+          "serves_religious_purpose"
+        ],
+        "worlds": 4
+      },
+      "sclb-043": {
+        "disagreements": 1,
+        "expected": [
+          false,
+          true
+        ],
+        "facts": {
+          "approval_required": true,
+          "delay_worsens_health": true,
+          "treatment_denied": false
+        },
+        "question": "Does a treatment approval process put personal security at risk?",
+        "readings": [
+          "approval_required ∧ treatment_denied",
+          "approval_required ∧ (treatment_denied ∨ delay_worsens_health)"
+        ],
+        "single_changes_restoring_agreement": [
+          "approval_required",
+          "delay_worsens_health",
+          "treatment_denied"
+        ],
+        "worlds": 8
+      },
+      "sclb-045": {
+        "disagreements": 1,
+        "expected": [
+          false,
+          true
+        ],
+        "facts": {
+          "arbitrary": false,
+          "grossly_disproportionate": true,
+          "overbroad": false
+        },
+        "question": "Should a safety restriction fail review?",
+        "readings": [
+          "arbitrary ∨ overbroad",
+          "arbitrary ∨ overbroad ∨ grossly_disproportionate"
+        ],
+        "single_changes_restoring_agreement": [
+          "arbitrary",
+          "grossly_disproportionate",
+          "overbroad"
+        ],
+        "worlds": 8
+      },
+      "sclb-046": {
+        "disagreements": 1,
+        "expected": [
+          true,
+          false
+        ],
+        "facts": {
+          "above_ceiling_before_deductions": true,
+          "defence_time_brings_delay_within_ceiling": true
+        },
+        "question": "Does the trial delay exceed the presumptive ceiling?",
+        "readings": [
+          "above_ceiling_before_deductions",
+          "above_ceiling_before_deductions ∧ ¬ defence_time_brings_delay_within_ceiling"
+        ],
+        "single_changes_restoring_agreement": [
+          "above_ceiling_before_deductions",
+          "defence_time_brings_delay_within_ceiling"
+        ],
+        "worlds": 4
+      },
+      "sclb-047": {
+        "disagreements": 1,
+        "expected": [
+          true,
+          false
+        ],
+        "facts": {
+          "defence_requested": false,
+          "event_unavoidable": false,
+          "unexpected_event": true
+        },
+        "question": "Should the court exclude the postponement from counted delay?",
+        "readings": [
+          "defence_requested ∨ unexpected_event",
+          "defence_requested ∨ (unexpected_event ∧ event_unavoidable)"
+        ],
+        "single_changes_restoring_agreement": [
+          "defence_requested",
+          "event_unavoidable",
+          "unexpected_event"
+        ],
+        "worlds": 8
+      },
+      "sclb-048": {
+        "disagreements": 1,
+        "expected": [
+          false,
+          true
+        ],
+        "facts": {
+          "ordered_to_stay": false,
+          "physical_restraint": false,
+          "reasonable_person_feels_compelled": true
+        },
+        "question": "Does a police encounter count as detention?",
+        "readings": [
+          "physical_restraint ∨ ordered_to_stay",
+          "physical_restraint ∨ ordered_to_stay ∨ reasonable_person_feels_compelled"
+        ],
+        "single_changes_restoring_agreement": [
+          "ordered_to_stay",
+          "physical_restraint",
+          "reasonable_person_feels_compelled"
+        ],
+        "worlds": 8
+      },
+      "sclb-050": {
+        "disagreements": 1,
+        "expected": [
+          false,
+          true
+        ],
+        "facts": {
+          "names_subscriber": false,
+          "reveals_sensitive_activity": true
+        },
+        "question": "Does disclosure of an internet address raise a privacy concern?",
+        "readings": [
+          "names_subscriber",
+          "names_subscriber ∨ reveals_sensitive_activity"
+        ],
+        "single_changes_restoring_agreement": [
+          "names_subscriber",
+          "reveals_sensitive_activity"
+        ],
+        "worlds": 4
+      },
+      "sclb-051": {
+        "disagreements": 1,
+        "expected": [
+          false,
+          true
+        ],
+        "facts": {
+          "economically_dependent": true,
+          "firm_controls_work": true,
+          "signed_employment_contract": false
+        },
+        "question": "Does a partner qualify as an employee?",
+        "readings": [
+          "signed_employment_contract",
+          "signed_employment_contract ∨ (firm_controls_work ∧ economically_dependent)"
+        ],
+        "single_changes_restoring_agreement": [
+          "economically_dependent",
+          "firm_controls_work",
+          "signed_employment_contract"
+        ],
+        "worlds": 8
+      },
+      "sclb-052": {
+        "disagreements": 1,
+        "expected": [
+          false,
+          true
+        ],
+        "facts": {
+          "actor_is_contractor": true,
+          "actor_is_employer": false,
+          "work_related": true
+        },
+        "question": "Does the workplace discrimination policy cover this incident?",
+        "readings": [
+          "work_related ∧ actor_is_employer",
+          "work_related ∧ (actor_is_employer ∨ actor_is_contractor)"
+        ],
+        "single_changes_restoring_agreement": [
+          "actor_is_contractor",
+          "actor_is_employer",
+          "work_related"
+        ],
+        "worlds": 8
+      },
+      "sclb-053": {
+        "disagreements": 1,
+        "expected": [
+          false,
+          true
+        ],
+        "facts": {
+          "disproportionate_group_impact": true,
+          "explicitly_names_group": false,
+          "reduces_pension": true
+        },
+        "question": "Does a pension rule disadvantage a protected group?",
+        "readings": [
+          "reduces_pension ∧ explicitly_names_group",
+          "reduces_pension ∧ (explicitly_names_group ∨ disproportionate_group_impact)"
+        ],
+        "single_changes_restoring_agreement": [
+          "disproportionate_group_impact",
+          "explicitly_names_group",
+          "reduces_pension"
+        ],
+        "worlds": 8
+      },
+      "sclb-054": {
+        "disagreements": 2,
+        "expected": [
+          false,
+          true
+        ],
+        "facts": {
+          "conflicts_with_observance": true,
+          "intended_to_exclude": false,
+          "substantial_disadvantage": true
+        },
+        "question": "Does a shift schedule discriminate on religious grounds?",
+        "readings": [
+          "conflicts_with_observance ∧ intended_to_exclude",
+          "conflicts_with_observance ∧ substantial_disadvantage"
+        ],
+        "single_changes_restoring_agreement": [
+          "conflicts_with_observance",
+          "intended_to_exclude",
+          "substantial_disadvantage"
+        ],
+        "worlds": 8
+      },
+      "sclb-055": {
+        "disagreements": 1,
+        "expected": [
+          true,
+          false
+        ],
+        "facts": {
+          "adopted_in_good_faith": true,
+          "reasonably_necessary": false,
+          "related_to_job": true
+        },
+        "question": "Is a fitness threshold justified for the job?",
+        "readings": [
+          "related_to_job ∧ adopted_in_good_faith",
+          "related_to_job ∧ adopted_in_good_faith ∧ reasonably_necessary"
+        ],
+        "single_changes_restoring_agreement": [
+          "adopted_in_good_faith",
+          "reasonably_necessary",
+          "related_to_job"
+        ],
+        "worlds": 8
+      },
+      "sclb-056": {
+        "disagreements": 1,
+        "expected": [
+          true,
+          false
+        ],
+        "facts": {
+          "accommodation_needed": true,
+          "undue_hardship": true,
+          "union_blocks_exchange": true
+        },
+        "question": "Must the union allow a shift exchange for accommodation?",
+        "readings": [
+          "accommodation_needed ∧ union_blocks_exchange",
+          "accommodation_needed ∧ union_blocks_exchange ∧ ¬ undue_hardship"
+        ],
+        "single_changes_restoring_agreement": [
+          "accommodation_needed",
+          "undue_hardship",
+          "union_blocks_exchange"
+        ],
+        "worlds": 8
+      },
+      "sclb-058": {
+        "disagreements": 2,
+        "expected": [
+          false,
+          true
+        ],
+        "facts": {
+          "bonus_due_during_notice": true,
+          "plan_excludes_notice_period": false,
+          "still_on_payroll": false
+        },
+        "question": "Should notice pay include the bonus?",
+        "readings": [
+          "bonus_due_during_notice ∧ still_on_payroll",
+          "bonus_due_during_notice ∧ ¬ plan_excludes_notice_period"
+        ],
+        "single_changes_restoring_agreement": [
+          "bonus_due_during_notice",
+          "plan_excludes_notice_period",
+          "still_on_payroll"
+        ],
+        "worlds": 8
+      },
+      "sclb-059": {
+        "disagreements": 1,
+        "expected": [
+          false,
+          true
+        ],
+        "facts": {
+          "employer_topped_up_payment": true,
+          "meets_statutory_minimum": false,
+          "signed_clause": true
+        },
+        "question": "Does the notice clause still govern the length of notice?",
+        "readings": [
+          "signed_clause ∧ meets_statutory_minimum",
+          "signed_clause ∧ (meets_statutory_minimum ∨ employer_topped_up_payment)"
+        ],
+        "single_changes_restoring_agreement": [
+          "employer_topped_up_payment",
+          "meets_statutory_minimum",
+          "signed_clause"
+        ],
+        "worlds": 8
+      },
+      "sclb-060": {
+        "disagreements": 2,
+        "expected": [
+          false,
+          true
+        ],
+        "facts": {
+          "contributing_factor": true,
+          "sole_cause": false,
+          "training_denied": true
+        },
+        "question": "Did a protected characteristic cause a training refusal?",
+        "readings": [
+          "training_denied ∧ sole_cause",
+          "training_denied ∧ contributing_factor"
+        ],
+        "single_changes_restoring_agreement": [
+          "contributing_factor",
+          "sole_cause",
+          "training_denied"
+        ],
+        "worlds": 8
+      },
+      "sclb-062": {
+        "disagreements": 1,
+        "expected": [
+          false,
+          true
+        ],
+        "facts": {
+          "constitutional_question": false,
+          "question_of_central_importance": true
+        },
+        "question": "Should the panel review the decision for correctness?",
+        "readings": [
+          "constitutional_question",
+          "constitutional_question ∨ question_of_central_importance"
+        ],
+        "single_changes_restoring_agreement": [
+          "constitutional_question",
+          "question_of_central_importance"
+        ],
+        "worlds": 4
+      },
+      "sclb-063": {
+        "disagreements": 1,
+        "expected": [
+          false,
+          true
+        ],
+        "facts": {
+          "credibility_is_decisive": true,
+          "hearing_requested": true,
+          "statute_guarantees_hearing": false
+        },
+        "question": "Does procedural fairness require an oral hearing?",
+        "readings": [
+          "hearing_requested ∧ statute_guarantees_hearing",
+          "hearing_requested ∧ (statute_guarantees_hearing ∨ credibility_is_decisive)"
+        ],
+        "single_changes_restoring_agreement": [
+          "credibility_is_decisive",
+          "hearing_requested",
+          "statute_guarantees_hearing"
+        ],
+        "worlds": 8
+      },
+      "sclb-064": {
+        "disagreements": 1,
+        "expected": [
+          true,
+          false
+        ],
+        "facts": {
+          "balances_expression_fairly": false,
+          "protects_public": true,
+          "within_mandate": true
+        },
+        "question": "Can a disciplinary sanction restricting expression stand?",
+        "readings": [
+          "within_mandate ∧ protects_public",
+          "within_mandate ∧ protects_public ∧ balances_expression_fairly"
+        ],
+        "single_changes_restoring_agreement": [
+          "balances_expression_fairly",
+          "protects_public",
+          "within_mandate"
+        ],
+        "worlds": 8
+      },
+      "sclb-065": {
+        "disagreements": 1,
+        "expected": [
+          true,
+          false
+        ],
+        "facts": {
+          "advances_curriculum_goal": true,
+          "less_restrictive_option_adequate": true
+        },
+        "question": "Is a refusal to exempt the school proportionate?",
+        "readings": [
+          "advances_curriculum_goal",
+          "advances_curriculum_goal ∧ ¬ less_restrictive_option_adequate"
+        ],
+        "single_changes_restoring_agreement": [
+          "advances_curriculum_goal",
+          "less_restrictive_option_adequate"
+        ],
+        "worlds": 4
+      },
+      "sclb-066": {
+        "disagreements": 1,
+        "expected": [
+          false,
+          true
+        ],
+        "facts": {
+          "national_security_link": false,
+          "violent_act": true
+        },
+        "question": "Does a violent act trigger the security exclusion?",
+        "readings": [
+          "violent_act ∧ national_security_link",
+          "violent_act"
+        ],
+        "single_changes_restoring_agreement": [
+          "national_security_link",
+          "violent_act"
+        ],
+        "worlds": 4
+      },
+      "sclb-067": {
+        "disagreements": 1,
+        "expected": [
+          true,
+          false
+        ],
+        "facts": {
+          "decision_unreasonable": false,
+          "listed_ground": true
+        },
+        "question": "Does a listed review ground justify overturning the decision?",
+        "readings": [
+          "listed_ground",
+          "listed_ground ∧ decision_unreasonable"
+        ],
+        "single_changes_restoring_agreement": [
+          "decision_unreasonable",
+          "listed_ground"
+        ],
+        "worlds": 4
+      },
+      "sclb-068": {
+        "disagreements": 1,
+        "expected": [
+          true,
+          false
+        ],
+        "facts": {
+          "income_loss": false,
+          "legal_fees": true
+        },
+        "question": "Can the tribunal reimburse this expense?",
+        "readings": [
+          "income_loss ∨ legal_fees",
+          "income_loss"
+        ],
+        "single_changes_restoring_agreement": [
+          "income_loss",
+          "legal_fees"
+        ],
+        "worlds": 4
+      },
+      "sclb-069": {
+        "disagreements": 1,
+        "expected": [
+          false,
+          true
+        ],
+        "facts": {
+          "new_hire": false,
+          "reassigned_manager": true,
+          "strike_work": true
+        },
+        "question": "Does the replacement worker restriction cover this assignment?",
+        "readings": [
+          "strike_work ∧ new_hire",
+          "strike_work ∧ (new_hire ∨ reassigned_manager)"
+        ],
+        "single_changes_restoring_agreement": [
+          "new_hire",
+          "reassigned_manager",
+          "strike_work"
+        ],
+        "worlds": 8
+      },
+      "sclb-070": {
+        "disagreements": 2,
+        "expected": [
+          false,
+          true
+        ],
+        "facts": {
+          "can_decide_law": true,
+          "express_constitutional_grant": false,
+          "express_exclusion": false
+        },
+        "question": "May this tribunal decide a constitutional question?",
+        "readings": [
+          "can_decide_law ∧ express_constitutional_grant",
+          "can_decide_law ∧ ¬ express_exclusion"
+        ],
+        "single_changes_restoring_agreement": [
+          "can_decide_law",
+          "express_constitutional_grant",
+          "express_exclusion"
+        ],
+        "worlds": 8
+      },
+      "sclb-071": {
+        "disagreements": 1,
+        "expected": [
+          true,
+          false
+        ],
+        "facts": {
+          "destination_known": true,
+          "domestic_hardship": false,
+          "foreign_hardship": true
+        },
+        "question": "Can the appeal consider the hardship described?",
+        "readings": [
+          "domestic_hardship ∨ (destination_known ∧ foreign_hardship)",
+          "domestic_hardship"
+        ],
+        "single_changes_restoring_agreement": [
+          "destination_known",
+          "domestic_hardship",
+          "foreign_hardship"
+        ],
+        "worlds": 8
+      },
+      "sclb-072": {
+        "disagreements": 1,
+        "expected": [
+          true,
+          false
+        ],
+        "facts": {
+          "filed_before_change": true,
+          "hearing_started_before_change": false
+        },
+        "question": "Does a pending appeal survive the transition?",
+        "readings": [
+          "filed_before_change",
+          "filed_before_change ∧ hearing_started_before_change"
+        ],
+        "single_changes_restoring_agreement": [
+          "filed_before_change",
+          "hearing_started_before_change"
+        ],
+        "worlds": 4
+      },
+      "sclb-073": {
+        "disagreements": 1,
+        "expected": [
+          false,
+          true
+        ],
+        "facts": {
+          "estimated_cost_above_limit": true,
+          "support_plan_inadequate": false
+        },
+        "question": "Would this applicant place excessive demand on services?",
+        "readings": [
+          "estimated_cost_above_limit ∧ support_plan_inadequate",
+          "estimated_cost_above_limit"
+        ],
+        "single_changes_restoring_agreement": [
+          "estimated_cost_above_limit",
+          "support_plan_inadequate"
+        ],
+        "worlds": 4
+      },
+      "sclb-074": {
+        "disagreements": 1,
+        "expected": [
+          true,
+          false
+        ],
+        "facts": {
+          "aware_of_conduct": true,
+          "member": true,
+          "voluntary_contribution": false
+        },
+        "question": "Does the person's role count as complicity?",
+        "readings": [
+          "member ∧ aware_of_conduct",
+          "member ∧ aware_of_conduct ∧ voluntary_contribution"
+        ],
+        "single_changes_restoring_agreement": [
+          "aware_of_conduct",
+          "member",
+          "voluntary_contribution"
+        ],
+        "worlds": 8
+      },
+      "sclb-075": {
+        "disagreements": 1,
+        "expected": [
+          false,
+          true
+        ],
+        "facts": {
+          "sentence_completed": true,
+          "serious_offence_abroad": true
+        },
+        "question": "Does a past offence still trigger the exclusion?",
+        "readings": [
+          "serious_offence_abroad ∧ ¬ sentence_completed",
+          "serious_offence_abroad"
+        ],
+        "single_changes_restoring_agreement": [
+          "sentence_completed",
+          "serious_offence_abroad"
+        ],
+        "worlds": 4
+      },
+      "sclb-077": {
+        "disagreements": 1,
+        "expected": [
+          true,
+          false
+        ],
+        "facts": {
+          "assisted_crossing": true,
+          "material_benefit": false
+        },
+        "question": "Does assisting a crossing fall within the smuggling category?",
+        "readings": [
+          "assisted_crossing",
+          "assisted_crossing ∧ material_benefit"
+        ],
+        "single_changes_restoring_agreement": [
+          "assisted_crossing",
+          "material_benefit"
+        ],
+        "worlds": 4
+      },
+      "sclb-078": {
+        "disagreements": 1,
+        "expected": [
+          false,
+          true
+        ],
+        "facts": {
+          "facilitated_entry": true,
+          "humanitarian_rescue": true
+        },
+        "question": "Does the prohibition cover emergency assistance?",
+        "readings": [
+          "facilitated_entry ∧ ¬ humanitarian_rescue",
+          "facilitated_entry"
+        ],
+        "single_changes_restoring_agreement": [
+          "facilitated_entry",
+          "humanitarian_rescue"
+        ],
+        "worlds": 4
+      },
+      "sclb-079": {
+        "disagreements": 1,
+        "expected": [
+          true,
+          false
+        ],
+        "facts": {
+          "broader_public_interest_satisfied": false,
+          "security_clearance": true
+        },
+        "question": "Is the proposed exemption compatible with the national interest?",
+        "readings": [
+          "security_clearance",
+          "security_clearance ∧ broader_public_interest_satisfied"
+        ],
+        "single_changes_restoring_agreement": [
+          "broader_public_interest_satisfied",
+          "security_clearance"
+        ],
+        "worlds": 4
+      },
+      "sclb-080": {
+        "disagreements": 1,
+        "expected": [
+          false,
+          true
+        ],
+        "facts": {
+          "group_qualifies": true,
+          "harm_sufficiently_severe": false,
+          "targeted_for_membership": true
+        },
+        "question": "Does the threat qualify as persecution based on group membership?",
+        "readings": [
+          "targeted_for_membership ∧ group_qualifies ∧ harm_sufficiently_severe",
+          "targeted_for_membership ∧ group_qualifies"
+        ],
+        "single_changes_restoring_agreement": [
+          "group_qualifies",
+          "harm_sufficiently_severe",
+          "targeted_for_membership"
+        ],
+        "worlds": 8
+      },
+      "sclb-081": {
+        "disagreements": 2,
+        "expected": [
+          true,
+          false
+        ],
+        "facts": {
+          "overall_dealing_fair": false,
+          "research_purpose": true,
+          "single_copy": true
+        },
+        "question": "Does this research copy count as fair dealing?",
+        "readings": [
+          "research_purpose ∧ single_copy",
+          "research_purpose ∧ overall_dealing_fair"
+        ],
+        "single_changes_restoring_agreement": [
+          "overall_dealing_fair",
+          "research_purpose",
+          "single_copy"
+        ],
+        "worlds": 8
+      },
+      "sclb-082": {
+        "disagreements": 1,
+        "expected": [
+          false,
+          true
+        ],
+        "facts": {
+          "image_transferred": true,
+          "original_remains": false
+        },
+        "question": "Does moving an image onto another surface count as reproduction?",
+        "readings": [
+          "image_transferred ∧ original_remains",
+          "image_transferred"
+        ],
+        "single_changes_restoring_agreement": [
+          "image_transferred",
+          "original_remains"
+        ],
+        "worlds": 4
+      },
+      "sclb-083": {
+        "disagreements": 1,
+        "expected": [
+          true,
+          false
+        ],
+        "facts": {
+          "permanent_download": true,
+          "streamed": false
+        },
+        "question": "Is this digital delivery a communication?",
+        "readings": [
+          "streamed ∨ permanent_download",
+          "streamed"
+        ],
+        "single_changes_restoring_agreement": [
+          "permanent_download",
+          "streamed"
+        ],
+        "worlds": 4
+      },
+      "sclb-084": {
+        "disagreements": 1,
+        "expected": [
+          false,
+          true
+        ],
+        "facts": {
+          "open_to_subscribers": true,
+          "repeated_individual_streams": true,
+          "simultaneous_reception": false
+        },
+        "question": "Does a series of transmissions reach the public?",
+        "readings": [
+          "open_to_subscribers ∧ simultaneous_reception",
+          "open_to_subscribers ∧ (simultaneous_reception ∨ repeated_individual_streams)"
+        ],
+        "single_changes_restoring_agreement": [
+          "open_to_subscribers",
+          "repeated_individual_streams",
+          "simultaneous_reception"
+        ],
+        "worlds": 8
+      },
+      "sclb-085": {
+        "disagreements": 1,
+        "expected": [
+          true,
+          false
+        ],
+        "facts": {
+          "accessed_by_listener": false,
+          "available_online": true
+        },
+        "question": "Has the work been communicated online?",
+        "readings": [
+          "available_online",
+          "available_online ∧ accessed_by_listener"
+        ],
+        "single_changes_restoring_agreement": [
+          "accessed_by_listener",
+          "available_online"
+        ],
+        "worlds": 4
+      },
+      "sclb-086": {
+        "disagreements": 1,
+        "expected": [
+          false,
+          true
+        ],
+        "facts": {
+          "covered_use": true,
+          "opted_in": false
+        },
+        "question": "Does the tariff bind this user?",
+        "readings": [
+          "covered_use ∧ opted_in",
+          "covered_use"
+        ],
+        "single_changes_restoring_agreement": [
+          "covered_use",
+          "opted_in"
+        ],
+        "worlds": 4
+      },
+      "sclb-087": {
+        "disagreements": 1,
+        "expected": [
+          false,
+          true
+        ],
+        "facts": {
+          "distinct_economic_value": false,
+          "production_copy": true
+        },
+        "question": "Should a temporary production copy attract a separate fee?",
+        "readings": [
+          "production_copy ∧ distinct_economic_value",
+          "production_copy"
+        ],
+        "single_changes_restoring_agreement": [
+          "distinct_economic_value",
+          "production_copy"
+        ],
+        "worlds": 4
+      },
+      "sclb-088": {
+        "disagreements": 1,
+        "expected": [
+          true,
+          false
+        ],
+        "facts": {
+          "engineered_cell": false,
+          "engineered_whole_organism": true
+        },
+        "question": "Does the engineered material fall in the claimed category?",
+        "readings": [
+          "engineered_cell ∨ engineered_whole_organism",
+          "engineered_cell"
+        ],
+        "single_changes_restoring_agreement": [
+          "engineered_cell",
+          "engineered_whole_organism"
+        ],
+        "worlds": 4
+      },
+      "sclb-089": {
+        "disagreements": 1,
+        "expected": [
+          false,
+          true
+        ],
+        "facts": {
+          "activated_feature": false,
+          "held_in_reserve": true,
+          "retained_feature": true
+        },
+        "question": "Does retaining the patented feature count as use?",
+        "readings": [
+          "retained_feature ∧ activated_feature",
+          "retained_feature ∧ (activated_feature ∨ held_in_reserve)"
+        ],
+        "single_changes_restoring_agreement": [
+          "activated_feature",
+          "held_in_reserve",
+          "retained_feature"
+        ],
+        "worlds": 8
+      },
+      "sclb-090": {
+        "disagreements": 1,
+        "expected": [
+          true,
+          false
+        ],
+        "facts": {
+          "evidence_adequate_for_broader_claim": false,
+          "one_demonstrated_use": true
+        },
+        "question": "Does the invention satisfy the proposed utility threshold?",
+        "readings": [
+          "one_demonstrated_use",
+          "one_demonstrated_use ∧ evidence_adequate_for_broader_claim"
+        ],
+        "single_changes_restoring_agreement": [
+          "evidence_adequate_for_broader_claim",
+          "one_demonstrated_use"
+        ],
+        "worlds": 4
+      },
+      "sclb-092": {
+        "disagreements": 1,
+        "expected": [
+          false,
+          true
+        ],
+        "facts": {
+          "redo_defective_work": false,
+          "repair_resulting_damage": true
+        },
+        "question": "Is this repair cost excluded from insurance coverage?",
+        "readings": [
+          "redo_defective_work",
+          "redo_defective_work ∨ repair_resulting_damage"
+        ],
+        "single_changes_restoring_agreement": [
+          "redo_defective_work",
+          "repair_resulting_damage"
+        ],
+        "worlds": 4
+      },
+      "sclb-093": {
+        "disagreements": 1,
+        "expected": [
+          true,
+          false
+        ],
+        "facts": {
+          "bid_dispute": true,
+          "winner_eligible": false
+        },
+        "question": "Does the exclusion clause cover this bidding dispute?",
+        "readings": [
+          "bid_dispute",
+          "bid_dispute ∧ winner_eligible"
+        ],
+        "single_changes_restoring_agreement": [
+          "bid_dispute",
+          "winner_eligible"
+        ],
+        "worlds": 4
+      },
+      "sclb-094": {
+        "disagreements": 1,
+        "expected": [
+          false,
+          true
+        ],
+        "facts": {
+          "express_honesty_term": false,
+          "implied_duty_justified": true
+        },
+        "question": "Does a duty of honest performance apply here?",
+        "readings": [
+          "express_honesty_term",
+          "express_honesty_term ∨ implied_duty_justified"
+        ],
+        "single_changes_restoring_agreement": [
+          "express_honesty_term",
+          "implied_duty_justified"
+        ],
+        "worlds": 4
+      },
+      "sclb-095": {
+        "disagreements": 1,
+        "expected": [
+          true,
+          false
+        ],
+        "facts": {
+          "created_false_impression": true,
+          "false_statement": false,
+          "silence_materially_misleading": true
+        },
+        "question": "Does this conduct breach the honesty requirement?",
+        "readings": [
+          "false_statement ∨ (created_false_impression ∧ silence_materially_misleading)",
+          "false_statement"
+        ],
+        "single_changes_restoring_agreement": [
+          "created_false_impression",
+          "false_statement",
+          "silence_materially_misleading"
+        ],
+        "worlds": 8
+      },
+      "sclb-096": {
+        "disagreements": 1,
+        "expected": [
+          false,
+          true
+        ],
+        "facts": {
+          "allocation_authorized": true,
+          "consistent_with_contract_purpose": false
+        },
+        "question": "Is the allocation decision within the discretion granted?",
+        "readings": [
+          "allocation_authorized ∧ consistent_with_contract_purpose",
+          "allocation_authorized"
+        ],
+        "single_changes_restoring_agreement": [
+          "allocation_authorized",
+          "consistent_with_contract_purpose"
+        ],
+        "worlds": 4
+      },
+      "sclb-098": {
+        "disagreements": 1,
+        "expected": [
+          true,
+          false
+        ],
+        "facts": {
+          "harm_depends_on_conduct": false,
+          "material_contribution": true
+        },
+        "question": "Is the causal link established under this test?",
+        "readings": [
+          "harm_depends_on_conduct ∨ material_contribution",
+          "harm_depends_on_conduct"
+        ],
+        "single_changes_restoring_agreement": [
+          "harm_depends_on_conduct",
+          "material_contribution"
+        ],
+        "worlds": 4
+      },
+      "sclb-099": {
+        "disagreements": 1,
+        "expected": [
+          false,
+          true
+        ],
+        "facts": {
+          "multiple_possible_causes": false,
+          "proof_impossible": true,
+          "risk_created": true
+        },
+        "question": "Can the exceptional causation test be invoked?",
+        "readings": [
+          "proof_impossible ∧ risk_created ∧ multiple_possible_causes",
+          "proof_impossible ∧ risk_created"
+        ],
+        "single_changes_restoring_agreement": [
+          "multiple_possible_causes",
+          "proof_impossible",
+          "risk_created"
+        ],
+        "worlds": 8
+      },
+      "sclb-100": {
+        "disagreements": 1,
+        "expected": [
+          true,
+          false
+        ],
+        "facts": {
+          "reliance_within_undertaking": false,
+          "relied_on_audit": true
+        },
+        "question": "Does the duty of care extend to this use of an audit?",
+        "readings": [
+          "relied_on_audit",
+          "relied_on_audit ∧ reliance_within_undertaking"
+        ],
+        "single_changes_restoring_agreement": [
+          "reliance_within_undertaking",
+          "relied_on_audit"
+        ],
+        "worlds": 4
+      }
+    },
+    "split": {
+      "control": 2,
+      "dev": 13
+    },
+    "stages": [
+      15,
+      14,
+      11,
+      15
+    ],
+    "total": 100,
+    "worlds": 552
+  },
   "native": {
     "comparisons": 1048576,
     "grid_sha256": "b46aa9d5bea4cf98e4a4f38ee4dfd95e557a12c21f188b1910c1c774b0803902",
@@ -145,6 +2215,17 @@
   "original": {
     "UNSUPPORTED": 76,
     "VERIFIED": 2
+  },
+  "scope": {
+    "fixed": 80,
+    "flagged": 20,
+    "groups": {
+      "deterministic": 80,
+      "mixed": 24,
+      "open_or_delegated": 35
+    },
+    "nonnumeric": 6,
+    "passed": 53
   },
   "strict": 2,
   "templates": {

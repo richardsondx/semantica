@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 525" width="1000" height="525" role="img"><title>Who ended the employment?</title>
+<rect x="0" y="0" width="1000" height="525" rx="18" fill="#102c31"/>
+<rect x="38" y="27" width="4" height="22" rx="0" fill="#66e5c0"/>
+<rect x="38" y="33" width="16" height="4" rx="0" fill="#66e5c0"/>
+<rect x="38" y="41" width="16" height="4" rx="0" fill="#66e5c0"/>
+<text x="67" y="44" font-family="Menlo,Consolas,monospace" font-size="16" text-anchor="start" font-weight="700" fill="#66e5c0">SEMANTICA   /   RIZZO  /  1998</text>
+<text x="961" y="44" font-family="Menlo,Consolas,monospace" font-size="16" text-anchor="end" font-weight="400" fill="#b1ccce"></text>
+<text x="38" y="96" font-family="Helvetica Neue,Arial,sans-serif" font-size="34" text-anchor="start" font-weight="700" fill="#f6f8f6">Who ended the employment?</text>
+<text x="960" y="44" font-family="Menlo,Consolas,monospace" font-size="15" text-anchor="end" font-weight="400" fill="#b1ccce">github.com/richardsondx/semantica</text>
+<text x="39" y="137" font-family="Helvetica Neue,Arial,sans-serif" font-size="23" text-anchor="start" font-weight="400" fill="#b1ccce">The disputed words are “terminated by an employer”.</text>
+<rect x="39" y="169" width="921" height="68" rx="11" fill="#203e48"/>
+<text x="500" y="211" font-family="Helvetica Neue,Arial,sans-serif" font-size="22" text-anchor="middle" font-weight="700" fill="#f6f8f6">Same facts   /   The job ends through bankruptcy. A trustee acts.</text>
+<text x="40" y="288" font-family="Helvetica Neue,Arial,sans-serif" font-size="25" text-anchor="start" font-weight="700" fill="#f6f8f6">Direct action</text>
+<text x="40" y="325" font-family="Helvetica Neue,Arial,sans-serif" font-size="21" text-anchor="start" font-weight="400" fill="#b1ccce">Did the employer act directly?</text>
+<text x="40" y="387" font-family="Helvetica Neue,Arial,sans-serif" font-size="48" text-anchor="start" font-weight="700" fill="#ffbb84">No</text>
+<text x="515" y="288" font-family="Helvetica Neue,Arial,sans-serif" font-size="25" text-anchor="start" font-weight="700" fill="#f6f8f6">Cause of job loss</text>
+<text x="515" y="325" font-family="Helvetica Neue,Arial,sans-serif" font-size="21" text-anchor="start" font-weight="400" fill="#b1ccce">Does a bankruptcy order count?</text>
+<text x="515" y="387" font-family="Helvetica Neue,Arial,sans-serif" font-size="48" text-anchor="start" font-weight="700" fill="#66e5c0">Yes</text>
+<rect x="492" y="267" width="1" height="128" rx="0" fill="#416065"/>
+<rect x="39" y="421" width="921" height="1" rx="0" fill="#416065"/>
+<text x="39" y="461" font-family="Helvetica Neue,Arial,sans-serif" font-size="23" text-anchor="start" font-weight="700" fill="#66e5c0">The decisive difference is whether indirect termination counts.</text>
+<text x="39" y="495" font-family="Helvetica Neue,Arial,sans-serif" font-size="20" text-anchor="start" font-weight="400" fill="#b1ccce">These are two supplied readings of one phrase in the Rizzo example.</text>
+</svg>

@@ -30,6 +30,8 @@ The scope guard flags a conservative list of dependency markers. It cannot detec
 
 ## Blind evaluation
 
+The [public scenarios](../benchmark_sclb/README.md) now exercise all remaining case topics using hypothetical alternatives. All 100 topics have been exposed. Any eventual evaluation of fresh historical bundles for these cases must disclose that overlap. Use different case topics to test unseen-topic generalization.
+
 The SCLB manifest pins the case identities and regimes. It contains no audited reference answers for the 20 validation or 60 holdout cases. Keep their text bundles outside the development repository. An independent custodian must precommit the exact bytes and reviewer records before a run. A hash checks integrity, not the independence or competence of a reviewer.
 
 From the checkout run `python -m benchmark_sclb.blind val PACK SHA256` or substitute `holdout`. Each JSON pack contains `manifest_sha256` over the raw manifest bytes and a `cases` array covering the whole split. Each fixture uses the evaluator's schema plus source, source_uri, source_sha256, text_status set to audited, as_of, rationale and two distinct reviewers. Use the form of the relevant existing fixture and include the expected resolution, sources and separating facts. Treat metadata as attested. Do not supply identities or mark cases audited without completed reviews. The runner enforces completeness and precommitment, checks the frozen holdout entries, and returns failure for failed stages. It does not import external data into the training fixtures.

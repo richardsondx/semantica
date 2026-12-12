@@ -2,19 +2,28 @@
   {
     "compositional": "comparison",
     "id": "cea-s3",
+    "local": "grounded",
+    "missing_quantity": false,
+    "model": true,
     "scope_marker": false,
+    "slice": "deterministic",
     "strict": true,
     "strict_outcomes": [
       "VERIFIED",
       "REFUTED",
       "REFUTED",
       "REFUTED"
-    ]
+    ],
+    "url": "https://laws-lois.justice.gc.ca/eng/acts/e-2.01/section-3.html"
   },
   {
     "compositional": "comparison",
     "id": "cc-s320.14",
+    "local": "grounded",
+    "missing_quantity": false,
+    "model": true,
     "scope_marker": true,
+    "slice": "deterministic",
     "strict": false,
     "strict_outcomes": [
       "UNSUPPORTED",
@@ -22,109 +31,169 @@
       "UNSUPPORTED",
       "UNSUPPORTED",
       "UNSUPPORTED"
-    ]
+    ],
+    "url": "https://laws-lois.justice.gc.ca/eng/acts/C-46/section-320.14.html"
   },
   {
     "compositional": "no_comparison",
     "id": "cc-s235",
+    "local": "grounded-no-model",
+    "missing_quantity": false,
+    "model": false,
     "scope_marker": false,
+    "slice": "open_or_delegated",
     "strict": false,
-    "strict_outcomes": []
+    "strict_outcomes": [],
+    "url": "https://laws-lois.justice.gc.ca/eng/acts/C-46/section-235.html"
   },
   {
     "compositional": "no_comparison",
     "id": "cc-s151",
+    "local": "grounded-no-model",
+    "missing_quantity": false,
+    "model": false,
     "scope_marker": false,
+    "slice": "mixed",
     "strict": false,
-    "strict_outcomes": []
+    "strict_outcomes": [],
+    "url": "https://laws-lois.justice.gc.ca/eng/acts/C-46/section-151.html"
   },
   {
     "compositional": "comparison",
     "id": "cc-s334",
+    "local": "grounded",
+    "missing_quantity": false,
+    "model": true,
     "scope_marker": true,
+    "slice": "deterministic",
     "strict": false,
     "strict_outcomes": [
       "UNSUPPORTED",
       "UNSUPPORTED",
       "UNSUPPORTED",
       "UNSUPPORTED"
-    ]
+    ],
+    "url": "https://laws-lois.justice.gc.ca/eng/acts/C-46/section-334.html"
   },
   {
     "compositional": "comparison",
     "id": "cc-s745",
+    "local": "grounded",
+    "missing_quantity": false,
+    "model": true,
     "scope_marker": true,
+    "slice": "deterministic",
     "strict": false,
     "strict_outcomes": [
       "UNSUPPORTED",
       "UNSUPPORTED",
       "UNSUPPORTED",
       "UNSUPPORTED"
-    ]
+    ],
+    "url": "https://laws-lois.justice.gc.ca/eng/acts/C-46/section-745.html"
   },
   {
     "compositional": "refused",
     "id": "cc-s380",
+    "local": "refused",
+    "missing_quantity": false,
+    "model": false,
     "scope_marker": false,
+    "slice": "mixed",
     "strict": false,
-    "strict_outcomes": []
+    "strict_outcomes": [],
+    "url": "https://laws-lois.justice.gc.ca/eng/acts/C-46/section-380.html"
   },
   {
     "compositional": "no_comparison",
     "id": "cc-s718.2",
+    "local": "grounded-no-model",
+    "missing_quantity": false,
+    "model": false,
     "scope_marker": false,
+    "slice": "open_or_delegated",
     "strict": false,
-    "strict_outcomes": []
+    "strict_outcomes": [],
+    "url": "https://laws-lois.justice.gc.ca/eng/acts/C-46/section-718.2.html"
   },
   {
     "compositional": "refused",
     "id": "cc-s810",
+    "local": "refused",
+    "missing_quantity": false,
+    "model": false,
     "scope_marker": false,
+    "slice": "mixed",
     "strict": false,
-    "strict_outcomes": []
+    "strict_outcomes": [],
+    "url": "https://laws-lois.justice.gc.ca/eng/acts/C-46/section-810.html"
   },
   {
     "compositional": "comparison",
     "id": "cit-s5",
+    "local": "grounded",
+    "missing_quantity": false,
+    "model": true,
     "scope_marker": false,
+    "slice": "deterministic",
     "strict": false,
     "strict_outcomes": [
       "UNSUPPORTED",
       "UNSUPPORTED",
       "UNSUPPORTED",
       "UNSUPPORTED"
-    ]
+    ],
+    "url": "https://laws-lois.justice.gc.ca/eng/acts/C-29/section-5.html"
   },
   {
     "compositional": "refused",
     "id": "cit-s5-1d",
+    "local": "refused",
+    "missing_quantity": false,
+    "model": false,
     "scope_marker": false,
+    "slice": "mixed",
     "strict": false,
-    "strict_outcomes": []
+    "strict_outcomes": [],
+    "url": "https://laws-lois.justice.gc.ca/eng/acts/C-29/section-5.html"
   },
   {
     "compositional": "comparison",
     "id": "cit-s3",
+    "local": "grounded",
+    "missing_quantity": false,
+    "model": true,
     "scope_marker": false,
+    "slice": "deterministic",
     "strict": false,
     "strict_outcomes": [
       "UNSUPPORTED",
       "UNSUPPORTED",
       "UNSUPPORTED",
       "UNSUPPORTED"
-    ]
+    ],
+    "url": "https://laws-lois.justice.gc.ca/eng/acts/C-29/section-3.html"
   },
   {
     "compositional": "refused",
     "id": "irpa-s28",
+    "local": "refused",
+    "missing_quantity": false,
+    "model": false,
     "scope_marker": false,
+    "slice": "open_or_delegated",
     "strict": false,
-    "strict_outcomes": []
+    "strict_outcomes": [],
+    "url": "https://laws-lois.justice.gc.ca/eng/acts/I-2.5/section-28.html"
   },
   {
     "compositional": "comparison",
     "id": "irpa-s36",
+    "local": "grounded",
+    "missing_quantity": false,
+    "model": true,
     "scope_marker": false,
+    "slice": "deterministic",
     "strict": false,
     "strict_outcomes": [
       "UNSUPPORTED",
@@ -132,19 +201,29 @@
       "UNSUPPORTED",
       "UNSUPPORTED",
       "UNSUPPORTED"
-    ]
+    ],
+    "url": "https://laws-lois.justice.gc.ca/eng/acts/I-2.5/section-36.html"
   },
   {
     "compositional": "refused",
     "id": "clc-s171",
+    "local": "refused",
+    "missing_quantity": false,
+    "model": false,
     "scope_marker": true,
+    "slice": "mixed",
     "strict": false,
-    "strict_outcomes": []
+    "strict_outcomes": [],
+    "url": "https://laws-lois.justice.gc.ca/eng/acts/L-2/section-171.html"
   },
   {
     "compositional": "comparison",
     "id": "clc-s169",
+    "local": "grounded",
+    "missing_quantity": false,
+    "model": true,
     "scope_marker": true,
+    "slice": "deterministic",
     "strict": false,
     "strict_outcomes": [
       "UNSUPPORTED",
@@ -152,1212 +231,1828 @@
       "UNSUPPORTED",
       "UNSUPPORTED",
       "UNSUPPORTED"
-    ]
+    ],
+    "url": "https://laws-lois.justice.gc.ca/eng/acts/L-2/section-169.html"
   },
   {
     "compositional": "comparison",
     "id": "clc-s174",
+    "local": "grounded",
+    "missing_quantity": false,
+    "model": true,
     "scope_marker": true,
+    "slice": "deterministic",
     "strict": false,
     "strict_outcomes": [
       "UNSUPPORTED",
       "UNSUPPORTED",
       "UNSUPPORTED",
       "UNSUPPORTED"
-    ]
+    ],
+    "url": "https://laws-lois.justice.gc.ca/eng/acts/L-2/section-174.html"
   },
   {
     "compositional": "refused",
     "id": "clc-s179",
+    "local": "refused",
+    "missing_quantity": false,
+    "model": false,
     "scope_marker": true,
+    "slice": "mixed",
     "strict": false,
-    "strict_outcomes": []
+    "strict_outcomes": [],
+    "url": "https://laws-lois.justice.gc.ca/eng/acts/L-2/section-179.html"
   },
   {
     "compositional": "comparison",
     "id": "clc-s230",
+    "local": "grounded",
+    "missing_quantity": false,
+    "model": true,
     "scope_marker": false,
+    "slice": "deterministic",
     "strict": false,
     "strict_outcomes": [
       "UNSUPPORTED",
       "UNSUPPORTED",
       "UNSUPPORTED",
       "UNSUPPORTED"
-    ]
+    ],
+    "url": "https://laws-lois.justice.gc.ca/eng/acts/L-2/section-230.html"
   },
   {
     "compositional": "refused",
     "id": "clc-s124",
+    "local": "refused",
+    "missing_quantity": false,
+    "model": false,
     "scope_marker": false,
+    "slice": "open_or_delegated",
     "strict": false,
-    "strict_outcomes": []
+    "strict_outcomes": [],
+    "url": "https://laws-lois.justice.gc.ca/eng/acts/L-2/section-124.html"
   },
   {
     "compositional": "comparison",
     "id": "ei-s14",
+    "local": "grounded",
+    "missing_quantity": false,
+    "model": true,
     "scope_marker": false,
+    "slice": "deterministic",
     "strict": false,
     "strict_outcomes": [
       "UNSUPPORTED",
       "UNSUPPORTED",
       "UNSUPPORTED",
       "UNSUPPORTED"
-    ]
+    ],
+    "url": "https://laws-lois.justice.gc.ca/eng/acts/E-5.6/section-14.html"
   },
   {
     "compositional": "refused",
     "id": "ei-s30",
+    "local": "refused",
+    "missing_quantity": false,
+    "model": false,
     "scope_marker": false,
+    "slice": "mixed",
     "strict": false,
-    "strict_outcomes": []
+    "strict_outcomes": [],
+    "url": "https://laws-lois.justice.gc.ca/eng/acts/E-5.6/section-30.html"
   },
   {
     "compositional": "no_comparison",
     "id": "ei-s7",
+    "local": "grounded-no-model",
+    "missing_quantity": false,
+    "model": false,
     "scope_marker": false,
+    "slice": "open_or_delegated",
     "strict": false,
-    "strict_outcomes": []
+    "strict_outcomes": [],
+    "url": "https://laws-lois.justice.gc.ca/eng/acts/E-5.6/section-7.html"
   },
   {
     "compositional": "refused",
     "id": "fda-s3",
+    "local": "refused",
+    "missing_quantity": false,
+    "model": true,
     "scope_marker": false,
+    "slice": "deterministic",
     "strict": false,
     "strict_outcomes": [
       "UNSUPPORTED",
       "UNSUPPORTED",
       "UNSUPPORTED",
       "UNSUPPORTED"
-    ]
+    ],
+    "url": "https://laws-lois.justice.gc.ca/eng/acts/F-27/section-3.html"
   },
   {
     "compositional": "no_comparison",
     "id": "fda-s30",
+    "local": "grounded-no-model",
+    "missing_quantity": false,
+    "model": false,
     "scope_marker": false,
+    "slice": "open_or_delegated",
     "strict": false,
-    "strict_outcomes": []
+    "strict_outcomes": [],
+    "url": "https://laws-lois.justice.gc.ca/eng/acts/F-27/section-30.html"
   },
   {
     "compositional": "comparison",
     "id": "ita-s117",
+    "local": "grounded",
+    "missing_quantity": false,
+    "model": true,
     "scope_marker": false,
+    "slice": "deterministic",
     "strict": false,
     "strict_outcomes": [
       "UNSUPPORTED",
       "UNSUPPORTED",
       "UNSUPPORTED",
       "UNSUPPORTED"
-    ]
+    ],
+    "url": "https://laws-lois.justice.gc.ca/eng/acts/I-3.3/section-117.html"
   },
   {
     "compositional": "refused",
     "id": "ita-s2",
+    "local": "refused",
+    "missing_quantity": false,
+    "model": false,
     "scope_marker": false,
+    "slice": "open_or_delegated",
     "strict": false,
-    "strict_outcomes": []
+    "strict_outcomes": [],
+    "url": "https://laws-lois.justice.gc.ca/eng/acts/I-3.3/section-2.html"
   },
   {
     "compositional": "comparison",
     "id": "ita-s150",
+    "local": "grounded",
+    "missing_quantity": false,
+    "model": true,
     "scope_marker": false,
+    "slice": "deterministic",
     "strict": false,
     "strict_outcomes": [
       "UNSUPPORTED",
       "UNSUPPORTED",
       "UNSUPPORTED",
       "UNSUPPORTED"
-    ]
+    ],
+    "url": "https://laws-lois.justice.gc.ca/eng/acts/I-3.3/section-150.html"
   },
   {
     "compositional": "comparison",
     "id": "ita-s162",
+    "local": "grounded",
+    "missing_quantity": false,
+    "model": true,
     "scope_marker": false,
+    "slice": "deterministic",
     "strict": false,
     "strict_outcomes": [
       "UNSUPPORTED",
       "UNSUPPORTED",
       "UNSUPPORTED",
       "UNSUPPORTED"
-    ]
+    ],
+    "url": "https://laws-lois.justice.gc.ca/eng/acts/I-3.3/section-162.html"
   },
   {
     "compositional": "refused",
     "id": "cpp-s8",
+    "local": "refused",
+    "missing_quantity": false,
+    "model": false,
     "scope_marker": false,
+    "slice": "deterministic",
     "strict": false,
-    "strict_outcomes": []
+    "strict_outcomes": [],
+    "url": "https://laws-lois.justice.gc.ca/eng/acts/C-8/section-8.html"
   },
   {
     "compositional": "comparison",
     "id": "cpp-s44",
+    "local": "grounded",
+    "missing_quantity": false,
+    "model": true,
     "scope_marker": true,
+    "slice": "deterministic",
     "strict": false,
     "strict_outcomes": [
       "UNSUPPORTED",
       "UNSUPPORTED",
       "UNSUPPORTED",
       "UNSUPPORTED"
-    ]
+    ],
+    "url": "https://laws-lois.justice.gc.ca/eng/acts/C-8/section-44.html"
   },
   {
     "compositional": "comparison",
     "id": "oas-s19",
+    "local": "grounded",
+    "missing_quantity": false,
+    "model": true,
     "scope_marker": false,
+    "slice": "deterministic",
     "strict": false,
     "strict_outcomes": [
       "UNSUPPORTED",
       "UNSUPPORTED",
       "UNSUPPORTED",
       "UNSUPPORTED"
-    ]
+    ],
+    "url": "https://laws-lois.justice.gc.ca/eng/acts/O-9/section-19.html"
   },
   {
     "compositional": "comparison",
     "id": "cea-s22",
+    "local": "grounded",
+    "missing_quantity": false,
+    "model": true,
     "scope_marker": true,
+    "slice": "deterministic",
     "strict": false,
     "strict_outcomes": [
       "UNSUPPORTED",
       "UNSUPPORTED",
       "UNSUPPORTED",
       "UNSUPPORTED"
-    ]
+    ],
+    "url": "https://laws-lois.justice.gc.ca/eng/acts/e-2.01/section-22.html"
   },
   {
     "compositional": "comparison",
     "id": "cea-s143",
+    "local": "grounded",
+    "missing_quantity": false,
+    "model": true,
     "scope_marker": false,
+    "slice": "deterministic",
     "strict": false,
     "strict_outcomes": [
       "UNSUPPORTED",
       "UNSUPPORTED",
       "UNSUPPORTED",
       "UNSUPPORTED"
-    ]
+    ],
+    "url": "https://laws-lois.justice.gc.ca/eng/acts/e-2.01/section-143.html"
   },
   {
     "compositional": "no_comparison",
     "id": "cc-s21",
+    "local": "grounded-no-model",
+    "missing_quantity": false,
+    "model": false,
     "scope_marker": false,
+    "slice": "open_or_delegated",
     "strict": false,
-    "strict_outcomes": []
+    "strict_outcomes": [],
+    "url": "https://laws-lois.justice.gc.ca/eng/acts/C-46/section-21.html"
   },
   {
     "compositional": "refused",
     "id": "cc-s265",
+    "local": "refused",
+    "missing_quantity": false,
+    "model": false,
     "scope_marker": false,
+    "slice": "open_or_delegated",
     "strict": false,
-    "strict_outcomes": []
+    "strict_outcomes": [],
+    "url": "https://laws-lois.justice.gc.ca/eng/acts/C-46/section-265.html"
   },
   {
     "compositional": "refused",
     "id": "cc-s322",
+    "local": "refused",
+    "missing_quantity": false,
+    "model": false,
     "scope_marker": false,
+    "slice": "open_or_delegated",
     "strict": false,
-    "strict_outcomes": []
+    "strict_outcomes": [],
+    "url": "https://laws-lois.justice.gc.ca/eng/acts/C-46/section-322.html"
   },
   {
     "compositional": "refused",
     "id": "cc-s734",
+    "local": "refused",
+    "missing_quantity": false,
+    "model": false,
     "scope_marker": true,
+    "slice": "open_or_delegated",
     "strict": false,
-    "strict_outcomes": []
+    "strict_outcomes": [],
+    "url": "https://laws-lois.justice.gc.ca/eng/acts/C-46/section-734.html"
   },
   {
     "compositional": "refused",
     "id": "cc-s753",
+    "local": "refused",
+    "missing_quantity": false,
+    "model": false,
     "scope_marker": false,
+    "slice": "mixed",
     "strict": false,
-    "strict_outcomes": []
+    "strict_outcomes": [],
+    "url": "https://laws-lois.justice.gc.ca/eng/acts/C-46/section-753.html"
   },
   {
     "compositional": "partial",
     "id": "cc-s787",
+    "local": "grounded-no-model",
+    "missing_quantity": false,
+    "model": false,
     "scope_marker": true,
+    "slice": "deterministic",
     "strict": false,
-    "strict_outcomes": []
+    "strict_outcomes": [],
+    "url": "https://laws-lois.justice.gc.ca/eng/acts/C-46/section-787.html"
   },
   {
     "compositional": "comparison",
     "id": "ita-s118",
+    "local": "grounded",
+    "missing_quantity": false,
+    "model": true,
     "scope_marker": false,
+    "slice": "deterministic",
     "strict": false,
     "strict_outcomes": [
       "UNSUPPORTED",
       "UNSUPPORTED",
       "UNSUPPORTED",
       "UNSUPPORTED"
-    ]
+    ],
+    "url": "https://laws-lois.justice.gc.ca/eng/acts/I-3.3/section-118.html"
   },
   {
     "compositional": "refused",
     "id": "ita-s63",
+    "local": "refused",
+    "missing_quantity": false,
+    "model": false,
     "scope_marker": false,
+    "slice": "mixed",
     "strict": false,
-    "strict_outcomes": []
+    "strict_outcomes": [],
+    "url": "https://laws-lois.justice.gc.ca/eng/acts/I-3.3/section-63.html"
   },
   {
     "compositional": "refused",
     "id": "ei-s12",
+    "local": "refused",
+    "missing_quantity": false,
+    "model": false,
     "scope_marker": false,
+    "slice": "open_or_delegated",
     "strict": false,
-    "strict_outcomes": []
+    "strict_outcomes": [],
+    "url": "https://laws-lois.justice.gc.ca/eng/acts/E-5.6/section-12.html"
   },
   {
     "compositional": "no_comparison",
     "id": "ei-s18",
+    "local": "grounded-no-model",
+    "missing_quantity": false,
+    "model": false,
     "scope_marker": false,
+    "slice": "open_or_delegated",
     "strict": false,
-    "strict_outcomes": []
+    "strict_outcomes": [],
+    "url": "https://laws-lois.justice.gc.ca/eng/acts/E-5.6/section-18.html"
   },
   {
     "compositional": "comparison",
     "id": "cpp-s9",
+    "local": "grounded",
+    "missing_quantity": false,
+    "model": true,
     "scope_marker": false,
+    "slice": "deterministic",
     "strict": false,
     "strict_outcomes": [
       "UNSUPPORTED",
       "UNSUPPORTED",
       "UNSUPPORTED",
       "UNSUPPORTED"
-    ]
+    ],
+    "url": "https://laws-lois.justice.gc.ca/eng/acts/C-8/section-9.html"
   },
   {
     "compositional": "refused",
     "id": "oas-s22",
+    "local": "refused",
+    "missing_quantity": false,
+    "model": false,
     "scope_marker": false,
+    "slice": "open_or_delegated",
     "strict": false,
-    "strict_outcomes": []
+    "strict_outcomes": [],
+    "url": "https://laws-lois.justice.gc.ca/eng/acts/O-9/section-22.html"
   },
   {
     "compositional": "no_comparison",
     "id": "oas-s33",
+    "local": "grounded-no-model",
+    "missing_quantity": false,
+    "model": false,
     "scope_marker": false,
+    "slice": "open_or_delegated",
     "strict": false,
-    "strict_outcomes": []
+    "strict_outcomes": [],
+    "url": "https://laws-lois.justice.gc.ca/eng/acts/O-9/section-33.html"
   },
   {
     "compositional": "refused",
     "id": "irpa-s16",
+    "local": "refused",
+    "missing_quantity": false,
+    "model": false,
     "scope_marker": false,
+    "slice": "mixed",
     "strict": false,
-    "strict_outcomes": []
+    "strict_outcomes": [],
+    "url": "https://laws-lois.justice.gc.ca/eng/acts/I-2.5/section-16.html"
   },
   {
     "compositional": "refused",
     "id": "irpa-s34",
+    "local": "refused",
+    "missing_quantity": false,
+    "model": false,
     "scope_marker": false,
+    "slice": "open_or_delegated",
     "strict": false,
-    "strict_outcomes": []
+    "strict_outcomes": [],
+    "url": "https://laws-lois.justice.gc.ca/eng/acts/I-2.5/section-34.html"
   },
   {
     "compositional": "no_comparison",
     "id": "irpa-s38",
+    "local": "grounded-no-model",
+    "missing_quantity": false,
+    "model": false,
     "scope_marker": false,
+    "slice": "open_or_delegated",
     "strict": false,
-    "strict_outcomes": []
+    "strict_outcomes": [],
+    "url": "https://laws-lois.justice.gc.ca/eng/acts/I-2.5/section-38.html"
   },
   {
     "compositional": "no_comparison",
     "id": "irpa-s44",
+    "local": "grounded-no-model",
+    "missing_quantity": false,
+    "model": false,
     "scope_marker": false,
+    "slice": "open_or_delegated",
     "strict": false,
-    "strict_outcomes": []
+    "strict_outcomes": [],
+    "url": "https://laws-lois.justice.gc.ca/eng/acts/I-2.5/section-44.html"
   },
   {
     "compositional": "refused",
     "id": "fda-s5",
+    "local": "refused",
+    "missing_quantity": false,
+    "model": false,
     "scope_marker": false,
+    "slice": "open_or_delegated",
     "strict": false,
-    "strict_outcomes": []
+    "strict_outcomes": [],
+    "url": "https://laws-lois.justice.gc.ca/eng/acts/F-27/section-5.html"
   },
   {
     "compositional": "refused",
     "id": "fda-s23",
+    "local": "refused",
+    "missing_quantity": false,
+    "model": true,
     "scope_marker": false,
+    "slice": "deterministic",
     "strict": false,
     "strict_outcomes": [
       "UNSUPPORTED",
       "UNSUPPORTED",
       "UNSUPPORTED",
       "UNSUPPORTED"
-    ]
+    ],
+    "url": "https://laws-lois.justice.gc.ca/eng/acts/F-27/section-23.html"
   },
   {
     "compositional": "comparison",
     "id": "fda-s31",
+    "local": "grounded",
+    "missing_quantity": false,
+    "model": true,
     "scope_marker": true,
+    "slice": "deterministic",
     "strict": false,
     "strict_outcomes": [
       "UNSUPPORTED",
       "UNSUPPORTED",
       "UNSUPPORTED",
       "UNSUPPORTED"
-    ]
+    ],
+    "url": "https://laws-lois.justice.gc.ca/eng/acts/F-27/section-31.html"
   },
   {
     "compositional": "no_comparison",
     "id": "clc-s186",
+    "local": "grounded",
+    "missing_quantity": false,
+    "model": true,
     "scope_marker": false,
+    "slice": "deterministic",
     "strict": false,
     "strict_outcomes": [
       "UNSUPPORTED",
       "UNSUPPORTED",
       "UNSUPPORTED"
-    ]
+    ],
+    "url": "https://laws-lois.justice.gc.ca/eng/acts/L-2/section-186.html"
   },
   {
     "compositional": "no_comparison",
     "id": "clc-s182",
+    "local": "grounded-no-model",
+    "missing_quantity": false,
+    "model": false,
     "scope_marker": false,
+    "slice": "open_or_delegated",
     "strict": false,
-    "strict_outcomes": []
+    "strict_outcomes": [],
+    "url": "https://laws-lois.justice.gc.ca/eng/acts/L-2/section-182.html"
   },
   {
     "compositional": "comparison",
     "id": "clc-s185",
+    "local": "grounded",
+    "missing_quantity": false,
+    "model": true,
     "scope_marker": false,
+    "slice": "deterministic",
     "strict": false,
     "strict_outcomes": [
       "UNSUPPORTED",
       "UNSUPPORTED",
       "UNSUPPORTED",
       "UNSUPPORTED"
-    ]
+    ],
+    "url": "https://laws-lois.justice.gc.ca/eng/acts/L-2/section-185.html"
   },
   {
     "compositional": "comparison",
     "id": "ei-s10",
+    "local": "grounded",
+    "missing_quantity": false,
+    "model": true,
     "scope_marker": true,
+    "slice": "deterministic",
     "strict": false,
     "strict_outcomes": [
       "UNSUPPORTED",
       "UNSUPPORTED",
       "UNSUPPORTED",
       "UNSUPPORTED"
-    ]
+    ],
+    "url": "https://laws-lois.justice.gc.ca/eng/acts/E-5.6/section-10.html"
   },
   {
     "compositional": "comparison",
     "id": "ei-s40",
+    "local": "grounded",
+    "missing_quantity": false,
+    "model": true,
     "scope_marker": false,
+    "slice": "deterministic",
     "strict": false,
     "strict_outcomes": [
       "UNSUPPORTED",
       "UNSUPPORTED",
       "UNSUPPORTED",
       "UNSUPPORTED"
-    ]
+    ],
+    "url": "https://laws-lois.justice.gc.ca/eng/acts/E-5.6/section-40.html"
   },
   {
     "compositional": "comparison",
     "id": "cit-s11",
+    "local": "grounded",
+    "missing_quantity": false,
+    "model": true,
     "scope_marker": true,
+    "slice": "deterministic",
     "strict": false,
     "strict_outcomes": [
       "UNSUPPORTED",
       "UNSUPPORTED",
       "UNSUPPORTED",
       "UNSUPPORTED"
-    ]
+    ],
+    "url": "https://laws-lois.justice.gc.ca/eng/acts/C-29/section-11.html"
   },
   {
     "compositional": "comparison",
     "id": "cit-s22",
+    "local": "grounded",
+    "missing_quantity": false,
+    "model": true,
     "scope_marker": true,
+    "slice": "deterministic",
     "strict": false,
     "strict_outcomes": [
       "UNSUPPORTED",
       "UNSUPPORTED",
       "UNSUPPORTED",
       "UNSUPPORTED"
-    ]
+    ],
+    "url": "https://laws-lois.justice.gc.ca/eng/acts/C-29/section-22.html"
   },
   {
     "compositional": "comparison",
     "id": "ita-s238",
+    "local": "grounded",
+    "missing_quantity": false,
+    "model": true,
     "scope_marker": false,
+    "slice": "deterministic",
     "strict": false,
     "strict_outcomes": [
       "UNSUPPORTED",
       "UNSUPPORTED",
       "UNSUPPORTED",
       "UNSUPPORTED"
-    ]
+    ],
+    "url": "https://laws-lois.justice.gc.ca/eng/acts/I-3.3/section-238.html"
   },
   {
     "compositional": "comparison",
     "id": "ita-s230",
+    "local": "grounded",
+    "missing_quantity": false,
+    "model": true,
     "scope_marker": false,
+    "slice": "deterministic",
     "strict": false,
     "strict_outcomes": [
       "UNSUPPORTED",
       "UNSUPPORTED",
       "UNSUPPORTED",
       "UNSUPPORTED"
-    ]
+    ],
+    "url": "https://laws-lois.justice.gc.ca/eng/acts/I-3.3/section-230.html"
   },
   {
     "compositional": "no_comparison",
     "id": "ita-s227",
+    "local": "grounded-no-model",
+    "missing_quantity": false,
+    "model": false,
     "scope_marker": true,
+    "slice": "mixed",
     "strict": false,
-    "strict_outcomes": []
+    "strict_outcomes": [],
+    "url": "https://laws-lois.justice.gc.ca/eng/acts/I-3.3/section-227.html"
   },
   {
     "compositional": "no_comparison",
     "id": "cc-s46",
+    "local": "grounded-no-model",
+    "missing_quantity": false,
+    "model": false,
     "scope_marker": false,
+    "slice": "open_or_delegated",
     "strict": false,
-    "strict_outcomes": []
+    "strict_outcomes": [],
+    "url": "https://laws-lois.justice.gc.ca/eng/acts/C-46/section-46.html"
   },
   {
     "compositional": "no_comparison",
     "id": "cc-s122",
+    "local": "grounded-no-model",
+    "missing_quantity": false,
+    "model": false,
     "scope_marker": false,
+    "slice": "mixed",
     "strict": false,
-    "strict_outcomes": []
+    "strict_outcomes": [],
+    "url": "https://laws-lois.justice.gc.ca/eng/acts/C-46/section-122.html"
   },
   {
     "compositional": "no_comparison",
     "id": "cc-s173",
+    "local": "grounded-no-model",
+    "missing_quantity": false,
+    "model": false,
     "scope_marker": false,
+    "slice": "mixed",
     "strict": false,
-    "strict_outcomes": []
+    "strict_outcomes": [],
+    "url": "https://laws-lois.justice.gc.ca/eng/acts/C-46/section-173.html"
   },
   {
     "compositional": "no_comparison",
     "id": "cc-s229",
+    "local": "grounded-no-model",
+    "missing_quantity": false,
+    "model": false,
     "scope_marker": true,
+    "slice": "open_or_delegated",
     "strict": false,
-    "strict_outcomes": []
+    "strict_outcomes": [],
+    "url": "https://laws-lois.justice.gc.ca/eng/acts/C-46/section-229.html"
   },
   {
     "compositional": "refused",
     "id": "cc-s348",
+    "local": "refused",
+    "missing_quantity": false,
+    "model": false,
     "scope_marker": false,
+    "slice": "mixed",
     "strict": false,
-    "strict_outcomes": []
+    "strict_outcomes": [],
+    "url": "https://laws-lois.justice.gc.ca/eng/acts/C-46/section-348.html"
   },
   {
     "compositional": "refused",
     "id": "cc-s515",
+    "local": "refused",
+    "missing_quantity": false,
+    "model": false,
     "scope_marker": true,
+    "slice": "mixed",
     "strict": false,
-    "strict_outcomes": []
+    "strict_outcomes": [],
+    "url": "https://laws-lois.justice.gc.ca/eng/acts/C-46/section-515.html"
   },
   {
     "compositional": "no_comparison",
     "id": "cc-s215",
+    "local": "grounded-no-model",
+    "missing_quantity": false,
+    "model": false,
     "scope_marker": false,
+    "slice": "mixed",
     "strict": false,
-    "strict_outcomes": []
+    "strict_outcomes": [],
+    "url": "https://laws-lois.justice.gc.ca/eng/acts/C-46/section-215.html"
   },
   {
     "compositional": "comparison",
     "id": "cc-s430",
+    "local": "grounded",
+    "missing_quantity": false,
+    "model": true,
     "scope_marker": false,
+    "slice": "deterministic",
     "strict": false,
     "strict_outcomes": [
       "UNSUPPORTED",
       "UNSUPPORTED",
       "UNSUPPORTED",
       "UNSUPPORTED"
-    ]
+    ],
+    "url": "https://laws-lois.justice.gc.ca/eng/acts/C-46/section-430.html"
   },
   {
     "compositional": "no_comparison",
     "id": "cc-s131",
+    "local": "grounded-no-model",
+    "missing_quantity": false,
+    "model": false,
     "scope_marker": true,
+    "slice": "open_or_delegated",
     "strict": false,
-    "strict_outcomes": []
+    "strict_outcomes": [],
+    "url": "https://laws-lois.justice.gc.ca/eng/acts/C-46/section-131.html"
   },
   {
     "compositional": "no_comparison",
     "id": "ei-s23",
+    "local": "not-verified",
+    "missing_quantity": false,
+    "model": true,
     "scope_marker": false,
+    "slice": "deterministic",
     "strict": false,
     "strict_outcomes": [
       "UNSUPPORTED",
       "UNSUPPORTED",
       "UNSUPPORTED",
       "UNSUPPORTED"
-    ]
+    ],
+    "url": "https://laws-lois.justice.gc.ca/eng/acts/E-5.6/section-23.html"
   },
   {
     "compositional": "comparison",
     "id": "cpp-s21",
+    "local": "grounded",
+    "missing_quantity": false,
+    "model": true,
     "scope_marker": false,
+    "slice": "deterministic",
     "strict": false,
     "strict_outcomes": [
       "UNSUPPORTED",
       "UNSUPPORTED",
       "UNSUPPORTED",
       "UNSUPPORTED"
-    ]
+    ],
+    "url": "https://laws-lois.justice.gc.ca/eng/acts/C-8/section-21.html"
   },
   {
     "compositional": "partial",
     "id": "irpa-s25",
+    "local": "not-verified",
+    "missing_quantity": false,
+    "model": true,
     "scope_marker": false,
+    "slice": "deterministic",
     "strict": false,
     "strict_outcomes": [
       "UNSUPPORTED",
       "UNSUPPORTED",
       "UNSUPPORTED",
       "UNSUPPORTED"
-    ]
+    ],
+    "url": "https://laws-lois.justice.gc.ca/eng/acts/I-2.5/section-25.html"
   },
   {
     "compositional": "no_comparison",
     "id": "clc-s206",
+    "local": "not-verified",
+    "missing_quantity": true,
+    "model": true,
     "scope_marker": false,
+    "slice": "deterministic",
     "strict": false,
     "strict_outcomes": [
       "UNSUPPORTED",
       "UNSUPPORTED",
       "UNSUPPORTED",
       "UNSUPPORTED"
-    ]
+    ],
+    "url": "https://laws-lois.justice.gc.ca/eng/acts/L-2/section-206.html"
   },
   {
     "compositional": "no_comparison",
     "id": "clc-s242",
+    "local": "grounded",
+    "missing_quantity": false,
+    "model": true,
     "scope_marker": false,
+    "slice": "deterministic",
     "strict": false,
     "strict_outcomes": [
       "UNSUPPORTED",
       "UNSUPPORTED",
       "UNSUPPORTED",
       "UNSUPPORTED"
-    ]
+    ],
+    "url": "https://laws-lois.justice.gc.ca/eng/acts/L-2/section-242.html"
   },
   {
     "compositional": "comparison",
     "id": "oas-s12",
+    "local": "grounded",
+    "missing_quantity": false,
+    "model": true,
     "scope_marker": true,
+    "slice": "deterministic",
     "strict": false,
     "strict_outcomes": [
       "UNSUPPORTED",
       "UNSUPPORTED",
       "UNSUPPORTED"
-    ]
+    ],
+    "url": "https://laws-lois.justice.gc.ca/eng/acts/O-9/section-12.html"
   },
   {
     "compositional": "refused",
     "id": "cit-s28",
+    "local": "refused",
+    "missing_quantity": false,
+    "model": false,
     "scope_marker": false,
+    "slice": "open_or_delegated",
     "strict": false,
-    "strict_outcomes": []
+    "strict_outcomes": [],
+    "url": "https://laws-lois.justice.gc.ca/eng/acts/C-29/section-28.html"
   },
   {
     "compositional": "refused",
     "id": "cc-s25",
+    "local": "refused",
+    "missing_quantity": false,
+    "model": false,
     "scope_marker": false,
+    "slice": "open_or_delegated",
     "strict": false,
-    "strict_outcomes": []
+    "strict_outcomes": [],
+    "url": "https://laws-lois.justice.gc.ca/eng/acts/C-46/section-25.html"
   },
   {
     "compositional": "no_comparison",
     "id": "cc-s139",
+    "local": "grounded-no-model",
+    "missing_quantity": false,
+    "model": false,
     "scope_marker": false,
+    "slice": "mixed",
     "strict": false,
-    "strict_outcomes": []
+    "strict_outcomes": [],
+    "url": "https://laws-lois.justice.gc.ca/eng/acts/C-46/section-139.html"
   },
   {
     "compositional": "refused",
     "id": "ei-s54",
+    "local": "refused",
+    "missing_quantity": false,
+    "model": false,
     "scope_marker": false,
+    "slice": "open_or_delegated",
     "strict": false,
-    "strict_outcomes": []
+    "strict_outcomes": [],
+    "url": "https://laws-lois.justice.gc.ca/eng/acts/E-5.6/section-54.html"
   },
   {
     "compositional": "partial",
     "id": "ita-s6",
+    "local": "not-verified",
+    "missing_quantity": false,
+    "model": true,
     "scope_marker": false,
+    "slice": "deterministic",
     "strict": false,
     "strict_outcomes": [
       "UNSUPPORTED",
       "UNSUPPORTED",
       "UNSUPPORTED",
       "UNSUPPORTED"
-    ]
+    ],
+    "url": "https://laws-lois.justice.gc.ca/eng/acts/I-3.3/section-6.html"
   },
   {
     "compositional": "comparison",
     "id": "cpp-s12",
+    "local": "grounded",
+    "missing_quantity": false,
+    "model": true,
     "scope_marker": false,
+    "slice": "deterministic",
     "strict": false,
     "strict_outcomes": [
       "UNSUPPORTED",
       "UNSUPPORTED",
       "UNSUPPORTED",
       "UNSUPPORTED"
-    ]
+    ],
+    "url": "https://laws-lois.justice.gc.ca/eng/acts/C-8/section-12.html"
   },
   {
     "compositional": "no_comparison",
     "id": "irpa-s63",
+    "local": "not-verified",
+    "missing_quantity": false,
+    "model": true,
     "scope_marker": false,
+    "slice": "deterministic",
     "strict": false,
     "strict_outcomes": [
       "UNSUPPORTED",
       "UNSUPPORTED",
       "UNSUPPORTED",
       "UNSUPPORTED"
-    ]
+    ],
+    "url": "https://laws-lois.justice.gc.ca/eng/acts/I-2.5/section-63.html"
   },
   {
     "compositional": "no_comparison",
     "id": "cc-s319",
+    "local": "grounded-no-model",
+    "missing_quantity": false,
+    "model": false,
     "scope_marker": false,
+    "slice": "open_or_delegated",
     "strict": false,
-    "strict_outcomes": []
+    "strict_outcomes": [],
+    "url": "https://laws-lois.justice.gc.ca/eng/acts/C-46/section-319.html"
   },
   {
     "compositional": "comparison",
     "id": "cc-s462.31",
+    "local": "grounded",
+    "missing_quantity": false,
+    "model": true,
     "scope_marker": false,
+    "slice": "deterministic",
     "strict": false,
     "strict_outcomes": [
       "UNSUPPORTED",
       "UNSUPPORTED",
       "UNSUPPORTED",
       "UNSUPPORTED"
-    ]
+    ],
+    "url": "https://laws-lois.justice.gc.ca/eng/acts/C-46/section-462.31.html"
   },
   {
     "compositional": "refused",
     "id": "ei-s46",
+    "local": "refused",
+    "missing_quantity": false,
+    "model": false,
     "scope_marker": false,
+    "slice": "open_or_delegated",
     "strict": false,
-    "strict_outcomes": []
+    "strict_outcomes": [],
+    "url": "https://laws-lois.justice.gc.ca/eng/acts/E-5.6/section-46.html"
   },
   {
     "compositional": "partial",
     "id": "ita-s81",
+    "local": "not-verified",
+    "missing_quantity": false,
+    "model": true,
     "scope_marker": false,
+    "slice": "deterministic",
     "strict": false,
     "strict_outcomes": [
       "UNSUPPORTED",
       "UNSUPPORTED",
       "UNSUPPORTED",
       "UNSUPPORTED"
-    ]
+    ],
+    "url": "https://laws-lois.justice.gc.ca/eng/acts/I-3.3/section-81.html"
   },
   {
     "compositional": "comparison",
     "id": "cpp-s10",
+    "local": "grounded",
+    "missing_quantity": false,
+    "model": true,
     "scope_marker": false,
+    "slice": "deterministic",
     "strict": false,
     "strict_outcomes": [
       "UNSUPPORTED",
       "UNSUPPORTED",
       "UNSUPPORTED",
       "UNSUPPORTED"
-    ]
+    ],
+    "url": "https://laws-lois.justice.gc.ca/eng/acts/C-8/section-10.html"
   },
   {
     "compositional": "comparison",
     "id": "ei-s67",
+    "local": "grounded",
+    "missing_quantity": false,
+    "model": true,
     "scope_marker": true,
+    "slice": "deterministic",
     "strict": false,
     "strict_outcomes": [
       "UNSUPPORTED",
       "UNSUPPORTED",
       "UNSUPPORTED",
       "UNSUPPORTED"
-    ]
+    ],
+    "url": "https://laws-lois.justice.gc.ca/eng/acts/E-5.6/section-67.html"
   },
   {
     "compositional": "comparison",
     "id": "clc-s239",
+    "local": "grounded",
+    "missing_quantity": false,
+    "model": true,
     "scope_marker": true,
+    "slice": "deterministic",
     "strict": false,
     "strict_outcomes": [
       "UNSUPPORTED",
       "UNSUPPORTED",
       "UNSUPPORTED",
       "UNSUPPORTED"
-    ]
+    ],
+    "url": "https://laws-lois.justice.gc.ca/eng/acts/L-2/section-239.html"
   },
   {
     "compositional": "partial",
     "id": "irpa-s72",
+    "local": "not-verified",
+    "missing_quantity": true,
+    "model": true,
     "scope_marker": true,
+    "slice": "deterministic",
     "strict": false,
     "strict_outcomes": [
       "UNSUPPORTED",
       "UNSUPPORTED",
       "UNSUPPORTED",
       "UNSUPPORTED"
-    ]
+    ],
+    "url": "https://laws-lois.justice.gc.ca/eng/acts/I-2.5/section-72.html"
   },
   {
     "compositional": "comparison",
     "id": "ita-s38",
+    "local": "grounded",
+    "missing_quantity": false,
+    "model": true,
     "scope_marker": true,
+    "slice": "deterministic",
     "strict": false,
     "strict_outcomes": [
       "UNSUPPORTED",
       "UNSUPPORTED",
       "UNSUPPORTED"
-    ]
+    ],
+    "url": "https://laws-lois.justice.gc.ca/eng/acts/I-3.3/section-38.html"
   },
   {
     "compositional": "comparison",
     "id": "ei-s36",
+    "local": "grounded",
+    "missing_quantity": false,
+    "model": true,
     "scope_marker": true,
+    "slice": "deterministic",
     "strict": false,
     "strict_outcomes": [
       "UNSUPPORTED",
       "UNSUPPORTED",
       "UNSUPPORTED"
-    ]
+    ],
+    "url": "https://laws-lois.justice.gc.ca/eng/acts/E-5.6/section-36.html"
   },
   {
     "compositional": "partial",
     "id": "clc-s251",
+    "local": "not-verified",
+    "missing_quantity": false,
+    "model": true,
     "scope_marker": false,
+    "slice": "deterministic",
     "strict": false,
     "strict_outcomes": [
       "UNSUPPORTED",
       "UNSUPPORTED",
       "UNSUPPORTED",
       "UNSUPPORTED"
-    ]
+    ],
+    "url": "https://laws-lois.justice.gc.ca/eng/acts/L-2/section-251.html"
   },
   {
     "compositional": "comparison",
     "id": "irpa-s101",
+    "local": "grounded",
+    "missing_quantity": false,
+    "model": true,
     "scope_marker": false,
+    "slice": "deterministic",
     "strict": false,
     "strict_outcomes": [
       "UNSUPPORTED",
       "UNSUPPORTED",
       "UNSUPPORTED",
       "UNSUPPORTED"
-    ]
+    ],
+    "url": "https://laws-lois.justice.gc.ca/eng/acts/I-2.5/section-101.html"
   },
   {
     "compositional": "no_comparison",
     "id": "ei-s25",
+    "local": "grounded-no-model",
+    "missing_quantity": false,
+    "model": false,
     "scope_marker": false,
+    "slice": "open_or_delegated",
     "strict": false,
-    "strict_outcomes": []
+    "strict_outcomes": [],
+    "url": "https://laws-lois.justice.gc.ca/eng/acts/E-5.6/section-25.html"
   },
   {
     "compositional": "refused",
     "id": "clc-s190",
+    "local": "refused",
+    "missing_quantity": false,
+    "model": false,
     "scope_marker": false,
+    "slice": "open_or_delegated",
     "strict": false,
-    "strict_outcomes": []
+    "strict_outcomes": [],
+    "url": "https://laws-lois.justice.gc.ca/eng/acts/L-2/section-190.html"
   },
   {
     "compositional": "no_comparison",
     "id": "oas-s11-1",
+    "local": "grounded-no-model",
+    "missing_quantity": false,
+    "model": false,
     "scope_marker": true,
+    "slice": "open_or_delegated",
     "strict": false,
-    "strict_outcomes": []
+    "strict_outcomes": [],
+    "url": "https://laws-lois.justice.gc.ca/eng/acts/O-9/section-11.html"
   },
   {
     "compositional": "refused",
     "id": "oas-s11-3-1",
+    "local": "refused",
+    "missing_quantity": false,
+    "model": false,
     "scope_marker": false,
+    "slice": "mixed",
     "strict": false,
-    "strict_outcomes": []
+    "strict_outcomes": [],
+    "url": "https://laws-lois.justice.gc.ca/eng/acts/O-9/section-11.html"
   },
   {
     "compositional": "partial",
     "id": "oas-s11-7-c",
+    "local": "not-verified",
+    "missing_quantity": false,
+    "model": true,
     "scope_marker": false,
+    "slice": "deterministic",
     "strict": false,
     "strict_outcomes": [
       "UNSUPPORTED",
       "UNSUPPORTED",
       "UNSUPPORTED",
       "UNSUPPORTED"
-    ]
+    ],
+    "url": "https://laws-lois.justice.gc.ca/eng/acts/O-9/section-11.html"
   },
   {
     "compositional": "no_comparison",
     "id": "oas-s19-2",
+    "local": "not-verified",
+    "missing_quantity": false,
+    "model": true,
     "scope_marker": false,
+    "slice": "deterministic",
     "strict": false,
     "strict_outcomes": [
       "UNSUPPORTED",
       "UNSUPPORTED",
       "UNSUPPORTED",
       "UNSUPPORTED"
-    ]
+    ],
+    "url": "https://laws-lois.justice.gc.ca/eng/acts/O-9/section-19.html"
   },
   {
     "compositional": "comparison",
     "id": "oas-s19-6-f",
+    "local": "grounded",
+    "missing_quantity": false,
+    "model": true,
     "scope_marker": true,
+    "slice": "deterministic",
     "strict": false,
     "strict_outcomes": [
       "UNSUPPORTED",
       "UNSUPPORTED",
       "UNSUPPORTED",
       "UNSUPPORTED"
-    ]
+    ],
+    "url": "https://laws-lois.justice.gc.ca/eng/acts/O-9/section-19.html"
   },
   {
     "compositional": "comparison",
     "id": "oas-s21-1",
+    "local": "not-verified",
+    "missing_quantity": false,
+    "model": true,
     "scope_marker": true,
+    "slice": "deterministic",
     "strict": false,
     "strict_outcomes": [
       "UNSUPPORTED",
       "UNSUPPORTED",
       "UNSUPPORTED",
       "UNSUPPORTED"
-    ]
+    ],
+    "url": "https://laws-lois.justice.gc.ca/eng/acts/O-9/section-21.html"
   },
   {
     "compositional": "no_comparison",
     "id": "oas-s21-2",
+    "local": "not-verified",
+    "missing_quantity": false,
+    "model": true,
     "scope_marker": false,
+    "slice": "deterministic",
     "strict": false,
     "strict_outcomes": [
       "UNSUPPORTED",
       "UNSUPPORTED",
       "UNSUPPORTED",
       "UNSUPPORTED"
-    ]
+    ],
+    "url": "https://laws-lois.justice.gc.ca/eng/acts/O-9/section-21.html"
   },
   {
     "compositional": "partial",
     "id": "oas-s21-8",
+    "local": "not-verified",
+    "missing_quantity": false,
+    "model": true,
     "scope_marker": false,
+    "slice": "deterministic",
     "strict": false,
     "strict_outcomes": [
       "UNSUPPORTED",
       "UNSUPPORTED",
       "UNSUPPORTED",
       "UNSUPPORTED"
-    ]
+    ],
+    "url": "https://laws-lois.justice.gc.ca/eng/acts/O-9/section-21.html"
   },
   {
     "compositional": "no_comparison",
     "id": "oas-s12-1",
+    "local": "not-verified",
+    "missing_quantity": true,
+    "model": true,
     "scope_marker": false,
+    "slice": "deterministic",
     "strict": false,
     "strict_outcomes": [
       "UNSUPPORTED",
       "UNSUPPORTED",
       "UNSUPPORTED",
       "UNSUPPORTED"
-    ]
+    ],
+    "url": "https://laws-lois.justice.gc.ca/eng/acts/O-9/section-12.html"
   },
   {
     "compositional": "refused",
     "id": "cit-s5-1-04-b",
+    "local": "refused",
+    "missing_quantity": false,
+    "model": false,
     "scope_marker": false,
+    "slice": "mixed",
     "strict": false,
-    "strict_outcomes": []
+    "strict_outcomes": [],
+    "url": "https://laws-lois.justice.gc.ca/eng/acts/C-29/section-5.html"
   },
   {
     "compositional": "comparison",
     "id": "cit-s5-5-c",
+    "local": "grounded",
+    "missing_quantity": false,
+    "model": true,
     "scope_marker": false,
+    "slice": "deterministic",
     "strict": false,
     "strict_outcomes": [
       "UNSUPPORTED",
       "UNSUPPORTED",
       "UNSUPPORTED",
       "UNSUPPORTED"
-    ]
+    ],
+    "url": "https://laws-lois.justice.gc.ca/eng/acts/C-29/section-5.html"
   },
   {
     "compositional": "refused",
     "id": "irpa-s28-2-a",
+    "local": "refused",
+    "missing_quantity": false,
+    "model": false,
     "scope_marker": false,
+    "slice": "mixed",
     "strict": false,
-    "strict_outcomes": []
+    "strict_outcomes": [],
+    "url": "https://laws-lois.justice.gc.ca/eng/acts/I-2.5/section-28.html"
   },
   {
     "compositional": "no_comparison",
     "id": "ei-s7-1",
+    "local": "grounded-no-model",
+    "missing_quantity": false,
+    "model": false,
     "scope_marker": false,
+    "slice": "open_or_delegated",
     "strict": false,
-    "strict_outcomes": []
+    "strict_outcomes": [],
+    "url": "https://laws-lois.justice.gc.ca/eng/acts/E-5.6/section-7.html"
   },
   {
     "compositional": "no_comparison",
     "id": "ei-s7-2",
+    "local": "grounded-no-model",
+    "missing_quantity": false,
+    "model": false,
     "scope_marker": false,
+    "slice": "open_or_delegated",
     "strict": false,
-    "strict_outcomes": []
+    "strict_outcomes": [],
+    "url": "https://laws-lois.justice.gc.ca/eng/acts/E-5.6/section-7.html"
   },
   {
     "compositional": "no_comparison",
     "id": "oas-s11-2",
+    "local": "grounded",
+    "missing_quantity": false,
+    "model": true,
     "scope_marker": true,
+    "slice": "deterministic",
     "strict": false,
     "strict_outcomes": [
       "UNSUPPORTED",
       "UNSUPPORTED",
       "UNSUPPORTED",
       "UNSUPPORTED"
-    ]
+    ],
+    "url": "https://laws-lois.justice.gc.ca/eng/acts/O-9/section-11.html"
   },
   {
     "compositional": "refused",
     "id": "cpp-s42-1-dependent-child",
+    "local": "refused",
+    "missing_quantity": false,
+    "model": false,
     "scope_marker": false,
+    "slice": "mixed",
     "strict": false,
-    "strict_outcomes": []
+    "strict_outcomes": [],
+    "url": "https://laws-lois.justice.gc.ca/eng/acts/C-8/section-42.html"
   },
   {
     "compositional": "comparison",
     "id": "cpp-s44-1-d-i-a",
+    "local": "grounded",
+    "missing_quantity": false,
+    "model": true,
     "scope_marker": false,
+    "slice": "deterministic",
     "strict": true,
     "strict_outcomes": [
       "VERIFIED",
       "REFUTED",
       "REFUTED",
       "REFUTED"
-    ]
+    ],
+    "url": "https://laws-lois.justice.gc.ca/eng/acts/C-8/section-44.html"
   },
   {
     "compositional": "refused",
     "id": "cpp-s44-1-h",
+    "local": "refused",
+    "missing_quantity": false,
+    "model": false,
     "scope_marker": false,
+    "slice": "mixed",
     "strict": false,
-    "strict_outcomes": []
+    "strict_outcomes": [],
+    "url": "https://laws-lois.justice.gc.ca/eng/acts/C-8/section-44.html"
   },
   {
     "compositional": "comparison",
     "id": "cit-s3-3-a-ii",
+    "local": "not-verified",
+    "missing_quantity": false,
+    "model": true,
     "scope_marker": false,
+    "slice": "deterministic",
     "strict": false,
     "strict_outcomes": [
       "UNSUPPORTED",
       "UNSUPPORTED",
       "UNSUPPORTED",
       "UNSUPPORTED"
-    ]
+    ],
+    "url": "https://laws-lois.justice.gc.ca/eng/acts/C-29/section-3.html"
   },
   {
     "compositional": "comparison",
     "id": "ei-s8-1",
+    "local": "grounded",
+    "missing_quantity": false,
+    "model": true,
     "scope_marker": true,
+    "slice": "deterministic",
     "strict": false,
     "strict_outcomes": [
       "UNSUPPORTED",
       "UNSUPPORTED",
       "UNSUPPORTED"
-    ]
+    ],
+    "url": "https://laws-lois.justice.gc.ca/eng/acts/E-5.6/section-8.html"
   },
   {
     "compositional": "comparison",
     "id": "ei-s8-7",
+    "local": "grounded",
+    "missing_quantity": false,
+    "model": true,
     "scope_marker": false,
+    "slice": "deterministic",
     "strict": false,
     "strict_outcomes": [
       "UNSUPPORTED",
       "UNSUPPORTED",
       "UNSUPPORTED",
       "UNSUPPORTED"
-    ]
+    ],
+    "url": "https://laws-lois.justice.gc.ca/eng/acts/E-5.6/section-8.html"
   },
   {
     "compositional": "comparison",
     "id": "ei-s12-3-a",
+    "local": "grounded",
+    "missing_quantity": false,
+    "model": true,
     "scope_marker": false,
+    "slice": "deterministic",
     "strict": false,
     "strict_outcomes": [
       "UNSUPPORTED",
       "UNSUPPORTED",
       "UNSUPPORTED",
       "UNSUPPORTED"
-    ]
+    ],
+    "url": "https://laws-lois.justice.gc.ca/eng/acts/E-5.6/section-12.html"
   },
   {
     "compositional": "partial",
     "id": "ei-s12-6",
+    "local": "not-verified",
+    "missing_quantity": false,
+    "model": true,
     "scope_marker": true,
+    "slice": "deterministic",
     "strict": false,
     "strict_outcomes": [
       "UNSUPPORTED",
       "UNSUPPORTED",
       "UNSUPPORTED",
       "UNSUPPORTED"
-    ]
+    ],
+    "url": "https://laws-lois.justice.gc.ca/eng/acts/E-5.6/section-12.html"
   },
   {
     "compositional": "no_comparison",
     "id": "oas-s14-1",
+    "local": "grounded",
+    "missing_quantity": false,
+    "model": true,
     "scope_marker": false,
+    "slice": "deterministic",
     "strict": false,
     "strict_outcomes": [
       "UNSUPPORTED",
       "UNSUPPORTED",
       "UNSUPPORTED",
       "UNSUPPORTED"
-    ]
+    ],
+    "url": "https://laws-lois.justice.gc.ca/eng/acts/O-9/section-14.html"
   },
   {
     "compositional": "refused",
     "id": "fd-s3-2",
+    "local": "refused",
+    "missing_quantity": false,
+    "model": true,
     "scope_marker": false,
+    "slice": "deterministic",
     "strict": false,
     "strict_outcomes": [
       "UNSUPPORTED",
       "UNSUPPORTED",
       "UNSUPPORTED",
       "UNSUPPORTED"
-    ]
+    ],
+    "url": "https://laws-lois.justice.gc.ca/eng/acts/F-27/section-3.html"
   },
   {
     "compositional": "no_comparison",
     "id": "oas-s15-1",
+    "local": "not-verified",
+    "missing_quantity": false,
+    "model": true,
     "scope_marker": false,
+    "slice": "deterministic",
     "strict": false,
     "strict_outcomes": [
       "UNSUPPORTED",
       "UNSUPPORTED",
       "UNSUPPORTED",
       "UNSUPPORTED"
-    ]
+    ],
+    "url": "https://laws-lois.justice.gc.ca/eng/acts/O-9/section-15.html"
   },
   {
     "compositional": "comparison",
     "id": "oas-s15-2-4",
+    "local": "not-verified",
+    "missing_quantity": false,
+    "model": true,
     "scope_marker": false,
+    "slice": "deterministic",
     "strict": false,
     "strict_outcomes": [
       "UNSUPPORTED",
       "UNSUPPORTED",
       "UNSUPPORTED",
       "UNSUPPORTED"
-    ]
+    ],
+    "url": "https://laws-lois.justice.gc.ca/eng/acts/O-9/section-15.html"
   },
   {
     "compositional": "comparison",
     "id": "ei-s10-14",
+    "local": "grounded",
+    "missing_quantity": false,
+    "model": true,
     "scope_marker": false,
+    "slice": "deterministic",
     "strict": false,
     "strict_outcomes": [
       "UNSUPPORTED",
       "UNSUPPORTED",
       "UNSUPPORTED",
       "UNSUPPORTED"
-    ]
+    ],
+    "url": "https://laws-lois.justice.gc.ca/eng/acts/E-5.6/section-10.html"
   },
   {
     "compositional": "no_comparison",
     "id": "irpa-s38-2",
+    "local": "not-verified",
+    "missing_quantity": false,
+    "model": true,
     "scope_marker": false,
+    "slice": "deterministic",
     "strict": false,
     "strict_outcomes": [
       "UNSUPPORTED",
       "UNSUPPORTED",
       "UNSUPPORTED",
       "UNSUPPORTED"
-    ]
+    ],
+    "url": "https://laws-lois.justice.gc.ca/eng/acts/I-2.5/section-38.html"
   },
   {
     "compositional": "refused",
     "id": "fd-s30-1",
+    "local": "refused",
+    "missing_quantity": false,
+    "model": false,
     "scope_marker": false,
+    "slice": "open_or_delegated",
     "strict": false,
-    "strict_outcomes": []
+    "strict_outcomes": [],
+    "url": "https://laws-lois.justice.gc.ca/eng/acts/F-27/section-30.html"
   },
   {
     "compositional": "no_comparison",
     "id": "cpp-s63-2",
+    "local": "grounded",
+    "missing_quantity": false,
+    "model": true,
     "scope_marker": false,
+    "slice": "deterministic",
     "strict": false,
     "strict_outcomes": [
       "UNSUPPORTED",
       "UNSUPPORTED",
       "UNSUPPORTED",
       "UNSUPPORTED"
-    ]
+    ],
+    "url": "https://laws-lois.justice.gc.ca/eng/acts/C-8/section-63.html"
   },
   {
     "compositional": "refused",
     "id": "cpp-s63-7",
+    "local": "refused",
+    "missing_quantity": false,
+    "model": false,
     "scope_marker": false,
+    "slice": "mixed",
     "strict": false,
-    "strict_outcomes": []
+    "strict_outcomes": [],
+    "url": "https://laws-lois.justice.gc.ca/eng/acts/C-8/section-63.html"
   },
   {
     "compositional": "refused",
     "id": "ei-s30-5",
+    "local": "refused",
+    "missing_quantity": false,
+    "model": false,
     "scope_marker": false,
+    "slice": "mixed",
     "strict": false,
-    "strict_outcomes": []
+    "strict_outcomes": [],
+    "url": "https://laws-lois.justice.gc.ca/eng/acts/E-5.6/section-30.html"
   },
   {
     "compositional": "refused",
     "id": "irpa-s44-2",
+    "local": "refused",
+    "missing_quantity": false,
+    "model": false,
     "scope_marker": false,
+    "slice": "open_or_delegated",
     "strict": false,
-    "strict_outcomes": []
+    "strict_outcomes": [],
+    "url": "https://laws-lois.justice.gc.ca/eng/acts/I-2.5/section-44.html"
   },
   {
     "compositional": "comparison",
     "id": "ei-s14-1-1",
+    "local": "grounded",
+    "missing_quantity": false,
+    "model": true,
     "scope_marker": false,
+    "slice": "deterministic",
     "strict": false,
     "strict_outcomes": [
       "UNSUPPORTED",
       "UNSUPPORTED",
       "UNSUPPORTED",
       "UNSUPPORTED"
-    ]
+    ],
+    "url": "https://laws-lois.justice.gc.ca/eng/acts/E-5.6/section-14.html"
   },
   {
     "compositional": "partial",
     "id": "cit-s22-1-f",
+    "local": "not-verified",
+    "missing_quantity": false,
+    "model": true,
     "scope_marker": false,
+    "slice": "deterministic",
     "strict": false,
     "strict_outcomes": [
       "UNSUPPORTED",
       "UNSUPPORTED",
       "UNSUPPORTED",
       "UNSUPPORTED"
-    ]
+    ],
+    "url": "https://laws-lois.justice.gc.ca/eng/acts/C-29/section-22.html"
   },
   {
     "compositional": "no_comparison",
     "id": "cit-s22-2",
+    "local": "grounded",
+    "missing_quantity": false,
+    "model": true,
     "scope_marker": true,
+    "slice": "deterministic",
     "strict": false,
     "strict_outcomes": [
       "UNSUPPORTED",
       "UNSUPPORTED",
       "UNSUPPORTED",
       "UNSUPPORTED"
-    ]
+    ],
+    "url": "https://laws-lois.justice.gc.ca/eng/acts/C-29/section-22.html"
   },
   {
     "compositional": "refused",
     "id": "cpp-s66-1",
+    "local": "refused",
+    "missing_quantity": false,
+    "model": true,
     "scope_marker": false,
+    "slice": "deterministic",
     "strict": false,
     "strict_outcomes": [
       "UNSUPPORTED",
       "UNSUPPORTED",
       "UNSUPPORTED",
       "UNSUPPORTED"
-    ]
+    ],
+    "url": "https://laws-lois.justice.gc.ca/eng/acts/C-8/section-66.html"
   },
   {
     "compositional": "no_comparison",
     "id": "irpa-s47",
+    "local": "not-verified",
+    "missing_quantity": false,
+    "model": true,
     "scope_marker": false,
+    "slice": "deterministic",
     "strict": false,
     "strict_outcomes": [
       "UNSUPPORTED",
       "UNSUPPORTED",
       "UNSUPPORTED",
       "UNSUPPORTED"
-    ]
+    ],
+    "url": "https://laws-lois.justice.gc.ca/eng/acts/I-2.5/section-47.html"
   }
 ]

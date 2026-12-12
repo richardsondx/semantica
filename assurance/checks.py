@@ -102,6 +102,7 @@ def controlled():
 
 
 def statutory():
+    from benchmark100.run_climb import evaluate
     data = json.loads((ROOT / 'benchmark100/provisions100.json').read_text())['provisions']
     require(len(set(p['id'] for p in data)) == len(data) == 139, 'corpus drift')
     for p in data:
@@ -128,7 +129,11 @@ def statutory():
                     state = cert['result']['state']
                     require(state == ('VERIFIED' if i == 0 else 'REFUTED'), (p['id'], model, state))
                 outcomes.append(state)
-        yield dict(id=p['id'], strict=ref is not None, compositional=category,
+        local = evaluate(p)
+        yield dict(id=p['id'], slice=p['slice'], url=p['url'], local=local['status'],
+                   model=bool(p.get('faithful_model')),
+                   missing_quantity=local.get('reason', '').startswith('numeric variable'),
+                   strict=ref is not None, compositional=category,
                    scope_marker=unresolved_scope(source), strict_outcomes=outcomes)
 
 

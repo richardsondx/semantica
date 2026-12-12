@@ -40,68 +40,187 @@ class Figure:
         return ('\n'.join(self.parts) + '\n</svg>\n').encode()
 
 
+NAVY = '#112833'
+PEACH = '#ffbb84'
+RUST = '#9e421d'
+MUTED_CARD = '#203e48'
+
+
+def panel(tag, title, dark=False):
+    f = Figure(525, title, dark)
+    f.heading(tag, title, '')
+    f.text(960, 44, 'github.com/richardsondx/semantica', 15, f.dim, anchor='end', mono=True)
+    return f
+
+
+def center(f, x, y, msg, size=21, color=None, bold=False):
+    f.text(x, y, msg, size, color, 700 if bold else 400, 'middle')
+
+
+def election(s):
+    age = s['interventions']['boundary_witness']['age']
+    f = panel('THE BOUNDARY TEST', 'Does the age rule include 18-year-olds?', True)
+    f.text(39, 137, 'Assume a Canadian citizen turns 18 on polling day. Compare two age rules.', 22, LIGHT)
+    for j, offset in enumerate(range(-2, 3)):
+        x = 395 + 124*j
+        if offset == 0:
+            f.rect(x-58, 167, 116, 220, '#214f50', 14)
+        center(f, x, 206, f'Age {age+offset}', 21, MINT if not offset else LIGHT, True)
+    for i, (label, formula) in enumerate([('At least 18', 'age ≥ 18'), ('Over 18', 'age > 18')]):
+        y = 262+i*85
+        f.text(40, y, label, 26, weight=700)
+        f.text(40, y+27, formula, 19, LIGHT, mono=True)
+        for j in range(5):
+            x = 395+124*j
+            yes = s['election'][j][i]
+            f.rect(x-47, y-23, 94, 50, MINT if yes else (PEACH if j == 2 else MUTED_CARD), 9)
+            center(f, x, y+10, 'Yes' if yes else 'No', 22, INK if yes or j == 2 else PAPER, True)
+    f.rect(39, 414, 921, 1, '#416065')
+    f.text(39, 456, 'The two readings disagree at exactly one age.', 26, MINT, 700)
+    f.text(39, 492, '“Over 18” wrongly excludes every 18-year-old in this example.', 22)
+    return f.finish()
+
+
+def pipeline():
+    f = panel('HOW IT WORKS', 'Where Semantica fits')
+    def box(x, y, w, title, note, active=False):
+        f.rect(x, y, w, 75, INK if active else '#e2ece9', 12)
+        center(f, x+w/2, y+30, title, 22, MINT if active else INK, True)
+        center(f, x+w/2, y+57, note, 18, PAPER if active else MUTED)
+    def connector(path):
+        f.parts.append(f'<path d="{path}" fill="none" stroke="{TEAL}" stroke-width="2.4"/>')
+    box(39, 119, 921, 'Original text and context', 'A reviewer identifies the relevant provision, version and assumptions.')
+    connector('M500 194 V208 H263 V223 m-6 -6 l6 6 6 -6 M500 208 H737 V223 m-6 -6 l6 6 6 -6')
+    box(39, 227, 448, 'Reference reading', 'Source rules or explicit premises')
+    box(513, 227, 447, 'Proposed reading', 'A person or an optional AI supplies a model.')
+    connector('M263 302 V317 H737 V302 M500 317 V332 m-6 -6 l6 6 6 -6')
+    box(39, 335, 921, 'Semantica compares both formal readings',
+        'It checks the permitted cases and looks for a disagreement.', True)
+    connector('M500 410 V437 m-6 -6 l6 6 6 -6')
+    center(f, 500, 466, 'Agreement, a concrete difference or an unresolved question', 23, INK, True)
+    center(f, 500, 499, 'Optional Lean proofs check the link to a supported Lean declaration.', 19, MUTED)
+    return f.finish()
+
+
+def dispute(s):
+    data = s['interventions']
+    f = panel('RIZZO  /  1998', 'Who ended the employment?', True)
+    f.text(39, 137, 'The disputed words are “terminated by an employer”.', 23, LIGHT)
+    f.rect(39, 169, 921, 68, MUTED_CARD, 11)
+    center(f, 500, 211, 'Same facts   /   The job ends through bankruptcy. A trustee acts.', 22, PAPER, True)
+    for i, (name, caption, key) in enumerate([
+        ('Direct action', 'Did the employer act directly?', 'ONCA-narrow'),
+        ('Cause of job loss', 'Does a bankruptcy order count?', 'SCC-contextual')]):
+        x = 40 + 475*i
+        outcome = data['bankruptcy'][key]
+        f.text(x, 288, name, 25, weight=700)
+        f.text(x, 325, caption, 21, LIGHT)
+        f.text(x, 387, 'Yes' if outcome else 'No', 48, MINT if outcome else PEACH, 700)
+    f.rect(492, 267, 1, 128, '#416065')
+    f.rect(39, 421, 921, 1, '#416065')
+    f.text(39, 461, 'The decisive difference is whether indirect termination counts.', 23, MINT, 700)
+    f.text(39, 495, 'These are two supplied readings of one phrase in the Rizzo example.', 20, LIGHT)
+    return f.finish()
+
+
+def controlled(s):
+    good = s['controlled']['VERIFIED']['total']
+    bad = s['controlled']['REFUTED']['total']
+    f = panel('CONTROLLED TESTS', 'Can it catch a change in meaning?')
+    f.text(38, 137, f'We tested {good+bad:,} versions of rules written in five supported patterns.', 22, MUTED)
+    for i, (count, label, why) in enumerate([
+            (good, 'Correct versions accepted', 'Same outcomes, including rewrites.'),
+            (bad, 'Faulty versions caught', 'Each error had a specific example.')]):
+        x = 39 + i*471
+        f.rect(x, 174, 448, 188, '#e1efea', 14)
+        f.text(x+23, 242, f'{count} / {count}', 49, TEAL, 700)
+        f.text(x+23, 292, label, 25, weight=700)
+        f.text(x+23, 329, why, 19, MUTED)
+    f.text(39, 412, 'Examples include changing an age limit or dropping an exception.', 22, weight=700)
+    f.text(39, 454, 'No correct version was rejected. No faulty version slipped through.', 21, MUTED)
+    f.text(39, 484, 'These results apply only to the five patterns tested here.', 21, MUTED)
+    return f.finish()
+
+
 def coverage(s, rows):
-    total = s['excerpts']
-    cats = s['compositional']
-    covered = cats['comparison'] + cats['partial']
-    f = Figure(444, f'Comparisons extracted from {covered} of {total} statutory excerpts', True)
-    f.heading('STATUTORY COVERAGE', 'How much of the text can Semantica check?', '01 / 03')
-    f.text(38, 133, 'Canadian federal law   ·   Development corpus   ·   One square per excerpt', 21, LIGHT)
-    colors = dict(comparison=MINT, partial='#f9bc5a', no_comparison='#76969c', refused='#38555a')
-    for i, row in enumerate(rows):
-        x, y = 39 + i % 20 * 23, 168 + i // 20 * 23
-        f.parts.append(f'<g><title>{escape(row["id"])}</title>')
-        f.rect(x, y, 18, 18, colors[row['compositional']], 3)
-        if row['strict']:
-            f.rect(x+5, y+5, 8, 8, INK, 4)
-        f.parts.append('</g>')
-    for i, (key, label) in enumerate(zip(colors, ['Comparison extracted', 'Comparison + opaque clause',
-                                                 'No comparison extracted', 'Source refused'])):
-        y = 185+i*42
-        f.rect(540, y-16, 17, 17, colors[key], 3)
-        f.text(571, y, label, 20)
-        f.text(958, y, cats[key], 23, weight=700, anchor='end', mono=True)
-    f.rect(39, 351, 921, 1, '#416065')
-    f.text(38, 402, f'{covered} / {total}', 34, MINT, 700)
-    f.text(207, 400, f'contain a comparison ({covered/total:.1%})', 20)
-    f.rect(583, 383, 18, 18, MINT, 3)
-    f.rect(588, 388, 8, 8, INK, 4)
-    f.text(615, 400, f'{s["strict"]} match the strict grammar', 19)
+    p = s['scope']
+    fixed = p['fixed']
+    passed = p['passed']
+    mixed = p['groups']['mixed']
+    judgment = p['groups']['open_or_delegated']
+    f = panel('CANADIAN STATUTES', f'What can we check in {len(rows)} excerpts?')
+    f.text(39, 137, 'Each excerpt appears once. The groups reflect the project’s own classifications.', 21, MUTED)
+    x = 39
+    for number, color in [(passed, TEAL), (fixed-passed, '#c6d6d6'), (mixed, '#f4bd7a'), (judgment, '#657f97')]:
+        width = 921*number/len(rows)
+        f.rect(x, 175, width-2, 58, color, 4)
+        center(f, x+width/2, 212, number, 25, PAPER if color in (TEAL, '#657f97') else INK, True)
+        x += width
+    for i, (color, name, meaning) in enumerate([
+            (TEAL, 'Local test passed', 'The proposed rule matched. The faulty edits failed.'),
+            ('#c6d6d6', 'Still unresolved', 'Missing information or a disagreement.'),
+            ('#f4bd7a', 'Mixed requirements', 'Part of the decision depends on judgment.'),
+            ('#657f97', 'Judgment or delegation', 'A reviewer or an external rule must supply meaning.')]):
+        y = 278+44*i
+        f.rect(39, y-16, 17, 17, color, 3)
+        f.text(72, y, name, 20, weight=700)
+        f.text(370, y, meaning, 19, MUTED)
+    f.rect(39, 449, 921, 1, '#cddad9')
+    f.text(39, 490, f'{p["flagged"]} of the {passed} local passes still flag outside rules or exceptions.', 23, weight=700)
     return f.finish()
 
 
-def outcomes(s):
-    f = Figure(478, 'Correctly refuted and unsupported edits by evaluation set')
-    f.heading('ERROR DETECTION', 'Which faulty models did the checker catch?', '02 / 03')
-    f.text(38, 132, 'Strict checker   ·   Each bar covers all the faulty candidates in that set', 20, MUTED)
-    for i, (color, label) in enumerate([(TEAL, 'Refuted'), (GREY, 'Unsupported'), ('#d85542', 'Verified in error')]):
-        x = [39, 198, 408][i]
-        f.rect(x, 158, 17, 17, color, 3)
-        f.text(x+27, 173, label, 18)
-    group = s['controlled']['REFUTED']
-    for i, (title, results) in enumerate([
-        ('Controlled rules', dict(REFUTED=group['total']-group['accepted'], VERIFIED=group['accepted'])),
-        ('Statutory excerpts', s['edits'])]):
-        y = 213 + 92*i
-        total = sum(results.values())
-        count = results.get('REFUTED', 0)
-        f.text(39, y+11, title, 21, weight=700)
-        f.text(960, y+11, f'{count} of {total} refuted   /   {count/total:.1%}', 19, anchor='end', mono=True)
-        x = 39
-        for state, color in [('REFUTED', TEAL), ('UNSUPPORTED', GREY), ('VERIFIED', '#d85542')]:
-            width = round(921*results.get(state, 0)/total, 3)
-            f.rect(x, y+26, width, 26, color)
-            x += width
-    f.rect(39, 386, 921, 1, '#cddad9')
-    f.text(39, 422, f'{s["edits"].get("UNSUPPORTED",0)} statutory edits were unsupported. '
-           f'{s["edits"].get("VERIFIED",0)} were verified in error.', 21, weight=700)
-    f.text(39, 453, 'A refusal leaves the proposed model unresolved. A refutation supplies a counterexample.', 19, MUTED)
+def sclb(s):
+    d = s['legal']
+    n, total, extra = d['completed'], d['total'], len(d['scenarios'])
+    f = panel('CANADIAN LEGAL BENCHMARK', 'What does SCLB-100 test?', True)
+    f.text(39, 139, 'One square per case topic. The colors show two different kinds of evidence.', 22, LIGHT)
+    f.text(39, 235, f'{n+extra} of {total}', 62, MINT, 700)
+    f.text(39, 281, 'topics have runnable tests', 24, weight=700)
+    for i in range(total):
+        f.rect(509+(i%20)*23, 172+(i//20)*28, 17, 22, MINT if i<n else '#859dc4', 4)
+    for y, color, count, label, detail in [
+        (350, MINT, n, 'Staged tests', 'Check selected issues, including when to abstain.'),
+        (401, '#859dc4', extra, 'Hypothetical tests', 'Find facts that separate two proposed rules.')]:
+        f.rect(40, y-18, 19, 19, color, 4)
+        f.text(78, y, f'{count}   {label}', 22, weight=700)
+        f.text(370, y, detail, 21, LIGHT)
+    f.rect(39, 437, 921, 1, '#47656a')
+    f.text(39, 486, 'No blind court outcomes were scored. Coverage is not prediction accuracy.', 21, MINT, 700)
     return f.finish()
+
+
+def trust(s):
+    f = panel('SOFTWARE CHECKS', 'What happens when we test the checker?')
+    f.text(39, 135, 'Each row measures a different way the software could fail.', 21, MUTED)
+    count = sum(v['total'] for v in s['controlled'].values())
+    attacked = sum(s['attacks'].values())
+    broken = len(s['faults'])-1
+    for i, (label, result) in enumerate([
+        ('Lean arithmetic vs exported rules', f'{s["native"]["comparisons"]:,} inputs agreed'),
+        ('Exhaustive checker vs solver', f'{count:,} verdicts agreed'),
+        ('Modified certificates', f'{attacked} of {attacked} rejected'),
+        ('Bugs we deliberately introduced', f'{broken} of {broken} detected'),
+        ('Lean examples checked again', f'{len(s["bridges"])} results reproduced')]):
+        y = 191+i*58
+        f.rect(39, y-34, 921, 1, '#cadbd7')
+        f.text(40, y, label, 22, weight=600)
+        f.text(958, y, result, 21, TEAL, 700, 'end', True)
+    f.text(39, 486, 'The arithmetic checks cover four expressions across a fixed range of inputs.', 20, MUTED)
+    return f.finish()
+
+
+def render(summary, rows):
+    out = ROOT / 'assurance/results'
+    figures = {'election': election, 'workflow': lambda s: pipeline(), 'dispute': dispute,
+               'outcomes': controlled, 'coverage': lambda s: coverage(s, rows),
+               'sclb': sclb, 'checks': trust, 'baseline': baseline}
+    return {out / f'{k}.svg': fn(summary) for k, fn in figures.items()}
 
 
 def baseline(s):
     f = Figure(429, 'Acceptance of equivalent and incorrect models by two methods')
-    f.heading('CONTROLLED COMPARISON', 'Matching the numbers misses changes in meaning', '03 / 03')
+    f.heading('CONTROLLED COMPARISON', 'Matching the numbers misses changes in meaning', '')
     f.text(39, 132, 'Acceptance rate   ·   Same source and candidate pairs for both methods', 20, MUTED)
     for i, (state, label, direction) in enumerate([
             ('VERIFIED', 'Faithful models', 'Higher is better'),
@@ -122,57 +241,105 @@ def baseline(s):
     return f.finish()
 
 
-def render(summary, rows):
-    out = ROOT / 'assurance/results'
-    return {out / 'coverage.svg': coverage(summary, rows),
-            out / 'outcomes.svg': outcomes(summary),
-            out / 'baseline.svg': baseline(summary)}
 
 
 def readme(s):
-    """Keep the charts, denominators and evidence links together on GitHub."""
-    matrix = s['controlled']
-    total = s['excerpts']
-    covered = sum(s['compositional'][k] for k in ('comparison', 'partial'))
-    good = matrix['VERIFIED']['total']
-    bad = matrix['REFUTED']['total']
-    edits = s['edits']
-    matched = edits.get('REFUTED', 0)
-    skipped = edits.get('UNSUPPORTED', 0)
-    n = sum(edits.values())
-    attacks = sum(s['attacks'].values())
-    faults = len(s['faults']) - 1
-    comparisons = s['native']['comparisons']
-    size = len(s['native']['predicates'])
-    return f"""## Benchmark results
+    legal, scope, comp = s['legal'], s['scope'], s['compositional']
+    n = s['excerpts']
+    good, bad = (s['controlled'][k]['total'] for k in ('VERIFIED', 'REFUTED'))
+    stages = ['Test the initial reading or decline the question', 'Apply supplied context or interpretive rules',
+              'Change the available precedents', 'Challenge the result with altered inputs or certificates']
+    table = '\n'.join(f'| {label} | {count} / {count} |' for label, count in zip(stages, legal['stages']))
+    return f"""## What can Semantica check today?
 
-**What can Semantica check today?** The compositional rules extracted at least one comparison from **{covered} of {total}** Canadian statutory excerpts. The strict checker recognized **{s['strict']}** whole excerpts. The two paths answer different questions.
+Suppose a rule says **“18 years of age or older”** and an AI writes **“over 18.”** Both mention the same number. Who loses eligibility?
 
-[![Statutory coverage. {covered} of {total} excerpts contain a comparison. {s['strict']} match the strict grammar.](assurance/results/coverage.svg)](assurance/results/provisions.json)
+![At 18 the first rule says yes and the second says no. At 16, 17, 19 and 20 the answers agree.](assurance/results/election.svg)
 
-Squares follow the [provision data](assurance/results/provisions.json) from left to right, then top to bottom. An opaque clause preserves words as a named condition whose meaning still needs review. A local comparison cannot establish the effect of a whole provision.
+The [Canada Elections Act example](benchmark100/provisions100.json) holds citizenship and polling day fixed. Semantica finds a person the rewrite excludes. Run `semantica demo` for a simpler age rule and its corrected version.
 
-### What happens when a reading is wrong?
+| Question | What the checker can show |
+|---|---|
+| Can two conditions both hold? | For two independent counters, **5 days and 24 hours** satisfy both `days ≥ 5` and `hours ≥ 24`. That single example refutes “no case satisfies both.” If both measure one interval, specify the conversion first. [Timing example](examples/hardest-case/) |
+| Did a rewrite drop an exception? | Test someone below the minimum age with an accompanying adult. A blanket age limit and a rule allowing accompaniment give different answers. |
+| Could an assumption hide an error? | Exclude 18-year-olds and the age rules agree on the remaining ages. Restore them and the disagreement returns. |
+| Is the text enough to decide? | Missing context can leave the answer **insufficient**. Wording outside the grammar is **unsupported**. Neither counts as agreement. |
 
-The strict checker refuted **{bad} of {bad}** deliberately faulty models on five controlled templates. On the statutory development set it refuted **{matched} of {n}** edits and declined **{skipped}**. Only a refutation supplies a case that shows the error.
+### Who interprets the text?
 
-[![Fault detection. {matched} statutory edits refuted and {skipped} unsupported.](assurance/results/outcomes.svg)](assurance/results/summary.json)
+![A reviewer supplies context. Semantica checks a proposal against a reference reading. Lean can check supported translations.](assurance/results/workflow.svg)
 
-For example, `age ≥ 18` and `age > 18` contain the same number. A number check accepts both. Semantica can point to the person who is exactly 18. The comparison below uses a deliberately simple baseline on the **same {good+bad:,} controlled candidates**.
+| Task | Lawyer | AI alone | AI + Semantica |
+|---|---|---|---|
+| Read the text, context and precedents | Argues for a reading | Drafts a reading | AI drafts it. A reviewer chooses the premises. |
+| Compare rival readings | Reasons through examples | Can suggest examples | Checks the encoded alternatives over declared cases |
+| Challenge a conclusion | Questions facts and authority | Can suggest objections | Can return a concrete case with different answers |
+| Let someone else check | Shares the argument and sources | Shares the response | Can also supply a replayable certificate for the formal claim |
 
-[![Controlled benchmark. Semantica accepted {good} faithful models and no faulty models. Number matching accepted {matrix["VERIFIED"]["baseline_accepted"]} faithful and {matrix["REFUTED"]["baseline_accepted"]} faulty models.](assurance/results/baseline.svg)](assurance/results/candidates.jsonl)
+These are roles, not measured rankings. An AI is optional. A reviewer still has to check whether the premises capture the relevant law.
 
-### Can the checker catch its own mistakes?
+### What changes the answer in a dispute?
 
-| Mechanical check | Observed result |
+![In the Rizzo model bankruptcy separates a direct-action reading from one allowing indirect termination.](assurance/results/dispute.svg)
+
+In this [recorded experiment](assurance/results/summary.json), neither reading wins before the supplied authority rule applies. With both authorities present, the contextual reading wins. Remove the higher authority and the narrow reading wins. This tells a reader **which premise to challenge**. It cannot establish which precedent ought to govern.
+
+## Benchmark results
+
+### Did it accept correct rules and catch errors?
+
+![{good} correct versions accepted and {bad} faulty versions caught on five controlled patterns.](assurance/results/outcomes.svg)
+
+**Refuted is a success here.** We deliberately introduced mistakes. For every one, Semantica had to produce a case where the faulty rule changed the answer. Declining the test would fail it. The [test generator](assurance/oracle.py) varies age, hours, ranges, citizenship and accompaniment across 40 thresholds each.
+
+<details>
+<summary>Would checking the numbers alone work?</summary>
+
+![A number-only check accepted {s['controlled']['REFUTED']['baseline_accepted']} faulty versions.](assurance/results/baseline.svg)
+
+A number check misses the difference between “over 18” and “at least 18.” [Inspect every candidate](assurance/results/candidates.jsonl).
+
+</details>
+
+### How much statutory text can it handle?
+
+![Of {n} excerpts, {scope['passed']} of {scope['fixed']} rule-based examples pass a local check. The remaining categories involve judgment or delegation.](assurance/results/coverage.svg)
+
+A **local pass** means the extracted expression agreed with the project’s proposed model and caught its supplied edits. The project uses phrase maps developed on these excerpts. An omitted exception could be missing from both sides.
+
+| Different questions about the same {n} public excerpts | Result |
+|---|---|
+| Did the flexible reader find even one comparison, such as a minimum age? | {comp['comparison']+comp['partial']} / {n}, including {comp['partial']} with an explicitly unparsed clause |
+| Did the strict grammar recognize the entire excerpt? | {s['strict']} / {n} |
+| What happened to the deliberately edited models supplied with these excerpts? | Strict checker caught {s['edits']['REFUTED']} and declined {s['edits']['UNSUPPORTED']} |
+
+**What would {n}/{n} mean?** Every excerpt should have an auditable account of what was checked and what remains open. A comparison cannot express every rule. Already, {scope['nonnumeric']} local passes needed no numerical comparison. Start with the {scope['fixed']-scope['passed']} unresolved rule-based excerpts, trace the outside provisions flagged in {scope['flagged']} passes, then isolate testable clauses in the rest. Evaluate new rules on fresh legislation before claiming broader coverage.
+
+[See the next check for each excerpt](assurance/results/roadmap.md) · [Inspect the raw results](assurance/results/provisions.json)
+
+### Canadian Legal Benchmark (SCLB-100)
+
+![{legal['total']} topics have tests. {legal['completed']} staged fixtures and {len(legal['scenarios'])} synthetic comparisons.](assurance/results/sclb.svg)
+
+**{legal['total']} of {legal['total']} case topics have runnable tests.** They answer two different questions.
+
+- **Can two proposed rules change the answer?** For {len(legal['scenarios'])} topics we wrote hypothetical rules and tested all {legal['worlds']:,} combinations of their stated facts. For example, if someone receives a warning and signs a form without confirming understanding, does the signature suffice? The two rules in case 006 disagree. [Explore each question and the facts that change the answer](benchmark_sclb/RESULTS.md#case-explorer).
+- **Does Semantica handle a selected issue as expected?** The {legal['completed']} staged examples passed their applicable checks. In {legal['refusals']} the expected behavior was to decline a decision. Only these staged examples contribute to the table.
+
+| What the test asks Semantica to do | Passed / applicable |
 |---|---:|
-| [Native Lean vs exported arithmetic](assurance/Oracle.lean) · {size} predicates on a finite grid | {comparisons:,} comparisons, zero differences |
-| [Exhaustive vs SMT](assurance/results/candidates.jsonl) · controlled candidates | {good+bad:,} matching verdicts |
-| [Modified certificates](assurance/results/summary.json) · public hashes recomputed | {attacks} of {attacks} rejected |
-| [Faults injected into temporary copies](assurance/faults.py) | {faults} of {faults} detected |
-| [Original Lean declarations replayed](examples/lean-condition/) | One verification and one refutation confirmed |
+{table}
 
-These are reproducible engineering checks on public data. They do not estimate accuracy on unseen legislation or the effect on lawyers' decisions.
+Staged coverage is {legal['split'].get('control',0)}/2 controls, {legal['split'].get('dev',0)}/18 development cases, {legal['split'].get('val',0)}/20 validation cases and {legal['split'].get('holdout',0)}/60 holdouts. Public hypotheticals expose the topics. They cannot support an unseen-case claim. No blind outcomes were scored.
 
-**[Reproduce the results](assurance/README.md) · [Read the protocol](assurance/PROTOCOL.md) · [Inspect the raw results](assurance/results/)**
+[Case-by-case results](benchmark_sclb/RESULTS.md) · [Benchmark design](benchmark_sclb/README.md)
+
+### Can we reproduce the software checks?
+
+![{s['native']['comparisons']:,} arithmetic comparisons agreed, {sum(s['attacks'].values())} altered certificates rejected and {len(s['faults'])-1} injected bugs detected.](assurance/results/checks.svg)
+
+Run `python -m assurance.run` to regenerate the measurements and compare them byte for byte with this checkout. The tests measure behavior on published examples. They cannot estimate accuracy on unseen laws or demonstrate that AI advice improves.
+
+[Reproduce the results](assurance/README.md) · [Download shareable figures](assurance/social/) · [Raw measurements](assurance/results/summary.json)
+
 """

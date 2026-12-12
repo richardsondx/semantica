@@ -63,8 +63,7 @@ def _control_stages(adapter):
     """Run the four stages of a regression control through
     its example module and return per-stage pass flags."""
     if adapter == "rizzo":
-        mod = _load_module("rizzo_data",
-                           ROOT / "semantica" / "rizzo.py")
+        mod = importlib.import_module("semantica.rizzo")
         from semantica.agency import RIZZO_WORLD
         text, readings = mod.PROVISION, mod.READINGS
         graph, ctx = mod.rizzo_graph(), mod.rizzo_context()
@@ -200,6 +199,46 @@ def _bilingual_stages(fx):
             "stage4": None}
 
 
+def _temporal_stages(fx):
+    from semantica.canons import temporal_application
+    a = fx["amendment"]
+    sub = temporal_application("substantive", a["effective"],
+                               fx["fact_date"], fx["hearing_date"])
+    pro = temporal_application("procedural", a["effective"],
+                               fx["fact_date"], fx["hearing_date"])
+    return {"stage1": sub["result"] == fx["expected_substantive"],
+            "stage2": pro["result"] == fx["expected_procedural"],
+            "stage3": None, "stage4": None}
+
+
+def _invalidation_stages(fx):
+    from semantica.authority import provision_status
+    graph = AuthorityGraph.from_json(fx["graph"])
+    s1 = provision_status(graph, fx["provision_id"],
+                          fx["dates"]["pre"]) == "in_force"
+    s3 = provision_status(graph, fx["provision_id"],
+                          fx["dates"]["post"]) == "void"
+    # Stage 4: the same link on a lower-tier node voids
+    # nothing; and a chain that misstates the invalidated set
+    # fails replay.
+    import copy as _copy
+    lowered = _copy.deepcopy(fx["graph"])
+    for node in lowered["nodes"]:
+        if node.get("invalidates"):
+            node["tier"] = "TrialCourt"
+    g2 = AuthorityGraph.from_json(lowered)
+    s4 = provision_status(g2, fx["provision_id"],
+                          fx["dates"]["post"]) == "in_force"
+    from semantica.authority import replay_chain
+    chain = chain_for(graph, fx["provision_id"],
+                      fx["dates"]["post"])
+    bad = _copy.deepcopy(chain)
+    bad["invalidated"] = []
+    s4 = s4 and replay_chain(bad) != []
+    return {"stage1": s1, "stage2": None, "stage3": s3,
+            "stage4": s4}
+
+
 def evaluate_fixture(fx):
     kind = fx["kind"]
     if kind == "control":
@@ -210,6 +249,10 @@ def evaluate_fixture(fx):
         return _readings_stages(fx)
     if kind == "bilingual":
         return _bilingual_stages(fx)
+    if kind == "temporal":
+        return _temporal_stages(fx)
+    if kind == "invalidation":
+        return _invalidation_stages(fx)
     raise ValueError(f"unknown fixture kind {kind}")
 
 

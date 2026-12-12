@@ -157,23 +157,145 @@ def statutory_scheme(context, readings: dict, domain) -> tuple:
     return survivors, rejected
 
 
+def strict_penal_construction(context, readings: dict,
+                              domain) -> tuple:
+    """Canon-Strict-Penal-Construction.
+
+    Premise: a penal provision that remains ambiguous after
+    the contextual canons is read in the sense more
+    favourable to the accused: the narrower reading.
+
+    Trigger: the context marks the provision penal (a
+    sibling with role penal), and the canon is reached only
+    as a fallback (see CANON_PRIORITY).
+
+    Effect: among the surviving readings, the one covering
+    the fewest worlds of the domain is selected. A tie
+    selects nothing.
+    Returns (selected_name_or_None, reasons)."""
+    if context is None or not any(
+            s.role == "penal" for s in context.siblings):
+        return None, ["the provision is not marked penal in "
+                      "the context: the canon does not "
+                      "trigger"]
+    worlds = list(domain.worlds())
+    scored = {name: sum(1 for w in worlds if r.evaluate(w))
+              for name, r in readings.items()}
+    best = min(scored.values())
+    winners = [n for n, s in scored.items() if s == best]
+    if len(winners) != 1:
+        return None, ["the strict penal canon ties between "
+                      + ", ".join(sorted(winners))
+                      + "; no reading is selected"]
+    return winners[0], [
+        f"Canon-Strict-Penal-Construction: {winners[0]} "
+        f"covers {best} of the {len(worlds)} worlds, the "
+        "fewest of the surviving readings, and the provision "
+        "is penal, so the narrower reading is the one more "
+        "favourable to the accused"]
+
+
 CANONS = {
     "Canon-Expressio-Unius": expressio_unius,
     "Canon-Remedial-Liberal": remedial_liberal,
     "Canon-Statutory-Scheme": statutory_scheme,
+    "Canon-Strict-Penal-Construction": strict_penal_construction,
 }
 
 _FILTER_CANONS = ("Canon-Expressio-Unius", "Canon-Statutory-Scheme")
+_SELECTOR_CANONS = ("Canon-Remedial-Liberal",
+                    "Canon-Strict-Penal-Construction")
+
+# The declared priority order of the canon pipeline.
+# Contextual canons run first; the remedial canon next;
+# strict penal construction is a fallback that may act only
+# on an ambiguity the higher-ranked canons left standing.
+CANON_PRIORITY = [
+    "Canon-Statutory-Scheme",
+    "Canon-Expressio-Unius",
+    "Canon-Remedial-Liberal",
+    "Canon-Strict-Penal-Construction",
+]
+
+
+def bilingual_shared_meaning(en_expr, fr_expr, domain) -> dict:
+    """Canon-Bilingual-Shared-Meaning.
+
+    Premise: the English and French versions of a Canadian
+    enactment are equally authoritative. Where they diverge,
+    the bare texts are AMBIGUOUS; the shared meaning is the
+    intersection of the two versions, the reading both
+    versions support, unless a declared context or purpose
+    overrides it (the override is a separate, declared step,
+    not part of this canon).
+
+    Returns {"status": "shared" or "divergent", "shared":
+    the intersection Expr, "divergence_world": a world where
+    the versions differ, or None}."""
+    divergence = _first_world(
+        domain, lambda w: en_expr.evaluate(w)
+        != fr_expr.evaluate(w))
+    from .sir import Expr
+    return {"status": "divergent" if divergence is not None
+            else "shared",
+            "shared": Expr.and_(en_expr, fr_expr),
+            "divergence_world": divergence}
+
+
+def temporal_application(kind: str, effective_date: str,
+                         fact_date: str,
+                         hearing_date: str) -> dict:
+    """Canon-Non-Retroactivity, as a temporal rule over
+    declared dates (ISO strings compare chronologically).
+
+    Premise: a substantive amendment does not reach back to
+    facts that predate it; a procedural amendment governs
+    hearings held after it takes effect, whatever the date
+    of the facts. Anything else is undecided on these
+    premises alone.
+
+    Returns {"result": "applies", "does_not_apply", or
+    "undecided", "reason": ...}."""
+    if kind == "substantive":
+        if fact_date >= effective_date:
+            return {"result": "applies", "reason":
+                    "the facts postdate the substantive "
+                    "amendment's effective date"}
+        return {"result": "does_not_apply", "reason":
+                "Canon-Non-Retroactivity: the facts predate "
+                "the substantive amendment, and a substantive "
+                "amendment does not reach back"}
+    if kind == "procedural":
+        if hearing_date >= effective_date:
+            return {"result": "applies", "reason":
+                    "the hearing postdates the procedural "
+                    "amendment's effective date; procedural "
+                    "amendments govern pending hearings"}
+        return {"result": "does_not_apply", "reason":
+                "the hearing predates the procedural "
+                "amendment's effective date"}
+    return {"result": "undecided", "reason":
+            f"the amendment kind {kind!r} is not declared as "
+            "substantive or procedural"}
 
 
 def apply_canons(context, readings: dict, canon_names: list,
-                 domain) -> dict:
-    """Run the named canons in order over the readings.
+                 domain, ordered: bool = False) -> dict:
+    """Run the named canons over the readings. With
+    ordered=True the canons run in CANON_PRIORITY order
+    regardless of the order they were named in, so a
+    fallback canon can act only on what the higher-ranked
+    canons left standing.
     Returns {"selected": name or None, "applied": [...],
     "rejected": {name: reason}, "reasons": [...],
     "survivors": {...}}.
     With no canons named, nothing is selected: the caller
     reports the readings as undecided (AMBIGUOUS)."""
+    if ordered:
+        canon_names = sorted(
+            canon_names,
+            key=lambda n: CANON_PRIORITY.index(n)
+            if n in CANON_PRIORITY else len(CANON_PRIORITY))
     applied, reasons = [], []
     current = dict(readings)
     rejected_all = {}
@@ -184,7 +306,7 @@ def apply_canons(context, readings: dict, canon_names: list,
             rejected_all.update(rejected)
             reasons += list(rejected.values())
             applied.append(name)
-        elif name == "Canon-Remedial-Liberal":
+        elif name in _SELECTOR_CANONS:
             selected, why = fn(context, current, domain)
             reasons += why
             applied.append(name)

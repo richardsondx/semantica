@@ -137,6 +137,8 @@ CITATIONS = {
 }
 
 CONTROL = {1, 2}
+POPULATED = CONTROL | {3, 4, 11, 28, 41, 44, 49, 57, 61, 76,
+                       91, 97}
 DEV = {3, 4, 8, 11, 21, 28, 32, 41, 44, 49, 57, 61, 75, 76,
        83, 91, 97, 98}
 VAL = {5, 6, 9, 12, 19, 22, 23, 29, 30, 33, 42, 43, 47, 52,
@@ -177,7 +179,7 @@ def main() -> None:
             "text_status": ("audited" if n in CONTROL
                             else "awaiting_historical_text_audit"),
             "fixture": (f"cases/sclb-{n:03d}.json"
-                        if n in CONTROL else None),
+                        if n in POPULATED else None),
         })
     manifest = {
         "benchmark": "SCLB-100",

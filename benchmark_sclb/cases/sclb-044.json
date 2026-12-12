@@ -1,0 +1,28 @@
+{
+ "id": "sclb-044",
+ "kind": "invalidation",
+ "text_status": "scoped_model",
+ "source": "the prohibition on assisted dying",
+ "provision_id": "assisted-dying-prohibition",
+ "graph": {
+  "nodes": [
+   {
+    "id": "scc-2015",
+    "citation": "the 2015 constitutional ruling",
+    "tier": "Constitutional",
+    "provision": "assisted-dying-prohibition",
+    "reading": "prohibition-void",
+    "effective_from": "2015-02-06",
+    "superseded_on": null,
+    "overrules": [],
+    "invalidates": [
+     "assisted-dying-prohibition"
+    ]
+   }
+  ]
+ },
+ "dates": {
+  "pre": "2014-06-01",
+  "post": "2016-06-01"
+ }
+}

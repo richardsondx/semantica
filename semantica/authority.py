@@ -33,6 +33,10 @@ class PrecedentNode:
     effective_from: str     # ISO date
     superseded_on: str | None = None
     overrules: list = field(default_factory=list)  # node ids
+    # Provisions a Constitutional (tier 5) node declares
+    # invalid. Only tier 5 nodes may carry these links; a
+    # lower-tier node carrying one voids nothing.
+    invalidates: list = field(default_factory=list)
 
     def active_at(self, date: str) -> bool:
         if date < self.effective_from:
@@ -48,7 +52,8 @@ class PrecedentNode:
                 "reading": self.reading,
                 "effective_from": self.effective_from,
                 "superseded_on": self.superseded_on,
-                "overrules": list(self.overrules)}
+                "overrules": list(self.overrules),
+                "invalidates": list(self.invalidates)}
 
     @staticmethod
     def from_json(d: dict) -> "PrecedentNode":
@@ -57,7 +62,8 @@ class PrecedentNode:
             provision=d["provision"], reading=d["reading"],
             effective_from=d["effective_from"],
             superseded_on=d.get("superseded_on"),
-            overrules=list(d.get("overrules", [])))
+            overrules=list(d.get("overrules", [])),
+            invalidates=list(d.get("invalidates", [])))
 
 
 @dataclass
@@ -142,6 +148,29 @@ def decide_lowering(graph: AuthorityGraph, provision: str,
     return Expr.decide(pairs, default)
 
 
+def provision_status(graph: AuthorityGraph, provision: str,
+                     on_date: str) -> str:
+    """"void" when an active Constitutional (tier 5) node
+    invalidates the provision at the date, else "in_force".
+    Only a tier 5 node can void a provision; a lower-tier
+    node's invalidates link has no effect."""
+    for node in graph.nodes:
+        if node.tier == "Constitutional" \
+                and provision in node.invalidates \
+                and node.active_at(on_date):
+            return "void"
+    return "in_force"
+
+
+def invalidated_at(graph: AuthorityGraph, on_date: str) -> list:
+    """Every provision voided by an active tier 5 node at
+    the date, sorted."""
+    targets = {p for n in graph.nodes for p in n.invalidates}
+    return sorted(p for p in targets
+                  if provision_status(graph, p, on_date)
+                  == "void")
+
+
 def chain_for(graph: AuthorityGraph, provision: str,
               query_date: str) -> dict:
     """The authority_chain record carried in a certificate:
@@ -154,6 +183,7 @@ def chain_for(graph: AuthorityGraph, provision: str,
             "selected_node": res["selected_node"],
             "active": res["active"],
             "overruled": res["overruled"],
+            "invalidated": invalidated_at(graph, query_date),
             "reasons": res["reasons"]}
 
 
@@ -183,4 +213,8 @@ def replay_chain(chain: dict) -> list:
     if sorted(res["overruled"]) != sorted(chain.get("overruled", [])):
         problems.append("authority chain states a different "
                         "overruled set than replay")
+    voided = invalidated_at(graph, chain["query_date"])
+    if voided != chain.get("invalidated", []):
+        problems.append("authority chain states a different "
+                        "invalidated set than replay")
     return problems

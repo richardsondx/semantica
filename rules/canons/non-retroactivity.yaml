@@ -1,0 +1,20 @@
+id: canon-non-retroactivity
+premise: >
+  A substantive amendment does not reach back to facts that
+  predate it; a procedural amendment governs hearings held
+  after it takes effect, whatever the date of the facts. In
+  semantica/canons.py, temporal_application applies this
+  rule to declared dates (the amendment's effective date,
+  the fact date, the hearing date) and returns undecided for
+  any amendment whose kind is not declared substantive or
+  procedural.
+grounds:
+  - source: "The amended provision applies to proceedings heard on or after its effective date"
+    model: "hearing_date ≥ 2020-01-01 date"
+refuses:
+  - source: "The amendment applies as the court considers just"
+    why: "Open texture: 'as the court considers just' delegates the temporal question to judgment; no date rule converts it into a decidable condition."
+mutations:
+  - source: "The amended provision applies to proceedings heard on or after its effective date"
+    model: "fact_date ≥ 2020-01-01 date"
+    why: "Substituting the fact date for the hearing date changes the rule: a procedural amendment turns on when the hearing is held, and this model would deny the amendment to a 2021 hearing over 2019 facts, the case the rule exists to cover."

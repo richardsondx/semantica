@@ -1,0 +1,21 @@
+id: canon-bilingual-shared-meaning
+premise: >
+  The English and French versions of a Canadian enactment
+  are equally authoritative. In semantica/canons.py,
+  bilingual_shared_meaning computes the divergence of the
+  two independently grounded versions over the declared
+  domain: a world where they differ makes the bare texts
+  AMBIGUOUS, and the shared meaning is the intersection of
+  the two versions, the reading both support, unless a
+  declared context or purpose overrides it in a separate
+  declared step.
+grounds:
+  - source: "The accused must be at least 18 years old"
+    model: "age ≥ 18"
+refuses:
+  - source: "The accused must be at least 18 years old"
+    why: "One version alone decides nothing about the shared meaning; the canon needs both grounded versions and a declared domain."
+mutations:
+  - source: "The accused must be at least 18 years old"
+    model: "age > 18"
+    why: "The stricter version diverges from the English version at age 18; the shared meaning is the intersection, age > 18, and the divergence world is age 18."

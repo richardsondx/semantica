@@ -67,6 +67,11 @@ class StatutoryContext:
     protected_scope: object = None    # Expr | None
     excluded_scope: object = None     # Expr | None
     scheme_scope: object = None       # Expr | None
+    # What kind of document this bundle belongs to:
+    # "statute" for a StatutoryContext, "contract" for a
+    # DocumentContext. The guarantees do not depend on it;
+    # it records what the primary text is.
+    kind: str = "statute"
 
     def sections(self) -> list:
         return [self.primary, *self.siblings]
@@ -94,6 +99,7 @@ class StatutoryContext:
 
     def to_json(self) -> dict:
         return {
+            "kind": self.kind,
             "primary": self.primary.to_json(),
             "siblings": [s.to_json() for s in self.siblings],
             "exclusions_declared": sorted(self.exclusions_declared),
@@ -118,7 +124,8 @@ class StatutoryContext:
             pinned_hashes=dict(d.get("context_hashes", {})),
             protected_scope=_expr("protected"),
             excluded_scope=_expr("excluded"),
-            scheme_scope=_expr("scheme"))
+            scheme_scope=_expr("scheme"),
+            kind=d.get("kind", "statute"))
 
     def validation_problems(self) -> list:
         """Recompute every hash from the carried texts and
@@ -144,3 +151,25 @@ class StatutoryContext:
 
 def context_from_json(d: dict) -> StatutoryContext:
     return StatutoryContext.from_json(d)
+
+
+class DocumentContext(StatutoryContext):
+    """A context bundle for a non-statutory document: a
+    contract clause as the primary section, the surrounding
+    circumstances (the factual matrix) as siblings, and the
+    same scope predicates and hash guarantees as a statutory
+    bundle. Interpretation of private agreements runs on the
+    same machinery; only the kind differs."""
+
+    kind: str = "contract"
+
+    @staticmethod
+    def from_json(d: dict) -> "DocumentContext":
+        base = StatutoryContext.from_json(d)
+        return DocumentContext(
+            primary=base.primary, siblings=base.siblings,
+            exclusions_declared=base.exclusions_declared,
+            pinned_hashes=base.pinned_hashes,
+            protected_scope=base.protected_scope,
+            excluded_scope=base.excluded_scope,
+            scheme_scope=base.scheme_scope, kind="contract")

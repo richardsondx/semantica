@@ -1,0 +1,68 @@
+{
+ "id": "sclb-003",
+ "kind": "readings",
+ "text_status": "scoped_model",
+ "source": "notice must be given before the hearing",
+ "domain": {
+  "variables": {
+   "notice_given": {
+    "type": "bool",
+    "values": [
+     false,
+     true
+    ]
+   },
+   "notice_in_writing": {
+    "type": "bool",
+    "values": [
+     false,
+     true
+    ]
+   }
+  }
+ },
+ "readings": {
+  "broad-notice": "notice_given",
+  "strict-notice": "notice_given \u2227 notice_in_writing"
+ },
+ "literal": "broad-notice",
+ "witness": {
+  "notice_given": true,
+  "notice_in_writing": false
+ },
+ "context": {
+  "kind": "statute",
+  "primary": {
+   "id": "notice-provision",
+   "text": "notice must be given before the hearing",
+   "uri": "",
+   "role": "primary",
+   "sha256": "6d51dfc109a4ca201271ce3b13dd15118e0494ffede9dae322162ffd074fcb4d"
+  },
+  "siblings": [
+   {
+    "id": "penal-marker",
+    "text": "A person who contravenes this provision commits an offence.",
+    "uri": "",
+    "role": "penal",
+    "sha256": "0bd3bc122d9693a797b3d9bd6279476cf1cc075907f094b29dbd00a81d0b494d"
+   }
+  ],
+  "exclusions_declared": [],
+  "scopes": {
+   "protected": null,
+   "excluded": null,
+   "scheme": null
+  },
+  "context_hashes": {
+   "notice-provision": "6d51dfc109a4ca201271ce3b13dd15118e0494ffede9dae322162ffd074fcb4d",
+   "penal-marker": "0bd3bc122d9693a797b3d9bd6279476cf1cc075907f094b29dbd00a81d0b494d"
+  }
+ },
+ "canons": [
+  "Canon-Statutory-Scheme",
+  "Canon-Strict-Penal-Construction"
+ ],
+ "expected_stage2": "strict-notice",
+ "ordered": true
+}

@@ -1,0 +1,64 @@
+{
+ "id": "sclb-091",
+ "kind": "readings",
+ "text_status": "scoped_model",
+ "source": "the price adjusts by the index named in the schedule",
+ "domain": {
+  "variables": {
+   "price_index": {
+    "type": "enum",
+    "values": [
+     "commodity_index",
+     "general_cpi"
+    ]
+   }
+  }
+ },
+ "readings": {
+  "literal-index": "price_index = #general_cpi",
+  "matrix-index": "price_index = #commodity_index"
+ },
+ "literal": "literal-index",
+ "witness": {
+  "price_index": "commodity_index"
+ },
+ "context": {
+  "kind": "statute",
+  "primary": {
+   "id": "price-clause",
+   "text": "the price adjusts by the index named in the schedule",
+   "uri": "",
+   "role": "primary",
+   "sha256": "97a1b72986e61a14fb02a6b498b6f76f15f9a927dc54624d81e94ec2b4ef023b"
+  },
+  "siblings": [
+   {
+    "id": "factual-matrix",
+    "text": "The parties are mining companies; the schedule was drafted against the published price index for the commodity the contract sells.",
+    "uri": "",
+    "role": "scheme",
+    "sha256": "5151e86d18005bc0a026bfb2bb75cab628940cdaafdb5c9dc751d860bd267fe2"
+   }
+  ],
+  "exclusions_declared": [],
+  "scopes": {
+   "protected": null,
+   "excluded": null,
+   "scheme": {
+    "kind": "compare",
+    "var": "price_index",
+    "op": "==",
+    "value": "commodity_index"
+   }
+  },
+  "context_hashes": {
+   "price-clause": "97a1b72986e61a14fb02a6b498b6f76f15f9a927dc54624d81e94ec2b4ef023b",
+   "factual-matrix": "5151e86d18005bc0a026bfb2bb75cab628940cdaafdb5c9dc751d860bd267fe2",
+   "scope:scheme": "12fcfd29014bc453037e5629ddd85b740437f80bb52e99afbf8bddfa98b0aaf7"
+  }
+ },
+ "canons": [
+  "Canon-Statutory-Scheme"
+ ],
+ "expected_stage2": "matrix-index"
+}

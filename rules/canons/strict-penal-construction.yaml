@@ -1,0 +1,22 @@
+id: canon-strict-penal-construction
+premise: >
+  A penal provision that remains ambiguous after the
+  contextual canons is read in the sense more favourable to
+  the accused: the narrower reading. In
+  semantica/canons.py the canon is last in CANON_PRIORITY,
+  so it acts only as a fallback, it triggers only when the
+  context marks the provision penal (a sibling with the
+  role penal), and it selects the surviving reading that
+  covers the fewest worlds of the declared domain.
+grounds:
+  - source: "No person shall possess the device without a licence"
+    model: "licence_held"
+refuses:
+  - source: "No person shall possess the device without a licence the person considers valid"
+    why: "Open texture: 'considers valid' delegates judgment; strict construction does not convert it into a decidable condition."
+  - source: "A person who commits an offence is liable to a fine"
+    why: "Without a penal marker in the context and two surviving readings, the canon does not trigger and selects nothing."
+mutations:
+  - source: "No person shall possess the device without a licence"
+    model: "licence_held ∨ licence_applied_for"
+    why: "The broader reading covers applicants as well as holders; where the narrow reading also survives, the strict penal canon selects the narrow one, so this reading is not selected in a penal context."

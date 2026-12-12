@@ -246,6 +246,10 @@ _OPEN_TEXTURE_BLOCKERS = [
     # none of them occurs in any deterministic provision.
     r"fraudulent", r"infirmity", r"intent to commit",
     r"satisfied", r"disabled",
+    # Added for SCLB-100: unconscionability is an
+    # open-textured standard (a court weighs the bargain);
+    # it occurs in no deterministic benchmark100 provision.
+    r"unconscionable", r"unconscionability",
 ]
 _OPEN_TEXTURE_RE = re.compile(
     r"\b(?:" + "|".join(_OPEN_TEXTURE_BLOCKERS) + r")\b",

@@ -1,0 +1,49 @@
+{
+ "id": "sclb-004",
+ "kind": "bilingual",
+ "text_status": "scoped_model",
+ "source": "at least 18 years old / plus de 18 ans",
+ "domain": {
+  "variables": {
+   "age": {
+    "type": "int",
+    "values": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24,
+     25,
+     26,
+     27,
+     28,
+     29,
+     30
+    ]
+   }
+  }
+ },
+ "en": "age \u2265 18",
+ "fr": "age > 18",
+ "expected_shared": "(age \u2265 18 \u2227 age > 18)"
+}

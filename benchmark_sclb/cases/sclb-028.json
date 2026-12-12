@@ -1,0 +1,13 @@
+{
+ "id": "sclb-028",
+ "kind": "temporal",
+ "text_status": "scoped_model",
+ "source": "the amended provision and the date of the facts and the hearing",
+ "amendment": {
+  "effective": "2012-01-01"
+ },
+ "fact_date": "2011-06-01",
+ "hearing_date": "2012-06-01",
+ "expected_substantive": "does_not_apply",
+ "expected_procedural": "applies"
+}

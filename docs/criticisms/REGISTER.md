@@ -373,12 +373,43 @@ examples/proof-lab/.
     That is the project's discipline (premises are declared,
     never inferred), not a hidden gap.
 
+37. **One hundred demonstrations would prove nothing; the
+    benchmark itself must be disciplined.**
+    PARTIAL (Dec 12, 2026). The SCLB-100 benchmark exists as
+    a framework with its discipline enforced by tests: 100
+    Supreme Court of Canada cases across 10 categories,
+    split 2 control / 18 dev / 20 val / 60 frozen holdout,
+    with splits and expected regimes pre-registered and the
+    holdout entries pinned by SHA-256 in a lock file CI
+    verifies. A test enforces zero case names in the kernel,
+    context, authority, canon, and certificate code. The
+    four-stage evaluator reports coverage separately from
+    accuracy. Fourteen cases are populated (the 2 audited
+    controls, 5 scoped dev models covering the five
+    generalized layers, 7 operative-phrase refusal cases)
+    and pass every applicable stage, with 0 false
+    verifications and 0 invalid certificates accepted. The
+    rest of the benchmark is honestly unbuilt: 86 entries
+    await a historical text audit before any fixture is
+    populated, the validation and holdout splits have never
+    been run, and the 3-arm LLM comparison harness is built
+    and tested on fixtures but has never made a live call
+    (entry 14). The five layers the dev split surfaced are
+    general machinery now: bilingual shared meaning, an
+    explicit canon priority order with strict penal
+    construction as a fallback only, non-retroactivity as a
+    temporal rule, tier 5 constitutional invalidation with
+    replay, and DocumentContext for contracts on the same
+    hash guarantees as statutes.
+
 ## The count
 
-- ANSWERED or ANSWERED BY REFUSAL: 21 of 36
-- PARTIAL: 14 of 36 (entries 5, 6, 9, 12, 17, 18, 21, 26, 28, 29, 30, 31, 34, 35)
-- OPEN GAP: 1 of 36 (entry 14, an unrun measurement: the
-  head-to-head accuracy comparison)
+- ANSWERED or ANSWERED BY REFUSAL: 21 of 37
+- PARTIAL: 15 of 37 (entries 5, 6, 9, 12, 17, 18, 21, 26, 28, 29, 30, 31, 34, 35, 37)
+- OPEN GAP: 1 of 37 (entry 14, an unrun measurement: the
+  head-to-head accuracy comparison; the SCLB arm harness is
+  built and fixture-tested, and the entry stays open until
+  a live run exists)
 
 The one remaining open gap is an unrun measurement, not an
 unmodelled dimension. The partial entries share one property:

@@ -40,7 +40,7 @@
    "split": "dev",
    "expected_regime": "RESOLVABLE",
    "text_status": "awaiting_historical_text_audit",
-   "fixture": null
+   "fixture": "cases/sclb-003.json"
   },
   {
    "id": "sclb-004",
@@ -53,7 +53,7 @@
    "split": "dev",
    "expected_regime": "RESOLVABLE",
    "text_status": "awaiting_historical_text_audit",
-   "fixture": null
+   "fixture": "cases/sclb-004.json"
   },
   {
    "id": "sclb-005",
@@ -144,7 +144,7 @@
    "split": "dev",
    "expected_regime": "EXPECT_REFUSE",
    "text_status": "awaiting_historical_text_audit",
-   "fixture": null
+   "fixture": "cases/sclb-011.json"
   },
   {
    "id": "sclb-012",
@@ -365,7 +365,7 @@
    "split": "dev",
    "expected_regime": "RESOLVABLE",
    "text_status": "awaiting_historical_text_audit",
-   "fixture": null
+   "fixture": "cases/sclb-028.json"
   },
   {
    "id": "sclb-029",
@@ -534,7 +534,7 @@
    "split": "dev",
    "expected_regime": "EXPECT_REFUSE",
    "text_status": "awaiting_historical_text_audit",
-   "fixture": null
+   "fixture": "cases/sclb-041.json"
   },
   {
    "id": "sclb-042",
@@ -573,7 +573,7 @@
    "split": "dev",
    "expected_regime": "RESOLVABLE",
    "text_status": "awaiting_historical_text_audit",
-   "fixture": null
+   "fixture": "cases/sclb-044.json"
   },
   {
    "id": "sclb-045",
@@ -638,7 +638,7 @@
    "split": "dev",
    "expected_regime": "EXPECT_REFUSE",
    "text_status": "awaiting_historical_text_audit",
-   "fixture": null
+   "fixture": "cases/sclb-049.json"
   },
   {
    "id": "sclb-050",
@@ -742,7 +742,7 @@
    "split": "dev",
    "expected_regime": "EXPECT_REFUSE",
    "text_status": "awaiting_historical_text_audit",
-   "fixture": null
+   "fixture": "cases/sclb-057.json"
   },
   {
    "id": "sclb-058",
@@ -794,7 +794,7 @@
    "split": "dev",
    "expected_regime": "EXPECT_REFUSE",
    "text_status": "awaiting_historical_text_audit",
-   "fixture": null
+   "fixture": "cases/sclb-061.json"
   },
   {
    "id": "sclb-062",
@@ -989,7 +989,7 @@
    "split": "dev",
    "expected_regime": "EXPECT_REFUSE",
    "text_status": "awaiting_historical_text_audit",
-   "fixture": null
+   "fixture": "cases/sclb-076.json"
   },
   {
    "id": "sclb-077",
@@ -1184,7 +1184,7 @@
    "split": "dev",
    "expected_regime": "RESOLVABLE",
    "text_status": "awaiting_historical_text_audit",
-   "fixture": null
+   "fixture": "cases/sclb-091.json"
   },
   {
    "id": "sclb-092",
@@ -1262,7 +1262,7 @@
    "split": "dev",
    "expected_regime": "EXPECT_REFUSE",
    "text_status": "awaiting_historical_text_audit",
-   "fixture": null
+   "fixture": "cases/sclb-097.json"
   },
   {
    "id": "sclb-098",

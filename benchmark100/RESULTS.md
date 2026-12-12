@@ -224,3 +224,37 @@ provision is grounded or partly grounded. The count fell from
 20 to 17 because three provisions were riding on dropped
 remainders or open terms. Each fall was a distortion removed,
 not a capability lost.
+
+## Addendum, Dec 11 (later): the contributor architecture
+
+The contributor architecture landed on top of the slice work:
+LawLib as a real Lean package, declarative JSON rule packs, the
+first migrated statute files, community traps, and a zero-trust
+CI gate. The benchmark numbers were re-measured with the
+repository's own pipelines after the change:
+
+- Strict coverage of the deterministic slice: 2 of 80.
+- Compositional coverage of the deterministic slice: 6 of 80
+  grounded whole; 17 of 80 with at least one real grounded
+  condition (6 grounded, 11 partly); 56 opaque-only; 7 refused.
+- False accepts: 0. The strict pipeline refuses all 24 mixed and
+  all 35 open_or_delegated provisions. The compositional pipeline
+  grounds no condition in any mixed or open_or_delegated
+  provision. A test now enforces both
+  (tests/test_slice_gate.py).
+- Mutation detection on the strict-grounded provisions: 6 of 6
+  pre-registered mutations refuted.
+- New grounded constructs in the compositional pipeline: money
+  thresholds in cents (at least $3,000 is amount at least
+  300000), percent thresholds, and month durations. These ground
+  the rule-pack sentences in rules/; they did not change any
+  benchmark100 provision's class, and this addendum does not
+  claim they did.
+- The remaining deterministic gap is named, not hidden: most of
+  the 63 deterministic provisions not grounded whole need
+  arithmetic over two quantities (a percent of a named amount,
+  a rate times the lesser of two amounts, a per-day penalty with
+  a cap, a bracket formula), per-clause modality binding, or a
+  table stated outside the provision text. The 20 deterministic
+  provisions with no pre-registered faithful model name their
+  missing construct in provisions100.json.

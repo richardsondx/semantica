@@ -40,7 +40,7 @@ from .grounding import (AGE_MAX, HOURS_MAX, Interpretation,
                         interpret_source)
 
 _ALL_OPAQUE = _OPAQUE_PATTERNS + _FR_OPAQUE_PATTERNS
-from .sir import Domain, Expr, int_domain, merge_domains
+from .sir import Domain, Expr, date_domain, int_domain, merge_domains
 
 _DAYS_MAX = 5000
 _AMOUNT_MAX = 1_000_000
@@ -83,6 +83,21 @@ _CONDITION_PATTERNS = [
                 re.IGNORECASE),
      lambda m: ("blood_alcohol_concentration", ">=",
                 _parse_grouped(m.group(1)))),
+    # Calendar threshold: "born in Canada after February 14,
+    # 1977" grounds to a date comparison on a birth_date variable
+    # whose declared domain is a window around the threshold.
+    (re.compile(r"\bborn in Canada after "
+                r"(January|February|March|April|May|June|July|"
+                r"August|September|October|November|December) "
+                r"(\d{1,2}), (\d{4})\b", re.IGNORECASE),
+     lambda m: ("birth_date", ">",
+                "%04d-%02d-%02d" % (
+                    int(m.group(3)),
+                    ["january", "february", "march", "april", "may",
+                     "june", "july", "august", "september",
+                     "october", "november", "december"].index(
+                        m.group(1).lower()) + 1,
+                    int(m.group(2))))),
     (re.compile(rf"\bshall not exceed ({_WNUM}) (hours?|days?)\b",
                 re.IGNORECASE),
      lambda m: ({"hour": "hours", "hours": "hours", "day": "days",
@@ -124,6 +139,25 @@ _MODALITY_PATTERNS = [
     (re.compile(r"\bshall\b|\bmust\b|\bdoit\b", re.IGNORECASE), "obligation"),
     (re.compile(r"\bmay\b|\bpeut\b", re.IGNORECASE), "permission"),
 ]
+
+# Open-texture and delegation blockers. A provision carrying one
+# of these terms turns on judgment or on authority outside the
+# text, and the compositional pipeline refuses it whole rather
+# than carrying the term as an opaque predicate: in benchmark100
+# terms, every mixed and open_or_delegated provision must stay
+# UNSUPPORTED. The list is explicit and printed; a term not on it
+# is carried as Opaque, never guessed.
+_OPEN_TEXTURE_BLOCKERS = [
+    r"reasonable", r"adequate", r"sufficient", r"misconduct",
+    r"just cause", r"undue hardship", r"satisfied that",
+    r"understanding the significance",
+    r"referred to in regulations", r"in the opinion of",
+    r"discretion", r"public interest", r"best interests",
+    r"good faith",
+]
+_OPEN_TEXTURE_RE = re.compile(
+    r"\b(?:" + "|".join(_OPEN_TEXTURE_BLOCKERS) + r")\b",
+    re.IGNORECASE)
 
 _EXCEPTION_MARKERS = [
     re.compile(r"\bunless\b", re.IGNORECASE),
@@ -188,6 +222,12 @@ def interpret_source_compositional(text: str) -> Interpretation:
     the provision can be grounded or carried honestly."""
     if not text or not text.strip():
         raise UnsupportedSource("empty source")
+    blocker = _OPEN_TEXTURE_RE.search(text)
+    if blocker:
+        raise UnsupportedSource(
+            f"open-textured term {blocker.group(0)!r}: the "
+            "provision turns on judgment or delegated authority "
+            "and must stay UNSUPPORTED")
 
     # Exception split: everything after the first unless-marker is
     # the exception clause; it is grounded by the same machinery.
@@ -230,8 +270,15 @@ def interpret_source_compositional(text: str) -> Interpretation:
     domains: list = []
     used_vars: set = set()
 
-    def add_domain(var):
-        if var in _QUANTITY_DOMAINS and var not in used_vars:
+    def add_domain(var, value=None):
+        if var == "birth_date" and var not in used_vars:
+            import datetime as _dt
+            centre = _dt.date.fromisoformat(str(value))
+            domains.append(date_domain(
+                var, (centre - _dt.timedelta(days=1999)).isoformat(),
+                (centre + _dt.timedelta(days=1999)).isoformat()))
+            used_vars.add(var)
+        elif var in _QUANTITY_DOMAINS and var not in used_vars:
             domains.append(_QUANTITY_DOMAINS[var]())
             used_vars.add(var)
         elif var not in used_vars:
@@ -276,9 +323,11 @@ def interpret_source_compositional(text: str) -> Interpretation:
         # piece may carry several (citizenship and polling day and
         # an age threshold ride in one statutory clause).
         found = []  # (position, expr)
+        covered = []  # clause-relative (start, end) spans grounded
         for var, pat in _ALL_OPAQUE:
             om = re.search(rf"\b{pat}\b", clause, flags=re.IGNORECASE)
             if om:
+                covered.append((om.start(), om.end()))
                 add_domain(var)
                 spans.append(_span(text, base + om.start(),
                                    base + om.end(), "C1-compositional"))
@@ -308,17 +357,19 @@ def interpret_source_compositional(text: str) -> Interpretation:
                 else:
                     var, op, value = build(m)
                 candidates.append(
-                    (m.start(), m.end(), var,
-                     Expr.compare(var, op, value)))
+                    (m.start(), m.end(), var, value,
+                     Expr.compare(var, op, value), build is None))
         candidates.sort(key=lambda c: (-(c[1] - c[0]), c[0]))
         accepted = []
-        for start, end, var, expr in candidates:
+        for start, end, var, value, expr, is_within in candidates:
             if any(start < a_end and a_start < end
-                   for a_start, a_end, _, _ in accepted):
+                   for a_start, a_end, _, _, _, _ in accepted):
                 continue
-            accepted.append((start, end, var, expr))
-        for start, end, var, expr in sorted(accepted):
-            add_domain(var)
+            accepted.append((start, end, var, value, expr,
+                             is_within))
+        for start, end, var, value, expr, _w in sorted(accepted):
+            add_domain(var, value)
+            covered.append((start, end))
             spans.append(_span(text, base + start, base + end,
                                "C1-compositional"))
             found.append((start, expr))
@@ -327,6 +378,51 @@ def interpret_source_compositional(text: str) -> Interpretation:
             out = found[0][1]
             for _, e2 in found[1:]:
                 out = Expr.and_(out, e2)
+            # Residual discipline: words in this clause that no
+            # accepted match covers are never dropped silently.
+            # Function words and subject scaffolding are inert;
+            # anything else is carried as an Opaque remainder.
+            # This is the fix for cit-s5, whose five-year window
+            # vanished behind its grounded day count.
+            residual_chars = list(clause)
+            for a, b in covered:
+                for i in range(a, b):
+                    residual_chars[i] = " "
+            residual = "".join(residual_chars)
+            _SCAFFOLD_WORDS = {
+                "person", "every", "one", "who", "whom", "has",
+                "have", "had", "been", "be", "is", "are", "was",
+                "were", "shall", "must", "may", "will", "would",
+                "can", "could", "that", "this", "it", "its",
+                "qualité", "électeur", "qualified", "elector",
+                "tout", "d", "personne"}
+            if any(w for *_x, w in accepted):
+                # The within idiom carries its own context words:
+                # "administered within 5 days of slaughter" says
+                # the days variable already measures that gap, so
+                # its context words are scaffolding, not a dropped
+                # condition.
+                _SCAFFOLD_WORDS |= {
+                    "treatment", "administered", "administer",
+                    "slaughter", "ceasing", "operate", "operates",
+                    "conveyance", "after", "before"}
+            words = [w for w in re.findall(
+                r"[a-zàâäéèêëïîôöùûüÿçœæ]+", residual.lower())
+                if w not in _STOPWORDS and w not in _SCAFFOLD_WORDS]
+            if words:
+                var = "_".join(words[:4])
+                if var in _QUANTITY_DOMAINS:
+                    var = var + "_clause"
+                add_domain(var)
+                spans.append(_span(text, base, base + len(clause),
+                                   "C1-compositional"))
+                notes.append(
+                    f"Opaque remainder: the words "
+                    f"{' '.join(words)!r} in the same clause are "
+                    f"carried as the uninterpreted predicate "
+                    f"{var}. The grounded conditions in this "
+                    "clause do not cover them.")
+                out = Expr.and_(out, Expr.var(var))
             return out
         # 3. The whole clause under the strict rules.
         try:

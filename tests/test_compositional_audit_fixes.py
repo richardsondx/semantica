@@ -51,6 +51,31 @@ def test_conflicting_modalities_refuse():
             "at least 16 years of age.")
 
 
+def test_cit_s5_window_is_carried_not_dropped():
+    interp = interpret_source_compositional(
+        "been physically present in Canada for at least 1,095 "
+        "days during the five years immediately before the date "
+        "of his or her application")
+    s = str(interp.expr)
+    assert "days ≥ 1095" in s
+    assert "∧" in s  # the window rides as a carried remainder
+    assert any("Opaque remainder" in n for n in interp.notes)
+
+
+def test_mixed_provision_with_satisfied_that_refuses():
+    with pytest.raises(UnsupportedSource):
+        interpret_source_compositional(
+            "Where the Minister is satisfied that the contributor "
+            "was married for at least one year, the pension is "
+            "payable.")
+
+
+def test_born_after_date_grounds_to_date_threshold():
+    interp = interpret_source_compositional(
+        "the person was born in Canada after February 14, 1977;")
+    assert "birth_date > 1977-02-14" in str(interp.expr)
+
+
 def test_shall_not_is_prohibition_not_conflict():
     interp = interpret_source_compositional(
         "The treatment shall not be administered within 5 days "

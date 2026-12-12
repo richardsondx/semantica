@@ -42,3 +42,32 @@ python -m pytest
 python examples/proof-lab/generate_proof_lab.py
 git diff --exit-code examples/proof-lab/proof-lab.html
 ```
+
+## Contributing statutes, rules, and traps
+
+Three routes, split by what you bring.
+
+**Lawyers and readers of statutes: traps and classifications.**
+Submit a deceptive sentence, an ambiguous English and French
+pair, or an open-textured failure case to `traps/`, in plain
+text, with the expected verdict and why. No code. The format is
+in `traps/README.md`. Classifying provisions in benchmark100 as
+deterministic, mixed, or open-textured is the same kind of
+contribution: it needs legal reading, not programming.
+
+**Engineers: rule packs and statute files.** A grounding rule
+goes in `rules/` as a declarative pack that declares its
+premise, its positive examples, its traps, and its mutations
+(`rules/SCHEMA.md`). A formalized section goes in `statutes/`
+as a small Lean file importing `lean/LawLib/`, pinned to the
+official source text in its header (`statutes/README.md`).
+
+**The zero-trust CI gate.** No contribution is trusted because
+of who sent it. Every pull request passes the same checks:
+Lean compiles every LawLib and statute file with zero `sorry`
+and no unapproved axioms; every grounded statute matches its
+source through the elaboration bridge and `semantica check`,
+and its certificate verifies offline with no network and no
+model; every trap in `traps/` and every rule pack in `rules/`
+still returns its expected verdict. A change that makes a trap
+ground, or a vague sentence verify, fails the build.

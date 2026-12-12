@@ -194,12 +194,33 @@ two idioms, comma-grouped number and blood-alcohol threshold
 patterns, a singular-unit fix (a "shall not exceed N hours" leaf
 briefly claimed a boolean domain for a variable named "hour"),
 and refusal on conflicting modalities. New compositional
-numbers: grounded 5, partly 15, opaque-only 108, refused 11.
-Provisions with at least one real grounded condition: 20 of 139
-(14 percent). The refused count rose from 1 to 11 because
-mixed-modality provisions now refuse instead of silently
-choosing a force. That is a coverage loss taken on purpose: the
-earlier number was bought with a distortion. cit-s5 now grounds
-whole (days at least 1095), and cc-s320.14 grounds its two
-thresholds (hours at most 2, blood alcohol at least 80 mg per
-100 mL) with its scope header recorded as a note.
+numbers at that point: grounded 5, partly 15, opaque-only 108,
+refused 11, with at least one real grounded condition on 20 of
+139. The refused count rose from 1 to 11 because mixed-modality
+provisions now refuse instead of silently choosing a force.
+That is a coverage loss taken on purpose: the earlier number
+was bought with a distortion.
+
+A second audit pass then caught two more: four mixed provisions
+(cc-s753, cit-s5-1-04-b, irpa-s28-2-a, cpp-s63-7) returned
+partly instead of refusing on their open-textured words, and
+cit-s5 grounded its day count while silently dropping the
+five-year window around it. Fixes: a printed open-texture
+blocker list in compositional.py (reasonable, adequate,
+sufficient, misconduct, just cause, undue hardship, satisfied
+that, understanding the significance, referred to in
+regulations, in the opinion of, discretion, public interest,
+best interests, good faith) refuses any provision carrying one;
+and a residual discipline carries every ungrounded remainder of
+a clause as Opaque, with a declared scaffolding dictionary for
+the within idiom and for elector scaffolding in English and
+French. Calendar thresholds now ground (cit-s3: birth_date
+after 1977-02-14, over a declared window around the threshold).
+Current compositional numbers: grounded 6, partly 11,
+opaque-only 99, refused 23; at least one real grounded
+condition on 17 of 139, and on 17 of the 80 deterministic
+provisions (6 grounded whole). No mixed or open_or_delegated
+provision is grounded or partly grounded. The count fell from
+20 to 17 because three provisions were riding on dropped
+remainders or open terms. Each fall was a distortion removed,
+not a capability lost.

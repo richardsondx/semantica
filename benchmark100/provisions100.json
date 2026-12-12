@@ -29,6 +29,13 @@
    "text_fr": null,
    "predicted": "REFUSE",
    "reason": "compound offence paragraph: two-hour window, two numbers (80 mg, 100 mL), cross-reference to subsection (5); no age/hours variable",
+   "faithful_model": "hours_after_ceasing ≤ 2 ∧ blood_alcohol_concentration ≥ 80 mg_per_100ml",
+   "mutations": [
+    "hours_after_ceasing < 2 ∧ blood_alcohol_concentration ≥ 80 mg_per_100ml",
+    "hours_after_ceasing ≤ 2 ∧ blood_alcohol_concentration > 80 mg_per_100ml",
+    "hours_after_ceasing ≤ 2 ∧ blood_alcohol_concentration ≥ 79 mg_per_100ml",
+    "blood_alcohol_concentration ≥ 80 mg_per_100ml"
+   ],
    "slice": "deterministic",
    "slice_reason": "Blood alcohol at or above 80 mg in 100 mL, within two hours, with a subject-to header."
   },
@@ -65,6 +72,8 @@
    "text_fr": null,
    "predicted": "REFUSE",
    "reason": "money threshold ($5,000) inside a branching penalty provision with an exception opener; money is not a groundable variable",
+   "faithful_model": null,
+   "model_note": "Missing: a case split (decide/implication) assigning different penalty classes to different value bands. The text gives indictable-or-summary alternatives for value over $5,000 and a second class at or under $5,000; the model language has no conditional that selects a consequence class per band.",
    "slice": "deterministic",
    "slice_reason": "Value above or not above $5,000 selects the class. Term caps are numeric."
   },
@@ -77,6 +86,12 @@
    "text_fr": null,
    "predicted": "REFUSE",
    "reason": "single paragraph (a) with section intro; spelled-out number (twenty-five years) of years served, cross-reference, not an age/hours threshold pattern",
+   "faithful_model": "(convicted_high_treason ∨ convicted_first_degree_murder) ∧ (¬parole_eligible ∨ years_served ≥ 25)",
+   "mutations": [
+    "(convicted_high_treason ∨ convicted_first_degree_murder) ∧ (¬parole_eligible ∨ years_served ≥ 24)",
+    "convicted_first_degree_murder ∧ (¬parole_eligible ∨ years_served ≥ 25)",
+    "(convicted_high_treason ∨ convicted_first_degree_murder) ∧ (¬parole_eligible ∨ years_served > 25)"
+   ],
    "note": "Paragraph (a) only, with the section's introductory words.",
    "slice": "deterministic",
    "slice_reason": "Parole eligibility after twenty-five years served. The conviction is a court record fact."
@@ -128,6 +143,12 @@
    "text_fr": null,
    "predicted": "REFUSE",
    "reason": "subparagraph of a compound grant condition; 'at least N days' is not a grounded shape (days is not a groundable variable) and the clause is a fragment of a longer condition list",
+   "faithful_model": "days ≥ 1095 ∧ within_five_year_window",
+   "mutations": [
+    "days ≥ 1094 ∧ within_five_year_window",
+    "days > 1095 ∧ within_five_year_window",
+    "days ≥ 1095"
+   ],
    "note": "Subparagraph (1)(c)(i) only, from the physical-presence condition in s. 5(1)(c).",
    "slice": "deterministic",
    "slice_reason": "At least 1,095 days of physical presence during the five years before the application."
@@ -154,6 +175,12 @@
    "text_fr": null,
    "predicted": "REFUSE",
    "reason": "paragraph (1)(a) only, under the intro 'Subject to this Act, a person is a citizen if'; status rule keyed to a calendar date, no age/hours threshold pattern",
+   "faithful_model": "born_in_canada ∧ birth_date > 1977-02-14",
+   "mutations": [
+    "born_in_canada ∧ birth_date ≥ 1977-02-14",
+    "born_in_canada ∧ birth_date > 1977-02-15",
+    "birth_date > 1977-02-14"
+   ],
    "note": "Paragraph (1)(a) only.",
    "slice": "deterministic",
    "slice_reason": "Born in Canada after February 14, 1977. A date and a place fact."
@@ -180,6 +207,13 @@
    "text_fr": null,
    "predicted": "REFUSE",
    "reason": "paragraph (1)(a) with subsection intro; 'at least 10 years' measures a maximum prison term inside a compound inadmissibility rule, not an age or hours whole-clause pattern; second threshold in months",
+   "faithful_model": "convicted_in_canada ∧ (max_term_years ≥ 10 ∨ imposed_term_months > 6)",
+   "mutations": [
+    "convicted_in_canada ∧ (max_term_years > 10 ∨ imposed_term_months > 6)",
+    "convicted_in_canada ∧ (max_term_years ≥ 10 ∨ imposed_term_months ≥ 6)",
+    "(max_term_years ≥ 10 ∨ imposed_term_months > 6)",
+    "convicted_in_canada ∧ (max_term_years ≥ 10 ∧ imposed_term_months > 6)"
+   ],
    "note": "Paragraph (1)(a) only, with the subsection (1) introductory words.",
    "slice": "deterministic",
    "slice_reason": "Conviction record plus maximum term of at least 10 years, or a term imposed above six months."
@@ -205,6 +239,13 @@
    "text_fr": null,
    "predicted": "REFUSE",
    "reason": "paragraph (1)(a) with the subsection intro; thresholds are spelled out (eight, forty) and there are two of them (day and week), under an exception opener",
+   "faithful_model": "must(hours_per_day ≤ 8 hours ∧ hours_per_week ≤ 40 hours)",
+   "mutations": [
+    "must(hours_per_day < 8 hours ∧ hours_per_week ≤ 40 hours)",
+    "must(hours_per_day ≤ 8 hours ∧ hours_per_week ≤ 41 hours)",
+    "must(hours_per_day ≤ 8 hours)",
+    "may(hours_per_day ≤ 8 hours ∧ hours_per_week ≤ 40 hours)"
+   ],
    "note": "Paragraph (1)(a) only, with the subsection (1) introductory words.",
    "slice": "deterministic",
    "slice_reason": "Standard hours capped at eight in a day and forty in a week, with an exception header."
@@ -218,6 +259,8 @@
    "text_fr": null,
    "predicted": "REFUSE",
    "reason": "paragraph (1)(a) with the subsection intro; the number is a spelled-out wage-rate multiplier (one and one-half times), not an age/hours threshold, and the provision is subject to regulations",
+   "faithful_model": null,
+   "model_note": "Missing: arithmetic over variables. The overtime rate is one and one-half times the employee's regular rate, a product of a constant and a variable; comparisons in the model language are variable against constant only.",
    "note": "Paragraph (1)(a) only, with the subsection (1) introductory words.",
    "slice": "deterministic",
    "slice_reason": "Overtime pay at not less than one and one-half times the regular rate."
@@ -243,6 +286,12 @@
    "text_fr": null,
    "predicted": "REFUSE",
    "reason": "paragraph (1.1)(a) with the subsection intro; a graduated notice table in weeks keyed to months/years of service, all spelled out; 'at least' here attaches to service length, not to age or hours per week",
+   "faithful_model": "months_of_continuous_employment ≥ 3 ∧ notice_weeks = 2",
+   "mutations": [
+    "months_of_continuous_employment > 3 ∧ notice_weeks = 2",
+    "months_of_continuous_employment ≥ 4 ∧ notice_weeks = 2",
+    "months_of_continuous_employment ≥ 3 ∧ notice_weeks = 3"
+   ],
    "note": "Paragraph (1.1)(a) only, with the subsection (1.1) introductory words.",
    "slice": "deterministic",
    "slice_reason": "Two weeks if the employee has completed at least three consecutive months of continuous employment."
@@ -268,6 +317,8 @@
    "text_fr": null,
    "predicted": "REFUSE",
    "reason": "subsection (1) only; a benefit-rate formula in percentages with cross-references, not an age/hours threshold",
+   "faithful_model": null,
+   "model_note": "Missing: arithmetic over variables. The benefit rate is 55 percent (or 33 percent in the section 23 case) of the claimant's weekly insurable earnings, a percentage of a variable amount, and the choice between the two rates is a case split.",
    "note": "Subsection (1) only.",
    "slice": "deterministic",
    "slice_reason": "Benefit rate is 55 percent, or 33 percent in the stated section 23 case, of weekly insurable earnings."
@@ -307,6 +358,12 @@
    "text_fr": null,
    "predicted": "REFUSE",
    "reason": "subsection (1) only; a prohibition keyed to a schedule cross-reference, with no number or threshold",
+   "faithful_model": "must_not(advertised_as_treatment_for_schedule_a1_disease)",
+   "mutations": [
+    "may(advertised_as_treatment_for_schedule_a1_disease)",
+    "must(advertised_as_treatment_for_schedule_a1_disease)",
+    "advertised_as_treatment_for_schedule_a1_disease"
+   ],
    "note": "Subsection (1) only.",
    "slice": "deterministic",
    "slice_reason": "A prohibition on advertising listed diseases as treated or cured. Schedule A.1 membership is a list lookup."
@@ -333,6 +390,8 @@
    "text_fr": null,
    "predicted": "REFUSE",
    "reason": "paragraph (2)(a) with the subsection intro; a tax-bracket formula (percentage of a money amount, indexed threshold, defined term 'amount taxable'), not an age/hours threshold",
+   "faithful_model": null,
+   "model_note": "Missing: arithmetic over variables. The tax is 14 percent of the amount taxable when that amount is at or under $57,375; a percentage of a variable is outside the variable-against-constant fragment.",
    "note": "Paragraph (2)(a) only, with the subsection (2) introductory words.",
    "slice": "deterministic",
    "slice_reason": "Tax is 14 percent of the amount taxable at or below the $57,375 bracket amount."
@@ -359,6 +418,12 @@
    "text_fr": null,
    "predicted": "REFUSE",
    "reason": "paragraph (1)(c) only, from a filing-deadline list that is expressly subject to subsection (1.1); a 90-day deadline is not an age/hours whole-clause pattern",
+   "faithful_model": "days_from_year_end ≤ 90 days",
+   "mutations": [
+    "days_from_year_end < 90 days",
+    "days_from_year_end ≤ 91 days",
+    "days_from_year_end ≥ 90 days"
+   ],
    "note": "Paragraph (1)(c) only.",
    "slice": "deterministic",
    "slice_reason": "An estate or trust files within 90 days from the end of the year."
@@ -372,6 +437,8 @@
    "text_fr": null,
    "predicted": "REFUSE",
    "reason": "subsection (3) only; a per-day money penalty with a cap and a cross-reference, not an age/hours threshold",
+   "faithful_model": null,
+   "model_note": "Missing: arithmetic over variables with a cap (minimum of a product and a constant). The penalty is $10 multiplied by the days of default, capped at $50; multiplication of two variables and min() are not in the model language.",
    "note": "Subsection (3) only.",
    "slice": "deterministic",
    "slice_reason": "A penalty of $10 for each day of default, capped at $50."
@@ -385,6 +452,8 @@
    "text_fr": null,
    "predicted": "REFUSE",
    "reason": "paragraph (1)(a) with the subsection intro; a contribution formula (rate multiplied by the lesser of two computed amounts, one prescribed), arithmetic rather than a threshold comparison",
+   "faithful_model": null,
+   "model_note": "Missing: arithmetic over variables. The contribution is the contribution rate multiplied by the lesser of two computed amounts (contributory salary minus the prescribed basic exemption, and a second paragraph amount); products, subtraction of variables, and lesser-of are not expressible.",
    "note": "Subsection (1) introductory words plus paragraph (a) only.",
    "slice": "deterministic",
    "slice_reason": "Contribution equals the contribution rate times the lesser of two stated amounts. Rate and exemption are named inputs."
@@ -398,6 +467,12 @@
    "text_fr": null,
    "predicted": "REFUSE",
    "reason": "paragraph (1)(a) with the subsection intro; close in spirit to the attained-age shape but the age is spelled out ('sixty years') and the clause sits under a 'Subject to this Part' opener in a long benefit list",
+   "faithful_model": "contributor ∧ age ≥ 60",
+   "mutations": [
+    "contributor ∧ age > 60",
+    "contributor ∧ age ≥ 61",
+    "age ≥ 60"
+   ],
    "note": "Paragraph (1)(a) only, with the subsection (1) introductory words.",
    "slice": "deterministic",
    "slice_reason": "A retirement pension is paid to a contributor who has reached sixty years of age."
@@ -411,6 +486,12 @@
    "text_fr": null,
    "predicted": "REFUSE",
    "reason": "paragraph (1)(b) only; a near miss for the attained-age shape, but both ages are spelled out and the condition is a range (attained sixty but not sixty-five) inside a compound condition list",
+   "faithful_model": "(spouse ∨ common_law_partner ∨ former_common_law_partner) ∧ age ≥ 60 ∧ age < 65",
+   "mutations": [
+    "(spouse ∨ common_law_partner ∨ former_common_law_partner) ∧ age ≥ 60 ∧ age ≤ 65",
+    "(spouse ∨ common_law_partner ∨ former_common_law_partner) ∧ age > 60 ∧ age < 65",
+    "(spouse ∨ common_law_partner) ∧ age ≥ 60 ∧ age < 65"
+   ],
    "note": "Paragraph (1)(b) only.",
    "slice": "deterministic",
    "slice_reason": "Age at least sixty and less than sixty-five."
@@ -424,6 +505,12 @@
    "text_fr": null,
    "predicted": "REFUSE",
    "reason": "subsection (5) only; a genuine near miss: it contains an 'at least 16 years of age' clause, but the same sentence also states 'under 18 years of age', opens with 'Despite subsection (4)' and cross-refers to section 32, so it is not a clean single-threshold whole clause",
+   "faithful_model": "may(age < 18) ∧ must(age ≥ 16)",
+   "mutations": [
+    "may(age < 18) ∧ must(age ≥ 17)",
+    "may(age ≤ 18) ∧ must(age ≥ 16)",
+    "may(age < 18) ∧ may(age ≥ 16)"
+   ],
    "note": "Subsection (5) only.",
    "slice": "deterministic",
    "slice_reason": "A despite header, permission to be under 18, and a floor of at least 16 years of age."
@@ -437,6 +524,12 @@
    "text_fr": null,
    "predicted": "REFUSE",
    "reason": "paragraph (2)(b) only; an identification rule where 'at least one' counts documents, not an age or hours threshold, and the types are set by cross-reference to subsection (2.1)",
+   "faithful_model": "id_pieces ≥ 2 ∧ each_establishes_name ∧ at_least_one_establishes_address",
+   "mutations": [
+    "id_pieces ≥ 1 ∧ each_establishes_name ∧ at_least_one_establishes_address",
+    "id_pieces ≥ 2 ∧ each_establishes_name",
+    "id_pieces > 2 ∧ each_establishes_name ∧ at_least_one_establishes_address"
+   ],
    "note": "Paragraph (2)(b) only.",
    "slice": "deterministic",
    "slice_reason": "Two pieces of identification, and at least one must establish the address."
@@ -515,6 +608,8 @@
    "text_fr": null,
    "predicted": "REFUSE",
    "reason": "subsection (1) only; a general penalty cap in money and time under an 'unless otherwise provided' opener; caps are not age/hours thresholds",
+   "faithful_model": null,
+   "model_note": "Missing: exact duration arithmetic. The imprisonment cap is two years less a day, a duration computed from another duration; the model language has no duration subtraction, and the fine-or-imprisonment-or-both alternatives are a penalty case split.",
    "note": "Subsection (1) only.",
    "slice": "deterministic",
    "slice_reason": "Summary conviction cap of a $5,000 fine or two years less a day, unless otherwise provided."
@@ -528,6 +623,8 @@
    "text_fr": null,
    "predicted": "REFUSE",
    "reason": "subsection (2) only (the age credit); a near miss: it contains 'has attained the age of 65 years' in digits, but the sentence is a formula-deduction provision, the age clause is subordinate to a purpose clause, the timing words are 'before the end of the year' rather than the taxation-year-end form, and money amounts follow",
+   "faithful_model": null,
+   "model_note": "Missing: arithmetic over variables. The deduction is the formula A x ($6,408 - B), where B is 15 percent of the amount by which income exceeds $25,921; products, differences, and percentages of variables are not expressible.",
    "note": "Subsection (2) only, including the formula variable descriptions.",
    "slice": "deterministic",
    "slice_reason": "A formula with fixed numbers: $6,408, 15 percent, and the $25,921 income line, plus age 65."
@@ -580,6 +677,8 @@
    "text_fr": null,
    "predicted": "REFUSE",
    "reason": "subsection (1) only; the employer's contribution is a product-and-lesser-of formula over prescribed amounts; no age/hours threshold",
+   "faithful_model": null,
+   "model_note": "Missing: arithmetic over variables. The employer contribution is the contribution rate multiplied by the lesser of two computed amounts involving subtractions of prescribed amounts; products, variable subtraction, and lesser-of are not expressible.",
    "note": "Subsection (1) only, including paragraphs (a) and (b).",
    "slice": "deterministic",
    "slice_reason": "Employer contribution equals the contribution rate times the lesser of two stated amounts. Rate and exemption are named inputs."
@@ -684,6 +783,12 @@
    "text_fr": null,
    "predicted": "REFUSE",
    "reason": "subsection (6) only; a one-sentence duty whose trigger is defined entirely by cross-reference to subsection (5); no number or threshold",
+   "faithful_model": "must(ordered_under_subsection_5 ∧ (stops_conveyance ∨ moves_conveyance))",
+   "mutations": [
+    "must(ordered_under_subsection_5 ∧ stops_conveyance ∧ moves_conveyance)",
+    "must(stops_conveyance ∨ moves_conveyance)",
+    "may(ordered_under_subsection_5 ∧ (stops_conveyance ∨ moves_conveyance))"
+   ],
    "note": "Subsection (6) only.",
    "slice": "deterministic",
    "slice_reason": "A person ordered under subsection (5) to stop or move a conveyance must stop or move it. The order is a fact."
@@ -697,6 +802,8 @@
    "text_fr": null,
    "predicted": "REFUSE",
    "reason": "the whole section; a general offence provision with spelled-out fine and imprisonment caps in branching paragraphs and cross-references; no age/hours threshold",
+   "faithful_model": null,
+   "model_note": "Missing: a case split (decide/implication) over penalty tiers. The text assigns different fine and imprisonment caps by first versus subsequent offence and by summary conviction versus indictment; the model language cannot select a penalty tier per case.",
    "note": "The whole section, including paragraphs (a) and (b).",
    "slice": "deterministic",
    "slice_reason": "Fine and term caps are numeric and split by first or later offence and by procedure."
@@ -710,6 +817,8 @@
    "text_fr": null,
    "predicted": "REFUSE",
    "reason": "the whole section; a one-sentence deeming rule with no number or threshold",
+   "faithful_model": null,
+   "model_note": "Missing: a definitional deeming construct. The provision declares vacation pay to be wages for all purposes; it states no condition, threshold, or consequence that a boolean or comparison model could express without inventing one.",
    "note": "The whole section.",
    "slice": "deterministic",
    "slice_reason": "Vacation pay is deemed to be wages. A definitional rule with no discretion."
@@ -736,6 +845,12 @@
    "text_fr": null,
    "predicted": "REFUSE",
    "reason": "paragraph (a) only, with the section opening words; a vacation deadline in spelled-out months ('ten months'), not an age or hours-per-week threshold",
+   "faithful_model": "must(months_to_vacation_start ≤ 10)",
+   "mutations": [
+    "must(months_to_vacation_start < 10)",
+    "must(months_to_vacation_start ≤ 11)",
+    "may(months_to_vacation_start ≤ 10)"
+   ],
    "note": "Paragraph (a) only, with the section opening words.",
    "slice": "deterministic",
    "slice_reason": "The vacation must begin not later than ten months after the year of employment ends."
@@ -749,6 +864,12 @@
    "text_fr": null,
    "predicted": "REFUSE",
    "reason": "subsection (2) only; a fixed period length stated under an 'except as otherwise provided' opener with cross-references; a duration, not an age or hours-per-week threshold clause",
+   "faithful_model": "benefit_period_weeks = 52",
+   "mutations": [
+    "benefit_period_weeks = 51",
+    "benefit_period_weeks = 53",
+    "benefit_period_weeks ≤ 52"
+   ],
    "note": "Subsection (2) only.",
    "slice": "deterministic",
    "slice_reason": "The length of a benefit period is 52 weeks, with stated exceptions."
@@ -762,6 +883,12 @@
    "text_fr": null,
    "predicted": "REFUSE",
    "reason": "the whole section; a limitation rule with a 36-month period in one branch and a prosecution condition in the other, under cross-references; not an age/hours threshold",
+   "faithful_model": "must_not(penalty_imposed) unless (prosecution_initiated ∨ months_since_act ≥ 36)",
+   "mutations": [
+    "must_not(penalty_imposed) unless (prosecution_initiated ∨ months_since_act > 36)",
+    "must_not(penalty_imposed) unless months_since_act ≥ 36",
+    "must_not(penalty_imposed) unless (prosecution_initiated ∨ months_since_act ≥ 35)"
+   ],
    "note": "The whole section, including paragraphs (a) and (b).",
    "slice": "deterministic",
    "slice_reason": "No penalty if a prosecution has started, or if 36 months have passed since the act or omission."
@@ -775,6 +902,12 @@
    "text_fr": null,
    "predicted": "REFUSE",
    "reason": "paragraph (1)(d) with subparagraph (i); 'at least 365 days' counts days of physical presence, not age or hours per week, and the clause carries cross-references and a regulation qualifier",
+   "faithful_model": "permanent_resident ∧ no_unfulfilled_conditions ∧ days ≥ 365 ∧ within_two_year_window",
+   "mutations": [
+    "permanent_resident ∧ no_unfulfilled_conditions ∧ days ≥ 364 ∧ within_two_year_window",
+    "permanent_resident ∧ no_unfulfilled_conditions ∧ days > 365 ∧ within_two_year_window",
+    "permanent_resident ∧ days ≥ 365 ∧ within_two_year_window"
+   ],
    "note": "Paragraph 11(1)(d) with subparagraph (i) only.",
    "slice": "deterministic",
    "slice_reason": "Permanent resident status plus at least 365 days of presence during the two years before the application."
@@ -788,6 +921,12 @@
    "text_fr": null,
    "predicted": "REFUSE",
    "reason": "subsection (1) opening words with paragraph (e.2); a prohibition window in spelled-out years whose content is a cross-reference to paragraph (e.1); not an age threshold",
+   "faithful_model": "¬citizenship_granted ∨ years_since_prohibition ≥ 5",
+   "mutations": [
+    "¬citizenship_granted ∨ years_since_prohibition > 5",
+    "¬citizenship_granted ∨ years_since_prohibition ≥ 4",
+    "years_since_prohibition ≥ 5"
+   ],
    "note": "Subsection (1) opening words with paragraph (e.2) only.",
    "slice": "deterministic",
    "slice_reason": "A bar if the person was prohibited under paragraph (e.1) during the five years before the application."
@@ -801,6 +940,12 @@
    "text_fr": null,
    "predicted": "REFUSE",
    "reason": "subsection (1) with paragraph (a); a fine range ('not less than $1,000 and not more than $25,000') inside an offence provision built from cross-references; a money range is not an age/hours threshold",
+   "faithful_model": "failed_to_file_or_comply ∧ fine ≥ 1000 dollars ∧ fine ≤ 25000 dollars",
+   "mutations": [
+    "failed_to_file_or_comply ∧ fine > 1000 dollars ∧ fine ≤ 25000 dollars",
+    "failed_to_file_or_comply ∧ fine ≥ 1000 dollars ∧ fine ≤ 24000 dollars",
+    "fine ≥ 1000 dollars ∧ fine ≤ 25000 dollars"
+   ],
    "note": "Subsection (1) opening words with paragraph (a) only.",
    "slice": "deterministic",
    "slice_reason": "A fine of not less than $1,000 and not more than $25,000 for a failure to file or comply."
@@ -814,6 +959,12 @@
    "text_fr": null,
    "predicted": "REFUSE",
    "reason": "subsection (4) opening words with paragraph (b); a record-retention period in spelled-out years ('six years'); a duration, not an age or hours-per-week threshold",
+   "faithful_model": "must(years_records_retained ≥ 6 years)",
+   "mutations": [
+    "must(years_records_retained > 6 years)",
+    "must(years_records_retained ≥ 5 years)",
+    "may(years_records_retained ≥ 6 years)"
+   ],
    "note": "Subsection (4) opening words with paragraph (b) only.",
    "slice": "deterministic",
    "slice_reason": "Records must be kept until six years from the end of the last taxation year they relate to."
@@ -931,6 +1082,12 @@
    "text_fr": null,
    "predicted": "REFUSE",
    "reason": "subsection (3) with paragraph (a); a spelled-out property-value threshold ('exceeds five thousand dollars') that selects a penalty branch; a money value is not an age/hours threshold",
+   "faithful_model": "mischief ∧ (testamentary_instrument ∨ property_value > 5000 dollars) ∧ max_term_years ≤ 10",
+   "mutations": [
+    "mischief ∧ (testamentary_instrument ∨ property_value ≥ 5000 dollars) ∧ max_term_years ≤ 10",
+    "mischief ∧ (testamentary_instrument ∨ property_value > 5000 dollars) ∧ max_term_years ≤ 9",
+    "mischief ∧ property_value > 5000 dollars ∧ max_term_years ≤ 10"
+   ],
    "note": "Subsection (3) opening words with paragraph (a) only.",
    "slice": "deterministic",
    "slice_reason": "Value above five thousand dollars selects the class. The term cap is ten years."
@@ -957,6 +1114,12 @@
    "text_fr": null,
    "predicted": "REFUSE",
    "reason": "subsection (1.2) only; a one-sentence rule about an election's irrevocability, defined by cross-reference to section 152.05; no number or threshold",
+   "faithful_model": "¬(benefits_paid_this_section ∨ benefits_paid_152_05_same_child) ∨ election_irrevocable",
+   "mutations": [
+    "¬benefits_paid_this_section ∨ election_irrevocable",
+    "¬(benefits_paid_this_section ∧ benefits_paid_152_05_same_child) ∨ election_irrevocable",
+    "¬(benefits_paid_this_section ∨ benefits_paid_152_05_same_child) ∨ ¬election_irrevocable"
+   ],
    "note": "Subsection (1.2) only.",
    "slice": "deterministic",
    "slice_reason": "The election is irrevocable once benefits are paid under the named sections for the same child."
@@ -970,6 +1133,12 @@
    "text_fr": null,
    "predicted": "REFUSE",
    "reason": "subsection (4) only; a catch-up deduction power bounded by a 12-month window and a one-missed-amount cap, all keyed to cross-referenced subsection (1); not an age/hours threshold",
+   "faithful_model": "may(months_since_failed_deduction ≤ 12 ∧ failed_amounts_recovered_per_payment ≤ 1)",
+   "mutations": [
+    "may(months_since_failed_deduction < 12 ∧ failed_amounts_recovered_per_payment ≤ 1)",
+    "may(months_since_failed_deduction ≤ 12 ∧ failed_amounts_recovered_per_payment ≤ 2)",
+    "must(months_since_failed_deduction ≤ 12 ∧ failed_amounts_recovered_per_payment ≤ 1)"
+   ],
    "note": "Subsection (4) only.",
    "slice": "deterministic",
    "slice_reason": "A missed deduction may be taken from a later payment within 12 months, and only one such amount per payment."
@@ -983,6 +1152,12 @@
    "text_fr": null,
    "predicted": "REFUSE",
    "reason": "subsection (1.01) opening words with paragraph (a); a five-year waiting bar keyed to procedural events and a cross-reference to subsection (1); a time bar, not an age/hours threshold",
+   "faithful_model": "refugee_claim_made ∧ ¬protection_application_made ∧ (must_not(request_made) unless years_since_final_determination ≥ 5)",
+   "mutations": [
+    "refugee_claim_made ∧ ¬protection_application_made ∧ (must_not(request_made) unless years_since_final_determination > 5)",
+    "¬protection_application_made ∧ (must_not(request_made) unless years_since_final_determination ≥ 5)",
+    "refugee_claim_made ∧ ¬protection_application_made ∧ (may(request_made) unless years_since_final_determination ≥ 5)"
+   ],
    "note": "Subsection (1.01) opening words with paragraph (a) only.",
    "slice": "deterministic",
    "slice_reason": "No request until five years after the day of the final determination, in the stated claim case."
@@ -996,6 +1171,12 @@
    "text_fr": null,
    "predicted": "REFUSE",
    "reason": "subsection (1) only; a maternity leave window measured in weeks around confinement, conditional on a medical certificate; week counts around an event are not age or hours-per-week thresholds",
+   "faithful_model": "pregnancy_certificate_provided ∧ leave_weeks ≤ 17 ∧ weeks_before_estimated_confinement ≤ 13 ∧ weeks_after_actual_confinement ≤ 17",
+   "mutations": [
+    "pregnancy_certificate_provided ∧ leave_weeks ≤ 18 ∧ weeks_before_estimated_confinement ≤ 13 ∧ weeks_after_actual_confinement ≤ 17",
+    "pregnancy_certificate_provided ∧ leave_weeks ≤ 17 ∧ weeks_before_estimated_confinement ≤ 12 ∧ weeks_after_actual_confinement ≤ 17",
+    "leave_weeks ≤ 17 ∧ weeks_before_estimated_confinement ≤ 13 ∧ weeks_after_actual_confinement ≤ 17"
+   ],
    "note": "Subsection (1) only.",
    "slice": "deterministic",
    "slice_reason": "Leave of up to 17 weeks, starting not earlier than 13 weeks before confinement and ending not later than 17 weeks after."
@@ -1009,6 +1190,12 @@
    "text_fr": null,
    "predicted": "REFUSE",
    "reason": "subsection (3.1) only; a jurisdictional limitation on complaints with two factual branches and cross-references; no number or threshold",
+   "faithful_model": "must_not(complaint_considered) unless ¬(laid_off_lack_of_work ∨ laid_off_discontinued_function ∨ redress_procedure_provided)",
+   "mutations": [
+    "must_not(complaint_considered) unless ¬(laid_off_lack_of_work ∨ redress_procedure_provided)",
+    "may(complaint_considered) unless ¬(laid_off_lack_of_work ∨ laid_off_discontinued_function ∨ redress_procedure_provided)",
+    "must_not(complaint_considered)"
+   ],
    "note": "Subsection (3.1) only, including paragraphs (a) and (b).",
    "slice": "deterministic",
    "slice_reason": "No complaint if the person was laid off for lack of work or a discontinued function, or if another redress procedure is provided."
@@ -1022,6 +1209,8 @@
    "text_fr": null,
    "predicted": "REFUSE",
    "reason": "subsection (3) only; a no-decrease floor for the supplement stated comparatively against a prior period, under a 'notwithstanding' opener and a cross-reference; no number stated",
+   "faithful_model": null,
+   "model_note": "Missing: a comparison between two variables. The supplement maximum for a month in the payment quarter must be not less than the maximum for a month in the preceding three-month period; both sides are variables, and the model language compares a variable against a constant only.",
    "note": "Subsection (3) only.",
    "slice": "deterministic",
    "slice_reason": "The monthly supplement floor is the highest supplement amount from the three month period before the payment quarter."
@@ -1087,6 +1276,12 @@
    "text_fr": null,
    "predicted": "REFUSE",
    "reason": "subparagraph 6(1)(b)(v.1) opening words with clause (A); an exception to an income inclusion combining a $300 monthly cap with an under-21 membership condition; neither figure is a whole-clause age/hours threshold",
+   "faithful_model": "monthly_allowance ≤ 300 dollars ∧ (registered_participant ∨ team_member) ∧ program_restricted_to_under_21",
+   "mutations": [
+    "monthly_allowance < 300 dollars ∧ (registered_participant ∨ team_member) ∧ program_restricted_to_under_21",
+    "monthly_allowance ≤ 300 dollars ∧ (registered_participant ∨ team_member)",
+    "monthly_allowance ≤ 3000 dollars ∧ (registered_participant ∨ team_member) ∧ program_restricted_to_under_21"
+   ],
    "note": "Subparagraph (v.1) opening words with clause (A) only, from paragraph 6(1)(b).",
    "slice": "deterministic",
    "slice_reason": "Board and lodging allowances capped at $300 for each month, for a program restricted to persons under 21 years of age."
@@ -1100,6 +1295,8 @@
    "text_fr": null,
    "predicted": "REFUSE",
    "reason": "subsection (1) opening words with paragraph (d); a computation rule whose exclusion list uses spelled-out ages ('seventy years'); ages inside a list in a formula provision are not whole-clause thresholds",
+   "faithful_model": null,
+   "model_note": "Missing: arithmetic over variables in a definition. The contributory salary is income computed under the Income Tax Act plus certain deductions, with paragraph (d) excluding income received after age 70; the amount is a computed sum defined by reference, not a threshold condition.",
    "note": "Subsection (1) opening words with paragraph (d) only.",
    "slice": "deterministic",
    "slice_reason": "Contributory salary is income computed under the Income Tax Act plus stated deductions, and income after age seventy is excluded."
@@ -1113,6 +1310,12 @@
    "text_fr": null,
    "predicted": "REFUSE",
    "reason": "subsection (1) only; a right of appeal stated in one sentence with no number or threshold",
+   "faithful_model": "filed_prescribed_sponsorship_application ∧ visa_refused ∧ may(appeal_to_iad)",
+   "mutations": [
+    "filed_prescribed_sponsorship_application ∧ visa_refused ∧ must(appeal_to_iad)",
+    "filed_prescribed_sponsorship_application ∧ may(appeal_to_iad)",
+    "visa_refused ∧ may(appeal_to_iad)"
+   ],
    "note": "Subsection (1) only.",
    "slice": "deterministic",
    "slice_reason": "A person who filed a sponsorship application in the prescribed manner may appeal a refusal to issue a visa."
@@ -1139,6 +1342,12 @@
    "text_fr": null,
    "predicted": "REFUSE",
    "reason": "subsection (2.1) only; a penalty sentence whose offence is defined by cross-reference to subsection (1); the digit figure is a maximum term, not an age/hours threshold",
+   "faithful_model": "(benefit_of_criminal_organization ∨ direction_of_criminal_organization ∨ association_with_criminal_organization) ∧ max_term_years ≤ 14",
+   "mutations": [
+    "(benefit_of_criminal_organization ∨ direction_of_criminal_organization ∨ association_with_criminal_organization) ∧ max_term_years ≤ 13",
+    "(benefit_of_criminal_organization ∨ direction_of_criminal_organization) ∧ max_term_years ≤ 14",
+    "(benefit_of_criminal_organization ∧ direction_of_criminal_organization ∧ association_with_criminal_organization) ∧ max_term_years ≤ 14"
+   ],
    "note": "Subsection (2.1) only.",
    "slice": "deterministic",
    "slice_reason": "The offence is tied to a criminal organization link, and the term cap is 14 years."
@@ -1165,6 +1374,12 @@
    "text_fr": null,
    "predicted": "REFUSE",
    "reason": "paragraph 81(1)(g.1) opening words with subparagraph (ii); 'less than 21 years of age' is one branch of an exemption for injury-award income, paired with an attained-age branch in (i); an embedded branch is not a whole-clause threshold sentence",
+   "faithful_model": "age < 21",
+   "mutations": [
+    "age ≤ 21",
+    "age < 20",
+    "age > 21"
+   ],
    "note": "Paragraph (g.1) opening words with subparagraph (ii) only.",
    "slice": "deterministic",
    "slice_reason": "The exclusion turns on a damages award for injury and, in the stated case, on being less than 21 years of age during the year."
@@ -1178,6 +1393,8 @@
    "text_fr": null,
    "predicted": "REFUSE",
    "reason": "subsection (1) only; the self-employed contribution is a product-and-lesser-of formula over prescribed amounts, with residency defined by cross-reference to the Income Tax Act; no age/hours threshold",
+   "faithful_model": null,
+   "model_note": "Missing: arithmetic over variables. The contribution is the rate multiplied by the lesser of two amounts, each built from subtractions of exemptions and of salary on which contributions were already made; products, variable subtraction, and lesser-of are not expressible.",
    "note": "Subsection (1) only, including paragraphs (a) and (b).",
    "slice": "deterministic",
    "slice_reason": "Self-employed contribution equals the contribution rate times the lesser of two stated amounts. Rate and exemptions are named inputs."
@@ -1191,6 +1408,8 @@
    "text_fr": null,
    "predicted": "REFUSE",
    "reason": "the whole section; a premium computed as earnings times a rate set elsewhere, under a 'subject to' opener and cross-references; no threshold stated",
+   "faithful_model": null,
+   "model_note": "Missing: arithmetic over variables. The premium is insurable earnings multiplied by the premium rate set under another section; a product of two variables is outside the fragment.",
    "note": "The whole section.",
    "slice": "deterministic",
    "slice_reason": "The premium equals insurable earnings multiplied by the premium rate set under the named sections. The rate is a named input."
@@ -1204,6 +1423,12 @@
    "text_fr": null,
    "predicted": "REFUSE",
    "reason": "subsection (1.21) only; a cap of 10 days of paid medical leave stated under a 'subject to the regulations' opener; a day cap is not an age or hours-per-week threshold",
+   "faithful_model": "days_of_paid_medical_leave ≤ 10 days",
+   "mutations": [
+    "days_of_paid_medical_leave < 10 days",
+    "days_of_paid_medical_leave ≤ 11 days",
+    "days_of_paid_medical_leave ≤ 10 hours"
+   ],
    "note": "Subsection (1.21) only.",
    "slice": "deterministic",
    "slice_reason": "Up to 10 days of medical leave with pay in a calendar year, subject to the regulations."
@@ -1217,6 +1442,12 @@
    "text_fr": null,
    "predicted": "REFUSE",
    "reason": "subsection (2) opening words with paragraph (b); filing deadlines of 15 or 60 days split by where the matter arose, under a cross-reference; day deadlines are not age/hours thresholds",
+   "faithful_model": "notice_served ∧ ((matter_in_canada ∧ days_to_file ≤ 15 days) ∨ (matter_outside_canada ∧ days_to_file ≤ 60 days))",
+   "mutations": [
+    "notice_served ∧ ((matter_in_canada ∧ days_to_file ≤ 60 days) ∨ (matter_outside_canada ∧ days_to_file ≤ 15 days))",
+    "notice_served ∧ ((matter_in_canada ∧ days_to_file ≤ 14 days) ∨ (matter_outside_canada ∧ days_to_file ≤ 60 days))",
+    "((matter_in_canada ∧ days_to_file ≤ 15 days) ∨ (matter_outside_canada ∧ days_to_file ≤ 60 days))"
+   ],
    "note": "Subsection (2) opening words with paragraph (b) only.",
    "slice": "deterministic",
    "slice_reason": "Notice must be served and the application filed within 15 days in Canada, or 60 days outside Canada."
@@ -1230,6 +1461,8 @@
    "text_fr": null,
    "predicted": "REFUSE",
    "reason": "section opening words with paragraph (a); a definitional fraction (one-half inclusion rate) under a 'subject to' qualifier; a fraction of a gain is not an age/hours threshold",
+   "faithful_model": null,
+   "model_note": "Missing: arithmetic over variables. A taxable capital gain is one-half of the taxpayer's capital gain for the year, a fraction of a variable amount; the model language has no multiplication of a variable.",
    "note": "Section opening words with paragraph (a) only.",
    "slice": "deterministic",
    "slice_reason": "A taxable capital gain is one-half of the capital gain, subject to the stated paragraphs."
@@ -1243,6 +1476,8 @@
    "text_fr": null,
    "predicted": "REFUSE",
    "reason": "subsection (1) only; a disentitlement that runs until the earlier of two events, under a 'subject to the regulations' opener; no number or threshold",
+   "faithful_model": null,
+   "model_note": "Missing: an earlier-of-two-events temporal construct. Benefits resume at the earlier of the end of the work stoppage and the day the claimant becomes regularly engaged elsewhere; the model language cannot take the minimum of two event dates.",
    "note": "Subsection (1) only, including paragraphs (a) and (b).",
    "slice": "deterministic",
    "slice_reason": "Benefits stop until the earlier of the end of the work stoppage or the day the claimant is regularly engaged elsewhere."
@@ -1256,6 +1491,12 @@
    "text_fr": null,
    "predicted": "REFUSE",
    "reason": "subsection (2) only; a payment duty with a five-day deadline after an agreed underpayment, keyed to subsection (1); a day deadline is not an age/hours threshold",
+   "faithful_model": "agreed_difference ∧ must(days_to_payment ≤ 5 days ∧ (paid_to_employee_on_direction ∨ paid_to_head))",
+   "mutations": [
+    "agreed_difference ∧ must(days_to_payment < 5 days ∧ (paid_to_employee_on_direction ∨ paid_to_head))",
+    "must(days_to_payment ≤ 5 days ∧ (paid_to_employee_on_direction ∨ paid_to_head))",
+    "agreed_difference ∧ must(days_to_payment ≤ 5 days ∧ paid_to_employee_on_direction ∧ paid_to_head)"
+   ],
    "note": "Subsection (2) only, including paragraphs (a) and (b).",
    "slice": "deterministic",
    "slice_reason": "If the difference is agreed in writing, the employer must pay within five days after the agreement date."
@@ -1269,6 +1510,12 @@
    "text_fr": null,
    "predicted": "REFUSE",
    "reason": "subsection (2) opening words with paragraph (a); 'at least 10 years' measures the maximum term of an offence inside an unless-clause with a cross-reference; it is not an age or hours-per-week threshold",
+   "faithful_model": "¬claim_ineligible_by_serious_criminality unless (convicted_in_canada ∧ max_term_years ≥ 10 years)",
+   "mutations": [
+    "¬claim_ineligible_by_serious_criminality unless (convicted_in_canada ∧ max_term_years ≥ 9 years)",
+    "¬claim_ineligible_by_serious_criminality unless max_term_years ≥ 10 years",
+    "claim_ineligible_by_serious_criminality unless (convicted_in_canada ∧ max_term_years ≥ 10 years)"
+   ],
    "note": "Subsection (2) opening words with paragraph (a) only.",
    "slice": "deterministic",
    "slice_reason": "Serious criminality ineligibility needs a conviction for an offence punishable by a maximum of at least 10 years."
@@ -1332,6 +1579,12 @@
    "text_fr": null,
    "predicted": "REFUSE",
    "reason": "Spelled-out duration (six months), absence/residence condition; months are not a grounded quantity.",
+   "faithful_model": "absent_from_canada_full_month ∧ consecutive_months_outside ≥ 6 ∧ must_not(supplement_paid_for_month)",
+   "mutations": [
+    "absent_from_canada_full_month ∧ consecutive_months_outside > 6 ∧ must_not(supplement_paid_for_month)",
+    "absent_from_canada_full_month ∧ consecutive_months_outside ≥ 7 ∧ must_not(supplement_paid_for_month)",
+    "absent_from_canada_full_month ∧ consecutive_months_outside ≥ 6 ∧ may(supplement_paid_for_month)"
+   ],
    "slice": "deterministic",
    "slice_reason": "No supplement for a month after six consecutive months outside Canada, not counting the month of leaving."
   },
@@ -1344,6 +1597,12 @@
    "text_fr": null,
    "predicted": "REFUSE",
    "reason": "Citizenship/residency condition with no age threshold at all; only-if structure with alternatives and timing conditions.",
+   "faithful_model": "(citizen_day_before_approval ∨ legally_resident_day_before_approval) ∨ (citizen_day_before_ceasing ∨ legally_resident_day_before_ceasing)",
+   "mutations": [
+    "citizen_day_before_approval ∨ legally_resident_day_before_approval",
+    "(citizen_day_before_approval ∨ legally_resident_day_before_approval) ∧ (citizen_day_before_ceasing ∨ legally_resident_day_before_ceasing)",
+    "citizen_day_before_approval ∨ (citizen_day_before_ceasing ∨ legally_resident_day_before_ceasing)"
+   ],
    "slice": "deterministic",
    "slice_reason": "Eligibility needs citizenship or legal residence in Canada on the day before approval, or on the day residence stopped."
   },
@@ -1356,6 +1615,12 @@
    "text_fr": null,
    "predicted": "REFUSE",
    "reason": "Days threshold is not age or hours; cross-referenced definition and an if-condition on a provincial agreement.",
+   "faithful_model": "sentence_days > 90 days ∧ served_in_prison ∧ provincial_agreement_in_force",
+   "mutations": [
+    "sentence_days ≥ 90 days ∧ served_in_prison ∧ provincial_agreement_in_force",
+    "sentence_days > 90 days ∧ served_in_prison",
+    "sentence_days < 90 days ∧ served_in_prison ∧ provincial_agreement_in_force"
+   ],
    "slice": "deterministic",
    "slice_reason": "A sentence that exceeds 90 days, served in a prison as defined in the named Act, under a provincial agreement."
   },
@@ -1368,6 +1633,12 @@
    "text_fr": null,
    "predicted": "REFUSE",
    "reason": "Spelled-out age range plus a multi-part residency-duration condition; side conditions go beyond the declared opaque set.",
+   "faithful_model": "age ≥ 60 ∧ age < 65 ∧ years_resided_after_18 ≥ 10 ∧ (years_resided_after_18 ≥ 20 ∨ resident_day_before_approval)",
+   "mutations": [
+    "age ≥ 60 ∧ age ≤ 65 ∧ years_resided_after_18 ≥ 10 ∧ (years_resided_after_18 ≥ 20 ∨ resident_day_before_approval)",
+    "age ≥ 60 ∧ age < 65 ∧ years_resided_after_18 ≥ 9 ∧ (years_resided_after_18 ≥ 20 ∨ resident_day_before_approval)",
+    "age ≥ 60 ∧ age < 65 ∧ years_resided_after_18 ≥ 10 ∧ years_resided_after_18 ≥ 20"
+   ],
    "slice": "deterministic",
    "slice_reason": "Age at least sixty and less than sixty-five, residence of at least ten years after age eighteen, and a residence condition under twenty years."
   },
@@ -1380,6 +1651,12 @@
    "text_fr": null,
    "predicted": "REFUSE",
    "reason": "Citizenship/residency alternatives with timing conditions and no age threshold.",
+   "faithful_model": "(citizen_day_before_approval ∨ legally_resident_day_before_approval) ∨ (citizen_day_before_ceasing ∨ legally_resident_day_before_ceasing)",
+   "mutations": [
+    "citizen_day_before_approval ∨ legally_resident_day_before_approval",
+    "(citizen_day_before_approval ∨ legally_resident_day_before_approval) ∧ (citizen_day_before_ceasing ∨ legally_resident_day_before_ceasing)",
+    "citizen_day_before_approval ∨ (citizen_day_before_ceasing ∨ legally_resident_day_before_ceasing)"
+   ],
    "slice": "deterministic",
    "slice_reason": "Eligibility needs citizenship or legal residence in Canada on the day before approval, or on the day residence stopped."
   },
@@ -1392,6 +1669,12 @@
    "text_fr": null,
    "predicted": "REFUSE",
    "reason": "Spelled-out age in a cessation rule with two other cessation events; not an attained-age eligibility sentence.",
+   "faithful_model": "¬allowance_payable ∨ (¬died ∧ age < 65 ∧ survivor)",
+   "mutations": [
+    "¬allowance_payable ∨ (¬died ∧ age < 66 ∧ survivor)",
+    "¬allowance_payable ∨ (age < 65 ∧ survivor)",
+    "¬died ∧ age < 65 ∧ survivor"
+   ],
    "slice": "deterministic",
    "slice_reason": "The allowance ends at the end of the month in which the survivor dies, attains sixty-five, or stops being a survivor."
   },
@@ -1404,6 +1687,8 @@
    "text_fr": null,
    "predicted": "REFUSE",
    "reason": "Money amounts spelled out in a case-split formula; money is not a grounded quantity.",
+   "faithful_model": null,
+   "model_note": "Missing: arithmetic over variables. Paragraph (b)(ii) sets the supplement at $366.67 minus one dollar for each full two dollars of monthly base income, a subtraction computed from a variable; the amount is not a constant even though paragraph (a) is.",
    "slice": "deterministic",
    "slice_reason": "Fixed monthly amounts of $562.93 and $366.67, less one dollar for each full two dollars of monthly base income."
   },
@@ -1428,6 +1713,12 @@
    "text_fr": null,
    "predicted": "REFUSE",
    "reason": "Single paragraph of a six-condition statelessness grant (birth, parentage, presence days, convictions); the sentence as enacted is not a standalone threshold clause.",
+   "faithful_model": "age < 23",
+   "mutations": [
+    "age ≤ 23",
+    "age < 22",
+    "age > 23"
+   ],
    "slice": "deterministic",
    "slice_reason": "Less than 23 years of age."
   },
@@ -1476,6 +1767,12 @@
    "text_fr": null,
    "predicted": "REFUSE",
    "reason": "Application condition with cross-referenced exceptions; no numeric threshold.",
+   "faithful_model": "must_not(supplement_paid) unless (application_made ∧ supplement_approved)",
+   "mutations": [
+    "must_not(supplement_paid) unless application_made",
+    "may(supplement_paid) unless (application_made ∧ supplement_approved)",
+    "must_not(supplement_paid) ∧ (application_made ∧ supplement_approved)"
+   ],
    "slice": "deterministic",
    "slice_reason": "No supplement unless an application was made and payment was approved, subject to the stated subsections."
   },
@@ -1500,6 +1797,12 @@
    "text_fr": null,
    "predicted": "REFUSE",
    "reason": "Digit threshold but 'has reached 65 years of age' is not a grounded phrase, and the clause sits inside a multi-alternative survivor structure with contribution conditions.",
+   "faithful_model": "age ≥ 65",
+   "mutations": [
+    "age > 65",
+    "age ≥ 64",
+    "age ≥ 66"
+   ],
    "slice": "deterministic",
    "slice_reason": "Has reached 65 years of age."
   },
@@ -1524,6 +1827,12 @@
    "text_fr": null,
    "predicted": "REFUSE",
    "reason": "Days threshold about a parent's presence inside a generational-limit rule; days are not a grounded quantity.",
+   "faithful_model": "¬(mother_citizen ∧ mother_present_1095_days) ∧ ¬(father_citizen ∧ father_present_1095_days)",
+   "mutations": [
+    "¬(mother_citizen ∧ mother_present_1095_days)",
+    "¬mother_present_1095_days ∧ ¬(father_citizen ∧ father_present_1095_days)",
+    "¬(mother_citizen ∧ mother_present_1095_days) ∨ ¬(father_citizen ∧ father_present_1095_days)"
+   ],
    "slice": "deterministic",
    "slice_reason": "Neither citizen parent was physically present in Canada for at least 1,095 days before the birth."
   },
@@ -1536,6 +1845,8 @@
    "text_fr": null,
    "predicted": "REFUSE",
    "reason": "Definition choosing the shorter of two periods; weeks are not a grounded quantity and there is no obligation threshold.",
+   "faithful_model": null,
+   "model_note": "Missing: a shorter-of (minimum) construct over two variable periods. The qualifying period is the shorter of the 52-week period and the period since the preceding benefit period began; both candidate lengths are defined by events, not constants.",
    "slice": "deterministic",
    "slice_reason": "The qualifying period is the shorter of the 52-week period and the period since the preceding benefit period began."
   },
@@ -1548,6 +1859,12 @@
    "text_fr": null,
    "predicted": "REFUSE",
    "reason": "Weeks quantity, not age or hours per week; a cap on a defined period, not a work-hours threshold sentence.",
+   "faithful_model": "qualifying_period_weeks ≤ 104",
+   "mutations": [
+    "qualifying_period_weeks < 104",
+    "qualifying_period_weeks ≤ 105",
+    "qualifying_period_weeks ≤ 52"
+   ],
    "slice": "deterministic",
    "slice_reason": "No extension may make a qualifying period of more than 104 weeks."
   },
@@ -1560,6 +1877,12 @@
    "text_fr": null,
    "predicted": "REFUSE",
    "reason": "Weeks maximum in a six-branch list; weeks are not a grounded quantity and the sentence is a list fragment.",
+   "faithful_model": "pregnancy_benefit_weeks ≤ 15",
+   "mutations": [
+    "pregnancy_benefit_weeks ≤ 16",
+    "pregnancy_benefit_weeks < 15",
+    "pregnancy_benefit_weeks ≤ 14"
+   ],
    "slice": "deterministic",
    "slice_reason": "The maximum number of weeks for pregnancy is 15."
   },
@@ -1572,6 +1895,12 @@
    "text_fr": null,
    "predicted": "REFUSE",
    "reason": "Weeks cap reached through cross-referenced entitlements; not an hours-per-week threshold sentence.",
+   "faithful_model": "total_benefit_weeks ≤ 50",
+   "mutations": [
+    "total_benefit_weeks < 50",
+    "total_benefit_weeks ≤ 51",
+    "total_benefit_weeks ≤ 49"
+   ],
    "slice": "deterministic",
    "slice_reason": "Weeks may be combined subject to the stated maximums, and the total shall not exceed 50."
   },
@@ -1584,6 +1913,12 @@
    "text_fr": null,
    "predicted": "REFUSE",
    "reason": "Procedural obligation with no numeric threshold.",
+   "faithful_model": "must(statement_of_income_made)",
+   "mutations": [
+    "may(statement_of_income_made)",
+    "statement_of_income_made",
+    "must_not(statement_of_income_made)"
+   ],
    "slice": "deterministic",
    "slice_reason": "An applicant must state income for the base calendar year in the application."
   },
@@ -1596,6 +1931,12 @@
    "text_fr": null,
    "predicted": "REFUSE",
    "reason": "Conditional prohibition with disjunctive conditions and a schedule cross-reference; no threshold.",
+   "faithful_model": "must_not(sold ∧ (labelled_as_schedule_a1_treatment ∨ advertised_as_schedule_a1_treatment))",
+   "mutations": [
+    "must_not(sold ∧ labelled_as_schedule_a1_treatment)",
+    "may(sold ∧ (labelled_as_schedule_a1_treatment ∨ advertised_as_schedule_a1_treatment))",
+    "must_not(sold ∧ labelled_as_schedule_a1_treatment ∧ advertised_as_schedule_a1_treatment)"
+   ],
    "slice": "deterministic",
    "slice_reason": "No sale if the item is labelled or advertised as a treatment or cure for a Schedule A.1 disease. List membership is a lookup."
   },
@@ -1608,6 +1949,12 @@
    "text_fr": null,
    "predicted": "REFUSE",
    "reason": "Information obligation with no numeric threshold.",
+   "faithful_model": "must(states_spouse_status ∧ (¬has_spouse_or_partner ∨ (states_spouse_name_and_address ∧ states_spouse_pensioner_status)))",
+   "mutations": [
+    "must(states_spouse_status ∧ (¬has_spouse_or_partner ∨ states_spouse_pensioner_status))",
+    "may(states_spouse_status ∧ (¬has_spouse_or_partner ∨ (states_spouse_name_and_address ∧ states_spouse_pensioner_status)))",
+    "must(states_spouse_status)"
+   ],
    "slice": "deterministic",
    "slice_reason": "The application must state spouse status, the spouse name and address, and whether the spouse is a pensioner."
   },
@@ -1620,6 +1967,12 @@
    "text_fr": null,
    "predicted": "REFUSE",
    "reason": "Age 65 appears only as a filing deadline ('before the day on which the person attains 65 years of age'); not an attained-age or years-of-age-or-older eligibility phrase.",
+   "faithful_model": "must(correction_statement_filed ∧ person_age < 65)",
+   "mutations": [
+    "must(correction_statement_filed ∧ person_age ≤ 65)",
+    "must(person_age < 65)",
+    "may(correction_statement_filed ∧ person_age < 65)"
+   ],
    "slice": "deterministic",
    "slice_reason": "The spouse must file the correction statement before the day the person attains 65 years of age."
   },
@@ -1632,6 +1985,12 @@
    "text_fr": null,
    "predicted": "REFUSE",
    "reason": "'Must not result in more than' is a weeks cap on a defined period, not the full-sentence hours-per-week or age threshold shape.",
+   "faithful_model": "benefit_period_weeks ≤ 104",
+   "mutations": [
+    "benefit_period_weeks < 104",
+    "benefit_period_weeks ≤ 105",
+    "benefit_period_weeks ≤ 103"
+   ],
    "slice": "deterministic",
    "slice_reason": "An extension must not make a benefit period of more than 104 weeks."
   },
@@ -1644,6 +2003,12 @@
    "text_fr": null,
    "predicted": "REFUSE",
    "reason": "Exception list turning on statuses defined in regulations; no threshold.",
+   "faithful_model": "exemption(family_class_spouse_partner_or_child ∨ convention_refugee_applicant ∨ protected_person ∨ prescribed_family_member)",
+   "mutations": [
+    "exemption(family_class_spouse_partner_or_child ∨ convention_refugee_applicant ∨ prescribed_family_member)",
+    "exemption(family_class_spouse_partner_or_child ∧ convention_refugee_applicant ∧ protected_person ∧ prescribed_family_member)",
+    "immunity(family_class_spouse_partner_or_child ∨ convention_refugee_applicant ∨ protected_person ∨ prescribed_family_member)"
+   ],
    "slice": "deterministic",
    "slice_reason": "Paragraph (1)(c) does not apply to the listed family class, refugee, and protected person cases."
   },
@@ -1668,6 +2033,12 @@
    "text_fr": null,
    "predicted": "REFUSE",
    "reason": "Event-based cessation rule (remarriage) with no numeric threshold.",
+   "faithful_model": "¬remarried ∨ ¬survivor_pension_continues",
+   "mutations": [
+    "remarried ∨ ¬survivor_pension_continues",
+    "¬remarried ∧ ¬survivor_pension_continues",
+    "¬remarried ∨ survivor_pension_continues"
+   ],
    "slice": "deterministic",
    "slice_reason": "A survivor pension stops starting with the month after the month of remarriage."
   },
@@ -1716,6 +2087,8 @@
    "text_fr": null,
    "predicted": "REFUSE",
    "reason": "Money maximum with a date-conditioned alternative and a division formula; money is not a grounded quantity.",
+   "faithful_model": null,
+   "model_note": "Missing: arithmetic over variables and a case split. Paragraph (b) sets the maximum weekly insurable earnings as the maximum yearly insurable earnings divided by 52, a division of a variable, and the applicable branch depends on the year the benefit period begins.",
    "slice": "deterministic",
    "slice_reason": "Maximum weekly insurable earnings are $750 for benefit periods in 1997 to 2000, or the yearly maximum divided by 52 after that."
   },
@@ -1728,6 +2101,12 @@
    "text_fr": null,
    "predicted": "REFUSE",
    "reason": "Ten-year lookback inside a status-based prohibition list; years here measure a window, not age, and the head rule is a prohibition with many branches.",
+   "faithful_model": "¬citizenship_granted ∨ never_ceased_citizenship ∨ years_since_ceasing ≥ 10",
+   "mutations": [
+    "¬citizenship_granted ∨ never_ceased_citizenship ∨ years_since_ceasing ≥ 9",
+    "¬citizenship_granted ∨ never_ceased_citizenship ∨ years_since_ceasing > 10",
+    "¬citizenship_granted ∨ years_since_ceasing ≥ 10"
+   ],
    "slice": "deterministic",
    "slice_reason": "The bar applies if the person ceased to be a citizen under the named provisions during the 10 years before the application."
   },
@@ -1740,6 +2119,12 @@
    "text_fr": null,
    "predicted": "REFUSE",
    "reason": "Conviction-based prohibition with cross-referenced offences and a four-year window; no age or hours threshold.",
+   "faithful_model": "¬citizenship_granted ∨ (¬convicted_listed_offence_within_4_years ∧ ¬convicted_listed_offence_after_application)",
+   "mutations": [
+    "¬citizenship_granted ∨ ¬convicted_listed_offence_within_4_years",
+    "¬citizenship_granted ∨ (¬convicted_listed_offence_within_4_years ∨ ¬convicted_listed_offence_after_application)",
+    "citizenship_granted ∨ (¬convicted_listed_offence_within_4_years ∧ ¬convicted_listed_offence_after_application)"
+   ],
    "slice": "deterministic",
    "slice_reason": "No grant after a listed conviction during the four-year period before the application, or between application and grant."
   },
@@ -1752,6 +2137,12 @@
    "text_fr": null,
    "predicted": "REFUSE",
    "reason": "Repayment obligation keyed to entitlement and excess amounts, with no numeric threshold.",
+   "faithful_model": "(received_unentitled_benefit ∨ received_excess_benefit) ∧ must(returns_benefit_or_excess)",
+   "mutations": [
+    "(received_unentitled_benefit ∨ received_excess_benefit) ∧ may(returns_benefit_or_excess)",
+    "received_unentitled_benefit ∧ must(returns_benefit_or_excess)",
+    "(received_unentitled_benefit ∨ received_excess_benefit) ∧ returns_benefit_or_excess"
+   ],
    "slice": "deterministic",
    "slice_reason": "A payment above the entitled amount must be returned. The excess is a subtraction."
   },
@@ -1764,6 +2155,12 @@
    "text_fr": null,
    "predicted": "REFUSE",
    "reason": "Status-loss events with no numeric threshold; the authorized period is set case by case, not by the section.",
+   "faithful_model": "¬temporary_resident_status ∨ (¬authorized_period_ended ∧ ¬noncompliance_determined ∧ ¬permit_cancelled)",
+   "mutations": [
+    "¬temporary_resident_status ∨ (¬authorized_period_ended ∧ ¬noncompliance_determined)",
+    "¬temporary_resident_status ∨ (¬authorized_period_ended ∨ ¬noncompliance_determined ∨ ¬permit_cancelled)",
+    "(¬authorized_period_ended ∧ ¬noncompliance_determined ∧ ¬permit_cancelled)"
+   ],
    "slice": "deterministic",
    "slice_reason": "Status ends at the end of the authorized period, on a determination of non-compliance, or on permit cancellation."
   }

@@ -88,7 +88,7 @@ No API key required for the demonstration. No LLM is used anywhere in the verifi
 
 ## Evaluation and reproducibility
 
-- **230 automated tests** in the suite; **230 of them run in CI** on Python 3.10 to 3.12 on every commit. CI installs Lean via elan, so the Lean bridge tests and the Lean kernel model tests run there too.
+- **234 automated tests** in the suite; **234 of them run in CI** on Python 3.10 to 3.12 on every commit. CI installs Lean via elan, so the Lean bridge tests and the Lean kernel model tests run there too.
 - Property fuzzing (Hypothesis) and the SMT backend tests run in CI. CI also runs the Z3 cross-check tool against the kernel: 93 model pairs, 0 disagreements.
 - The kernel's decision procedure is modelled in Lean 4 (lean/SemanticaKernel.lean) over the full SIR core, modality and decision lists included, with soundness, counterexample validity, and non-vacuity proved inside Lean's own kernel, no `sorry`. The Python code itself is not verified; the model is the design, proved.
 - Curated benchmark (benchmark/): 32 of 32 entries pass. 13 entries ground, 19 are adversarial refusals, and 20 faulty mutations are all refuted. Expectations were committed before the first run; the baseline run and the final run are both in git history.
@@ -100,7 +100,7 @@ No API key required for the demonstration. No LLM is used anywhere in the verifi
 
 Two external audits of this repository were run in December 2026, plus two judge passes by Gemini 4 Neon (first result FAIL, second PASS WITH FINDINGS). Every reproduced defect was fixed with regression tests. The audit responses, including what remains open, are [docs/criticisms/AUDIT-RESPONSE.md](docs/criticisms/AUDIT-RESPONSE.md) and the judge reports in docs/. The published criticisms of formalizing law in Lean are collected in [docs/criticisms/REGISTER.md](docs/criticisms/REGISTER.md), each with Semantica's verdict on itself: 20 answered, 9 partial, 4 open gaps.
 
-Compositional grounding (rule C1, semantica/compositional.py) exists beside the strict rules: it grounds clause by clause with span-pinned Opaque predicates for the parts it cannot ground. On benchmark100 it reaches 20 of 139 provisions with at least one real grounded condition (5 grounded, 15 partly, 108 opaque-only, 11 refused), against 2 of 139 for the strict pipeline alone. An opaque-only reference is not semantic coverage of a provision's substance. Not yet done: no head-to-head accuracy comparison against direct LLM reading has been run.
+Compositional grounding (rule C1, semantica/compositional.py) exists beside the strict rules: it grounds clause by clause with span-pinned Opaque predicates for the parts it cannot ground, carries any ungrounded remainder of a clause as Opaque instead of dropping it, and refuses provisions carrying a printed open-texture blocker term (reasonable, adequate, sufficient, satisfied that, and ten more) or conflicting modalities. On benchmark100 it reaches 17 of 139 provisions with at least one real grounded condition (6 grounded, 11 partly, 99 opaque-only, 23 refused), against 2 of 139 for the strict pipeline alone. No mixed or open_or_delegated provision is grounded or partly grounded. An opaque-only reference is not semantic coverage of a provision's substance. Not yet done: no head-to-head accuracy comparison against direct LLM reading has been run.
 
 ## Proof Lab
 

@@ -1,0 +1,37 @@
+# A complete example rule pack: the age threshold shape.
+# Copy this file's shape when writing a new pack. See SCHEMA.md
+# for the field rules and README.md for how packs are checked.
+
+id: age-threshold-at-least
+
+premise: >-
+  The words "at least N years of age" and "N years of age or
+  older" state an age floor that includes N itself. A person who
+  has reached the age of N meets the floor. This pack reads only
+  the age clause; any other condition in the sentence needs its
+  own pack.
+
+grounds:
+  - source: "Every person who is 18 years of age or older is qualified."
+    model: "age ≥ 18"
+  - source: "A person must be at least 21 years of age to hold the licence."
+    model: "must(age ≥ 21)"
+
+refuses:
+  - source: "A person must be of a reasonable age to hold the licence."
+    why: "Open-textured word: 'reasonable' states no number, and this pack invents none."
+  - source: "Every person who is 18 years of age or older, except a person disqualified by a court, is qualified."
+    why: "Scope shift: the exception clause changes who the rule covers, and this pack reads the age clause only."
+  - source: "A person who has not reached 18 years of age may apply."
+    why: "Negation flip: 'has not reached' is the opposite threshold, and this pack does not read it as a floor."
+
+mutations:
+  - source: "Every person who is 18 years of age or older is qualified."
+    model: "age > 18"
+    why: "Off-by-one boundary: the strict inequality drops exactly the 18 year olds the sentence includes."
+  - source: "Every person who is 18 years of age or older is qualified."
+    model: "age ≥ 19"
+    why: "Raised floor: 18 year olds are excluded, against the text."
+  - source: "A person must be at least 21 years of age to hold the licence."
+    model: "may(age ≥ 21)"
+    why: "Flipped force: a duty to reach 21 becomes a permission, which is a different rule."

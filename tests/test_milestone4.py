@@ -38,9 +38,18 @@ def test_bilingual_triangulation_agrees():
         "VERIFIED"
 
 
+def test_open_texture_term_refuses_compositional():
+    # "reasonable" is on the printed blocker list: a provision
+    # turning on it must stay UNSUPPORTED, never carried.
+    import pytest
+    from semantica.grounding import UnsupportedSource
+    with pytest.raises(UnsupportedSource):
+        comp("A person must act in a reasonable manner.")
+
+
 def test_opaque_clause_is_carried_not_invented():
-    text = ("A person must be at least 18 years old and must act in a "
-            "reasonable manner.")
+    text = ("A person must be at least 18 years old and must file the "
+            "form in duplicate.")
     i = comp(text)
     assert any("Opaque clause" in n for n in i.notes)
     # A model that drops the opaque clause is refuted. (The

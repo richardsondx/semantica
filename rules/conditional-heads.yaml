@@ -1,0 +1,34 @@
+id: conditional-heads
+premise: >
+  Some provisions state a head that names a consequent
+  predicate and then a condition ("shall not be granted
+  citizenship if ...", "a penalty shall not be imposed if
+  ..."). The premise is that the claim form for such a head is
+  the one declared for it in semantica/phrase_maps.py
+  (CONDITIONAL_HEADS): a negated disjunction of head and
+  condition, or an unless whose exception is the stated
+  condition. The declaration is the premise; a head with no
+  declaration gets no conditional form. The positive examples
+  are benchmark100 provisions cit-s22 and ei-s40, verbatim.
+grounds:
+  - source: "Despite anything in this Act, a person shall not be granted citizenship under subsection 5(1), (2) or (4) or 11(1) or take the oath of citizenship (e.2) if, during the five years immediately before the person’s application, the person was prohibited from being granted citizenship or taking the oath of citizenship under paragraph (e.1)."
+    model: "¬citizenship_granted ∨ years_since_prohibition ≥ 5"
+  - source: "A penalty shall not be imposed under section 38 or 39 if (a) a prosecution for the act or omission has been initiated against the employee, employer or other person; or (b) 36 months have passed since the day on which the act or omission occurred."
+    model: "must_not(penalty_imposed) unless (prosecution_initiated ∨ months_since_act ≥ 36)"
+refuses:
+  - source: "A person shall not be granted citizenship if the Minister is satisfied that the person understands the significance of the oath."
+    why: "Open texture: 'satisfied' and 'significance' delegate judgment; the provision must refuse, not ground."
+  - source: "A licence shall not be renewed if the inspector finds no reasonable grounds for renewal."
+    why: "Open texture: 'reasonable grounds' delegates judgment; the conditional form does not rescue it."
+  - source: "A person may be granted citizenship and a penalty shall not be imposed if a prosecution has been initiated."
+    why: "Scope shift: two forces in one provision with no clause separation; the pipeline refuses rather than choosing a force."
+mutations:
+  - source: "Despite anything in this Act, a person shall not be granted citizenship under subsection 5(1), (2) or (4) or 11(1) or take the oath of citizenship (e.2) if, during the five years immediately before the person’s application, the person was prohibited from being granted citizenship or taking the oath of citizenship under paragraph (e.1)."
+    model: "¬citizenship_granted ∨ years_since_prohibition > 5"
+    why: "Boundary change: the escape begins at five years, not after five years."
+  - source: "Despite anything in this Act, a person shall not be granted citizenship under subsection 5(1), (2) or (4) or 11(1) or take the oath of citizenship (e.2) if, during the five years immediately before the person’s application, the person was prohibited from being granted citizenship or taking the oath of citizenship under paragraph (e.1)."
+    model: "¬citizenship_granted ∨ years_since_prohibition ≥ 4"
+    why: "Boundary change: the window is five years, not four."
+  - source: "A penalty shall not be imposed under section 38 or 39 if (a) a prosecution for the act or omission has been initiated against the employee, employer or other person; or (b) 36 months have passed since the day on which the act or omission occurred."
+    model: "must_not(penalty_imposed) unless months_since_act ≥ 36"
+    why: "Dropped exception limb: the prosecution escape is part of the claim."

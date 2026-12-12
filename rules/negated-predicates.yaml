@@ -1,0 +1,26 @@
+id: negated-predicates
+premise: >
+  Some phrases state the negation of a status in words ("a
+  claim is not ineligible by reason of serious criminality").
+  The premise is that such a phrase grounds to the negation
+  of the named predicate, where the phrase and the name are
+  declared together in semantica/phrase_maps.py
+  (NEGATED_PREDICATES). The map names the positive predicate;
+  the negation comes from the words of the phrase itself. The
+  positive example is benchmark100 provision irpa-s101,
+  verbatim.
+grounds:
+  - source: "A claim is not ineligible by reason of serious criminality under paragraph (1)(f) unless (a) in the case of inadmissibility by reason of a conviction in Canada, the conviction is for an offence under an Act of Parliament punishable by a maximum term of imprisonment of at least 10 years."
+    model: "¬claim_ineligible_by_serious_criminality unless (convicted_in_canada ∧ max_term_years ≥ 10 years)"
+refuses:
+  - source: "A claim is not ineligible if the officer is satisfied that the person poses no undue hardship to the public."
+    why: "Open texture: 'satisfied' and 'undue hardship' delegate judgment; the negation does not make them precise."
+  - source: "A claim is not ineligible by reason of serious criminality and the claim may be reconsidered and shall be reconsidered every year."
+    why: "Scope shift: a permission and an obligation in one provision with no clause separation; the pipeline refuses rather than choosing a force."
+mutations:
+  - source: "A claim is not ineligible by reason of serious criminality under paragraph (1)(f) unless (a) in the case of inadmissibility by reason of a conviction in Canada, the conviction is for an offence under an Act of Parliament punishable by a maximum term of imprisonment of at least 10 years."
+    model: "¬claim_ineligible_by_serious_criminality unless (convicted_in_canada ∧ max_term_years ≥ 9 years)"
+    why: "Boundary change: the exception opens at ten years, not nine."
+  - source: "A claim is not ineligible by reason of serious criminality under paragraph (1)(f) unless (a) in the case of inadmissibility by reason of a conviction in Canada, the conviction is for an offence under an Act of Parliament punishable by a maximum term of imprisonment of at least 10 years."
+    model: "¬claim_ineligible_by_serious_criminality unless max_term_years ≥ 10 years"
+    why: "Dropped conjunct: the exception needs the Canadian conviction and the term together."

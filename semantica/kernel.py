@@ -82,6 +82,51 @@ def _split_modal(expr: Expr) -> tuple:
     return None, expr
 
 
+def _canon(expr: Expr):
+    """Order-insensitive canonical form for and/or trees, used to
+    compare deontic subterms structurally. Everything else keeps
+    its order and shape."""
+    if expr.kind in ("and", "or"):
+        flat = []
+
+        def collect(e):
+            if e.kind == expr.kind:
+                for a in e.args:
+                    collect(a)
+            else:
+                flat.append(_canon(e))
+
+        collect(expr)
+        return (expr.kind, tuple(sorted(flat, key=repr)))
+    if expr.kind == "modal":
+        return ("modal", expr.value, _canon(expr.args[0]))
+    if expr.kind == "decide":
+        flat = expr.args
+        pairs = tuple((_canon(flat[i]), _canon(flat[i + 1]))
+                      for i in range(0, len(flat) - 1, 2))
+        return ("decide", pairs, _canon(flat[-1]))
+    if expr.kind in ("not", "unless"):
+        return (expr.kind, tuple(_canon(a) for a in expr.args))
+    if expr.kind == "compare":
+        return ("compare", expr.var, expr.op, str(expr.value),
+                expr.unit)
+    if expr.kind == "var":
+        return ("var", expr.var)
+    return (expr.kind, str(getattr(expr, "value", "")))
+
+
+def _modal_subterms(expr: Expr):
+    """Every modal node below the root, as (mode, canonical
+    inner) pairs. Deontic force inside a compound claim is part
+    of its meaning: may(age < 18) and must(age < 18) evaluate
+    identically as booleans, so evaluation alone cannot see a
+    force flip inside a conjunction. The skeleton check can."""
+    from collections import Counter
+    return Counter(
+        (node.value, _canon(node.args[0]))
+        for node in expr.walk() if node.kind == "modal")
+
+
 def check_equivalence(reference: Expr, candidate: Expr, domain: Domain,
                       assumptions: list | None = None,
                       source_text: str | None = None,
@@ -174,6 +219,34 @@ def check_equivalence(reference: Expr, candidate: Expr, domain: Domain,
             counterexample=first,
             worlds_checked=checked, admissible_worlds=admissible)
     reference, candidate = ref_inner, cand_inner
+
+    # Nested deontic skeleton: modal subterms below the root must
+    # match in force and canonical content. A mismatch is a
+    # refutation, never a silent pass, because boolean evaluation
+    # cannot see force inside a compound claim.
+    if _modal_subterms(reference) != _modal_subterms(candidate):
+        first = None
+        admissible = 0
+        checked = 0
+        for world in domain.worlds():
+            checked += 1
+            if not all(a.evaluate(world) for a in assumptions):
+                continue
+            admissible += 1
+            if first is None:
+                first = dict(world)
+        if admissible == 0:
+            return KernelResult(
+                "INCONSISTENT",
+                ["declared assumptions admit no world in the domain"],
+                worlds_checked=checked, admissible_worlds=0)
+        return KernelResult(
+            "REFUTED",
+            ["deontic force differs inside the claim: the modal "
+             "subterms of the reference and the candidate do not "
+             "match in force and content"],
+            counterexample=first,
+            worlds_checked=checked, admissible_worlds=admissible)
 
     checked = 0
     admissible = 0

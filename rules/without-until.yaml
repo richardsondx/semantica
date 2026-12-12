@@ -1,0 +1,26 @@
+id: without-until
+premise: >
+  A clause of the form "without <predicate> until <condition>"
+  states that the predicate does not hold until the condition
+  is met. The premise is that its claim is
+  not(predicate) or condition, an implication inside one
+  clause. The predicate must be a declared canonical
+  predicate and the condition a declared numeric pattern;
+  anything else in the clause before "without" must carry no
+  condition of its own. The positive example is benchmark100
+  provision cc-s745, verbatim.
+grounds:
+  - source: "Subject to section 745.1, the sentence to be pronounced against a person who is to be sentenced to imprisonment for life shall be (a) in respect of a person who has been convicted of high treason or first degree murder, that the person be sentenced to imprisonment for life without eligibility for parole until the person has served twenty-five years of the sentence;"
+    model: "(convicted_high_treason ∨ convicted_first_degree_murder) ∧ (¬parole_eligible ∨ years_served ≥ 25)"
+refuses:
+  - source: "The person shall be detained without reasonable cause until the hearing."
+    why: "Open texture: 'reasonable cause' is not a declared predicate and delegates judgment."
+  - source: "The person may be sentenced to imprisonment for life and shall be sentenced to imprisonment for life without eligibility for parole until the person has served twenty-five years."
+    why: "Scope shift: a permission and an obligation in one provision with no clause separation; the pipeline refuses rather than choosing a force."
+mutations:
+  - source: "Subject to section 745.1, the sentence to be pronounced against a person who is to be sentenced to imprisonment for life shall be (a) in respect of a person who has been convicted of high treason or first degree murder, that the person be sentenced to imprisonment for life without eligibility for parole until the person has served twenty-five years of the sentence;"
+    model: "(convicted_high_treason ∨ convicted_first_degree_murder) ∧ (¬parole_eligible ∨ years_served ≥ 24)"
+    why: "Off-by-one boundary: eligibility opens at twenty-five years served, not twenty-four."
+  - source: "Subject to section 745.1, the sentence to be pronounced against a person who is to be sentenced to imprisonment for life shall be (a) in respect of a person who has been convicted of high treason or first degree murder, that the person be sentenced to imprisonment for life without eligibility for parole until the person has served twenty-five years of the sentence;"
+    model: "convicted_first_degree_murder ∧ (¬parole_eligible ∨ years_served ≥ 25)"
+    why: "Dropped disjunct: high treason is one of the two conviction routes."

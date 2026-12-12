@@ -44,11 +44,25 @@ def test_equal_to_or_exceeds_is_one_threshold():
     assert "∨" not in s
 
 
-def test_conflicting_modalities_refuse():
+def test_conflicting_modalities_refuse_without_but():
+    # Two forces with no clause separation still refuse.
     with pytest.raises(UnsupportedSource):
         interpret_source_compositional(
-            "An officer may be under 18 years of age but must be "
+            "An officer may be under 18 years of age and must be "
             "at least 16 years of age.")
+
+
+def test_but_segments_bind_modality_per_clause():
+    # With a "but" separation, each clause keeps its own force
+    # as a modal subterm: may(age < 18) and must(age >= 16).
+    # The sentence is the cea-s22 statutory shape.
+    interp = interpret_source_compositional(
+        "An election officer appointed under section 86 may be "
+        "under 18 years of age but must be at least 16 years "
+        "of age.")
+    s = str(interp.expr)
+    assert "may(age < 18)" in s
+    assert "must(age ≥ 16)" in s
 
 
 def test_cit_s5_window_is_carried_not_dropped():
@@ -58,8 +72,10 @@ def test_cit_s5_window_is_carried_not_dropped():
         "of his or her application")
     s = str(interp.expr)
     assert "days ≥ 1095" in s
-    assert "∧" in s  # the window rides as a carried remainder
-    assert any("Opaque remainder" in n for n in interp.notes)
+    # The window is present under its canonical predicate name,
+    # declared in phrase_maps; it is not dropped and not guessed.
+    assert "within_five_year_window" in s
+    assert any("Canonical predicate" in n for n in interp.notes)
 
 
 def test_mixed_provision_with_satisfied_that_refuses():

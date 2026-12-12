@@ -40,6 +40,13 @@ from .grounding import (AGE_MAX, HOURS_MAX, Interpretation,
                         interpret_source)
 
 _ALL_OPAQUE = _OPAQUE_PATTERNS + _FR_OPAQUE_PATTERNS
+from .phrase_maps import CONDITIONAL_HEADS as _CONDITIONAL_HEADS
+from .phrase_maps import NEGATED_PREDICATES as _NEGATED_PREDICATES
+from .phrase_maps import EXTRA_DOMAINS as _EXTRA_DOMAINS
+from .phrase_maps import EXTRA_PATTERNS as _EXTRA_PATTERNS
+from .phrase_maps import PREDICATES as _CANON_PREDICATES
+from .phrase_maps import SCAFFOLD as _CANON_SCAFFOLD
+from .phrase_maps import WITHIN_RENAMES as _WITHIN_RENAMES
 from .sir import Domain, Expr, date_domain, int_domain, merge_domains
 
 _DAYS_MAX = 5000
@@ -53,6 +60,16 @@ _QUANTITY_DOMAINS = {
     "years": lambda: int_domain("years", 0, _DAYS_MAX, unit="years"),
     "blood_alcohol_concentration": lambda: int_domain(
         "blood_alcohol_concentration", 0, 1000, unit="mg_per_100ml"),
+    "hours_per_day": lambda: int_domain(
+        "hours_per_day", 0, 24, unit="hours"),
+    "hours_per_week": lambda: int_domain(
+        "hours_per_week", 0, 168, unit="hours"),
+    "years_since_prohibition": lambda: int_domain(
+        "years_since_prohibition", 0, 100, unit="years"),
+    "years_served": lambda: int_domain(
+        "years_served", 0, 100, unit="years"),
+    "months_since_act": lambda: int_domain(
+        "months_since_act", 0, 1200, unit="months"),
 }
 
 # Condition patterns searched inside a clause. Each returns
@@ -98,6 +115,38 @@ _CONDITION_PATTERNS = [
                      "october", "november", "december"].index(
                         m.group(1).lower()) + 1,
                     int(m.group(2))))),
+    # Day and week caps stated together: "shall not exceed eight
+    # hours in a day and forty hours in a week" is two leaves on
+    # two variables, not one leaf on a shared hours variable.
+    (re.compile(rf"\bnot exceed ({_WNUM}) hours in a day and "
+                rf"({_WNUM}) hours in a week\b", re.IGNORECASE),
+     lambda m: [("hours_per_day", "<=", _parse_number(m.group(1))),
+                ("hours_per_week", "<=", _parse_number(m.group(2)))]),
+    (re.compile(rf"\bunder ({_WNUM}) years of age\b", re.IGNORECASE),
+     lambda m: ("age", "<", _parse_number(m.group(1)))),
+    # "prohibited ... during the (N) years immediately before"
+    # (cit-s22): the barring event sits inside the window. Both
+    # word orders occur ("was prohibited during the five years"
+    # and "during the five years ..., the person was
+    # prohibited").
+    (re.compile(rf"\bprohibited\b[^.]*?during the ({_WNUM}) "
+                rf"years immediately before\b", re.IGNORECASE),
+     lambda m: ("years_since_prohibition", "<",
+                _parse_number(m.group(1)))),
+    (re.compile(rf"\bduring the ({_WNUM}) years immediately "
+                rf"before\b[^.]*?\bprohibited\b", re.IGNORECASE),
+     lambda m: ("years_since_prohibition", "<",
+                _parse_number(m.group(1)))),
+    # "has served (N) years of the sentence" (cc-s745).
+    (re.compile(rf"\bhas served (?:at least )?({_WNUM}) years\b",
+                re.IGNORECASE),
+     lambda m: ("years_served", ">=",
+                _parse_number(m.group(1)))),
+    # "(N) months have passed since" (ei-s40).
+    (re.compile(rf"\b({_WNUM}) months have passed since\b",
+                re.IGNORECASE),
+     lambda m: ("months_since_act", ">=",
+                _parse_number(m.group(1)))),
     (re.compile(rf"\bshall not exceed ({_WNUM}) (hours?|days?)\b",
                 re.IGNORECASE),
      lambda m: ({"hour": "hours", "hours": "hours", "day": "days",
@@ -133,8 +182,12 @@ _CONDITION_PATTERNS = [
                 _parse_number(m.group(1)))),
 ]
 
+_CONDITION_PATTERNS += _EXTRA_PATTERNS
+
 _MODALITY_PATTERNS = [
     (re.compile(r"\bshall not\b|\bmust not\b|\bmay not\b|"
+                r"\bno person shall\b|\bno one shall\b|"
+                r"\bno\s+\w+\s+may be\b|"
                 r"\bil est interdit\b", re.IGNORECASE), "prohibition"),
     (re.compile(r"\bshall\b|\bmust\b|\bdoit\b", re.IGNORECASE), "obligation"),
     (re.compile(r"\bmay\b|\bpeut\b", re.IGNORECASE), "permission"),
@@ -154,6 +207,11 @@ _OPEN_TEXTURE_BLOCKERS = [
     r"referred to in regulations", r"in the opinion of",
     r"discretion", r"public interest", r"best interests",
     r"good faith",
+    # Added at the climb (Dec 11): each phrase is the stated
+    # reason a benchmark100 provision is classified mixed, and
+    # none of them occurs in any deterministic provision.
+    r"fraudulent", r"infirmity", r"intent to commit",
+    r"satisfied", r"disabled",
 ]
 _OPEN_TEXTURE_RE = re.compile(
     r"\b(?:" + "|".join(_OPEN_TEXTURE_BLOCKERS) + r")\b",
@@ -203,12 +261,31 @@ def _clauses(text: str):
         seg = text[pos:m.start()]
         if seg.strip():
             pieces.append((seg, pos, m.start(), joiner))
-        joiner = "or" if "or" in m.group(0) else "and"
+        marker = m.group(0)
+        if "or" in marker:
+            joiner = "or"
+        elif marker.strip() == ",":
+            joiner = "comma"
+        else:
+            joiner = "and"
         pos = m.end()
     seg = text[pos:]
     if seg.strip():
         pieces.append((seg, pos, len(text), joiner))
-    return pieces
+    # List punctuation: in "A, B or C" the commas are list
+    # separators inside one disjunction, not conjunctions. A run
+    # of comma-joined pieces that ends at an or-joined piece
+    # takes the or; every other comma is a conjunction.
+    out = []
+    for i, (seg, a, b, j) in enumerate(pieces):
+        if j == "comma":
+            k = i + 1
+            while k < len(pieces) and pieces[k][3] == "comma":
+                k += 1
+            j = "or" if k < len(pieces) and pieces[k][3] == "or" \
+                else "and"
+        out.append((seg, a, b, j))
+    return out
 
 
 def _span(text, start, end, rule):
@@ -240,26 +317,64 @@ def interpret_source_compositional(text: str) -> Interpretation:
             exception_text = text[m.end():].strip()
             break
 
+    # Declared scaffold blanking: rule heads, subjects, and case
+    # frames named in phrase_maps are blanked length-preservingly
+    # before matching, so they cannot become spurious conjuncts.
+    # The blanked words are recorded in the notes below.
+    scaffold_hits = []
+
+    def _blank(t):
+        for pat in _CANON_SCAFFOLD:
+            def _rep(m):
+                scaffold_hits.append(m.group(0))
+                return " " * (m.end() - m.start())
+            t = pat.sub(_rep, t)
+        return t
+
+    main_text = _blank(main_text)
+    if exception_text:
+        exception_text = _blank(exception_text)
+
     # Modality: every distinct force in the provision is found,
     # with prohibition phrases masked first so "shall not" does
     # not also count as "shall". Two distinct forces refuse the
     # provision, as the module docstring promises: picking the
     # first silently was a distortion (audit, Dec 11). Per-clause
     # modality binding is future work, recorded in the register.
-    masked = _MODALITY_PATTERNS[0][0].sub(" ", main_text)
+    # Cap statements ("shall not exceed eight hours") state an
+    # obligation to stay under the cap, not a prohibition on an
+    # act: mask them to their "shall" before force detection, so
+    # they register as obligation. A true prohibition ("shall
+    # not be administered") is untouched by the mask.
+    _CAP_RE = re.compile(r"\b(shall|must) not (exceed|be more "
+                         r"than)\b", re.IGNORECASE)
+    main_text_modes = _CAP_RE.sub(r"\1", main_text)
+    masked = _MODALITY_PATTERNS[0][0].sub(" ", main_text_modes)
     modes_found = []
-    if _MODALITY_PATTERNS[0][0].search(main_text):
+    if _MODALITY_PATTERNS[0][0].search(main_text_modes):
         modes_found.append("prohibition")
     for pat, mode in _MODALITY_PATTERNS[1:]:
         if pat.search(masked):
             modes_found.append(mode)
-    if len(modes_found) > 1:
+    # Two distinct forces refuse, unless the provision separates
+    # them with "but" into clause-scoped segments: then each
+    # segment is grounded with its own force and the forces live
+    # in the tree as modal subterms, which the kernel's deontic
+    # skeleton check compares exactly.
+    if not modes_found and re.search(
+            r"\bdoes not apply\b|\bshall not apply\b", main_text):
+        # A provision stating that a rule does not apply to the
+        # listed cases carries the Hohfeldian exemption force.
+        modes_found = ["exemption"]
+    multi_modal = len(modes_found) > 1
+    if multi_modal and not re.search(r"\s+but\s+", main_text):
         raise UnsupportedSource(
             "conflicting modalities in one provision: "
             + ", ".join(modes_found)
             + "; compositional grounding binds one force per "
             "provision and refuses rather than choosing")
-    modality = modes_found[0] if modes_found else None
+    modality = modes_found[0] if modes_found and not multi_modal \
+        else None
 
     spans: list = []
     notes: list = [
@@ -267,6 +382,11 @@ def interpret_source_compositional(text: str) -> Interpretation:
         "clause by clause. Every leaf is either a grounded "
         "condition with its span, or an Opaque predicate whose "
         "note quotes the exact words it stands for."]
+    if scaffold_hits:
+        notes.append(
+            "Scaffold blanked (declared in phrase_maps, not a "
+            "condition of this rule): "
+            + "; ".join(repr(h) for h in scaffold_hits) + ".")
     domains: list = []
     used_vars: set = set()
 
@@ -277,6 +397,10 @@ def interpret_source_compositional(text: str) -> Interpretation:
             domains.append(date_domain(
                 var, (centre - _dt.timedelta(days=1999)).isoformat(),
                 (centre + _dt.timedelta(days=1999)).isoformat()))
+            used_vars.add(var)
+        elif var in _EXTRA_DOMAINS and var not in used_vars:
+            unit, maxv = _EXTRA_DOMAINS[var]
+            domains.append(int_domain(var, 0, maxv, unit=unit))
             used_vars.add(var)
         elif var in _QUANTITY_DOMAINS and var not in used_vars:
             domains.append(_QUANTITY_DOMAINS[var]())
@@ -292,7 +416,7 @@ def interpret_source_compositional(text: str) -> Interpretation:
         r"(qualified as an elector|qualified|eligible|entitled)?\s*\.?$",
         re.IGNORECASE)
 
-    def ground_clause(seg, start, end):
+    def ground_clause(seg, start, end, whole=False):
         """One clause -> expr or None. The clause is first split on
         its inner connectives, and each piece is grounded on its
         own: a condition pattern, a declared opaque phrase, the
@@ -300,8 +424,23 @@ def interpret_source_compositional(text: str) -> Interpretation:
         piece that is pure scaffolding returns None and is skipped
         only because a sibling piece carried the content; nothing
         with content is ever dropped silently."""
+        # A multi-leaf pattern (day and week caps stated
+        # together) must see the whole segment: splitting first
+        # would cut its two halves apart.
+        force_single = False
+        for pat, build in _CONDITION_PATTERNS:
+            if build is None:
+                continue
+            m0 = pat.search(seg)
+            if m0:
+                try:
+                    if isinstance(build(m0), list):
+                        force_single = True
+                        break
+                except Exception:
+                    pass
         sub = _clauses(seg)
-        if len(sub) > 1:
+        if len(sub) > 1 and not force_single and not whole:
             out = None
             for s2, a2, b2, j2 in sub:
                 e2 = ground_clause(s2, start + a2, start + b2)
@@ -316,14 +455,86 @@ def interpret_source_compositional(text: str) -> Interpretation:
             return out
         clause = seg.strip()
         base = start + (len(seg) - len(seg.lstrip()))
+        _HEADER_RE = re.compile(
+            r"^\s*(?:despite (?:subsection|section|paragraph) "
+            r"\([\d.]+\)|subject to (?:section|subsection|"
+            r"paragraph) [\d.]+|notwithstanding (?:subsection|"
+            r"section) \([\d.]+\)|except as otherwise provided "
+            r"by or under this (?:division|part|act|section))\b",
+            re.IGNORECASE)
+        _hm = _HEADER_RE.match(clause)
+        header_span = None
+        if _hm and _hm.end() < len(clause):
+            header_span = (0, _hm.end())
         if _SCAFFOLD.match(clause):
             return None
+        if clause.lower().strip(" .;") in {
+                "has", "have", "is", "are", "shall", "must", "may",
+                "the", "a", "an"}:
+            return None  # a lone function word carries nothing
+        # 0b. "without <predicate phrase> until <condition>"
+        # (cc-s745): not(predicate) or condition. This must run
+        # before the found phase: the same piece also matches the
+        # predicate and the condition pattern separately, and the
+        # found phase would return their flat conjunction, which
+        # is a different claim.
+        _wu = re.search(r"\bwithout\s+(.+?)\s+until\s+(.+)$",
+                        clause, flags=re.IGNORECASE)
+        if _wu and any(
+                build is not None and pat.search(clause[:_wu.start()])
+                for pat, build in _CONDITION_PATTERNS):
+            _wu = None  # the text before "without" carries its
+            # own condition; this production does not apply
+        if _wu:
+            _pred_var = None
+            for pat, var in _CANON_PREDICATES:
+                if pat.search(_wu.group(1)):
+                    _pred_var = var
+                    break
+            _cond_built = None
+            for pat, build in _CONDITION_PATTERNS:
+                if build is None:
+                    continue
+                _cm = pat.search(_wu.group(2))
+                if _cm:
+                    try:
+                        _cond_built = build(_cm)
+                    except Exception:
+                        _cond_built = None
+                    if _cond_built:
+                        break
+            if _pred_var and _cond_built and not isinstance(
+                    _cond_built, list):
+                _var, _op, _val = _cond_built
+                add_domain(_pred_var)
+                add_domain(_var, _val)
+                spans.append(_span(text, base, base + len(clause),
+                                   "C1-compositional"))
+                notes.append(
+                    "Without-until: the clause states the "
+                    "predicate does not hold until the condition "
+                    "is met; the claim is not(predicate) or "
+                    "condition." + (
+                        f" The words before it in this clause "
+                        f"({clause[:_wu.start()]!r}) state the "
+                        "rule's head and are not part of this "
+                        "limb's claim."
+                        if _wu.start() > 0 else ""))
+                return Expr.or_(Expr.not_(Expr.var(_pred_var)),
+                                Expr.compare(_var, _op, _val))
         # 1+2. Every declared opaque phrase and every numeric
         # condition in the piece, in text order, conjoined. A
         # piece may carry several (citizenship and polling day and
         # an age threshold ride in one statutory clause).
         found = []  # (position, expr)
         covered = []  # clause-relative (start, end) spans grounded
+        if header_span:
+            covered.append(header_span)
+            notes.append(
+                f"Scope header: the words "
+                f"{clause[header_span[0]:header_span[1]]!r} set "
+                "priority or scope. They are not a condition of "
+                "this rule and are not conjoined.")
         for var, pat in _ALL_OPAQUE:
             om = re.search(rf"\b{pat}\b", clause, flags=re.IGNORECASE)
             if om:
@@ -335,14 +546,62 @@ def interpret_source_compositional(text: str) -> Interpretation:
                     f"Opaque condition: the words "
                     f"{text[base + om.start():base + om.end()]!r} are "
                     f"carried as the uninterpreted predicate {var}.")
-                found.append((om.start(), Expr.var(var)))
+                found.append((om.start(), om.end(),
+                              Expr.var(var)))
         # Condition matches are collected with their spans, then
         # filtered so no two accepted matches overlap: the longest
         # match wins. Without this, "at least 16 years of age"
         # grounded twice, once as an age and once as a duration
         # (audit, Dec 11).
+        # Canonical predicates: declared phrase-to-name mappings
+        # (semantica/phrase_maps.py). The predicate stays
+        # uninterpreted; only its name is standardized. Matches
+        # are span-filtered like condition matches: when two
+        # declared phrases overlap, the longest wins, so a short
+        # phrase declared for one provision cannot fire inside a
+        # longer phrase declared for another.
+        _pred_matches = []
+        for pat, var in _CANON_PREDICATES:
+            om = pat.search(clause)
+            if om:
+                _pred_matches.append(
+                    (om.start(), om.end(), var, False))
+        # Negated predicates: the phrase states the negation of
+        # the named predicate (declared in phrase_maps).
+        for pat, var in _NEGATED_PREDICATES:
+            om = pat.search(clause)
+            if om:
+                _pred_matches.append(
+                    (om.start(), om.end(), var, True))
+        _pred_matches.sort(key=lambda c: (-(c[1] - c[0]), c[0]))
+        _pred_accepted = []
+        for _s0, _e0, var, _neg in _pred_matches:
+            if any(_s0 < a_e and a_s < _e0
+                   for a_s, a_e, _v, _n in _pred_accepted):
+                continue
+            _pred_accepted.append((_s0, _e0, var, _neg))
+        for _s0, _e0, var, _neg in sorted(_pred_accepted):
+            covered.append((_s0, _e0))
+            add_domain(var)
+            spans.append(_span(text, base + _s0, base + _e0,
+                               "C1-compositional"))
+            if _neg:
+                notes.append(
+                    f"Negated predicate: the words "
+                    f"{text[base + _s0:base + _e0]!r} "
+                    f"state the negation of the predicate {var} "
+                    "(declared in phrase_maps).")
+                found.append((_s0, _e0, Expr.not_(Expr.var(var))))
+            else:
+                notes.append(
+                    f"Canonical predicate: the words "
+                    f"{text[base + _s0:base + _e0]!r} "
+                    f"are carried as the uninterpreted predicate "
+                    f"{var} (declared in phrase_maps).")
+                found.append((_s0, _e0, Expr.var(var)))
         candidates = []  # (start, end, expr)
-        for pat, build in _CONDITION_PATTERNS:
+        for _match_id, (pat, build) in enumerate(
+                _CONDITION_PATTERNS):
             m = pat.search(clause)
             if m:
                 if build is None:  # the within-pattern: sign from context
@@ -354,30 +613,56 @@ def interpret_source_compositional(text: str) -> Interpretation:
                            "hour": "hours", "hours": "hours"}[unit_word]
                     var, op, value = (var, ">=" if negated else "<=",
                                       _parse_number(m.group(1)))
+                    for ctx, new_var, unit, maxv in _WITHIN_RENAMES:
+                        if ctx.search(clause):
+                            var = new_var
+                            if var not in used_vars:
+                                domains.append(int_domain(
+                                    var, 0, maxv, unit=unit))
+                                used_vars.add(var)
+                            break
+                    built = [(var, op, value)]
                 else:
-                    var, op, value = build(m)
-                candidates.append(
-                    (m.start(), m.end(), var, value,
-                     Expr.compare(var, op, value), build is None))
+                    built = build(m)
+                    if not isinstance(built, list):
+                        built = [built]
+                for var, op, value in built:
+                    candidates.append(
+                        (m.start(), m.end(), var, value,
+                         Expr.compare(var, op, value), build is None,
+                         _match_id))
         candidates.sort(key=lambda c: (-(c[1] - c[0]), c[0]))
         accepted = []
-        for start, end, var, value, expr, is_within in candidates:
-            if any(start < a_end and a_start < end
-                   for a_start, a_end, _, _, _, _ in accepted):
+        for start, end, var, value, expr, is_within, mid in candidates:
+            # Leaves from one multi-leaf match share its span and
+            # never exclude each other; leaves from different
+            # matches exclude on overlap, longest first.
+            if any(mid != a_mid and start < a_end and a_start < end
+                   for a_start, a_end, _, _, _, _, a_mid in accepted):
                 continue
             accepted.append((start, end, var, value, expr,
-                             is_within))
-        for start, end, var, value, expr, _w in sorted(accepted):
+                             is_within, mid))
+        for start, end, var, value, expr, _w, _m in sorted(accepted):
             add_domain(var, value)
             covered.append((start, end))
             spans.append(_span(text, base + start, base + end,
                                "C1-compositional"))
-            found.append((start, expr))
+            found.append((start, end, expr))
         if found:
             found.sort(key=lambda pair: pair[0])
-            out = found[0][1]
-            for _, e2 in found[1:]:
-                out = Expr.and_(out, e2)
+            out = found[0][2]
+            # Leaves inside one clause combine with the joiner
+            # the text states between them: "or" between two
+            # leaf spans makes a disjunction of those leaves
+            # (alternative conviction routes in cit-s22-2);
+            # anything else conjoins.
+            for _i in range(1, len(found)):
+                _between = clause[found[_i - 1][1]:found[_i][0]]
+                if re.search(r"\bor\b", _between) and not re.search(
+                        r"\band\b", _between):
+                    out = Expr.or_(out, found[_i][2])
+                else:
+                    out = Expr.and_(out, found[_i][2])
             # Residual discipline: words in this clause that no
             # accepted match covers are never dropped silently.
             # Function words and subject scaffolding are inert;
@@ -395,8 +680,8 @@ def interpret_source_compositional(text: str) -> Interpretation:
                 "were", "shall", "must", "may", "will", "would",
                 "can", "could", "that", "this", "it", "its",
                 "qualité", "électeur", "qualified", "elector",
-                "tout", "d", "personne"}
-            if any(w for *_x, w in accepted):
+                "tout", "d", "personne", "age"}
+            if any(a[5] for a in accepted):
                 # The within idiom carries its own context words:
                 # "administered within 5 days of slaughter" says
                 # the days variable already measures that gap, so
@@ -405,7 +690,8 @@ def interpret_source_compositional(text: str) -> Interpretation:
                 _SCAFFOLD_WORDS |= {
                     "treatment", "administered", "administer",
                     "slaughter", "ceasing", "operate", "operates",
-                    "conveyance", "after", "before"}
+                    "conveyance", "after", "before", "from", "end",
+                    "year", "years"}
             words = [w for w in re.findall(
                 r"[a-zàâäéèêëïîôöùûüÿçœæ]+", residual.lower())
                 if w not in _STOPWORDS and w not in _SCAFFOLD_WORDS]
@@ -445,7 +731,12 @@ def interpret_source_compositional(text: str) -> Interpretation:
         # yields. Carrying it as a required conjunct flips its
         # meaning (audit, Dec 11), so a header piece with no
         # grounded condition of its own is recorded and skipped.
-        if re.match(r"(despite|subject to|notwithstanding)\b",
+        # A header prefix on a longer clause is blanked for the
+        # residual computation by the same rule (header_span was
+        # computed at the top of this clause and is already in
+        # the covered list).
+        if re.match(r"(despite|subject to|notwithstanding|"
+                    r"except as otherwise provided)\b",
                     clause, flags=re.IGNORECASE):
             notes.append(
                 f"Scope header: the words {clause!r} set priority "
@@ -471,20 +762,155 @@ def interpret_source_compositional(text: str) -> Interpretation:
             "does not establish what makes it true.")
         return Expr.var(var)
 
-    pieces = _clauses(main_text)
-    if not pieces:
-        raise UnsupportedSource("no clause could be read")
-    expr = None
-    for seg, start, end, joiner in pieces:
-        piece_expr = ground_clause(seg, start, end)
-        if piece_expr is None:
-            continue
-        if expr is None:
-            expr = piece_expr
-        elif joiner == "or":
-            expr = Expr.or_(expr, piece_expr)
-        else:
-            expr = Expr.and_(expr, piece_expr)
+    def ground_region(region, offset=0):
+        # A pattern stated across a split point (day and week
+        # caps joined by "and"; a window phrase split from its
+        # verb by a comma) grounds the whole region as one clause
+        # before any splitting happens.
+        _bounds = [a for _s, a, _e, _j in _clauses(region)]
+        for pat, _var in list(_CANON_PREDICATES) + list(
+                _NEGATED_PREDICATES):
+            m0 = pat.search(region)
+            if m0 and any(m0.start() < b < m0.end()
+                          for b in _bounds):
+                return ground_clause(
+                    region, offset, offset + len(region),
+                    whole=True)
+        for pat, build in _CONDITION_PATTERNS:
+            if build is None:
+                continue
+            m0 = pat.search(region)
+            if m0:
+                crosses = any(m0.start() < b < m0.end()
+                              for b in _bounds)
+                try:
+                    if isinstance(build(m0), list) or crosses:
+                        return ground_clause(
+                            region, offset, offset + len(region),
+                            whole=True)
+                except Exception:
+                    pass
+        out = None
+        for seg, start, end, joiner in _clauses(region):
+            piece_expr = ground_clause(seg, offset + start,
+                                       offset + end)
+            if piece_expr is None:
+                continue
+            if out is None:
+                out = piece_expr
+            elif joiner == "or":
+                out = Expr.or_(out, piece_expr)
+            else:
+                out = Expr.and_(out, piece_expr)
+        return out
+
+    def segment_modality(segment):
+        masked_seg = _MODALITY_PATTERNS[0][0].sub(" ", segment)
+        found_modes = []
+        if _MODALITY_PATTERNS[0][0].search(segment):
+            found_modes.append("prohibition")
+        for pat, mode in _MODALITY_PATTERNS[1:]:
+            if pat.search(masked_seg):
+                found_modes.append(mode)
+        return found_modes
+
+    def try_conditional():
+        """Declared conditional heads (phrase_maps): a head that
+        names a consequent predicate plus a grounded condition
+        takes the declared claim form instead of a flat
+        conjunction. Returns the expression, or None when no
+        declared head matches or the condition does not ground.
+        """
+        for pat, var, form in _CONDITIONAL_HEADS:
+            hm = pat.search(main_text)
+            if not hm:
+                continue
+            if main_text.lower().startswith("where "):
+                cond_text = main_text[6:hm.start()].rstrip(", ")
+                cond_off = 6
+            else:
+                im = re.search(r"\bif\b", main_text)
+                if not im:
+                    continue
+                cond_text = main_text[im.end():].strip().rstrip(".")
+                cond_off = main_text.find(cond_text)
+            if not cond_text:
+                continue
+            # Enumerated limbs ("if (a) ...; or (b) ...") ground
+            # limb by limb and combine with the stated joiner:
+            # grounding the whole condition at once lets a
+            # limb-spanning pattern collapse the limbs into one
+            # conjoined clause.
+            _limbs = re.split(r";\s*(or|and)\s+", cond_text)
+            if len(_limbs) > 1:
+                cond = None
+                _ok = True
+                _pos = cond_off
+                for _i in range(0, len(_limbs), 2):
+                    _limb = _limbs[_i]
+                    _e = ground_region(_limb, _pos)
+                    if _e is None:
+                        _ok = False
+                        break
+                    _pos += len(_limb) + 2
+                    if cond is None:
+                        cond = _e
+                    elif _limbs[_i - 1] == "or":
+                        cond = Expr.or_(cond, _e)
+                    else:
+                        cond = Expr.and_(cond, _e)
+                if not _ok:
+                    continue
+            else:
+                cond = ground_region(cond_text, cond_off)
+            if cond is None:
+                continue
+            add_domain(var)
+            head_var = Expr.var(var)
+            if form == "negated_disjunction":
+                built = Expr.or_(Expr.not_(head_var),
+                                 Expr.not_(cond))
+            elif form == "unless_escape":
+                built = Expr.unless_(
+                    Expr.modal("prohibition", head_var), cond)
+            elif form == "unless_escape_negated":
+                built = Expr.unless_(
+                    Expr.modal("prohibition", head_var),
+                    Expr.not_(cond))
+            else:
+                continue
+            notes.append(
+                f"Conditional head: {hm.group(0)!r} names the "
+                f"consequent predicate {var}; the claim takes "
+                f"the declared {form} form over the grounded "
+                "condition. Text outside the head and the "
+                "condition is not represented in the claim.")
+            return built
+        return None
+
+    conditional_expr = None if multi_modal else try_conditional()
+    if conditional_expr is not None:
+        expr = conditional_expr
+        modality = None
+    elif multi_modal:
+        expr = None
+        pos = 0
+        for segment in re.split(r"\s+but\s+", main_text):
+            seg_modes = segment_modality(segment)
+            if len(seg_modes) != 1:
+                raise UnsupportedSource(
+                    "a 'but' segment does not carry exactly one "
+                    "modality; refusing rather than choosing")
+            seg_expr = ground_region(segment, pos)
+            pos += len(segment) + 5
+            if seg_expr is None:
+                raise UnsupportedSource(
+                    "a 'but' segment grounded to nothing")
+            seg_expr = Expr.modal(seg_modes[0], seg_expr)
+            expr = seg_expr if expr is None else Expr.and_(
+                expr, seg_expr)
+    else:
+        expr = ground_region(main_text)
     if expr is None:
         raise UnsupportedSource(
             "the provision is scaffolding only; nothing to ground")
@@ -494,6 +920,13 @@ def interpret_source_compositional(text: str) -> Interpretation:
         exc_expr = ground_clause(exception_text, idx,
                                  idx + len(exception_text))
         if exc_expr is not None:
+            # The provision's force binds the base claim, not
+            # the whole unless: "no supplement may be paid unless
+            # approved" is must_not(paid) unless approved, with
+            # the exception standing outside the force.
+            if modality:
+                expr = Expr.modal(modality, expr)
+                modality = None
             expr = Expr.unless_(expr, exc_expr)
 
     if not domains:

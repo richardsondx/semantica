@@ -267,11 +267,30 @@ examples/proof-lab/.
     as not done (README verification status). No corpus totals are
     claimed anywhere.
 
+34. **The deterministic slice, measured to a fixed standard.**
+    PARTIAL, by measurement (Dec 11, 2026). The 80 deterministic
+    provisions of benchmark100 were pre-registered with faithful
+    models and mutations before the climb. The standard: a
+    provision counts only when its compositional reference makes
+    the model VERIFIED and every mutation REFUTED
+    (benchmark100/run_climb.py, table in benchmark100/CLIMB.md).
+    Result: 36 of 80 grounded (36 of the 60 whose models the
+    current SIR can express; the other 20 wait on SIR
+    arithmetic), 0 false accepts among the 59 mixed and
+    open_or_delegated provisions. The 24 expressible provisions
+    not grounded are each blocked on a named mechanism:
+    clause-scoped modality beyond the "but" path, conditional
+    and cessation lowering, branch and case-split regrouping,
+    enumeration fragmentation, one fragment whose head sits
+    outside the harvested text (cit-s22-1-f), and one suspected
+    model error (ita-s81, reported and left as pre-registered).
+    The count is published at 36, not rounded up to the target.
+
 ## The count
 
-- ANSWERED or ANSWERED BY REFUSAL: 20 of 33
-- PARTIAL: 9 of 33 (entries 5, 6, 12, 17, 18, 21, 26, 28, 29)
-- OPEN GAP: 4 of 33 (entries 9, 14, 30, 31; entry 14 is
+- ANSWERED or ANSWERED BY REFUSAL: 20 of 34
+- PARTIAL: 10 of 34 (entries 5, 6, 12, 17, 18, 21, 26, 28, 29, 34)
+- OPEN GAP: 4 of 34 (entries 9, 14, 30, 31; entry 14 is
   an unrun measurement, the rest are unmodelled dimensions:
   priority and authority, precedent)
 

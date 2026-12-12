@@ -64,12 +64,27 @@ def main() -> int:
         print(f"  {k}: {v}")
     print(f"  with at least one grounded condition: {covered}/{total} "
           f"({100 * covered / total:.0f}%)")
-    out = ["# Compositional coverage (Milestone 4)", "",
+    out = ["# Compositional coverage (Milestone 4, climb update "
+           "Dec 11, 2026)", "",
            "Produced by run_compositional.py. Classes: grounded = at "
            "least one real condition, nothing carried as an opaque "
            "slug; partly = conditions grounded plus opaque clauses "
            "carried; opaque-only = carried entirely as Opaque; "
            "refused = not decomposable.", "",
+           "The climb update: grounding now runs through declared "
+           "phrase maps (semantica/phrase_maps.py and its per-chunk "
+           "companions), which standardize predicate names, blank "
+           "rule heads and subjects as scaffolding, declare integer "
+           "domains for new variables, name negated predicates, and "
+           "declare conditional heads whose claim form is a "
+           "disjunction or an unless. Clause-scoped modality binds "
+           "per 'but' segment, an unless exception carries the "
+           "provision's force on its base, and the kernel compares "
+           "modal subterms inside compound claims by force and "
+           "canonical content. The climb standard and its results "
+           "are in CLIMB.md: a provision counts only when its "
+           "pre-registered faithful model verifies and every "
+           "mutation is refuted.", "",
            f"- grounded: {counts['grounded']}",
            f"- partly: {counts['partly']}",
            f"- opaque-only: {counts['opaque-only']}",

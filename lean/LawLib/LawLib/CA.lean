@@ -42,3 +42,13 @@ theorem citizen_example :
 theorem not_citizen_example :
     ¬ Citizen { citizen := false, permanentResident := true } := by
   decide
+
+/-- `OnPollingDay day pollingDay` holds when `day`, counted in
+days from any fixed epoch the caller states, is the polling day.
+The Canada Elections Act phrases elector qualification with this
+condition: the age test runs on polling day, not on the day the
+question is asked. -/
+def OnPollingDay (day pollingDay : Nat) : Prop :=
+  day = pollingDay
+
+theorem onPollingDay_example : OnPollingDay 100 100 := rfl

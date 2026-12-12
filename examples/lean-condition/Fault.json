@@ -1,0 +1,349 @@
+{
+  "symbol": "elector",
+  "method": "lean-elaboration",
+  "lean_compiles": true,
+  "verdict": "REFUTED",
+  "reason": "",
+  "lean_version": "4.36.0",
+  "counterexample": {
+    "age": 17,
+    "citizen": true,
+    "on_polling_day": true
+  },
+  "certificate": {
+    "version": "semantica-cert/1",
+    "scope": "Declared reference interpretation only. This certificate establishes equivalence between the candidate formalization and the reference interpretation under the declared grounding rules, domain and assumptions. It does not establish absolute legislative intent.",
+    "certification_level": 2,
+    "source": {
+      "text": "Every person who is a Canadian citizen and who on polling day is 18 years of age or older is qualified as an elector.\n",
+      "sha256": "1d97ecd86bac6a3a086e256112d180cb53cdc79efced33756ce27cc0987492b1"
+    },
+    "reference": {
+      "kind": "and",
+      "args": [
+        {
+          "kind": "compare",
+          "var": "age",
+          "op": ">=",
+          "value": 18
+        },
+        {
+          "kind": "var",
+          "var": "citizen"
+        },
+        {
+          "kind": "var",
+          "var": "on_polling_day"
+        }
+      ]
+    },
+    "candidate": {
+      "kind": "and",
+      "args": [
+        {
+          "kind": "compare",
+          "var": "",
+          "op": ">=",
+          "value": null,
+          "args": [
+            {
+              "kind": "arith",
+              "value": "max",
+              "args": [
+                {
+                  "kind": "num",
+                  "value": 0
+                },
+                {
+                  "kind": "arith",
+                  "value": "sub",
+                  "args": [
+                    {
+                      "kind": "var",
+                      "var": "age"
+                    },
+                    {
+                      "kind": "num",
+                      "value": 18
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "num",
+              "value": 0
+            }
+          ]
+        },
+        {
+          "kind": "and",
+          "args": [
+            {
+              "kind": "var",
+              "var": "citizen"
+            },
+            {
+              "kind": "var",
+              "var": "on_polling_day"
+            }
+          ]
+        }
+      ]
+    },
+    "candidate_source": "{\"kind\": \"and\", \"args\": [{\"kind\": \"compare\", \"var\": \"\", \"op\": \">=\", \"value\": null, \"args\": [{\"kind\": \"arith\", \"value\": \"max\", \"args\": [{\"kind\": \"num\", \"value\": 0}, {\"kind\": \"arith\", \"value\": \"sub\", \"args\": [{\"kind\": \"var\", \"var\": \"age\"}, {\"kind\": \"num\", \"value\": 18}]}]}, {\"kind\": \"num\", \"value\": 0}]}, {\"kind\": \"and\", \"args\": [{\"kind\": \"var\", \"var\": \"citizen\"}, {\"kind\": \"var\", \"var\": \"on_polling_day\"}]}]}",
+    "domain": {
+      "variables": {
+        "age": {
+          "type": "int",
+          "values": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41,
+            42,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50,
+            51,
+            52,
+            53,
+            54,
+            55,
+            56,
+            57,
+            58,
+            59,
+            60,
+            61,
+            62,
+            63,
+            64,
+            65,
+            66,
+            67,
+            68,
+            69,
+            70,
+            71,
+            72,
+            73,
+            74,
+            75,
+            76,
+            77,
+            78,
+            79,
+            80,
+            81,
+            82,
+            83,
+            84,
+            85,
+            86,
+            87,
+            88,
+            89,
+            90,
+            91,
+            92,
+            93,
+            94,
+            95,
+            96,
+            97,
+            98,
+            99,
+            100,
+            101,
+            102,
+            103,
+            104,
+            105,
+            106,
+            107,
+            108,
+            109,
+            110,
+            111,
+            112,
+            113,
+            114,
+            115,
+            116,
+            117,
+            118,
+            119,
+            120,
+            121,
+            122,
+            123,
+            124,
+            125,
+            126,
+            127,
+            128,
+            129,
+            130,
+            131,
+            132,
+            133,
+            134,
+            135,
+            136,
+            137,
+            138,
+            139,
+            140,
+            141,
+            142,
+            143,
+            144,
+            145,
+            146,
+            147,
+            148,
+            149,
+            150
+          ],
+          "unit": "years"
+        },
+        "citizen": {
+          "type": "bool",
+          "values": [
+            false,
+            true
+          ]
+        },
+        "on_polling_day": {
+          "type": "bool",
+          "values": [
+            false,
+            true
+          ]
+        }
+      }
+    },
+    "assumptions": [],
+    "extra_interpretations": [],
+    "extra_interpretation_sources": [],
+    "extra_interpretation_provenance": [],
+    "modality": null,
+    "validity_window": null,
+    "source_uri": null,
+    "grounding_rules": [
+      {
+        "id": "G3-age-or-older",
+        "description": "'is N years of age or older' means age >= N, inside a sentence whose other conditions are carried as declared opaque predicates.",
+        "trusted_premise": "The phrase 'N years of age or older' includes N. Every other condition in the sentence is either carried as a declared opaque predicate in the reference or makes the sentence unsupported. No condition is dropped silently."
+      }
+    ],
+    "evidence_spans": [
+      {
+        "start": 62,
+        "end": 89,
+        "text": "is 18 years of age or older",
+        "rule": "G3-age-or-older"
+      },
+      {
+        "start": 20,
+        "end": 38,
+        "text": "a Canadian citizen",
+        "rule": "G3-age-or-older"
+      },
+      {
+        "start": 47,
+        "end": 61,
+        "text": "on polling day",
+        "rule": "G3-age-or-older"
+      }
+    ],
+    "interpretation_notes": [
+      "Scope of rule G3-age-or-older: this certificate covers the conditions the rule grounds, listed in the reference expression. Conditions carried as opaque predicates are named in the notes; the certificate does not establish what makes an opaque predicate true.",
+      "Opaque condition: the words 'a Canadian citizen' are carried as the uninterpreted predicate citizen. The certificate does not establish what makes it true.",
+      "Opaque condition: the words 'on polling day' are carried as the uninterpreted predicate on_polling_day. The certificate does not establish what makes it true."
+    ],
+    "method": "exhaustive enumeration over the declared finite domain",
+    "result": {
+      "state": "REFUTED",
+      "reasons": [
+        "counterexample: world {\"age\": 17, \"citizen\": true, \"on_polling_day\": true} gives reference=False but candidate=True"
+      ],
+      "counterexample": {
+        "age": 17,
+        "citizen": true,
+        "on_polling_day": true
+      },
+      "worlds_checked": 604,
+      "admissible_worlds": 604,
+      "unsat_proof": null
+    },
+    "certificate_id": "2b6ccb819c456a18d71420534b7f0ca765395af7aec24553b94eea745d8dcf93"
+  },
+  "lean_evidence": {
+    "version": "lean-condition/1",
+    "symbol": "elector",
+    "toolchain": "leanprover/lean4:v4.36.0",
+    "module_sha256": "db160f08f95342f8724ad3f820705e5089b811a95596fa188302552de8a9f09b",
+    "params": [
+      {
+        "name": "age",
+        "kind": "nat"
+      },
+      {
+        "name": "citizen",
+        "kind": "bool"
+      },
+      {
+        "name": "on_polling_day",
+        "kind": "bool"
+      }
+    ],
+    "proof": "import Subject\nexample : Nat → Bool → Bool → Prop := @_root_.elector\ntheorem translationChecked (age : Nat) (citizen : Bool) (on_polling_day : Bool) : (_root_.elector (age := age) (citizen := citizen) (on_polling_day := on_polling_day)) ↔ (((max (0 : Int) ((age : Int) - (18 : Int))) ≥ (0 : Int)) ∧ ((citizen = true) ∧ (on_polling_day = true))) := by\n  unfold _root_.elector\n  all_goals cases citizen\n  all_goals cases on_polling_day\n  all_goals first | rfl | omega | (simp [_root_.elector] <;> omega)\n#print axioms translationChecked\n",
+    "source_modality": null,
+    "sir_certificate_id": "2b6ccb819c456a18d71420534b7f0ca765395af7aec24553b94eea745d8dcf93"
+  }
+}

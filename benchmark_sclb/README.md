@@ -24,3 +24,9 @@ a case pattern on declared data are marked scoped_model,
 and refusal fixtures carry operative phrases, marked
 operative_phrase. The two controls are the audited Rizzo
 and Bell ExpressVu examples.
+
+## Public validation diagnostics
+
+Run `python -m benchmark_sclb.probes` from the checkout. This deliberately reports failure if either of the two preregistered validation refusal cases fails a phrase test. The [Big M headnote](https://decisions.scc-csc.ca/scc-csc/scc-csc/en/43/1/document.do#page=2) produced an opaque label instead of the expected explicit refusal. The [Charter section 11(b) phrase](https://laws-lois.justice.gc.ca/eng/Const/FullText.html) for Cody was refused. Both tampered certificates were rejected. A separate guard now prevents a collection of opaque fallback spans from certifying itself. The first run missed one of two explicit refusals. After a general change refusing obligations whose entire content is opaque, both excerpts now trigger explicit refusals. Both are now regression tests. No case-specific blocker was added.
+
+These two exposed excerpts test routing only. They are not independently reviewed judgments. Report them separately from unseen material and disclose this exposure in any future validation analysis. No holdout case text was used. See [the external split protocol](../docs/VERIFICATION.md#blind-evaluation) for independently reviewed bundles.

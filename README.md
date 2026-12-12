@@ -10,16 +10,28 @@
 [![license](https://img.shields.io/github/license/richardsondx/semantica?color=111111&labelColor=111111)](LICENSE)
 [![release](https://img.shields.io/github/v/release/richardsondx/semantica?color=111111&labelColor=111111)](https://github.com/richardsondx/semantica/releases)
 
-Semantica checks whether a formal statement faithfully represents its source text, for a small declared fragment: numeric thresholds and boolean conditions over a finite domain. Lean verifies reasoning. Within that fragment, Semantica verifies the translation into it.
+**Meaning should be verifiable.** Semantica aims to make semantic reasoning machine-checkable. A lawyer, an AI or a court can propose a reading. Another reader can inspect the premises, test a rival interpretation and produce a concrete case where the two disagree.
 
-Source-grounded · Machine-verifiable · Model-agnostic · Reproducible
+## What VERIFIED means
 
----
+Given a source, a declared interpretation and a candidate, Semantica checks whether they agree under explicit assumptions. A standard certificate covers the stated domain. A successful Lean bridge result also includes a proof for all inputs of the supported Lean declaration. Both depend on the interpretation rules. The choice of legal meaning remains open to review.
+
+| Participant | Responsibility |
+|---|---|
+| Human or optional LLM | Propose readings, formalizations, context and challenges. Model calls stay outside verification. |
+| Grounding rules | Turn supported source phrases into a reference expression with evidence spans. State what remains opaque. These are trusted premises. |
+| Deterministic checker | Compare formal expressions, report a witness, or decline a claim it cannot establish. |
+| Independent reviewer | Check source version, omitted provisions, competing readings, facts and authority. Replay the result against the original inputs. |
+
+A valid certificate can record **REFUTED** or **INSUFFICIENT**. Check its verdict. Replay establishes the integrity of that result. It cannot decide whether every relevant reading was proposed.
+
+See [the verification contract and research plan](docs/VERIFICATION.md) and [the adversarial review prompt](docs/ADVERSARIAL_REVIEW.md).
 
 ## Scope, stated up front
 
 Supported today:
 
+- G5-age-interval checks whole clauses such as “The applicant is at least 18 but under 65 years of age.” Two explicit bounds must refer to the same subject. This additional supported form is separate from open prose.
 - English age and hours thresholds stated as whole clauses (rules G1-at-least, G1-more-than, G1-at-most, G1-less-than), the accompaniment exception rule (G2-accompaniment), "is N years of age or older" (G3-age-or-older), "has attained the age of N years" (G4-attained-age), and the French "a N ans ou plus" (G3FR-ans-ou-plus), with a small declared set of opaque side conditions (citizen, on_polling_day, before_taxation_year_end, resident_of_canada)
 - Candidate models as Lean-style definitions, plain expressions, or SIR JSON, with flipped comparators (18 ≤ age), deontic wrappers (must, may, must_not), exception expressions (R unless E), and prioritized decision lists whose first matching guard decides the outcome, so an exception can invert a default rather than only suspend it
 - Offline certificate verification: a certificate re-grounds its source, re-parses its models, and re-runs the kernel before it is believed. A certificate may also carry an attested validity window and an official source URI, covered by its hash and format-checked at verification; those two fields are attested metadata, labelled as such, because the kernel derives meaning from text and cannot derive when a provision was in force
@@ -27,8 +39,8 @@ Supported today:
 Not supported, and refused as UNSUPPORTED rather than approximated:
 
 - General prose. Most real statutory text is refused; the measured coverage is in the evaluation section below
-- On the textual Lean path, quantifiers, if/then/else, and structures in a .lean body are outside the fragment. Arithmetic terms are inside it: products, sums, differences, and min/max over variables and exact rational constants, compared term against term. The elaboration path (tools/lean_bridge.py, check_lean_model_elaborated) lowers those constructs from the term Lean itself elaborated: helper definitions unfolded, let bindings substituted, conditionals case-split, linear arithmetic normalized, structure projections named, bounded Nat quantifiers expanded. Higher-order and non-linear constructs remain outside, and are reported by name
-- Grounding of permission or negated sources, statutory priority and canons of construction, precedent, amendment versioning
+- The expression CLI accepts Lean-style syntax as SIR shorthand. It does not compile Lean. Use the bridge below for a claim about a real declaration. It requires a trusted standalone module, supported Nat, Int or Bool parameters, and a successful translation proof. Division, unsupported types and unproved translations are refused.
+- Automatic discovery of permissions, negation, applicable canons, legal priority, precedent and amendment histories. Declared context can be tested separately.
 
 Full detail: [docs/SCOPE.md](docs/SCOPE.md).
 
@@ -87,7 +99,9 @@ python examples/bell-expressvu-2002/run_bell.py
 
 ## The Canadian Legal Benchmark (SCLB-100)
 
-`benchmark_sclb/` frames the next question: does the machinery generalize across Canadian law, under benchmark discipline rather than as a pile of demonstrations? One hundred Supreme Court of Canada cases across 10 categories of semantic reasoning, split 2 regression controls, 18 development, 20 validation, and 60 frozen holdout. Splits and expected regimes were pre-registered before any case was populated, the holdout entries are pinned by SHA-256 in a lock file that CI verifies, and a test enforces zero case names in the kernel, context, authority, canon, and certificate code. Fifteen cases are populated today (the two audited controls, one further audited dev case, five scoped dev models, seven refusal cases) and pass every applicable stage of the four-stage evaluator, with 0 false verifications and 0 invalid certificates accepted; the other 85 entries are marked awaiting a historical text audit, and nothing about them is claimed. The dev split drove five general layers, none of them case-shaped: bilingual shared meaning for the equally authoritative English and French versions, an explicit canon priority order with strict penal construction as a fallback only, non-retroactivity as a temporal rule over declared dates, tier 5 constitutional invalidation with replay, and DocumentContext, which gives contracts the same hash guarantees as statutes. The 3-arm comparison harness (AI alone, AI + Lean, AI + Semantica, with exact McNemar statistics) has run live twice at pilot scale. The first run (the v1 harness, 4 readings cases) scored AI alone 2 of 4, AI + Lean 1 of 4, AI + Semantica 0 of 4, because the model declined the formal part in all four cases, stating the prompt never specified the expression syntax. The harness was then fixed (full context in every prompt, the syntax taught, a deterministic scorer running the real Lean type-check and the real certificate verifier), and the v2 run over 6 cases (4 resolvable plus the Oakes and Vavilov refusal cases) scored AI alone 5 of 6, AI + Lean 3 of 6 with 1 false verification, AI + Semantica 3 of 6 with 0 false verifications. Register entry 14 records both runs, including the scorer's strict treatment of correct abstentions on the refusal cases.
+The [four-stage report](benchmark_sclb/RESULTS.md) covers 2 controls and 13 development fixtures, including seven refusal probes. The 20 validation and 60 frozen holdout cases await independent bundles. Two public [phrase probes](benchmark_sclb/README.md) are reported separately. The current fixtures rejected 15 of 15 certificate attacks. Stage 4 also exercises other challenges, counted separately from certificate attacks.
+
+The six-case AI pilot originally scored 5/6 for AI alone and 3/6 for each tool arm. The scorer rejected two correctly intended abstentions in each tool arm. The [corrected offline rescore](benchmark_sclb/arm_outputs/pilot_v2_rescore.json) gives all three 5/6 on the same replies. In the Semantica arm two replies abstained, one wrong reading was refuted and three correct readings passed the kernel. Only two had a verified certificate. This sample cannot establish an accuracy advantage. Run `python benchmark_sclb/pilot_metrics.py` for the breakdown.
 
 ```bash
 python benchmark_sclb/run_sclb.py
@@ -108,11 +122,11 @@ No API key required for the demonstration. No LLM is used anywhere in the verifi
 
 ## Evaluation and reproducibility
 
-- **316 automated tests** in the suite; **316 of them run in CI** on Python 3.10 to 3.12 on every commit. CI installs Lean via elan, so the Lean bridge tests and the Lean kernel model tests run there too.
-- Property fuzzing (Hypothesis) and the SMT backend tests run in CI. CI also runs the Z3 cross-check tool against the kernel: 93 model pairs, 0 disagreements.
-- The kernel's decision procedure is modelled in Lean 4 (lean/SemanticaKernel.lean) over the full SIR core, modality and decision lists included, with soundness, counterexample validity, and non-vacuity proved inside Lean's own kernel, no `sorry`. The Python code itself is not verified; the model is the design, proved.
+- **335 automated tests** in the suite; **335 of them run in CI** on Python 3.10 to 3.12 on every commit. CI installs Lean via elan, so the Lean bridge tests and the Lean kernel model tests run there too.
+- Property fuzzing (Hypothesis) and the SMT backend tests run in CI. CI also runs the Z3 cross-check tool against the kernel: 96 model pairs, 0 disagreements.
+- The kernel's decision procedure is modelled in Lean 4 (lean/SemanticaKernel.lean) over an integer model of the SIR core, modality and decision lists included, with soundness, counterexample validity, and non-vacuity proved inside Lean's own kernel, no `sorry`. The Python code itself is not verified; the model is the design, proved.
 - Curated benchmark (benchmark/): 32 of 32 entries pass. 13 entries ground, 19 are adversarial refusals, and 20 faulty mutations are all refuted. Expectations were committed before the first run; the baseline run and the final run are both in git history.
-- Blind statutory benchmark (benchmark100/): 139 real Canadian federal provisions, each with a GROUND or REFUSE prediction written from reading the text and committed before the run. Result: 2 of 139 grounded (coverage, after the stage 1 rule growth), 137 refused, 138 of 139 predictions correct against the frozen pre-registered set, 0 false accepts, 6 of 6 mutations on the grounded provisions refuted. The grounded provisions are the Canada Elections Act s. 3 (English; its French text grounds to the identical reference) and Canada Pension Plan s. 44(1)(d)(i)(A), grounded since stage 1 added the "has reached N years of age" form.
+- Previously preregistered statutory development corpus (benchmark100/): 139 real Canadian federal provisions, each with a GROUND or REFUSE prediction written from reading the text and committed before the run. Result: 2 of 139 grounded (coverage, after the stage 1 rule growth), 137 refused, 138 of 139 predictions match the observed routing (always refusing also matches 138 predictions), 0 false accepts, 6 of 6 mutations on the grounded provisions refuted. The grounded provisions are the Canada Elections Act s. 3 (English; its French text grounds to the identical reference) and Canada Pension Plan s. 44(1)(d)(i)(A), grounded since stage 1 added the "has reached N years of age" form.
 - Canadian law pilot (use-cases/lean-canadian-law/): 2 of 5 real provisions grounded (the Elections Act in English and French); 3 of 5 refused.
 - A README sync test (tests/test_readme_sync.py) runs in CI and fails the build if the numbers on this page drift from the register, the grounding rules, or the collected test counts.
 
@@ -120,7 +134,7 @@ No API key required for the demonstration. No LLM is used anywhere in the verifi
 
 Two external audits of this repository were run in December 2026, plus two judge passes by Gemini 4 Neon (first result FAIL, second PASS WITH FINDINGS). Every reproduced defect was fixed with regression tests. The audit responses, including what remains open, are [docs/criticisms/AUDIT-RESPONSE.md](docs/criticisms/AUDIT-RESPONSE.md) and the judge reports in docs/. The published criticisms of formalizing law in Lean are collected in [docs/criticisms/REGISTER.md](docs/criticisms/REGISTER.md), each with Semantica's verdict on itself: 21 answered, 16 partial, 0 open gaps.
 
-Compositional grounding (rule C1, semantica/compositional.py) exists beside the strict rules: it grounds clause by clause with span-pinned Opaque predicates for the parts it cannot ground, carries any ungrounded remainder of a clause as Opaque instead of dropping it, and refuses provisions carrying a printed open-texture blocker term (reasonable, adequate, sufficient, satisfied that, fraudulent, infirmity, and more) or conflicting modalities. Declared phrase maps (semantica/phrase_maps.py) standardize predicate names, blank rule heads and subjects as scaffolding, name interval variables, and declare conditional heads whose claim form is a disjunction or an unless. On benchmark100 it reaches 59 of 139 provisions with at least one real grounded condition (50 grounded, 9 partly, 55 opaque-only, 25 refused), against 2 of 139 for the strict pipeline alone. Under the climb standard (benchmark100/run_climb.py: the pre-registered faithful model must verify and every mutation must be refuted), 53 of the 80 deterministic provisions are grounded. The SIR arithmetic extension (exact rational terms: products, sums, differences, min and max, compared term against term) and the whole-claim case-split patterns grounded 17 of the 20 provisions whose models the earlier SIR could not express; the other three stay blocked on named reasons (a sibling-case model gap, a truncated harvest, a calendar duration). No mixed or open_or_delegated provision is grounded, partly grounded, or carries a grounded condition. An opaque-only reference is not semantic coverage of a provision's substance. Not yet done: no head-to-head accuracy comparison against direct LLM reading has been run.
+Compositional grounding (rule C1, semantica/compositional.py) uses named conditions and opaque predicates. On [139 development provisions](benchmark100/COMPOSITIONAL.md) it finds at least one comparison in 60 (50 classified grounded and 10 partly grounded), with 39 opaque-only and 40 refused. The [local mutation benchmark](benchmark100/CLIMB.md) passes 53 of 80 deterministic models. Twenty of those 53 trigger the external scope guard. A local match does not establish the effect of a whole statute. Phrase maps were developed on this corpus. These numbers measure development coverage, with no estimate for unseen legislation.
 
 ## Proof Lab
 
@@ -146,7 +160,14 @@ def elector (age : Nat) (citizen on_polling_day : Bool) : Prop :=
   age ≥ 18 ∧ citizen ∧ on_polling_day
 ```
 
-The Lean bridge type-checks the file with the real Lean kernel (Lean 4.23.0), extracts the named definition, and Semantica checks its meaning against the grounded source:
+The [worked example](examples/lean-condition/) includes the original and faulty declarations, source and both replayable results. Save the source in `source.txt` and the definition in `Model.lean`. From a checkout with elan and Lean 4.36.0 installed, run these commands on **trusted local modules only**. Compiling Lean can execute code.
+
+```bash
+python tools/lean_bridge.py source.txt Model.lean elector > result.json
+python tools/lean_bridge.py source.txt Model.lean elector --replay result.json
+```
+
+The bridge checks the original declaration against the exported expression and, for a positive verdict, the grounded condition. The standard finite check also runs.
 
 ```
 lean_compiles: True
@@ -156,7 +177,7 @@ worlds checked: 604 admissible worlds in the declared domain
 
 The certificate carries the source text and its SHA-256, the reference expression `(age ≥ 18 ∧ citizen ∧ on_polling_day)`, the candidate, the grounding rules used, the evidence spans, and the result. `semantica verify certificate.json` re-grounds the source, re-parses the candidate, and re-runs the kernel before accepting any of it.
 
-The trusted computing base is the kernel (`semantica/kernel.py`), the SIR semantics (`semantica/sir.py`), and the grounding rules named in each certificate (`semantica/grounding.py`). Everything else, including whoever or whatever wrote the model, is untrusted.
+The SIR result depends on the parser, grounding, domain, evaluator, certificate code and any selected solver. The Lean path additionally trusts the pinned toolchain, trusted input module and SIR-to-Lean proof statement generator. Its replay rebuilds proofs without the exporter. The embedded SIR certificate alone cannot establish a Lean claim.
 
 ## How it works
 
@@ -245,7 +266,7 @@ semantica init my-project
 
 ### Tools
 
-- `tools/lean_bridge.py source.txt model.lean <definition>`: type-checks a real .lean file with the Lean kernel found on PATH or in `~/.elan/bin`, extracts one named definition textually, and checks its meaning. Verdicts: VERIFIED or REFUTED as usual; LEAN-REJECTS when the file does not compile; UNSUPPORTED when the body is outside the textual fragment.
+- `tools/lean_bridge.py source.txt Model.lean symbol` checks a standalone Lean declaration. Both bridge entry points now require elaboration and proof.
 - The elaboration path, `check_lean_model_elaborated` in the same tool, goes further: the file is built by the real Lean toolchain (v4.36.0) in a throwaway Lake project, and lean/export, a Lean program in this repo, lowers the elaborated definition: helper definitions unfolded, let bindings substituted, if/then/else case-split, linear and rational arithmetic normalized (1.5 * rate ≥ 200 lowers to rate ≥ 400/3), structure projections named (p.age, p.citizen), and bounded Nat quantifiers expanded over their range. The Lean version is recorded in every result. Non-linear and higher-order constructs are UNSUPPORTED, named.
 - `tools/smt_crosscheck.py`: compares the exhaustive kernel against a Z3 encoding on the benchmark corpus plus generated expression pairs, and replays every SMT witness through direct evaluation.
 - Optional dependencies: `pip install ".[smt]"` for z3-solver, `pip install ".[dev]"` for z3-solver plus Hypothesis (the fuzz tests). The package itself has no required dependencies.

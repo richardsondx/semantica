@@ -32,3 +32,9 @@ jobs:
         run: python -m pytest -q
       - name: Run the SMT cross-check against the kernel
         run: python tools/smt_crosscheck.py
+      - name: Check attack counts, report drift and transfer controls
+        run: |
+          python benchmark_sclb/run_sclb.py
+          git diff --exit-code benchmark_sclb/RESULTS.md
+          python benchmark100/transfer.py
+          python -m benchmark_sclb.probes

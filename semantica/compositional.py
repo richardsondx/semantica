@@ -936,6 +936,7 @@ def interpret_source_compositional(text: str, context=None,
         add_domain(var)
         spans.append(_span(text, base, base + len(clause),
                            "C1-compositional"))
+        spans[-1]["opaque_fallback"] = True
         notes.append(
             f"Opaque clause: the words {clause!r} are carried as "
             f"the uninterpreted predicate {var}. The certificate "
@@ -1111,6 +1112,12 @@ def interpret_source_compositional(text: str, context=None,
 
     if not domains:
         raise UnsupportedSource("nothing could be grounded or carried")
+    # A parsed subordinate force is useful structural evidence even
+    # when its content is opaque. Certificate issuance still refuses it.
+    if (modality and not subordinate_scoped and spans
+            and all(s.get("opaque_fallback") for s in spans)):
+        raise UnsupportedSource("normative force alone cannot establish a rule "
+                                "whose entire content is an opaque fallback")
     return Interpretation(
         expr=expr, domain=merge_domains(*domains),
         rules_used=["C1-compositional"], spans=spans,

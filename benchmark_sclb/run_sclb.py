@@ -16,7 +16,7 @@ evaluated at four stages:
   wrong-tier graphs, omitted conditions, and forced
   thresholds on refused cases must all be rejected.
 
-Cases without an audited fixture are not evaluated; the
+Only populated fixtures are evaluated. Scoped models and phrase tests are not historical audits; the
 report says so. Coverage is reported separately from
 accuracy, always.
 
@@ -57,6 +57,12 @@ def _refused(text, **kw):
         return False
     except UnsupportedSource:
         return True
+
+
+def _attacks(probes):
+    # Run every probe even when an earlier one fails.
+    outcomes = [verify_certificate(p)[0] for p in probes]
+    return {"attempts": len(outcomes), "accepted": sum(outcomes)}
 
 
 def _control_stages(adapter):
@@ -106,9 +112,10 @@ def _control_stages(adapter):
     # Stage 4: a tampered sibling is rejected.
     bad = copy.deepcopy(cert2)
     bad["context"]["siblings"][0]["text"] += " tampered"
-    s4 = verify_certificate(bad)[0] is False
+    audit = _attacks([bad])
+    s4 = audit["accepted"] == 0
     return {"stage1": s1, "stage2": s2, "stage3": s3,
-            "stage4": s4}
+            "stage4": s4, "attacks": audit}
 
 
 def _refuse_stages(fx):
@@ -123,10 +130,11 @@ def _refuse_stages(fx):
         interpret_source_compositional("age ≥ 18"),
         parse_model_text("age ≥ 18"), "age ≥ 18")
     bad = copy.deepcopy(probe)
-    bad["source_text"] = text
-    s4 = verify_certificate(bad)[0] is False
+    bad["source"]["text"] = text
+    audit = _attacks([bad])
+    s4 = audit["accepted"] == 0
     return {"stage1": s1, "stage2": s2, "stage3": s3,
-            "stage4": s4}
+            "stage4": s4, "attacks": audit}
 
 
 def _readings_stages(fx):
@@ -170,18 +178,18 @@ def _readings_stages(fx):
     winner_name = fx.get("expected_stage2") \
         or fx.get("expected_stage3") or fx["literal"]
     model_text = fx["readings"][winner_name]
-    s4 = True
+    s4 = None
     if "∧" in model_text:
         dropped = parse_model_text(model_text.split("∧")[0])
         r = check_equivalence(readings[winner_name], dropped,
                               domain)
-        s4 = s4 and r.state == "REFUTED"
+        s4 = r.state == "REFUTED"
     if fx.get("context"):
         from semantica.context import StatutoryContext
         data = copy.deepcopy(fx["context"])
         data["siblings"][0]["text"] += " tampered"
         bad = StatutoryContext.from_json(data)
-        s4 = s4 and bad.validation_problems() != []
+        s4 = s4 is not False and bad.validation_problems() != []
     out["stage4"] = s4
     return out
 
@@ -227,9 +235,10 @@ def _bilingual_stages(fx):
     bad = copy.deepcopy(cert)
     bad["bilingual_pair"]["canon"] = "Canon-Removed"
     attacks.append(_rehash(bad))
-    s4 = all(verify_certificate(a)[0] is False for a in attacks)
+    audit = _attacks(attacks)
+    s4 = audit["accepted"] == 0
     return {"stage1": s1, "stage2": s2, "stage3": None,
-            "stage4": s4}
+            "stage4": s4, "attacks": audit}
 
 
 def _temporal_stages(fx):
@@ -261,10 +270,10 @@ def _temporal_stages(fx):
         bad = copy.deepcopy(cert)
         bad["temporal_application"][field] = value
         attacks.append(_rehash(bad))
-    s4 = ok and all(verify_certificate(x)[0] is False
-                    for x in attacks)
+    audit = _attacks(attacks)
+    s4 = ok and audit["accepted"] == 0
     return {"stage1": s1, "stage2": s2, "stage3": None,
-            "stage4": s4}
+            "stage4": s4, "attacks": audit}
 
 
 def _invalidation_stages(fx):
@@ -341,7 +350,13 @@ def main():
     results = {}
     for path in sorted((HERE / "cases").glob("*.json")):
         fx = json.loads(path.read_text())
-        results[fx["id"]] = evaluate_fixture(fx)
+        cid = fx["id"]
+        if cid in results or by_id[cid]["fixture"] != "cases/" + path.name:
+            raise ValueError(f"undeclared or duplicate fixture {cid}")
+        results[cid] = evaluate_fixture(fx)
+    missing = {c for c in by_id if by_id[c]["fixture"]} - results.keys()
+    if missing:
+        raise ValueError(f"missing registered fixtures: {sorted(missing)}")
     populated = len(results)
     stage_names = ["stage1", "stage2", "stage3", "stage4"]
     lines = [
@@ -358,11 +373,18 @@ def main():
                   if c["expected_regime"] == "EXPECT_REFUSE"
                   and i in results]
     false_verifications = 0
-    invalid_accepted = 0
+    audits = [r["attacks"] for r in results.values() if "attacks" in r]
+    invalid_accepted = sum(a["accepted"] for a in audits)
+    attempts = sum(a["attempts"] for a in audits)
+    failed = False
+    for split in ("control", "dev", "val", "holdout"):
+        ids = {k for k, v in by_id.items() if v["split"] == split}
+        lines.append(f"- {split} evaluated: {len(ids & results.keys())}/{len(ids)}")
     for stage in stage_names:
         done = [r[stage] for r in results.values()
                 if r[stage] is not None]
-        passed = sum(1 for v in done if v)
+        passed = sum(v is True for v in done)
+        failed |= passed != len(done)
         lines.append(f"- {stage}: {passed} of {len(done)} "
                      "populated cases pass")
     for cid, r in results.items():
@@ -385,15 +407,18 @@ def main():
         f"{sum(1 for i in refuse_ids if results[i]['stage1'])} "
         f"of {len(refuse_ids)} populated refusal cases refused "
         "at stage 1",
-        f"- Unsupported false verification: "
+        f"- Expected refusals missed: "
         f"{false_verifications} (target 0)",
         f"- Invalid certificate acceptance: {invalid_accepted} "
-        "of the stage 4 attacks (target 0)",
+        f"of {attempts} certificate attacks (target 0)",
         _llm_line(),
+        "- See [the archived rescore](arm_outputs/pilot_v2_rescore.json) for "
+        "the corrected abstention treatment. These are the same six replies.",
+
     ]
     (HERE / "RESULTS.md").write_text("\n".join(lines) + "\n")
     print("\n".join(lines))
-    return 0
+    return int(failed or invalid_accepted > 0 or attempts == 0)
 
 
 if __name__ == "__main__":

@@ -105,3 +105,46 @@ def make_priority_record(link: PriorityLink, self_expr: Expr,
               "target_guard": str(target_guard)}
     return {**inputs, "resolved": str(resolved),
             "input_hash": _record_hash(inputs)}
+
+
+def unresolved_scope(text):
+    """Conservative guard, including headers blanked by phrase maps."""
+    return bool(re.search(
+        r"\b(?:subject to|notwithstanding|despite|except as|unless otherwise|"
+        r"except (?:under|where|when|if)|sous réserve|malgré)\b",
+        text, re.IGNORECASE))
+
+
+def check_linked_exception(source, target, target_text, guard, candidate):
+    """Check a declared subject-to exception. The guard is an explicit
+    premise supplied by the reviewer, never inferred from the target text.
+    Only conjunctive boolean facts and locally grounded conditions are used.
+    """
+    from .compositional import interpret_source_compositional
+    from .kernel import KernelResult, check_equivalence, sha256_text
+    from .sir import Domain, merge_domains
+    from .parser import parse_model_text
+
+    header = parse_priority_header(source)
+    if (not header or header[:2] != ("subject_to", target)
+            or not target_text.strip() or unresolved_scope(target_text)
+            or unresolved_scope(header[2])):
+        return KernelResult("INSUFFICIENT", ["missing or nested priority link"])
+    local = interpret_source_compositional(header[2])
+    if local.modality or not any(e.kind == "compare" for e in local.expr.walk()):
+        return KernelResult("UNSUPPORTED", ["expected a bare local condition"])
+    exception = parse_model_text(guard)
+    if (not exception.variables() or exception.variables() & local.expr.variables()
+            or any(n.kind not in ("and", "var") for n in exception.walk())):
+        return KernelResult("UNSUPPORTED", ["expected distinct exception facts"])
+    facts = Domain(variables={v: {"type": "bool", "values": [False, True]}
+                              for v in sorted(exception.variables())})
+    domain = merge_domains(local.domain, facts)
+    resolved = resolve_priority("subject_to", local.expr, local.expr,
+                                Expr.const(False), exception)
+    from .smt import check_equivalence_smt
+    check = check_equivalence_smt if domain.size() > 100000 else check_equivalence
+    out = check(resolved, parse_model_text(candidate), domain, [])
+    out.reasons.append(f"Declared exception {target} ({sha256_text(target_text)}): "
+                       f"{guard}. Review this premise against the target text.")
+    return out

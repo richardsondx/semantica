@@ -165,6 +165,8 @@ def main():
     if "--ids" in sys.argv:
         only = set(sys.argv[sys.argv.index("--ids") + 1].split(","))
     lines = ["# Deterministic-slice climb", ""]
+    from semantica.priority import unresolved_scope
+    flagged = []
     det_grounded = 0
     det_total = 0
     false_accepts = []
@@ -180,6 +182,8 @@ def main():
             det_total += 1
             if r["status"] == "grounded":
                 det_grounded += 1
+                if unresolved_scope(p["text_en"]):
+                    flagged.append(p["id"])
         else:
             # A false accept is a mixed or open provision that
             # acquired a grounded condition. A provision carried
@@ -189,7 +193,10 @@ def main():
                 false_accepts.append(r)
             elif r["status"] != "refused":
                 opaque_only.append(r)
-    lines.append(f"- deterministic grounded: {det_grounded}/{det_total}")
+    lines.append(f"- Local models passing mutation checks: {det_grounded}/{det_total}")
+    lines.append(f"- Of those, {len(flagged)} trigger the unresolved scope guard. "
+                 "These local results cannot certify the whole provision.")
+    lines.append("- Flagged provisions: " + ", ".join(flagged))
     lines.append(f"- false accepts (mixed/open with a grounded "
                  f"condition): {len(false_accepts)}")
     lines.append(f"- mixed/open carried opaque-only (no grounded "

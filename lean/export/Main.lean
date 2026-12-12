@@ -126,6 +126,28 @@ def isTypeName (env : Environment) (e : Expr) (n : Name) : Bool :=
   | .const m _ => m == n
   | _ => false
 
+-- Preserve truncation at every Nat subtraction, including nested terms.
+partial def typedTerm (e : Expr) : Except String String := do
+  let num := fun n : Nat => jObj [("kind", jStr "num"), ("value", toString n)]
+  let pair := fun op a b => jObj [("kind", jStr "arith"), ("value", jStr op),
+                                    ("args", jArr [a, b])]
+  if let some n := natLit? e then return num n
+  if let .fvar id := e then return sirVar id.name.toString
+  let args := e.getAppArgs
+  let some fn := e.getAppFn.constName? | throw "unsupported term"
+  if !(fn == ``HSub.hSub || fn == ``HAdd.hAdd || fn == ``HMul.hMul) then
+    throw "unsupported arithmetic operator"
+  if args.size < 6 then throw "missing arithmetic types"
+  let ty := args[0]!
+  if !(ty.isConstOf ``Nat || ty.isConstOf ``Int) ||
+     args[1]! != ty || args[2]! != ty then throw "unsupported mixed arithmetic"
+  let a ← typedTerm args[args.size - 2]!
+  let b ← typedTerm args[args.size - 1]!
+  if fn == ``HAdd.hAdd then return pair "add" a b
+  if fn == ``HMul.hMul then return pair "mul" a b
+  let d := pair "sub" a b
+  return if ty.isConstOf ``Nat then pair "max" (num 0) d else d
+
 mutual
 
 /-- Lower an arithmetic expression to a linear form. -/
@@ -141,22 +163,14 @@ partial def lowerLin (ctx : LowerCtx) (locals : List (String × Expr)) :
           let a ← lowerLin ctx locals args[args.size - 2]!
           let b ← lowerLin ctx locals args[args.size - 1]!
           return a.add b
-      | some ``HSub.hSub =>
-          let a ← lowerLin ctx locals args[args.size - 2]!
-          let b ← lowerLin ctx locals args[args.size - 1]!
-          return a.sub b
+      | some ``HSub.hSub => throw "subtraction requires typed lowering"
       | some ``HMul.hMul =>
           let a ← lowerLin ctx locals args[args.size - 2]!
           let b ← lowerLin ctx locals args[args.size - 1]!
           if a.coeffs.isEmpty then return b.scale a.const
           else if b.coeffs.isEmpty then return a.scale b.const
           else throw "non-linear multiplication is outside the fragment"
-      | some ``HDiv.hDiv =>
-          let a ← lowerLin ctx locals args[args.size - 2]!
-          let b ← lowerLin ctx locals args[args.size - 1]!
-          if b.coeffs.isEmpty && b.const != 0 then
-            return a.scale (1 / b.const)
-          else throw "division by a non-constant is outside the fragment"
+      | some ``HDiv.hDiv => throw "division semantics unsupported"
       | some ``Neg.neg =>
           let a ← lowerLin ctx locals args[args.size - 1]!
           return a.neg
@@ -226,6 +240,8 @@ partial def lowerProp (ctx : LowerCtx) (locals : List (String × Expr)) :
         else throw s!"malformed application {e}"
       match fn.constName? with
       | some n =>
+          if [``LE.le, ``LT.lt, ``GE.ge, ``GT.gt].contains n then
+            return ← lowerPropDispatch ctx locals e fn args
           if let some info := ctx.env.getProjectionFnInfo? n then
             let arg := args[args.size - 1]!
             match arg, ctx.env.getProjectionStructureName? n with
@@ -307,9 +323,7 @@ partial def lowerEq (ctx : LowerCtx) (locals : List (String × Expr))
       let inner ← lowerProp ctx locals a
       return if v then inner else sirNot inner
   | _, _ =>
-      let la ← lowerLin ctx locals a
-      let lb ← lowerLin ctx locals b
-      return ← compareOfLin "==" la lb
+      return ← lowerCompare ctx locals "==" a b
 
 /-- Normalize a comparison of two linear forms to var OP const,
 dividing through by a single variable's coefficient. -/
@@ -335,6 +349,12 @@ partial def compareOfLin (op : String) (a b : Lin) : Except String String := do
 
 partial def lowerCompare (ctx : LowerCtx) (locals : List (String × Expr))
     (op : String) (a b : Expr) : Except String String := do
+  let hasSub := fun (x : Expr) => (x.find? (fun z => z.isConstOf ``HSub.hSub)).isSome
+  if hasSub a || hasSub b then
+    let x ← typedTerm a
+    let y ← typedTerm b
+    return jObj [("kind", jStr "compare"), ("op", jStr op), ("var", jStr ""),
+                 ("value", "null"), ("args", jArr [x, y])]
   let la ← lowerLin ctx locals a
   let lb ← lowerLin ctx locals b
   return ← compareOfLin op la lb
@@ -399,7 +419,7 @@ end
 
 def paramKind (env : Environment) (type : Expr) : String :=
   match type.getAppFn.constName? with
-  | some ``Nat => "int"
+  | some ``Nat => "nat"
   | some ``Int => "int"
   | some ``Rat => "rat"
   | some ``Bool => "bool"

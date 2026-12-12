@@ -49,6 +49,10 @@ class GroundingRule:
 
 
 RULES = {
+    "G5-age-interval": GroundingRule(
+        "G5-age-interval", "Two explicit bounds on one person's age.",
+        "Both age limits apply to the same whole-year age. At least and "
+        "at most include their endpoints. Over and under exclude them."),
     "G1-at-least": GroundingRule(
         "G1-at-least", "'at least N' means >= N (boundary included).",
         "The phrase 'at least N' includes N itself."),
@@ -459,6 +463,34 @@ def _ground_g3fr(text: str) -> Interpretation | None:
         inert_patterns=_FR_INERT_PATTERNS)
 
 
+# Whole-clause interval grammar. The role is the single subject of
+# the condition. No corpus identifiers, default outcome or implicit age.
+_INTERVAL = re.compile(
+    rf"\s*(?:an?|the|every|each) (?:applicant|employee|person|individual|worker|member) "
+    rf"(?P<mode>must be|shall be|is) (?P<low>at least|over|more than) "
+    rf"(?P<a>{_WNUM}),? (?:but|and) "
+    rf"(?P<high>under|less than|at most|no more than) (?P<b>{_WNUM}) "
+    rf"years (?:old|of age)\.?\s*", re.IGNORECASE)
+
+
+def _ground_interval(text):
+    m = _INTERVAL.fullmatch(text)
+    if not m:
+        return None
+    lower = ">=" if m["low"].lower() == "at least" else ">"
+    upper = "<" if m["high"].lower() in ("under", "less than") else "<="
+    a, b = _parse_number(m["a"]), _parse_number(m["b"])
+    if b > AGE_MAX or a + (lower == ">") > b - (upper == "<"):
+        raise UnsupportedSource("empty or out-of-range whole-year interval")
+    rid = "G5-age-interval"
+    return Interpretation(
+        Expr.and_(Expr.compare("age", lower, a), Expr.compare("age", upper, b)),
+        int_domain("age", 0, AGE_MAX, unit="years"), rules_used=[rid],
+        spans=[_span(text, m.start("low"), m.end("a"), rid),
+               _span(text, m.start("high"), m.end("b"), rid)],
+        quantity="age", modality=None if m["mode"].lower() == "is" else "obligation")
+
+
 def interpret_source(source_text: str) -> Interpretation:
     """Build the reference interpretation for a source text.
 
@@ -467,6 +499,9 @@ def interpret_source(source_text: str) -> Interpretation:
     given, so offsets in a certificate always index the certificate's
     own source text.
     """
+    interval = _ground_interval(source_text)
+    if interval is not None:
+        return interval
     g2 = _ground_g2(source_text)
     if g2 is not None:
         return g2

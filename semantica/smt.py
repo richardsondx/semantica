@@ -79,13 +79,17 @@ def _term_to_z3(z3, term, ints, reals=None):
     raise SMTUnavailable(f"term kind {term.kind} has no SMT encoding")
 
 
-def _to_z3(z3, expr, ints, bools, dates, reals=None):
+def _to_z3(z3, expr, ints, bools, dates, reals=None, enums=None):
     if expr.kind == "compare":
         from fractions import Fraction
         if expr.args:  # generalized term comparison
             return _OPS[expr.op](
                 _term_to_z3(z3, expr.args[0], ints, reals),
                 _term_to_z3(z3, expr.args[1], ints, reals))
+        if enums and expr.var in enums and isinstance(expr.value, str):
+            # An enum label encodes as its declared index.
+            return _OPS[expr.op](ints[expr.var],
+                                 enums[expr.var].index(expr.value))
         if expr.var in dates and isinstance(expr.value, str):
             import datetime as _dt
             v = _dt.date.fromisoformat(expr.value).toordinal()
@@ -100,23 +104,23 @@ def _to_z3(z3, expr, ints, bools, dates, reals=None):
     if expr.kind == "const":
         return z3.BoolVal(bool(expr.value))
     if expr.kind == "and":
-        return z3.And(*[_to_z3(z3, a, ints, bools, dates, reals) for a in expr.args])
+        return z3.And(*[_to_z3(z3, a, ints, bools, dates, reals, enums) for a in expr.args])
     if expr.kind == "or":
-        return z3.Or(*[_to_z3(z3, a, ints, bools, dates, reals) for a in expr.args])
+        return z3.Or(*[_to_z3(z3, a, ints, bools, dates, reals, enums) for a in expr.args])
     if expr.kind == "not":
-        return z3.Not(_to_z3(z3, expr.args[0], ints, bools, dates, reals))
+        return z3.Not(_to_z3(z3, expr.args[0], ints, bools, dates, reals, enums))
     if expr.kind == "unless":
         base, exception = expr.args
-        return z3.Or(_to_z3(z3, exception, ints, bools, dates, reals),
-                     _to_z3(z3, base, ints, bools, dates, reals))
+        return z3.Or(_to_z3(z3, exception, ints, bools, dates, reals, enums),
+                     _to_z3(z3, base, ints, bools, dates, reals, enums))
     if expr.kind == "modal":
-        return _to_z3(z3, expr.args[0], ints, bools, dates, reals)
+        return _to_z3(z3, expr.args[0], ints, bools, dates, reals, enums)
     if expr.kind == "decide":
         args = expr.args
-        out = _to_z3(z3, args[-1], ints, bools, dates, reals)
+        out = _to_z3(z3, args[-1], ints, bools, dates, reals, enums)
         for i in range(len(args) - 3, -1, -2):
-            out = z3.If(_to_z3(z3, args[i], ints, bools, dates, reals),
-                        _to_z3(z3, args[i + 1], ints, bools, dates, reals), out)
+            out = z3.If(_to_z3(z3, args[i], ints, bools, dates, reals, enums),
+                        _to_z3(z3, args[i + 1], ints, bools, dates, reals, enums), out)
         return out
     raise SMTUnavailable(f"expression kind {expr.kind} has no SMT encoding")
 
@@ -146,6 +150,7 @@ def check_equivalence_smt(reference: Expr, candidate: Expr, domain: Domain,
 
     ints, bools, reals = {}, {}, {}
     dates = set()
+    enums = {}
     for name, spec in domain.variables.items():
         if spec["type"] == "bool":
             bools[name] = z3.Bool(name)
@@ -155,8 +160,13 @@ def check_equivalence_smt(reference: Expr, candidate: Expr, domain: Domain,
             ints[name] = z3.Int(name)
             if spec["type"] == "date":
                 dates.add(name)
+            if spec["type"] == "enum":
+                enums[name] = list(spec["values"])
     bounds = []
     for name, var in ints.items():
+        if name in enums:
+            bounds += [var >= 0, var <= len(enums[name]) - 1]
+            continue
         if name in dates:
             import datetime as _dt
             vals = domain.variables[name]["values"]
@@ -172,7 +182,7 @@ def check_equivalence_smt(reference: Expr, candidate: Expr, domain: Domain,
         lo, hi = min(vals), max(vals)
         bounds += [var >= z3.Q(lo.numerator, lo.denominator),
                    var <= z3.Q(hi.numerator, hi.denominator)]
-    asm = [_to_z3(z3, a, ints, bools, dates, reals) for a in assumptions]
+    asm = [_to_z3(z3, a, ints, bools, dates, reals, enums) for a in assumptions]
 
     s = z3.Solver()
     s.add(bounds + asm)
@@ -181,8 +191,8 @@ def check_equivalence_smt(reference: Expr, candidate: Expr, domain: Domain,
             "INCONSISTENT",
             ["declared assumptions admit no world in the domain; "
              "certifying from contradictory premises would be vacuous"])
-    s.add(_to_z3(z3, ref_inner, ints, bools, dates, reals)
-          != _to_z3(z3, cand_inner, ints, bools, dates, reals))
+    s.add(_to_z3(z3, ref_inner, ints, bools, dates, reals, enums)
+          != _to_z3(z3, cand_inner, ints, bools, dates, reals, enums))
     if s.check() == z3.unsat:
         return KernelResult(
             "VERIFIED",
@@ -204,7 +214,10 @@ def check_equivalence_smt(reference: Expr, candidate: Expr, domain: Domain,
             witness[name] = Fraction(v.numerator_as_long(),
                                      v.denominator_as_long())
     for name, var in ints.items():
-        if name in dates:
+        if name in enums:
+            code = m[var].as_long() if m[var] is not None else 0
+            witness[name] = enums[name][code]
+        elif name in dates:
             import datetime as _dt
             ordinal = m[var].as_long() if m[var] is not None else \
                 _dt.date.fromisoformat(min(domain.variables[name]["values"])).toordinal()

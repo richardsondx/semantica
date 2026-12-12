@@ -71,6 +71,14 @@ class Expr:
         return Expr("compare", args=(lhs, rhs), op=op)
 
     @staticmethod
+    def label(value: str) -> "Expr":
+        """A finite-enum label term (the value of an enum
+        variable, for example a termination cause). Labels
+        appear only as one side of an equality comparison
+        against an enum variable."""
+        return Expr("label", value=str(value))
+
+    @staticmethod
     def var(name: str) -> "Expr":
         return Expr("var", var=name)
 
@@ -137,6 +145,8 @@ class Expr:
             if self.var not in world:
                 raise SIRerror(f"unbound variable: {self.var}")
             return world[self.var]
+        if self.kind == "label":
+            return self.value
         if self.kind == "num":
             return self.value
         if self.kind == "arith":
@@ -175,6 +185,11 @@ class Expr:
                     raise SIRerror(f"unbound variable: {self.var}")
                 lhs = world[self.var]
                 rhs = self.value
+                if isinstance(rhs, str) and self.unit != "date" \
+                        and self.op not in ("==", "!="):
+                    raise SIRerror(
+                        "enum labels compare by equality only; "
+                        f"{self.op} has no meaning for a label")
             return {
                 ">": lhs > rhs, ">=": lhs >= rhs, "<": lhs < rhs,
                 "<=": lhs <= rhs, "==": lhs == rhs, "!=": lhs != rhs,
@@ -236,7 +251,7 @@ class Expr:
             v = self.value
             d["value"] = v.numerator if v.denominator == 1 else \
                 {"fraction": f"{v.numerator}/{v.denominator}"}
-        if self.kind in ("const", "modal", "arith"):
+        if self.kind in ("const", "modal", "arith", "label"):
             d["value"] = self.value
         if self.args:
             d["args"] = [a.to_json() for a in self.args]
@@ -253,6 +268,8 @@ class Expr:
                     value=value, unit=d.get("unit"))
 
     def __str__(self) -> str:
+        if self.kind == "label":
+            return f"#{self.value}"
         if self.kind == "num":
             v = self.value
             return str(v.numerator) if v.denominator == 1 else \
@@ -268,6 +285,16 @@ class Expr:
             if self.args:
                 return f"{self.args[0]} {sym} {self.args[1]}"
             unit = f" {self.unit}" if self.unit else ""
+            if isinstance(self.value, str) and self.unit != "date" \
+                    and not (len(self.value) == 10
+                             and self.value[4] == "-"
+                             and self.value[7] == "-"):
+                # An enum label constant renders with its #
+                # marker so the text round-trips through the
+                # parser as a label, not as a variable. (A
+                # date-shaped string is a date constant and
+                # renders bare, as before.)
+                return f"{self.var} {sym} #{self.value}"
             return f"{self.var} {sym} {self.value}{unit}"
         if self.kind == "var":
             return self.var
@@ -356,6 +383,15 @@ class Domain:
                 for v in spec["values"]]
             variables[name] = s
         return Domain(variables=variables)
+
+
+def enum_domain(var: str, values: list) -> Domain:
+    """A finite enum variable: its values are string labels.
+    The label order is the declared order; the SMT and proof
+    backends encode a label by its index in this list, and
+    witnesses are translated back to labels."""
+    return Domain(variables={var: {"type": "enum",
+                                   "values": list(values)}})
 
 
 def int_domain(var: str, lo: int, hi: int, unit: str | None = None) -> Domain:

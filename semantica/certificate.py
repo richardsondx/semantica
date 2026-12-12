@@ -323,7 +323,9 @@ def build_certificate(source_text: str, interpretation: Interpretation,
                       created_by: str | None = None,
                       backend: str = "exhaustive",
                       validity_window: dict | None = None,
-                      source_uri: str | None = None) -> dict:
+                      source_uri: str | None = None,
+                      context=None,
+                      authority_chain: dict | None = None) -> dict:
     assumptions = assumptions or []
     extras = extra_interpretations or []
     extra_sources = extra_interpretation_sources or []
@@ -371,6 +373,17 @@ def build_certificate(source_text: str, interpretation: Interpretation,
     }
     if created_by:
         cert["created_by"] = created_by
+    if context is not None:
+        # The statutory context bundle rides in the core, so
+        # its section hashes are inside the integrity hash,
+        # and verification re-validates every section text
+        # against its pinned hash.
+        cert["context"] = context.to_json()
+    canons = getattr(interpretation, "canons_applied", None)
+    if canons:
+        cert["canons_applied"] = list(canons)
+    if authority_chain is not None:
+        cert["authority_chain"] = authority_chain
     cert["certificate_id"] = certificate_id(cert)
     return cert
 
@@ -412,6 +425,24 @@ def verify_certificate(cert: dict, source_text: str | None = None) -> tuple:
         if source_text is not None and src.get("text") != source_text:
             problems.append("certificate carries a different source text than supplied")
 
+        # Statutory context: every carried section text must
+        # match the hash pinned for it inside the core.
+        if cert.get("context") is not None:
+            from .context import StatutoryContext
+            _ctx = StatutoryContext.from_json(cert["context"])
+            problems += _ctx.validation_problems()
+            for _s in _ctx.sections():
+                if _s.to_json()["sha256"] != \
+                        _ctx.pinned_hashes.get(_s.id):
+                    problems.append(
+                        f"context section {_s.id} hash field "
+                        "disagrees with its text")
+        # Authority chain: replay the resolution from the
+        # carried graph snapshot and compare selections.
+        if cert.get("authority_chain") is not None:
+            from .authority import replay_chain
+            problems += replay_chain(cert["authority_chain"])
+
         reference = Expr.from_json(cert["reference"])
         candidate = Expr.from_json(cert["candidate"])
         domain = Domain.from_json(cert["domain"])
@@ -432,7 +463,20 @@ def verify_certificate(cert: dict, source_text: str | None = None) -> tuple:
                               cert.get("grounding_rules", [])]
             if "C1-compositional" in declared_rules:
                 from .compositional import interpret_source_compositional
-                grounded = interpret_source_compositional(text)
+                _ctx = None
+                if cert.get("context") is not None:
+                    from .context import StatutoryContext
+                    _ctx = StatutoryContext.from_json(cert["context"])
+                grounded = interpret_source_compositional(
+                    text, context=_ctx,
+                    canons=cert.get("canons_applied"),
+                    authority_chain=cert.get("authority_chain"))
+                if getattr(grounded, "canons_applied", []) != \
+                        cert.get("canons_applied", []):
+                    problems.append(
+                        "stated canons_applied do not match the "
+                        "canons that ground this source under "
+                        "its carried context")
             else:
                 grounded = interpret_source(text)
             grounded_modality = grounded.modality

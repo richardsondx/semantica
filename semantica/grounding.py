@@ -115,6 +115,7 @@ class Interpretation:
     quantity: str = ""
     notes: list = field(default_factory=list)        # declared scope notes
     modality: str | None = None   # obligation | permission | prohibition | None (a bare condition)
+    canons_applied: list = field(default_factory=list)  # canon ids applied to reach this reading (semantica/canons.py)
 
 
 class UnsupportedSource(SIRerror):

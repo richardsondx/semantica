@@ -69,7 +69,7 @@ def _term_to_cvc5(cvc5, tm, term: Expr, ints: dict):
     raise SMTUnavailable(f"term kind {term.kind} has no cvc5 encoding")
 
 
-def _to_cvc5(cvc5, tm, expr: Expr, ints: dict, bools: dict):
+def _to_cvc5(cvc5, tm, expr: Expr, ints: dict, bools: dict, enums=None):
     k = cvc5.Kind
     if expr.kind == "compare":
         from fractions import Fraction
@@ -79,6 +79,10 @@ def _to_cvc5(cvc5, tm, expr: Expr, ints: dict, bools: dict):
             return tm.mkTerm(op,
                              _term_to_cvc5(cvc5, tm, expr.args[0], ints),
                              _term_to_cvc5(cvc5, tm, expr.args[1], ints))
+        if enums and expr.var in enums and isinstance(expr.value, str):
+            # An enum label encodes as its declared index.
+            return tm.mkTerm(op, ints[expr.var],
+                             tm.mkInteger(enums[expr.var].index(expr.value)))
         x = ints[expr.var]
         if isinstance(expr.value, Fraction):
             v = tm.mkRational(expr.value.numerator, expr.value.denominator)
@@ -91,26 +95,26 @@ def _to_cvc5(cvc5, tm, expr: Expr, ints: dict, bools: dict):
     if expr.kind == "const":
         return tm.mkBoolean(bool(expr.value))
     if expr.kind == "and":
-        return tm.mkTerm(k.AND, *[_to_cvc5(cvc5, tm, a, ints, bools)
+        return tm.mkTerm(k.AND, *[_to_cvc5(cvc5, tm, a, ints, bools, enums)
                                    for a in expr.args])
     if expr.kind == "or":
-        return tm.mkTerm(k.OR, *[_to_cvc5(cvc5, tm, a, ints, bools)
+        return tm.mkTerm(k.OR, *[_to_cvc5(cvc5, tm, a, ints, bools, enums)
                                   for a in expr.args])
     if expr.kind == "not":
-        return tm.mkTerm(k.NOT, _to_cvc5(cvc5, tm, expr.args[0], ints, bools))
+        return tm.mkTerm(k.NOT, _to_cvc5(cvc5, tm, expr.args[0], ints, bools, enums))
     if expr.kind == "unless":
-        base = _to_cvc5(cvc5, tm, expr.args[0], ints, bools)
-        exc = _to_cvc5(cvc5, tm, expr.args[1], ints, bools)
+        base = _to_cvc5(cvc5, tm, expr.args[0], ints, bools, enums)
+        exc = _to_cvc5(cvc5, tm, expr.args[1], ints, bools, enums)
         return tm.mkTerm(k.OR, exc, base)
     if expr.kind == "modal":
-        return _to_cvc5(cvc5, tm, expr.args[0], ints, bools)
+        return _to_cvc5(cvc5, tm, expr.args[0], ints, bools, enums)
     if expr.kind == "decide":
         args = expr.args
-        out = _to_cvc5(cvc5, tm, args[-1], ints, bools)
+        out = _to_cvc5(cvc5, tm, args[-1], ints, bools, enums)
         for i in range(len(args) - 3, -1, -2):
             out = tm.mkTerm(k.ITE,
-                            _to_cvc5(cvc5, tm, args[i], ints, bools),
-                            _to_cvc5(cvc5, tm, args[i + 1], ints, bools), out)
+                            _to_cvc5(cvc5, tm, args[i], ints, bools, enums),
+                            _to_cvc5(cvc5, tm, args[i + 1], ints, bools, enums), out)
         return out
     raise SMTUnavailable(f"expression kind {expr.kind} has no cvc5 encoding")
 
@@ -141,10 +145,10 @@ def unsat_proof(reference: Expr, candidate: Expr, domain,
     if any(spec.get("type") == "date" for spec in domain.variables.values()):
         raise SMTUnavailable("date variables are not supported in "
                              "proof production yet")
-    if any(spec.get("type") not in ("int", "bool")
+    if any(spec.get("type") not in ("int", "bool", "enum")
            for spec in domain.variables.values()):
-        raise SMTUnavailable("only int and bool variables are "
-                             "supported in proof production yet")
+        raise SMTUnavailable("only int, bool and enum variables "
+                             "are supported in proof production yet")
     from .kernel import _split_modal
     rmode, rinner = _split_modal(reference)
     cmode, cinner = _split_modal(candidate)
@@ -154,11 +158,15 @@ def unsat_proof(reference: Expr, candidate: Expr, domain,
     slv = cvc5.Solver(tm)
     slv.setLogic("QF_LIA")
     slv.setOption("produce-proofs", "true")
-    ints, bools = {}, {}
+    ints, bools, enums = {}, {}, {}
     for name, spec in domain.variables.items():
-        if spec["type"] == "int":
+        if spec["type"] in ("int", "enum"):
             ints[name] = tm.mkConst(tm.getIntegerSort(), name)
-            lo, hi = min(spec["values"]), max(spec["values"])
+            if spec["type"] == "enum":
+                enums[name] = list(spec["values"])
+                lo, hi = 0, len(spec["values"]) - 1
+            else:
+                lo, hi = min(spec["values"]), max(spec["values"])
             slv.assertFormula(tm.mkTerm(
                 cvc5.Kind.AND,
                 tm.mkTerm(cvc5.Kind.GEQ, ints[name], tm.mkInteger(lo)),
@@ -166,10 +174,10 @@ def unsat_proof(reference: Expr, candidate: Expr, domain,
         else:
             bools[name] = tm.mkConst(tm.getBooleanSort(), name)
     for a in assumptions:
-        slv.assertFormula(_to_cvc5(cvc5, tm, a, ints, bools))
+        slv.assertFormula(_to_cvc5(cvc5, tm, a, ints, bools, enums))
     diff = tm.mkTerm(cvc5.Kind.DISTINCT,
-                     _to_cvc5(cvc5, tm, rinner, ints, bools),
-                     _to_cvc5(cvc5, tm, cinner, ints, bools))
+                     _to_cvc5(cvc5, tm, rinner, ints, bools, enums),
+                     _to_cvc5(cvc5, tm, cinner, ints, bools, enums))
     slv.assertFormula(diff)
     result = slv.checkSat()
     if result.isSat():

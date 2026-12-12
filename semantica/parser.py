@@ -23,6 +23,7 @@ _TOKEN_RE = re.compile(r"""
   | (?P<money>\$)
   | (?P<arith>[+\-*/])
   | (?P<comma>,)
+  | (?P<label>\#[A-Za-z_][A-Za-z0-9_]*)
   | (?P<ident>[A-Za-z_][A-Za-z0-9_]*)
   | (?P<ws>\s+)
 """, re.VERBOSE)
@@ -170,6 +171,9 @@ class _Parser:
             if t.kind == "num":
                 return Expr.num(-t.value), None
             return Expr.arith("mul", Expr.num(-1), t), None
+        if kind == "label":
+            self.next()
+            return Expr.label(val[1:]), None
         if kind == "date":
             raise SIRerror("dates are not arithmetic terms")
         if kind == "num" or kind == "money":
@@ -237,6 +241,15 @@ class _Parser:
                 return v.numerator
             return v
 
+        # var OP enum label (equality only)
+        if left.kind == "var" and right.kind == "label":
+            if op not in ("==", "!="):
+                raise SIRerror("enum labels compare by equality only")
+            return Expr.compare(left.var, op, right.value)
+        if left.kind == "label" and right.kind == "var":
+            if op not in ("==", "!="):
+                raise SIRerror("enum labels compare by equality only")
+            return Expr.compare(right.var, op, left.value)
         # var OP constant
         if left.kind == "var" and right.kind == "num":
             return Expr.compare(left.var, op, _plain(right.value),

@@ -1,0 +1,26 @@
+id: canon-remedial-liberal
+premise: >
+  Ontario's Interpretation Act, s. 10: every Act shall be
+  deemed remedial and shall receive such fair, large and
+  liberal construction and interpretation as will best
+  ensure the attainment of the object of the Act according
+  to its true intent, meaning and spirit. In
+  semantica/canons.py the canon triggers only when a
+  StatutoryContext carries a sibling with the role
+  remedial_directive, and it selects, among the readings
+  that survive the other applied canons, the reading that
+  covers the most involuntary losses. A tie selects
+  nothing. The positive example is the Rizzo context, where
+  the Employment Standards Act is read under s. 10.
+grounds:
+  - source: "terminated by an employer"
+    model: "termination_cause = #employer_voluntary ∨ termination_cause = #bankruptcy_order"
+refuses:
+  - source: "terminated by an employer"
+    why: "Without a remedial_directive sibling in the context, the canon does not trigger and selects nothing."
+  - source: "Every employer shall give an employee whose employment is terminated a written statement the employer considers sufficient."
+    why: "Open texture: 'considers sufficient' delegates judgment; a remedial directive does not convert it into a decidable condition."
+mutations:
+  - source: "terminated by an employer"
+    model: "direct_agent = #employer"
+    why: "The narrow agency reading covers one involuntary loss (a voluntary employer termination by the employer); the contextual reading covers two. Under a remedial directive the canon selects the wider coverage, so this reading is not selected."

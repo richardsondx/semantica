@@ -1,0 +1,27 @@
+id: canon-expressio-unius
+premise: >
+  Expressio unius est exclusio alterius, applied to a
+  statutory exclusion list: when a sibling section of the
+  same Act enumerates the cases in which a benefit is not
+  payable, the enumeration is the exclusion list. A cause
+  the legislature did not enumerate is not an implied
+  exclusion. In semantica/canons.py the canon triggers only
+  when a StatutoryContext declares a non-empty exclusion
+  set from a sibling section, and it rejects any reading
+  that leaves an unenumerated involuntary loss uncovered.
+  The positive example is the Rizzo context: the Ontario
+  Employment Standards Act exclusion list names employee
+  quitting, wilful misconduct, and frustration of contract;
+  bankruptcy is not in the list.
+grounds:
+  - source: "terminated by an employer"
+    model: "termination_cause = #employer_voluntary ∨ termination_cause = #bankruptcy_order"
+refuses:
+  - source: "terminated by an employer"
+    why: "Without a StatutoryContext declaring an exclusion list, the canon does not trigger and selects nothing; the two readings stay AMBIGUOUS."
+  - source: "An employee whose employment is terminated because of a work stoppage the Minister considers unreasonable is not entitled to notice."
+    why: "Open texture in the sibling material ('considers unreasonable') is not an enumerated exclusion; the canon does not rescue or use it."
+mutations:
+  - source: "terminated by an employer"
+    model: "direct_agent = #employer"
+    why: "The narrow agency reading leaves bankruptcy_order uncovered although the declared exclusion list does not enumerate it; the canon rejects this reading in the Rizzo context."

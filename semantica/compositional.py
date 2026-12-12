@@ -47,6 +47,7 @@ from .phrase_maps import EXTRA_PATTERNS as _EXTRA_PATTERNS
 from .phrase_maps import PREDICATES as _CANON_PREDICATES
 from .phrase_maps import SCAFFOLD as _CANON_SCAFFOLD
 from .phrase_maps import WITHIN_RENAMES as _WITHIN_RENAMES
+from .agency import CONTEXTUAL_SOURCES as _CONTEXTUAL_SOURCES
 from .sir import Domain, Expr, date_domain, int_domain, merge_domains
 
 _DAYS_MAX = 5000
@@ -293,10 +294,23 @@ def _span(text, start, end, rule):
             "rule": rule}
 
 
-def interpret_source_compositional(text: str) -> Interpretation:
+def interpret_source_compositional(text: str, context=None,
+                                   canons=None,
+                                   authority_chain=None) -> Interpretation:
     """Ground a provision compositionally. See the module docstring
     for the discipline. Raises UnsupportedSource when nothing in
-    the provision can be grounded or carried honestly."""
+    the provision can be grounded or carried honestly.
+
+    When the caller supplies declared statutory context plus
+    canons, or an authority chain, and the source is one of the
+    declared contextual sources (semantica/agency.py), the
+    grounded literal reading is put through the declared
+    resolution: canons (semantica/canons.py) or precedent
+    (semantica/authority.py) may select a competing declared
+    reading. The selection, its reasons, and the applied
+    canons are recorded on the interpretation, so a
+    certificate carrying the same context, canons, and chain
+    re-derives the same interpretation offline."""
     if not text or not text.strip():
         raise UnsupportedSource("empty source")
     blocker = _OPEN_TEXTURE_RE.search(text)
@@ -410,6 +424,12 @@ def interpret_source_compositional(text: str) -> Interpretation:
                 if _spec.get("type") == "date":
                     domains.append(date_domain(
                         var, _spec["values"][0], _spec["values"][1]))
+                    used_vars.add(var)
+                    return
+                if _spec.get("type") == "enum":
+                    domains.append(Domain(variables={
+                        var: {"type": "enum",
+                              "values": list(_spec["values"])}}))
                     used_vars.add(var)
                     return
                 _vals = list(_spec["values"])
@@ -978,7 +998,49 @@ def interpret_source_compositional(text: str) -> Interpretation:
 
     if not domains:
         raise UnsupportedSource("nothing could be grounded or carried")
-    return Interpretation(
+    interp = Interpretation(
         expr=expr, domain=merge_domains(*domains),
         rules_used=["C1-compositional"], spans=spans,
         quantity="", notes=notes, modality=modality)
+    if text.strip() in _CONTEXTUAL_SOURCES:
+        # A contextual source's declared readings range over
+        # the whole agency domain, including variables the
+        # literal reading does not use; the domain of the
+        # source is the agency domain.
+        from .agency import agency_domain
+        interp = Interpretation(
+            expr=interp.expr,
+            domain=merge_domains(interp.domain, agency_domain()),
+            rules_used=interp.rules_used, spans=interp.spans,
+            quantity=interp.quantity, notes=interp.notes,
+            modality=interp.modality)
+    # Declared contextual resolution: for a source with
+    # declared competing readings, supplied context + canons
+    # or a supplied authority chain may select a reading.
+    # Nothing is selected without those declared premises.
+    if (canons or authority_chain is not None) and \
+            text.strip() in _CONTEXTUAL_SOURCES:
+        from .agency import READINGS, agency_domain
+        selected, applied, extra_notes = None, [], []
+        if canons:
+            from .canons import apply_canons
+            out = apply_canons(context, READINGS, list(canons))
+            applied = out["applied"]
+            extra_notes = out["reasons"]
+            selected = out["selected"]
+        elif authority_chain is not None:
+            from .authority import AuthorityGraph, resolve
+            graph = AuthorityGraph.from_json(
+                authority_chain["graph"])
+            res = resolve(graph, authority_chain["provision"],
+                          authority_chain["query_date"])
+            extra_notes = res["reasons"]
+            selected = res["selected"]
+        if selected is not None and selected in READINGS:
+            return Interpretation(
+                expr=READINGS[selected], domain=agency_domain(),
+                rules_used=["C1-compositional"], spans=spans,
+                quantity="",
+                notes=notes + extra_notes,
+                modality=None, canons_applied=applied)
+    return interp

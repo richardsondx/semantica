@@ -38,10 +38,6 @@ import sys
 import urllib.request
 from pathlib import Path
 
-sys.path.insert(0, "/opt/muse/skills/custom-connector-setup/bin")
-from dynamic_credentials import (add_surrogate_to_request,  # noqa: E402
-                                 read_json_response)
-
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
@@ -109,6 +105,13 @@ def study_cases() -> list:
 
 
 def _call(prompt: str) -> str:
+    # The credential helper is imported lazily: it lives in
+    # the operator's environment, not in CI, and importing
+    # this module (as the harness tests do) must not require
+    # it. Only a live call does.
+    sys.path.insert(0, "/opt/muse/skills/custom-connector-setup/bin")
+    from dynamic_credentials import (add_surrogate_to_request,
+                                     read_json_response)
     req = urllib.request.Request(
         "https://openrouter.ai/api/v1/chat/completions",
         data=json.dumps({

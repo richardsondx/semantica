@@ -4,7 +4,7 @@
  "positive": [
   {
    "source": "been physically present in Canada for at least 1,095 days during the five years immediately before the date of his or her application",
-   "model": "(days ≥ 1095 ∧ physically_present_canada_during)",
+   "model": "(days ≥ 1095 ∧ within_five_year_window)",
    "via": "compositional"
   },
   {
@@ -44,7 +44,7 @@
   },
   {
    "source": "been physically present in Canada for at least 1,095 days during the five years immediately before the date of his or her application",
-   "model": "(days ≥ 1096 ∧ physically_present_canada_during)",
+   "model": "(days ≥ 1096 ∧ within_five_year_window)",
    "why": "Off-by-one boundary: 1,095 days exactly meets the text.",
    "via": "compositional"
   },

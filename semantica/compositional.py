@@ -589,7 +589,9 @@ def interpret_source_compositional(text: str, context=None,
                         "limb's claim."
                         if _wu.start() > 0 else ""))
                 return Expr.or_(Expr.not_(Expr.var(_pred_var)),
-                                Expr.compare(_var, _op, _val))
+                                Expr.compare(_var, _op, _val,
+                                             unit="date" if isinstance(
+                                                 _val, str) else None))
         # 1+2. Every declared opaque phrase and every numeric
         # condition in the piece, in text order, conjoined. A
         # piece may carry several (citizenship and polling day and
@@ -708,8 +710,10 @@ def interpret_source_compositional(text: str, context=None,
                 for var, op, value in built:
                     candidates.append(
                         (m.start(), m.end(), var, value,
-                         Expr.compare(var, op, value), build is None,
-                         _match_id))
+                         Expr.compare(var, op, value,
+                                      unit="date" if isinstance(
+                                          value, str) else None),
+                         build is None, _match_id))
         candidates.sort(key=lambda c: (-(c[1] - c[0]), c[0]))
         accepted = []
         for start, end, var, value, expr, is_within, mid in candidates:

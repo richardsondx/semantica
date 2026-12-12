@@ -140,6 +140,10 @@ A separate agent generated the cases after the code freeze. Another independentl
 
 [Results by family and limitations](ssvb/report/README.md) · [One error in just four of 1,280 combinations](ssvb/report/example.svg) · [Study protocol](ssvb/PROTOCOL.md)
 
+### What about different reasoning patterns?
+
+In a separate open test, Semantica accepted all 16 equivalent rewrites and caught all 16 deliberate errors. These rules compare quantities that change together, such as the filing date, service date and grace period. [See how they differ from the original 50 patterns and replay the checks](patterncheck/README.md).
+
 ## Quickstart
 
 ```bash

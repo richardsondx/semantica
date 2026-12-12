@@ -1,0 +1,629 @@
+{
+  "total": {
+    "credit": 32,
+    "pairs": 16,
+    "false_verifications": 0,
+    "baseline": 13,
+    "worlds": 15190,
+    "pass": true
+  },
+  "rows": [
+    {
+      "id": "Moving deadline",
+      "state": "VERIFIED",
+      "witness": null,
+      "expected": "VERIFIED",
+      "credit": true,
+      "baseline": "VERIFIED",
+      "profiles": {
+        "filed": 7,
+        "grace": 7,
+        "served": 7
+      },
+      "worlds": 343,
+      "reference_errors": 0,
+      "candidate_errors": 0,
+      "different": 0
+    },
+    {
+      "id": "Moving deadline",
+      "state": "REFUTED",
+      "witness": {
+        "filed": 0,
+        "grace": 0,
+        "served": 0
+      },
+      "expected": "REFUTED",
+      "credit": true,
+      "baseline": "VERIFIED",
+      "profiles": {
+        "filed": 7,
+        "grace": 7,
+        "served": 7
+      },
+      "worlds": 343,
+      "reference_errors": 0,
+      "candidate_errors": 0,
+      "different": 28
+    },
+    {
+      "id": "Shared budget",
+      "state": "VERIFIED",
+      "witness": null,
+      "expected": "VERIFIED",
+      "credit": true,
+      "baseline": "VERIFIED",
+      "profiles": {
+        "asked": 7,
+        "cap": 7,
+        "used": 7
+      },
+      "worlds": 343,
+      "reference_errors": 0,
+      "candidate_errors": 0,
+      "different": 0
+    },
+    {
+      "id": "Shared budget",
+      "state": "REFUTED",
+      "witness": {
+        "asked": 0,
+        "cap": 0,
+        "used": 1
+      },
+      "expected": "REFUTED",
+      "credit": true,
+      "baseline": "VERIFIED",
+      "profiles": {
+        "asked": 7,
+        "cap": 7,
+        "used": 7
+      },
+      "worlds": 343,
+      "reference_errors": 0,
+      "candidate_errors": 0,
+      "different": 112
+    },
+    {
+      "id": "Matching funds",
+      "state": "VERIFIED",
+      "witness": null,
+      "expected": "VERIFIED",
+      "credit": true,
+      "baseline": "VERIFIED",
+      "profiles": {
+        "grant": 5,
+        "own": 4
+      },
+      "worlds": 49,
+      "reference_errors": 0,
+      "candidate_errors": 0,
+      "different": 0
+    },
+    {
+      "id": "Matching funds",
+      "state": "REFUTED",
+      "witness": {
+        "grant": 0,
+        "own": 0
+      },
+      "expected": "REFUTED",
+      "credit": true,
+      "baseline": "VERIFIED",
+      "profiles": {
+        "grant": 5,
+        "own": 4
+      },
+      "worlds": 49,
+      "reference_errors": 0,
+      "candidate_errors": 0,
+      "different": 4
+    },
+    {
+      "id": "Combined price",
+      "state": "VERIFIED",
+      "witness": null,
+      "expected": "VERIFIED",
+      "credit": true,
+      "baseline": "VERIFIED",
+      "profiles": {
+        "budget": 7,
+        "price": 7,
+        "units": 7
+      },
+      "worlds": 343,
+      "reference_errors": 0,
+      "candidate_errors": 0,
+      "different": 0
+    },
+    {
+      "id": "Combined price",
+      "state": "REFUTED",
+      "witness": {
+        "budget": 0,
+        "price": 0,
+        "units": 1
+      },
+      "expected": "REFUTED",
+      "credit": true,
+      "baseline": "VERIFIED",
+      "profiles": {
+        "budget": 7,
+        "price": 7,
+        "units": 7
+      },
+      "worlds": 343,
+      "reference_errors": 0,
+      "candidate_errors": 0,
+      "different": 58
+    },
+    {
+      "id": "Balance tolerance",
+      "state": "VERIFIED",
+      "witness": null,
+      "expected": "VERIFIED",
+      "credit": true,
+      "baseline": "VERIFIED",
+      "profiles": {
+        "a": 7,
+        "b": 7,
+        "tol": 7
+      },
+      "worlds": 343,
+      "reference_errors": 0,
+      "candidate_errors": 0,
+      "different": 0
+    },
+    {
+      "id": "Balance tolerance",
+      "state": "REFUTED",
+      "witness": {
+        "a": 0,
+        "b": 1,
+        "tol": 0
+      },
+      "expected": "REFUTED",
+      "credit": true,
+      "baseline": "VERIFIED",
+      "profiles": {
+        "a": 7,
+        "b": 7,
+        "tol": 7
+      },
+      "worlds": 343,
+      "reference_errors": 0,
+      "candidate_errors": 0,
+      "different": 56
+    },
+    {
+      "id": "Overlapping windows",
+      "state": "VERIFIED",
+      "witness": null,
+      "expected": "VERIFIED",
+      "credit": true,
+      "baseline": "VERIFIED",
+      "profiles": {
+        "end": 7,
+        "finish": 7,
+        "other": 7,
+        "start": 7
+      },
+      "worlds": 2401,
+      "reference_errors": 0,
+      "candidate_errors": 0,
+      "different": 0
+    },
+    {
+      "id": "Overlapping windows",
+      "state": "REFUTED",
+      "witness": {
+        "end": 0,
+        "finish": 1,
+        "other": 0,
+        "start": 1
+      },
+      "expected": "REFUTED",
+      "credit": true,
+      "baseline": "VERIFIED",
+      "profiles": {
+        "end": 7,
+        "finish": 7,
+        "other": 7,
+        "start": 7
+      },
+      "worlds": 2401,
+      "reference_errors": 0,
+      "candidate_errors": 0,
+      "different": 252
+    },
+    {
+      "id": "Graduated deduction",
+      "state": "VERIFIED",
+      "witness": null,
+      "expected": "VERIFIED",
+      "credit": true,
+      "baseline": "REFUTED",
+      "profiles": {
+        "floor": 7,
+        "income": 7,
+        "limit": 4
+      },
+      "worlds": 343,
+      "reference_errors": 0,
+      "candidate_errors": 0,
+      "different": 0
+    },
+    {
+      "id": "Graduated deduction",
+      "state": "REFUTED",
+      "witness": {
+        "floor": 1,
+        "income": 1,
+        "limit": 0
+      },
+      "expected": "REFUTED",
+      "credit": true,
+      "baseline": "REFUTED",
+      "profiles": {
+        "floor": 7,
+        "income": 7,
+        "limit": 4
+      },
+      "worlds": 343,
+      "reference_errors": 0,
+      "candidate_errors": 0,
+      "different": 61
+    },
+    {
+      "id": "Capped reimbursement",
+      "state": "VERIFIED",
+      "witness": null,
+      "expected": "VERIFIED",
+      "credit": true,
+      "baseline": "VERIFIED",
+      "profiles": {
+        "cap": 7,
+        "cost": 7,
+        "paid": 7
+      },
+      "worlds": 343,
+      "reference_errors": 0,
+      "candidate_errors": 0,
+      "different": 0
+    },
+    {
+      "id": "Capped reimbursement",
+      "state": "REFUTED",
+      "witness": {
+        "cap": 0,
+        "cost": 1,
+        "paid": 0
+      },
+      "expected": "REFUTED",
+      "credit": true,
+      "baseline": "VERIFIED",
+      "profiles": {
+        "cap": 7,
+        "cost": 7,
+        "paid": 7
+      },
+      "worlds": 343,
+      "reference_errors": 0,
+      "candidate_errors": 0,
+      "different": 84
+    },
+    {
+      "id": "Greater benefit",
+      "state": "VERIFIED",
+      "witness": null,
+      "expected": "VERIFIED",
+      "credit": true,
+      "baseline": "VERIFIED",
+      "profiles": {
+        "award": 7,
+        "base": 7,
+        "years": 5
+      },
+      "worlds": 343,
+      "reference_errors": 0,
+      "candidate_errors": 0,
+      "different": 0
+    },
+    {
+      "id": "Greater benefit",
+      "state": "REFUTED",
+      "witness": {
+        "award": 0,
+        "base": 0,
+        "years": 1
+      },
+      "expected": "REFUTED",
+      "credit": true,
+      "baseline": "VERIFIED",
+      "profiles": {
+        "award": 7,
+        "base": 7,
+        "years": 5
+      },
+      "worlds": 343,
+      "reference_errors": 0,
+      "candidate_errors": 0,
+      "different": 152
+    },
+    {
+      "id": "Weighted quota",
+      "state": "VERIFIED",
+      "witness": null,
+      "expected": "VERIFIED",
+      "credit": true,
+      "baseline": "REFUTED",
+      "profiles": {
+        "abstain": 7,
+        "no": 7,
+        "yes": 7
+      },
+      "worlds": 343,
+      "reference_errors": 0,
+      "candidate_errors": 0,
+      "different": 0
+    },
+    {
+      "id": "Weighted quota",
+      "state": "REFUTED",
+      "witness": {
+        "abstain": 1,
+        "no": 1,
+        "yes": 1
+      },
+      "expected": "REFUTED",
+      "credit": true,
+      "baseline": "VERIFIED",
+      "profiles": {
+        "abstain": 7,
+        "no": 7,
+        "yes": 7
+      },
+      "worlds": 343,
+      "reference_errors": 0,
+      "candidate_errors": 0,
+      "different": 47
+    },
+    {
+      "id": "Quadratic reserve",
+      "state": "VERIFIED",
+      "witness": null,
+      "expected": "VERIFIED",
+      "credit": true,
+      "baseline": "REFUTED",
+      "profiles": {
+        "reserve": 3,
+        "risk": 4
+      },
+      "worlds": 49,
+      "reference_errors": 0,
+      "candidate_errors": 0,
+      "different": 0
+    },
+    {
+      "id": "Quadratic reserve",
+      "state": "REFUTED",
+      "witness": {
+        "reserve": 1,
+        "risk": 1
+      },
+      "expected": "REFUTED",
+      "credit": true,
+      "baseline": "VERIFIED",
+      "profiles": {
+        "reserve": 3,
+        "risk": 4
+      },
+      "worlds": 49,
+      "reference_errors": 0,
+      "candidate_errors": 0,
+      "different": 2
+    },
+    {
+      "id": "Proportional split",
+      "state": "VERIFIED",
+      "witness": null,
+      "expected": "VERIFIED",
+      "credit": true,
+      "baseline": "VERIFIED",
+      "profiles": {
+        "a": 7,
+        "b": 7,
+        "share": 7,
+        "total": 7
+      },
+      "worlds": 2401,
+      "reference_errors": 0,
+      "candidate_errors": 0,
+      "different": 0
+    },
+    {
+      "id": "Proportional split",
+      "state": "REFUTED",
+      "witness": {
+        "a": 0,
+        "b": 1,
+        "share": 0,
+        "total": 1
+      },
+      "expected": "REFUTED",
+      "credit": true,
+      "baseline": "VERIFIED",
+      "profiles": {
+        "a": 7,
+        "b": 7,
+        "share": 7,
+        "total": 7
+      },
+      "worlds": 2401,
+      "reference_errors": 0,
+      "candidate_errors": 0,
+      "different": 244
+    },
+    {
+      "id": "Alternating priority",
+      "state": "VERIFIED",
+      "witness": null,
+      "expected": "VERIFIED",
+      "credit": true,
+      "baseline": "VERIFIED",
+      "profiles": {
+        "a": 7,
+        "b": 7,
+        "c": 7,
+        "d": 7
+      },
+      "worlds": 2401,
+      "reference_errors": 0,
+      "candidate_errors": 0,
+      "different": 0
+    },
+    {
+      "id": "Alternating priority",
+      "state": "REFUTED",
+      "witness": {
+        "a": 1,
+        "b": 0,
+        "c": 1,
+        "d": 0
+      },
+      "expected": "REFUTED",
+      "credit": true,
+      "baseline": "VERIFIED",
+      "profiles": {
+        "a": 7,
+        "b": 7,
+        "c": 7,
+        "d": 7
+      },
+      "worlds": 2401,
+      "reference_errors": 0,
+      "candidate_errors": 0,
+      "different": 441
+    },
+    {
+      "id": "Ordered milestones",
+      "state": "VERIFIED",
+      "witness": null,
+      "expected": "VERIFIED",
+      "credit": true,
+      "baseline": "REFUTED",
+      "profiles": {
+        "end": 6,
+        "review": 6,
+        "start": 6
+      },
+      "worlds": 343,
+      "reference_errors": 0,
+      "candidate_errors": 0,
+      "different": 0
+    },
+    {
+      "id": "Ordered milestones",
+      "state": "REFUTED",
+      "witness": {
+        "end": 1,
+        "review": 0,
+        "start": 0
+      },
+      "expected": "REFUTED",
+      "credit": true,
+      "baseline": "VERIFIED",
+      "profiles": {
+        "end": 6,
+        "review": 6,
+        "start": 6
+      },
+      "worlds": 343,
+      "reference_errors": 0,
+      "candidate_errors": 0,
+      "different": 21
+    },
+    {
+      "id": "Two best scores",
+      "state": "VERIFIED",
+      "witness": null,
+      "expected": "VERIFIED",
+      "credit": true,
+      "baseline": "VERIFIED",
+      "profiles": {
+        "a": 7,
+        "b": 7,
+        "c": 7,
+        "cutoff": 7
+      },
+      "worlds": 2401,
+      "reference_errors": 0,
+      "candidate_errors": 0,
+      "different": 0
+    },
+    {
+      "id": "Two best scores",
+      "state": "REFUTED",
+      "witness": {
+        "a": 1,
+        "b": 1,
+        "c": 1,
+        "cutoff": 3
+      },
+      "expected": "REFUTED",
+      "credit": true,
+      "baseline": "VERIFIED",
+      "profiles": {
+        "a": 7,
+        "b": 7,
+        "c": 7,
+        "cutoff": 7
+      },
+      "worlds": 2401,
+      "reference_errors": 0,
+      "candidate_errors": 0,
+      "different": 24
+    },
+    {
+      "id": "Carry forward",
+      "state": "VERIFIED",
+      "witness": null,
+      "expected": "VERIFIED",
+      "credit": true,
+      "baseline": "REFUTED",
+      "profiles": {
+        "base": 7,
+        "prior": 7,
+        "spent": 7,
+        "used": 7
+      },
+      "worlds": 2401,
+      "reference_errors": 0,
+      "candidate_errors": 0,
+      "different": 0
+    },
+    {
+      "id": "Carry forward",
+      "state": "REFUTED",
+      "witness": {
+        "base": 0,
+        "prior": 0,
+        "spent": 1,
+        "used": 0
+      },
+      "expected": "REFUTED",
+      "credit": true,
+      "baseline": "REFUTED",
+      "profiles": {
+        "base": 7,
+        "prior": 7,
+        "spent": 7,
+        "used": 7
+      },
+      "worlds": 2401,
+      "reference_errors": 0,
+      "candidate_errors": 0,
+      "different": 322
+    }
+  ]
+}

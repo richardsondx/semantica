@@ -36,6 +36,8 @@ jobs:
         run: |
           python benchmark_sclb/run_sclb.py
           git diff --exit-code benchmark_sclb/RESULTS.md
+          python -m patterncheck.run
+          python -m patterncheck.symbolic
           python -m lawcheck.run
           python -m lawcheck.controls
           python -m lawcheck.chart

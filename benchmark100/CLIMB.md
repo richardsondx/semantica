@@ -18,7 +18,7 @@
 - cc-s810 [mixed]: refused (open-textured term 'satisfied': the provision turns on judgment or delegated authority and must stay UNSUPPORT)
 - cit-s5 [deterministic]: grounded :: (days ≥ 1095 ∧ within_five_year_window)
 - cit-s5-1d [mixed]: refused (open-textured term 'adequate': the provision turns on judgment or delegated authority and must stay UNSUPPORTE)
-- cit-s3 [deterministic]: grounded :: (born_in_canada ∧ birth_date > 1977-02-14)
+- cit-s3 [deterministic]: grounded :: (born_in_canada ∧ birth_date > 1977-02-14 date)
 - irpa-s28 [open_or_delegated]: refused (normative force alone cannot establish a rule whose entire content is an opaque fallback)
 - irpa-s36 [deterministic]: grounded :: ((convicted_in_canada ∧ max_term_years ≥ 10) ∨ (convicted_in_canada ∧ imposed_term_months 
 - clc-s171 [mixed]: refused (conflicting modalities in one provision: obligation, permission; compositional grounding binds one force per p)

@@ -336,3 +336,43 @@ sits at not-verified in the climb. It is no longer refused
 for conflicting modalities. The other two provisions named
 in the arithmetic addendum keep their climb states:
 oas-s12-1 is not-verified, and cpp-s8 is grounded-no-model.
+## Addendum, Dec 12: the contributor architecture, rebased onto the verification-integrity main
+
+The contributor architecture was rebased again, this time
+onto main at a642f83. That main carries the
+verification-integrity bridge (per-declaration translation
+proofs and exporter-free replay) and the Master Prompt
+guarantee register. All runners below were re-run on the
+combined tree on Dec 12, 2026.
+
+Fresh counts from the combined tree:
+
+- Strict pipeline: 2 of 139 grounded, 2 of 80 on the
+  deterministic slice, 137 refused, predictions 138 of 139,
+  false accepts 0, mutations on the grounded provisions
+  6 of 6 refuted.
+- Compositional pipeline over all 139: 50 grounded, 10
+  partly, 39 opaque-only, 40 refused; at least one real
+  grounded condition on 60 of 139.
+- Compositional pipeline on the deterministic slice: 50
+  grounded whole, 10 partly, 15 opaque-only, 5 refused;
+  at least one real grounded condition on 60 of 80.
+- Climb standard: 53 of 80 deterministic provisions
+  grounded, false accepts 0.
+- SCLB-100: 15 of 100 cases populated, refusal accuracy
+  7 of 7, invalid certificates accepted 0 of 15.
+- Suite: 358 tests collected with the dev dependencies
+  installed, the count CI runs.
+
+Two counts moved since the addendum above. The
+compositional split over all 139 moved from 57
+opaque-only and 22 refused to 39 opaque-only and 40
+refused, because the verification-integrity scope guard
+refuses a provision whose entire content is an opaque
+fallback (irpa-s28 is one of them; it was opaque-only
+before). The climb states did not move: cc-s787 stays
+grounded-no-model, clc-s206 stays not-verified,
+oas-s12-1 stays not-verified, and cpp-s8 stays
+grounded-no-model. cit-s3 now prints its grounded form
+with the date unit attached (birth_date > 1977-02-14
+date), from the date-unit fix in the rule packs.

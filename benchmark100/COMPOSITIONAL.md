@@ -23,7 +23,7 @@ The climb update: grounding now runs through declared phrase maps (semantica/phr
 - cc-s810: refused (open-textured term 'satisfied': the provision turns on judgment or delegated authority and)
 - cit-s5: grounded ((days ≥ 1095 ∧ within_five_year_window))
 - cit-s5-1d: refused (open-textured term 'adequate': the provision turns on judgment or delegated authority and )
-- cit-s3: grounded ((born_in_canada ∧ birth_date > 1977-02-14))
+- cit-s3: grounded ((born_in_canada ∧ birth_date > 1977-02-14 date))
 - irpa-s28: refused (normative force alone cannot establish a rule whose entire content is an opaque fallback)
 - irpa-s36: grounded (((convicted_in_canada ∧ max_term_years ≥ 10) ∨ (convicted_in_canada ∧ imposed_term_months )
 - clc-s171: refused (conflicting modalities in one provision: obligation, permission; compositional grounding b)

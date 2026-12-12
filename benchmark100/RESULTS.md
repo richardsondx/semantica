@@ -296,6 +296,7 @@ Results at the climb commit:
 - The 24 provisions blocked at the earlier stage stay blocked
   on the same named mechanisms, and ita-s81 stays as
   pre-registered.
+
 ## Addendum, Dec 11 (later): the contributor architecture
 
 The contributor architecture landed on top of the climb:
@@ -308,4 +309,9 @@ is now enforced by a test (tests/test_slice_gate.py): the
 strict pipeline refuses all 24 mixed and all 35
 open_or_delegated provisions, and the compositional pipeline
 grounds no condition in any of them. Fresh counts from the
-rebased tree are recorded in the pull request report.
+rebased tree (runners re-run after the rebase onto the climb
+and Rizzo commits): strict deterministic 2 of 80; compositional
+deterministic 50 grounded whole, 9 partly, 59 of 80 with at
+least one real grounded condition, 19 opaque-only, 2 refused;
+climb standard 53 of 80; false accepts 0; mutations on the
+strict-grounded provisions 6 of 6 refuted; suite 285 tests.

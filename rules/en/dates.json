@@ -4,7 +4,7 @@
  "positive": [
   {
    "source": "the person was born in Canada after February 14, 1977;",
-   "model": "birth_date > 1977-02-14",
+   "model": "(birth_date > 1977-02-14 ∧ born_in_canada)",
    "via": "compositional"
   }
  ],
@@ -23,13 +23,13 @@
  "mutations": [
   {
    "source": "the person was born in Canada after February 14, 1977;",
-   "model": "birth_date > 1977-02-15",
+   "model": "(birth_date > 1977-02-15 ∧ born_in_canada)",
    "why": "Off-by-one day: a person born on February 15, 1977 passes the text and fails this model.",
    "via": "compositional"
   },
   {
    "source": "the person was born in Canada after February 14, 1977;",
-   "model": "birth_date ≥ 1977-02-14",
+   "model": "(birth_date ≥ 1977-02-14 ∧ born_in_canada)",
    "why": "Boundary flip: 'after February 14' excludes February 14 itself.",
    "via": "compositional"
   }

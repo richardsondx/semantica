@@ -1,10 +1,10 @@
 {
  "rule_id": "en-exception-wrappers",
- "premise": "'Except as otherwise provided' and 'Despite' and 'Subject to' are priority wrappers: they state that another rule can displace this one. The wrapper is recorded as a condition of the reference, never conjoined as if it were an ordinary requirement, and never dropped.",
+ "premise": "'Except as otherwise provided' and 'Despite' and 'Subject to' are priority wrappers: they state that another rule can displace this one. The compositional pipeline records the wrapper as a scope note on the interpretation, never conjoins it as if it were an ordinary requirement, and never lets it change the limits the clause itself states.",
  "positive": [
   {
    "source": "Except as otherwise provided by or under this Division (a) the standard hours of work of an employee shall not exceed eight hours in a day and forty hours in a week; and",
-   "model": "((except_otherwise_provided ∨ (hours ≤ 8 ∧ under_division_standard_hours)) ∧ forty_hours_week)",
+   "model": "(hours_per_day ≤ 8 ∧ hours_per_week ≤ 40)",
    "via": "compositional"
   }
  ],
@@ -23,13 +23,13 @@
  "mutations": [
   {
    "source": "Except as otherwise provided by or under this Division (a) the standard hours of work of an employee shall not exceed eight hours in a day and forty hours in a week; and",
-   "model": "(hours ≤ 8 ∧ under_division_standard_hours)",
-   "why": "Dropped wrapper and dropped limit: the exception condition and the forty-hour week are both part of the rule.",
+   "model": "(hours_per_day ≤ 8)",
+   "why": "Dropped limit: the forty-hour week is part of the rule, stated in the same clause.",
    "via": "compositional"
   },
   {
    "source": "Except as otherwise provided by or under this Division (a) the standard hours of work of an employee shall not exceed eight hours in a day and forty hours in a week; and",
-   "model": "((except_otherwise_provided ∨ (hours ≤ 7 ∧ under_division_standard_hours)) ∧ forty_hours_week)",
+   "model": "(hours_per_day ≤ 7 ∧ hours_per_week ≤ 40)",
    "why": "Lowered cap: eight hours in a day is permitted by the text.",
    "via": "compositional"
   }

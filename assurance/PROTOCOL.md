@@ -1,0 +1,10 @@
+# Mechanical verification protocol · v1
+
+Freeze the specification before measuring the implementation. These are engineering tests on public inputs. No sample represents the prevalence of errors in legal practice. No human subjects, AI calls or sealed judicial holdouts.
+
+1. Run the four Lean declarations on a 64 × 64 × 64 grid each. Use 0 through 63 for naturals and −32 through 31 for signed integers. Compare every bit of native evaluation with the same declaration lowered by the exporter and evaluated in SIR. Zero mismatches required. These are pointwise checks on four predicates.
+2. Five source templates × 40 thresholds × five candidates. The first two candidates must verify and the last three must be refuted. Compare the source interpretation and every candidate against the Python specification on every age or hour and Boolean combination. Check domains, witnesses, certificate replay and SMT agreement. A refusal on this supported set fails. Report the number-set baseline separately.
+3. Exercise all six verdicts. Try modified certificates with recomputed public hashes. Check changes of declared assumptions, availability of authority, and the scope of competing readings. A missed expected outcome or accepted invalid artifact fails.
+4. Test actual faults in temporary copies. A changed comparison boundary, dropped alternative, signed subtraction error and disabled certificate integrity check must each make a previously passing test fail for the expected reason. Compilation failures do not count as detections.
+5. Replay both Lean examples against trusted inputs. Measure strict and compositional reach over the existing 139 excerpts separately. Report the 78-row development subset with paired models and edits. Keep all abstentions visible. Never pool these with synthetic data or report population confidence intervals for a designed grid.
+6. Publish machine-readable evidence and regenerate the README. On any mismatch retain evidence, exit nonzero and leave the last good snapshot intact. Changes to this protocol require a new commit and disclosure of any exposure.

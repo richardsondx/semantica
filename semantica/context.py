@@ -153,6 +153,7 @@ def context_from_json(d: dict) -> StatutoryContext:
     return StatutoryContext.from_json(d)
 
 
+@dataclass
 class DocumentContext(StatutoryContext):
     """A context bundle for a non-statutory document: a
     contract clause as the primary section, the surrounding

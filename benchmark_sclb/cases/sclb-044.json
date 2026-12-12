@@ -24,5 +24,6 @@
  "dates": {
   "pre": "2014-06-01",
   "post": "2016-06-01"
- }
+ },
+ "audit_note": "Historical text audit attempted Dec 12, 2026: Justice Laws (laws-lois.justice.gc.ca) is not reachable from this environment (connection fails), and CanLII text was not retrieved. The fixture stays a scoped model of the case pattern; no historical wording is guessed."
 }

@@ -9,5 +9,6 @@
  "fact_date": "2011-06-01",
  "hearing_date": "2012-06-01",
  "expected_substantive": "does_not_apply",
- "expected_procedural": "applies"
+ "expected_procedural": "applies",
+ "audit_note": "Historical text audit attempted Dec 12, 2026: Justice Laws (laws-lois.justice.gc.ca) is not reachable from this environment (connection fails), and CanLII text was not retrieved. The fixture stays a scoped model of the case pattern; no historical wording is guessed."
 }

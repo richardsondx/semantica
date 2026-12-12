@@ -191,3 +191,59 @@ def test_document_context_round_trip_and_tamper():
     data["siblings"][0]["text"] = "a different matrix"
     bad = DocumentContext.from_json(data)
     assert bad.validation_problems() != []
+
+
+def test_bilingual_and_temporal_records_replay_and_tamper():
+    import copy as _copy
+    from semantica.certificate import (build_certificate,
+                                       certificate_id,
+                                       make_bilingual_record,
+                                       make_temporal_record,
+                                       verify_certificate)
+    from semantica.compositional import interpret_source_compositional
+    from semantica.grounding import interpret_source
+    from semantica.parser import parse_model_text
+
+    interp = interpret_source("A person must be at least 18 years old.")
+    fr = parse_model_text("age > 18")
+    from semantica.canons import bilingual_shared_meaning
+    shared = bilingual_shared_meaning(interp.expr, fr,
+                                      interp.domain)["shared"]
+    record = make_bilingual_record(
+        "A person must be at least 18 years old.", "plus de 18 ans",
+        interp.expr, fr, interp.domain)
+    cert = build_certificate(
+        "A person must be at least 18 years old.", interp, shared,
+        str(shared), bilingual_pair=record)
+    assert verify_certificate(cert) == (True, [])
+    bad = _copy.deepcopy(cert)
+    bad["bilingual_pair"]["fr_model"] = "age ≥ 19"
+    bad["certificate_id"] = certificate_id(bad)
+    assert verify_certificate(bad)[0] is False
+
+    interp2 = interpret_source_compositional("age ≥ 18")
+    model = parse_model_text("age ≥ 18")
+    trec = make_temporal_record("substantive", "2012-01-01",
+                                "2011-06-01", "2012-06-01")
+    cert2 = build_certificate("age ≥ 18", interp2, model,
+                              "age ≥ 18", temporal_application=trec)
+    assert verify_certificate(cert2) == (True, [])
+    for field, value in (("fact_date", "2013-06-01"),
+                         ("hearing_date", "2011-06-01"),
+                         ("amendment_kind", "procedural")):
+        bad = _copy.deepcopy(cert2)
+        bad["temporal_application"][field] = value
+        bad["certificate_id"] = certificate_id(bad)
+        assert verify_certificate(bad)[0] is False, field
+
+
+def test_contract_kind_is_distinct_and_preserved():
+    import json as _json
+    fixture = _json.loads(
+        (SCLB / "cases" / "sclb-091.json").read_text())
+    assert fixture["context"]["kind"] == "contract"
+    from semantica.context import DocumentContext
+    ctx = DocumentContext.from_json(fixture["context"])
+    assert ctx.kind == "contract"
+    assert ctx.to_json()["kind"] == "contract"
+    assert ctx.validation_problems() == []

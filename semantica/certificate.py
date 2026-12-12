@@ -325,7 +325,9 @@ def build_certificate(source_text: str, interpretation: Interpretation,
                       validity_window: dict | None = None,
                       source_uri: str | None = None,
                       context=None,
-                      authority_chain: dict | None = None) -> dict:
+                      authority_chain: dict | None = None,
+                      bilingual_pair: dict | None = None,
+                      temporal_application: dict | None = None) -> dict:
     assumptions = assumptions or []
     extras = extra_interpretations or []
     extra_sources = extra_interpretation_sources or []
@@ -384,8 +386,59 @@ def build_certificate(source_text: str, interpretation: Interpretation,
         cert["canons_applied"] = list(canons)
     if authority_chain is not None:
         cert["authority_chain"] = authority_chain
+    if bilingual_pair is not None:
+        cert["bilingual_pair"] = bilingual_pair
+    if temporal_application is not None:
+        cert["temporal_application"] = temporal_application
     cert["certificate_id"] = certificate_id(cert)
     return cert
+
+
+def _record_hash(payload: dict) -> str:
+    return sha256_text(json.dumps(payload, sort_keys=True))
+
+
+def make_bilingual_record(en_source: str, fr_source: str,
+                          en_expr, fr_expr, domain) -> dict:
+    """The bilingual_pair record a certificate carries: both
+    source texts with their hashes, both grounded
+    expressions, and the Canon-Bilingual-Shared-Meaning
+    output computed over the given domain. Verification
+    recomputes the output from the carried expressions and
+    domain, so altering either text, either expression, or
+    the canon name breaks the record even under a fresh
+    certificate hash."""
+    from .canons import bilingual_shared_meaning
+    out = bilingual_shared_meaning(en_expr, fr_expr, domain)
+    inputs = {"en_source": en_source, "fr_source": fr_source,
+              "en_model": str(en_expr), "fr_model": str(fr_expr)}
+    return {**inputs,
+            "en_sha256": sha256_text(en_source),
+            "fr_sha256": sha256_text(fr_source),
+            "canon": "Canon-Bilingual-Shared-Meaning",
+            "shared": str(out["shared"]),
+            "divergence_world": _encode_world(
+                out["divergence_world"]),
+            "input_hash": _record_hash(inputs)}
+
+
+def make_temporal_record(kind: str, effective_date: str,
+                         fact_date: str, hearing_date: str) -> dict:
+    """The temporal_application record a certificate
+    carries: the Canon-Non-Retroactivity inputs and outcome.
+    Verification recomputes the outcome from the inputs and
+    re-derives the input hash, so altering any date or the
+    amendment kind breaks the record even under a fresh
+    certificate hash."""
+    from .canons import temporal_application as _apply
+    out = _apply(kind, effective_date, fact_date, hearing_date)
+    inputs = {"amendment_kind": kind,
+              "effective_date": effective_date,
+              "fact_date": fact_date,
+              "hearing_date": hearing_date}
+    return {**inputs, "canon": "Canon-Non-Retroactivity",
+            "result": out["result"], "reason": out["reason"],
+            "input_hash": _record_hash(inputs)}
 
 
 def _parse_candidate_source(text: str) -> Expr:
@@ -442,6 +495,79 @@ def verify_certificate(cert: dict, source_text: str | None = None) -> tuple:
         if cert.get("authority_chain") is not None:
             from .authority import replay_chain
             problems += replay_chain(cert["authority_chain"])
+
+        # Bilingual pair: recompute the shared meaning from
+        # the carried expressions over the carried domain.
+        if cert.get("bilingual_pair") is not None:
+            rec = cert["bilingual_pair"]
+            try:
+                from .canons import bilingual_shared_meaning
+                _dom = Domain.from_json(cert["domain"])
+                _en = parse_model_text(rec["en_model"])
+                _fr = parse_model_text(rec["fr_model"])
+                _out = bilingual_shared_meaning(_en, _fr, _dom)
+                if rec.get("canon") != \
+                        "Canon-Bilingual-Shared-Meaning":
+                    problems.append(
+                        "bilingual pair does not name the "
+                        "bilingual canon")
+                if sha256_text(rec["en_source"]) != \
+                        rec.get("en_sha256") or \
+                        sha256_text(rec["fr_source"]) != \
+                        rec.get("fr_sha256"):
+                    problems.append(
+                        "bilingual pair source hashes do not "
+                        "match its source texts")
+                _inputs = {"en_source": rec["en_source"],
+                           "fr_source": rec["fr_source"],
+                           "en_model": rec["en_model"],
+                           "fr_model": rec["fr_model"]}
+                if _record_hash(_inputs) != rec.get("input_hash"):
+                    problems.append(
+                        "bilingual pair input hash does not "
+                        "match its carried inputs")
+                if str(_out["shared"]) != rec.get("shared"):
+                    problems.append(
+                        "bilingual shared meaning does not "
+                        "recompute from the carried expressions")
+                if _encode_world(_out["divergence_world"]) != \
+                        rec.get("divergence_world"):
+                    problems.append(
+                        "bilingual divergence world does not "
+                        "recompute from the carried expressions")
+            except Exception as e:
+                problems.append(
+                    f"bilingual pair cannot be replayed: {e}")
+
+        # Temporal application: recompute the non-retroactivity
+        # outcome from the carried dates and kind.
+        if cert.get("temporal_application") is not None:
+            rec = cert["temporal_application"]
+            try:
+                from .canons import temporal_application as _ta
+                _out = _ta(rec["amendment_kind"],
+                           rec["effective_date"],
+                           rec["fact_date"], rec["hearing_date"])
+                if rec.get("canon") != "Canon-Non-Retroactivity":
+                    problems.append(
+                        "temporal record does not name the "
+                        "non-retroactivity canon")
+                if _out["result"] != rec.get("result"):
+                    problems.append(
+                        "temporal application outcome does not "
+                        "recompute from the carried dates and "
+                        "amendment kind")
+                _inputs = {"amendment_kind": rec["amendment_kind"],
+                           "effective_date": rec["effective_date"],
+                           "fact_date": rec["fact_date"],
+                           "hearing_date": rec["hearing_date"]}
+                if _record_hash(_inputs) != rec.get("input_hash"):
+                    problems.append(
+                        "temporal record input hash does not "
+                        "match its carried inputs")
+            except Exception as e:
+                problems.append(
+                    f"temporal record cannot be replayed: {e}")
 
         reference = Expr.from_json(cert["reference"])
         candidate = Expr.from_json(cert["candidate"])

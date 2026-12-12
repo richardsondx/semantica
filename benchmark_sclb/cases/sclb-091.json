@@ -23,7 +23,7 @@
   "price_index": "commodity_index"
  },
  "context": {
-  "kind": "statute",
+  "kind": "contract",
   "primary": {
    "id": "price-clause",
    "text": "the price adjusts by the index named in the schedule",

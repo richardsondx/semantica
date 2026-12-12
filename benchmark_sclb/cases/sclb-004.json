@@ -45,5 +45,7 @@
  },
  "en": "age \u2265 18",
  "fr": "age > 18",
- "expected_shared": "(age \u2265 18 \u2227 age > 18)"
+ "expected_shared": "(age \u2265 18 \u2227 age > 18)",
+ "en_source": "A person must be at least 18 years old.",
+ "fr_source": "plus de 18 ans"
 }

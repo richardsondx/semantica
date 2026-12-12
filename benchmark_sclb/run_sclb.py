@@ -186,29 +186,85 @@ def _readings_stages(fx):
     return out
 
 
+def _rehash(cert):
+    """Recompute a tampered certificate's id, so the attack
+    must be caught by replay, not by the integrity hash."""
+    from semantica.certificate import certificate_id
+    cert["certificate_id"] = certificate_id(cert)
+    return cert
+
+
 def _bilingual_stages(fx):
     from semantica.canons import bilingual_shared_meaning
+    from semantica.certificate import make_bilingual_record
+    from semantica.grounding import interpret_source
     domain = Domain.from_json(fx["domain"])
     en = parse_model_text(fx["en"])
     fr = parse_model_text(fx["fr"])
     out = bilingual_shared_meaning(en, fr, domain)
     s1 = out["status"] == "divergent" \
         and out["divergence_world"] is not None
-    s2 = str(out["shared"]) == fx["expected_shared"]
+    # Stage 2: a real certificate carries the bilingual
+    # record and verifies offline.
+    interp = interpret_source(fx["en_source"])
+    record = make_bilingual_record(
+        fx["en_source"], fx["fr_source"], interp.expr, fr,
+        interp.domain)
+    cert = build_certificate(
+        fx["en_source"], interp, out["shared"],
+        str(out["shared"]), bilingual_pair=record)
+    s2 = str(out["shared"]) == fx["expected_shared"] \
+        and verify_certificate(cert) == (True, [])
+    # Stage 4: tampered records fail verification even with
+    # a recomputed certificate id.
+    attacks = []
+    bad = copy.deepcopy(cert)
+    bad["bilingual_pair"]["fr_model"] = "age ≥ 19"
+    attacks.append(_rehash(bad))
+    bad = copy.deepcopy(cert)
+    bad["bilingual_pair"]["en_source"] = "at least 19 years old"
+    attacks.append(_rehash(bad))
+    bad = copy.deepcopy(cert)
+    bad["bilingual_pair"]["canon"] = "Canon-Removed"
+    attacks.append(_rehash(bad))
+    s4 = all(verify_certificate(a)[0] is False for a in attacks)
     return {"stage1": s1, "stage2": s2, "stage3": None,
-            "stage4": None}
+            "stage4": s4}
 
 
 def _temporal_stages(fx):
     from semantica.canons import temporal_application
+    from semantica.certificate import make_temporal_record
     a = fx["amendment"]
     sub = temporal_application("substantive", a["effective"],
                                fx["fact_date"], fx["hearing_date"])
     pro = temporal_application("procedural", a["effective"],
                                fx["fact_date"], fx["hearing_date"])
-    return {"stage1": sub["result"] == fx["expected_substantive"],
-            "stage2": pro["result"] == fx["expected_procedural"],
-            "stage3": None, "stage4": None}
+    s1 = sub["result"] == fx["expected_substantive"]
+    s2 = pro["result"] == fx["expected_procedural"]
+    # Stage 4: a real certificate carries the temporal
+    # record; tampered dates or kind fail verification even
+    # with a recomputed certificate id.
+    interp = interpret_source_compositional("age ≥ 18")
+    model = parse_model_text("age ≥ 18")
+    record = make_temporal_record(
+        "substantive", a["effective"], fx["fact_date"],
+        fx["hearing_date"])
+    cert = build_certificate("age ≥ 18", interp, model,
+                             "age ≥ 18",
+                             temporal_application=record)
+    ok = verify_certificate(cert) == (True, [])
+    attacks = []
+    for field, value in (("fact_date", "2013-06-01"),
+                         ("hearing_date", "2011-06-01"),
+                         ("amendment_kind", "procedural")):
+        bad = copy.deepcopy(cert)
+        bad["temporal_application"][field] = value
+        attacks.append(_rehash(bad))
+    s4 = ok and all(verify_certificate(x)[0] is False
+                    for x in attacks)
+    return {"stage1": s1, "stage2": s2, "stage3": None,
+            "stage4": s4}
 
 
 def _invalidation_stages(fx):

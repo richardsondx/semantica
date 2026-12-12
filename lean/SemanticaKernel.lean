@@ -32,8 +32,10 @@ counterexample (a distinguishing world, or an admissible world
 where the two claims carry different deontic force), and an
 INCONSISTENT verdict means the assumptions admit no world.
 
-The Python kernel and this model are kept in correspondence by
-the shared test vectors in tests/test_lean_kernel.py.
+Boundary.checkAll adds a Lean-only all-worlds decision procedure
+for threshold expressions. Its examples are checked below. The
+Python test invokes Lean and checks that the theorems are present.
+It does not establish equivalence with the Python implementation.
 -/
 
 namespace Semantica
@@ -339,5 +341,275 @@ theorem inconsistent_iff (ref cand : Expr) (worlds : List World)
       intro w hw hcontra
       simp [hall w hw] at hcontra
     simp [hempty]
+
+
+/-- Exact characterization for every expression in this model, including
+arbitrarily nested decision lists. Only OUTERMOST force is compared. -/
+theorem verified_iff (r c : Expr) (ws : List World) (a : List Expr) :
+    checkEquiv r c ws a = .verified ↔
+    (∃ w ∈ ws, admissible a w = true) ∧
+    (splitModal r).1 = (splitModal c).1 ∧
+    ∀ w ∈ ws, admissible a w = true → eval r w = eval c w := by
+  constructor
+  · intro h
+    refine ⟨?_, ?_, verified_sound r c ws a h⟩
+    · apply Classical.byContradiction
+      intro hn
+      have hi : checkEquiv r c ws a = .inconsistent :=
+        (inconsistent_iff r c ws a).mpr (by
+          intro w hw
+          cases ha : admissible a w with
+          | false => rfl
+          | true => exact False.elim (hn ⟨w, hw, ha⟩))
+      rw [h] at hi
+      contradiction
+    · unfold checkEquiv at h
+      split at h
+      · contradiction
+      · split at h
+        · assumption
+        · contradiction
+  · rintro ⟨⟨w,hw,ha⟩,hm,he⟩
+    cases h : checkEquiv r c ws a with
+    | verified => rfl
+    | inconsistent =>
+      have h0 := (inconsistent_iff r c ws a).mp h w hw
+      simp [ha] at h0
+    | refuted v =>
+      obtain ⟨hv,had,hd⟩ := refuted_valid r c ws a v h
+      exact False.elim (hd.elim (fun hne => hne hm) (fun hne => hne (he v hv had)))
+
+namespace Boundary
+
+/-- Two inputs lie on the same side of a cut, including equality. -/
+def Same (x y k : Int) : Prop := (x < k ↔ y < k) ∧ (x > k ↔ y > k)
+
+def samples (ks : List Int) : List Int :=
+  0 :: ks.flatMap (fun k => [k-1, k, k+1])
+
+/-- If the existing representative disagrees on a new threshold, move
+towards x to the nearest point on x's side. No old cut is crossed. -/
+theorem covered (ks : List Int) (x : Int) :
+    ∃ y ∈ samples ks, ∀ k ∈ ks, Same x y k := by
+  induction ks with
+  | nil => exact ⟨0, by simp [samples], by simp⟩
+  | cons n ks ih =>
+    obtain ⟨y,hy,hold⟩ := ih
+    let z := if x < n then min y (n-1) else if x > n then max y (n+1) else n
+    have hz : z = y ∨ z = n-1 ∨ z = n ∨ z = n+1 := by
+      unfold z
+      split <;> try split
+      all_goals omega
+    refine ⟨z, ?_, ?_⟩
+    · simp [samples] at hy ⊢
+      grind
+    · intro k hk
+      rcases List.mem_cons.mp hk with h|h
+      · subst k
+        unfold Same z
+        split <;> try split
+        all_goals omega
+      · have hp := hold k h
+        unfold Same at hp ⊢
+        unfold z
+        split <;> try split
+        all_goals omega
+
+/-- Reject arithmetic comparisons between terms. Their boundaries can move. -/
+def supported : Expr → Bool
+  | .cmpT .. => false
+  | .and a b | .or a b | .unless a b => supported a && supported b
+  | .branch a b c => supported a && supported b && supported c
+  | .not a | .modal _ a => supported a
+  | _ => true
+
+/-- Zero is a harmless dummy cut for boolean variables. -/
+def deps : Expr → List (String × Int)
+  | .cmp v _ k => [(v,k)]
+  | .var v => [(v,0)]
+  | .and a b | .or a b | .unless a b => deps a ++ deps b
+  | .branch a b c => deps a ++ deps b ++ deps c
+  | .not a | .modal _ a => deps a
+  | _ => []
+
+def Matches (w u : World) (d : String × Int) : Prop :=
+  Same (w.ints d.1) (u.ints d.1) d.2 ∧ w.bools d.1 = u.bools d.1
+
+theorem stable (e : Expr) (w u : World) (hs : supported e = true)
+    (h : ∀ d ∈ deps e, Matches w u d) : eval e w = eval e u := by
+  induction e with
+  | cmp v op k =>
+    have hp := (h (v,k) (by simp [deps])).1
+    change Same (w.ints v) (u.ints v) k at hp
+    unfold Same at hp
+    cases op <;> simp [eval, CmpOp.apply] <;> grind
+  | var v => exact (h (v,0) (by simp [deps])).2
+  | cmpT => simp [supported] at hs
+  | const => rfl
+  | _ =>
+    simp only [supported, Bool.and_eq_true] at hs
+    simp only [deps, List.mem_append] at h
+    simp only [eval]
+    grind
+
+def setAt (w : World) (v : String) (z : Int) (b : Bool) : World :=
+  ⟨fun i => if i = v then z else w.ints i, fun i => if i = v then b else w.bools i⟩
+
+def grid (ks : List Int) : List String → List World
+  | [] => [default]
+  | v :: vs => (grid ks vs).flatMap fun w =>
+      (samples ks).flatMap fun z => [setAt w v z true, setAt w v z false]
+
+theorem represents (ks : List Int) (vs : List String) (w : World) :
+    ∃ u ∈ grid ks vs, ∀ v ∈ vs, ∀ k ∈ ks, Matches w u (v,k) := by
+  induction vs with
+  | nil => exact ⟨default, by simp [grid], by simp⟩
+  | cons v vs ih =>
+    obtain ⟨u,hu,h⟩ := ih
+    obtain ⟨z,hz,hs⟩ := covered ks (w.ints v)
+    refine ⟨setAt u v z (w.bools v), ?_, ?_⟩
+    · rw [grid]
+      apply List.mem_flatMap.mpr
+      refine ⟨u,hu,List.mem_flatMap.mpr ⟨z,hz,?_⟩⟩
+      cases w.bools v <;> simp
+    · intro i hi k hk
+      by_cases he : i = v
+      · subst i
+        simp [Matches,setAt,hs k hk]
+      · have hp := h i ((List.mem_cons.mp hi).resolve_left he) k hk
+        simpa [Matches,setAt,he] using hp
+
+private def unique [DecidableEq α] : List α → List α
+  | [] => []
+  | x :: xs => if x ∈ xs then unique xs else x :: unique xs
+
+private theorem keep [DecidableEq α] {x : α} {xs : List α} (h : x ∈ xs) :
+    x ∈ unique xs := by
+  induction xs with
+  | nil => contradiction
+  | cons y ys ih =>
+    rw [unique]
+    split <;> simp only [List.mem_cons] at * <;> grind
+
+/-- All cuts and all variables, including those in the assumptions. -/
+def casesFor (es : List Expr) : List World :=
+  let ds := es.flatMap deps
+  grid (unique (ds.map Prod.snd)) (unique (ds.map Prod.fst))
+
+theorem representative (es : List Expr) (ok : es.all supported = true) (w : World) :
+    ∃ u ∈ casesFor es, ∀ e ∈ es, eval e w = eval e u := by
+  let ds := es.flatMap deps
+  obtain ⟨u,hu,h⟩ := represents (unique (ds.map Prod.snd)) (unique (ds.map Prod.fst)) w
+  refine ⟨u,hu,?_⟩
+  intro e he
+  apply stable e w u (List.all_eq_true.mp ok e he)
+  intro d hd
+  have hm : d ∈ ds := List.mem_flatMap.mpr ⟨e,he,hd⟩
+  exact h d.1 (keep (List.mem_map_of_mem (f := Prod.fst) hm))
+    d.2 (keep (List.mem_map_of_mem (f := Prod.snd) hm))
+
+/-- Finite execution, but a statement about ALL integer and boolean worlds. -/
+theorem unbounded_iff (r c : Expr) (a : List Expr)
+    (ok : (r :: c :: a).all supported = true) :
+    checkEquiv r c (casesFor (r :: c :: a)) a = .verified ↔
+    (∃ w, admissible a w = true) ∧ (splitModal r).1 = (splitModal c).1 ∧
+    ∀ w, admissible a w = true → eval r w = eval c w := by
+  have transfer : ∀ w, ∃ u ∈ casesFor (r :: c :: a),
+      admissible a w = admissible a u ∧ eval r w = eval r u ∧ eval c w = eval c u := by
+    intro w
+    obtain ⟨u,hu,h⟩ := representative _ ok w
+    refine ⟨u,hu,?_,h r (by simp),h c (by simp)⟩
+    apply Bool.eq_iff_iff.mpr
+    simp only [admissible, List.all_eq_true]
+    constructor <;> intro hall e he
+    · rw [← h e (by simp [he])]
+      exact hall e he
+    · rw [h e (by simp [he])]
+      exact hall e he
+  rw [verified_iff]
+  constructor
+  · rintro ⟨⟨w,_,ha⟩,hm,he⟩
+    refine ⟨⟨w,ha⟩,hm,?_⟩
+    intro x hx
+    obtain ⟨u,hu,h1,h2,h3⟩ := transfer x
+    rw [h2,h3]
+    exact he u hu (h1.symm.trans hx)
+  · rintro ⟨⟨w,hw⟩,hm,he⟩
+    obtain ⟨u,hu,h1,_,_⟩ := transfer w
+    exact ⟨⟨u,hu,h1.symm.trans hw⟩,hm,fun x _ hx => he x hx⟩
+
+/-- A modal tag is allowed only at the outermost level of a reading. -/
+def bare : Expr → Bool
+  | .modal .. => false
+  | .and a b | .or a b | .unless a b => bare a && bare b
+  | .branch a b c => bare a && bare b && bare c
+  | .not a => bare a
+  | _ => true
+
+def eligible (r c : Expr) (a : List Expr) : Bool :=
+  (r :: c :: a).all supported && bare (splitModal r).2 &&
+    bare (splitModal c).2 && a.all bare
+
+/-- none denotes a refusal, distinct from inconsistent premises. -/
+def checkAll (r c : Expr) (a : List Expr) : Option Verdict :=
+  if eligible r c a then some (checkEquiv r c (casesFor (r :: c :: a)) a)
+  else none
+
+theorem checkAll_verified_iff (r c : Expr) (a : List Expr) :
+    checkAll r c a = some .verified ↔
+    eligible r c a = true ∧ (∃ w, admissible a w = true) ∧
+    (splitModal r).1 = (splitModal c).1 ∧
+    ∀ w, admissible a w = true → eval r w = eval c w := by
+  unfold checkAll
+  split
+  · next h =>
+      have ok := h
+      simp only [eligible, Bool.and_eq_true] at ok
+      simp only [Option.some.injEq, h, true_and]
+      exact unbounded_iff r c a ok.1.1.1
+  · next h => simp [h]
+
+theorem checkAll_refuted_valid (r c : Expr) (a : List Expr) (w : World)
+    (h : checkAll r c a = some (.refuted w)) :
+    admissible a w = true ∧
+    ((splitModal r).1 ≠ (splitModal c).1 ∨ eval r w ≠ eval c w) := by
+  unfold checkAll at h
+  split at h
+  · exact (refuted_valid r c _ a w (Option.some.inj h)).2
+  · contradiction
+
+/-- Executable regression checks, including negative controls. -/
+private def ageRule := Expr.cmp "age" .ge 18
+private def tooStrict := Expr.cmp "age" .gt 18
+
+example : checkAll ageRule (.cmp "age" .gt 17) [] = some .verified := by rfl
+
+example : checkAll ageRule tooStrict [.cmp "age" .ne 18] = some .verified := by rfl
+
+example : checkAll ageRule ageRule [.const false] = some .inconsistent := by rfl
+
+example : checkAll ageRule (.cmpT (.var "age") (.var "limit") .ge) [] = none := by rfl
+
+example : checkAll ageRule (.not (.modal .permission ageRule)) [] = none := by rfl
+
+example : checkAll (.unless ageRule (.var "exempt"))
+    (.branch (.var "exempt") (.const true) ageRule) [] = some .verified := by rfl
+
+private def witnessAge : Option Verdict → Option Int
+  | some (.refuted w) => some (w.ints "age")
+  | _ => none
+
+example : witnessAge (checkAll ageRule tooStrict []) = some 18 := by rfl
+
+example : witnessAge (checkAll (.modal .permission ageRule)
+    (.modal .obligation ageRule) [.cmp "age" .eq 1000000]) = some 1000000 := by rfl
+
+#print axioms checkAll_verified_iff
+#print axioms checkAll_refuted_valid
+
+end Boundary
+
+
+
 
 end Semantica

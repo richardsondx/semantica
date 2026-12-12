@@ -144,6 +144,10 @@ A separate agent generated the cases after the code freeze. Another independentl
 
 In a separate open test, Semantica accepted all 16 equivalent rewrites and caught all 16 deliberate errors. These rules compare quantities that change together, such as the filing date, service date and grace period. [See how they differ from the original 50 patterns and replay the checks](patterncheck/README.md).
 
+### What holds for rules we have never tested?
+
+Lean proves that the [boundary checker](docs/BOUNDARY.md) decides equivalence for **every finite rule built from fixed integer thresholds and Boolean facts** in its supported grammar. It covers all integer inputs, including values beyond the test examples. A rule can combine assumptions, exceptions and priority branches in any order. The proof applies to the Lean checker. It does not certify the Python implementation, automatic interpretation of text or rules comparing two changing quantities.
+
 ## Quickstart
 
 ```bash

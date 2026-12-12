@@ -17,8 +17,8 @@ Applying canons is recorded in the interpretation and pinned
 in the certificate; switching them off returns the undecided
 state. The canon packs in rules/canons/ state the same
 premises in the rule-pack format, with trap tests. Case data
-(the Rizzo scopes, the Bell ExpressVu scheme) lives in the
-case modules and fixtures, never here.
+(each case's scope predicates) lives in the case modules
+and fixtures, never here.
 """
 from __future__ import annotations
 
@@ -193,6 +193,17 @@ def apply_canons(context, readings: dict, canon_names: list,
                         "rejected": rejected_all,
                         "reasons": reasons,
                         "survivors": current}
+    if len(current) == 1 and rejected_all:
+        # The filter canons decided the contest: every
+        # competing reading was rejected, so the one survivor
+        # is the selection.
+        sole = next(iter(current))
+        reasons.append(
+            f"the applied canons leave exactly one surviving "
+            f"reading, {sole}")
+        return {"selected": sole, "applied": applied,
+                "rejected": rejected_all, "reasons": reasons,
+                "survivors": current}
     return {"selected": None, "applied": applied,
             "rejected": rejected_all, "reasons": reasons,
             "survivors": current}

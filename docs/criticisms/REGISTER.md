@@ -344,11 +344,40 @@ examples/proof-lab/.
     not yet emit term comparisons. 17 of the 20 provisions
     that waited on arithmetic are grounded (entry 34).
 
+36. **The context, canon, and precedent machinery is
+    overfit to the one case it was built for.**
+    ANSWERED, by measurement (Dec 11, 2026). The charge was
+    put to the project after the Rizzo build and answered
+    with a litmus test. First the machinery was generalized:
+    the canons lost every case constant and now quantify
+    over scope predicates declared on the context (protected,
+    excluded, scheme), evaluated over any finite domain; a
+    third canon (statutory scheme) was added in the same
+    general form; competing readings moved from a hardcoded
+    hook to a data registry (rules/readings/). Then a
+    second Supreme Court case, Bell ExpressVu Limited
+    Partnership v. Rex, 2002 SCC 42, in a different field
+    (broadcasting, not employment), was run end to end on
+    declared data only: a registry entry, a context bundle
+    and graph in the example's own directory, and no case
+    name or condition in the kernel, context, authority, or
+    canon code (a test enforces the absence). All four
+    stages reproduce: AMBIGUOUS on the bare phrase, AMBIGUOUS
+    in 2001, VERIFIED under the scheme canon, VERIFIED and
+    REFUTED under the 2002 precedent. The litmus forced
+    exactly one machinery change, and it is a general rule,
+    not a case rule: when the filter canons reject every
+    competing reading, the one survivor is the selection.
+    The standing cost, recorded plainly: each new case still
+    needs its readings, context, and graph declared by hand.
+    That is the project's discipline (premises are declared,
+    never inferred), not a hidden gap.
+
 ## The count
 
-- ANSWERED or ANSWERED BY REFUSAL: 20 of 35
-- PARTIAL: 14 of 35 (entries 5, 6, 9, 12, 17, 18, 21, 26, 28, 29, 30, 31, 34, 35)
-- OPEN GAP: 1 of 35 (entry 14, an unrun measurement: the
+- ANSWERED or ANSWERED BY REFUSAL: 21 of 36
+- PARTIAL: 14 of 36 (entries 5, 6, 9, 12, 17, 18, 21, 26, 28, 29, 30, 31, 34, 35)
+- OPEN GAP: 1 of 36 (entry 14, an unrun measurement: the
   head-to-head accuracy comparison)
 
 The one remaining open gap is an unrun measurement, not an

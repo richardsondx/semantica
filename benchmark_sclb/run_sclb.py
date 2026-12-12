@@ -313,7 +313,12 @@ def evaluate_fixture(fx):
 
 
 def _llm_line() -> str:
-    scores_path = HERE / "arm_outputs" / "scores.json"
+    scores_path = HERE / "arm_outputs" / "pilot_v2_scores.json"
+    label = "pilot run"
+    if not scores_path.exists():
+        scores_path = (HERE / "arm_outputs"
+                       / "pilot_v1_84f931a_scores.json")
+        label = "pilot run (v1 harness, archived)"
     if not scores_path.exists():
         return ("- LLM arms (AI alone / AI + Lean / "
                 "AI + Semantica): not run (no credits). See "
@@ -324,7 +329,7 @@ def _llm_line() -> str:
         f"{arm} {per[arm]['correct']} of {per[arm]['of']}"
         for arm in ("ai_alone", "ai_plus_lean",
                     "ai_plus_semantica"))
-    return (f"- LLM arms pilot run ({summary['model']}, "
+    return (f"- LLM arms {label} ({summary['model']}, "
             f"{summary['cases']} populated readings cases): "
             f"{parts}. Raw outputs in arm_outputs/. "
             "See register entry 14.")

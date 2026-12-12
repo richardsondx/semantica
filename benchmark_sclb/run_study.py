@@ -21,11 +21,14 @@ deterministic scorer in benchmark_sclb/score_arms.py:
 Raw outputs are stored verbatim in arm_outputs/. Scores
 are computed by benchmark_sclb/stats.py. Nothing is
 fabricated: a failed call is recorded as an error and
-scores as incorrect. The archived outputs from the
-84f931a pilot are the old harness's prose replies; they
-score as unparseable under the JSON format, which is the
-honest record of that harness. This is the pilot run over
-the populated cases, not the full 100-case study.
+scores as incorrect. The 84f931a pilot outputs are
+archived verbatim as arm_outputs/pilot_v1_84f931a.json
+(with pilot_v1_84f931a_scores.json); they are the old
+harness's prose replies and are never reused as inputs.
+New runs write arm_outputs/pilot_v2.json and
+pilot_v2_scores.json, resuming from the v2 file only
+(--fresh clears it). This is the pilot run over the
+populated cases, not the full 100-case study.
 """
 from __future__ import annotations
 
@@ -64,18 +67,22 @@ def study_cases() -> list:
                  ROOT / "examples" / "bell-expressvu-2002"
                  / "bell_data.py")
     from semantica.rizzo import rizzo_context
+    _rizzo_ctx = rizzo_context()
+    _bell_ctx = bell.bell_context()
     cases = [
         {"id": "sclb-001", "source": PROVISION,
          "readings": {k: str(v) for k, v in READINGS.items()},
          "domain": load_readings()[PROVISION]["domain"].to_json(),
-         "_context_obj": rizzo_context(),
+         "_context_obj": _rizzo_ctx,
+         "context": _rizzo_ctx.to_json(),
          "canons": ["Canon-Expressio-Unius",
                     "Canon-Remedial-Liberal"],
          "expected": "SCC-contextual", "regime": "RESOLVABLE"},
         {"id": "sclb-002", "source": bell.PROVISION,
          "readings": {k: str(v) for k, v in bell.READINGS.items()},
          "domain": bell.DOMAIN.to_json(),
-         "_context_obj": bell.bell_context(),
+         "_context_obj": _bell_ctx,
+         "context": _bell_ctx.to_json(),
          "canons": ["Canon-Statutory-Scheme"],
          "expected": "SCC-scheme-licensed",
          "regime": "RESOLVABLE"},
@@ -126,42 +133,50 @@ def score(case: dict, arm: str, reply) -> bool:
     return score_reply(case, arm, reply)["correct"]
 
 
-def main() -> int:
+def main(argv=None) -> int:
+    fresh = "--fresh" in (argv or sys.argv[1:])
     cases = study_cases()
     out_dir = ROOT / "benchmark_sclb" / "arm_outputs"
     out_dir.mkdir(exist_ok=True)
     raw = {}
-    latest = out_dir / "latest.json"
+    latest = out_dir / "pilot_v2.json"
+    if fresh and latest.exists():
+        latest.unlink()
     if latest.exists():
         raw = json.loads(latest.read_text())
-    scores = {}
     for case in cases:
         raw.setdefault(case["id"], {})
-        scores[case["id"]] = {}
         for arm in ARM_INSTRUCTIONS:
             if arm in raw[case["id"]]:
-                reply = raw[case["id"]][arm]
-            else:
-                prompt = build_prompt(case, arm)
-                try:
-                    reply = _call(prompt)
-                except Exception as exc:  # recorded, never hidden
-                    reply = {"error": f"{type(exc).__name__}: {exc}"}
-                raw[case["id"]][arm] = reply
-                latest.write_text(json.dumps(raw, indent=1),
-                                  encoding="utf-8")
-            scores[case["id"]][arm] = score(case, arm, reply)
-            print(case["id"], arm, scores[case["id"]][arm],
-                  flush=True)
+                continue
+            prompt = build_prompt(case, arm)
+            try:
+                reply = _call(prompt)
+            except Exception as exc:  # recorded, never hidden
+                reply = {"error": f"{type(exc).__name__}: {exc}"}
+            raw[case["id"]][arm] = reply
+            latest.write_text(json.dumps(raw, indent=1),
+                              encoding="utf-8")
+            print(case["id"], arm, "called", flush=True)
+    from benchmark_sclb.score_arms import score_outputs
+    scored = score_outputs(cases, raw)
+    scores = {cid: {arm: rec["correct"]
+                    for arm, rec in per.items()}
+              for cid, per in scored["records"].items()}
     arms = list(ARM_INSTRUCTIONS)
     summary = {"model": MODEL, "cases": len(cases),
                "per_arm": {}, "paired": {}}
     for arm in arms:
         wins = sum(1 for c in cases if scores[c["id"]][arm])
         lo, hi = wilson_interval(wins, len(cases))
+        arm_summary = scored["summary"].get(arm, {})
         summary["per_arm"][arm] = {
             "correct": wins, "of": len(cases),
-            "wilson95": [round(lo, 3), round(hi, 3)]}
+            "wilson95": [round(lo, 3), round(hi, 3)],
+            "false_verifications":
+                arm_summary.get("false_verifications", 0),
+            "false_verification_rate":
+                arm_summary.get("false_verification_rate", 0.0)}
     for a, b in (("ai_alone", "ai_plus_semantica"),
                  ("ai_plus_lean", "ai_plus_semantica"),
                  ("ai_alone", "ai_plus_lean")):
@@ -169,7 +184,7 @@ def main() -> int:
             [scores[c["id"]][a] for c in cases],
             [scores[c["id"]][b] for c in cases])
         summary["paired"][f"{a} vs {b}"] = table
-    (out_dir / "scores.json").write_text(
+    (out_dir / "pilot_v2_scores.json").write_text(
         json.dumps({"scores": scores, "summary": summary},
                    indent=1), encoding="utf-8")
     print(json.dumps(summary, indent=1))

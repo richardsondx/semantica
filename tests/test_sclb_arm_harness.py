@@ -159,3 +159,35 @@ def test_score_arms_semantica_verifies_resolvable_with_certificate():
     out2 = score_reply(case, "ai_plus_semantica", wrong)
     assert out2["verified"] is False
     assert out2["correct"] is False
+
+
+def test_control_prompts_carry_their_statutory_context():
+    """Regression for the run_study context bug: the two
+    controls must serialize their context bundles into
+    every arm's prompt, not just carry a private object."""
+    from benchmark_sclb.arm_runner import (ARM_INSTRUCTIONS,
+                                           build_prompt)
+    from benchmark_sclb.run_study import study_cases
+    cases = {c["id"]: c for c in study_cases()}
+    for arm in ARM_INSTRUCTIONS:
+        p1 = build_prompt(cases["sclb-001"], arm)
+        assert "interpretation-act-s10" in p1
+        assert "fair, large and liberal" in p1
+        p2 = build_prompt(cases["sclb-002"], arm)
+        assert "broadcasting-act-scheme" in p2
+        assert "Canadian broadcasting" in p2
+
+
+def test_v2_outputs_do_not_collide_with_the_v1_archive():
+    """The archived 84f931a pilot stays verbatim under its
+    own name, and run_study's resume file is the v2 file,
+    so a new run can never silently reuse the old prose
+    replies."""
+    from pathlib import Path
+    out = (Path(__file__).resolve().parents[1]
+           / "benchmark_sclb" / "arm_outputs")
+    assert (out / "pilot_v1_84f931a.json").exists()
+    assert (out / "pilot_v1_84f931a_scores.json").exists()
+    import benchmark_sclb.run_study as rs
+    import inspect
+    assert "pilot_v2.json" in inspect.getsource(rs.main)

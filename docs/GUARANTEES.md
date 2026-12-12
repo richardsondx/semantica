@@ -1,5 +1,48 @@
 # Guarantees and invariants
 
+## The five programme guarantees
+
+The research programme that opened on 2026-12-12 tracks five
+guarantees. The machine-readable register is docs/guarantees.json.
+docs/RESEARCH_REGISTER.md holds the evidence entries behind it.
+
+- G1. No demonstrated false verification remains unresolved.
+  Status: PARTIALLY_ESTABLISHED overall. The Nat subtraction case
+  is INDEPENDENTLY_TESTED as resolved (register entry G1.1).
+- G2. Every supported Lean translation carries an independently
+  checked equivalence proof. Status: INDEPENDENTLY_TESTED for
+  standalone Lean modules (G2.1). UNESTABLISHED for sibling
+  project imports (G2.2) and for a formal proof of the Python
+  kernel itself (G2.4).
+- G3. Every interpretation exposes its assumptions, supporting
+  evidence, trusted rules, scope and unresolved dependencies.
+  Status: INDEPENDENTLY_TESTED for certificate contents (G3.1).
+  PARTIALLY_ESTABLISHED for dependency resolution (G3.2) and for
+  authority and time (G3.3).
+- G4. Every benchmark distinguishes successful verification,
+  refutation, ambiguity, inconsistency, insufficient evidence,
+  unsupported input, abstention and implementation failure.
+  Status: INDEPENDENTLY_TESTED for the verdict vocabulary and
+  for benchmark accounting (G4.1, G4.2). PARTIALLY_ESTABLISHED
+  for abstention and implementation failure as distinct outcomes
+  (G4.3).
+- G5. Every generalization claim rests on genuinely unseen
+  evaluation material. Status: INDEPENDENTLY_TESTED for corpus
+  labelling (G5.1). PARTIALLY_ESTABLISHED for blind evaluation
+  infrastructure (G5.2). UNESTABLISHED for measured accuracy on
+  unseen legislation (G5.3).
+
+No entry in the register holds PROVED. That status needs a
+machine-checked theorem that states exactly the claim. The
+per-declaration equivalence theorems that Lean checks on the
+bridge path are theorems about individual declarations. They are
+recorded under G2.1.
+
+The sections below predate the programme. They describe the
+design properties of the kernel and the 15 invariants, with the
+coverage the project claimed for them before the register
+existed. They are kept unchanged as the historical record.
+
 ## Theorems the design targets
 
 Notation: E is the formalized evidence, A the explicit semantic

@@ -122,7 +122,7 @@ No API key required for the demonstration. No LLM is used anywhere in the verifi
 
 ## Evaluation and reproducibility
 
-- **335 automated tests** in the suite; **335 of them run in CI** on Python 3.10 to 3.12 on every commit. CI installs Lean via elan, so the Lean bridge tests and the Lean kernel model tests run there too.
+- **341 automated tests** in the suite; **341 of them run in CI** on Python 3.10 to 3.12 on every commit. CI installs Lean via elan, so the Lean bridge tests and the Lean kernel model tests run there too.
 - Property fuzzing (Hypothesis) and the SMT backend tests run in CI. CI also runs the Z3 cross-check tool against the kernel: 96 model pairs, 0 disagreements.
 - The kernel's decision procedure is modelled in Lean 4 (lean/SemanticaKernel.lean) over an integer model of the SIR core, modality and decision lists included, with soundness, counterexample validity, and non-vacuity proved inside Lean's own kernel, no `sorry`. The Python code itself is not verified; the model is the design, proved.
 - Curated benchmark (benchmark/): 32 of 32 entries pass. 13 entries ground, 19 are adversarial refusals, and 20 faulty mutations are all refuted. Expectations were committed before the first run; the baseline run and the final run are both in git history.

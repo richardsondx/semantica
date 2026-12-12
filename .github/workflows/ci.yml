@@ -22,13 +22,35 @@ jobs:
           python-version: ${{ matrix.python-version }}
       - name: Install Lean (elan)
         run: |
-          curl https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -sSf | sh -s -- -y --default-toolchain leanprover/lean4:v4.23.0
+          curl https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -sSf | sh -s -- -y --default-toolchain leanprover/lean4:v4.36.0
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
       - name: Install
         run: |
           python -m pip install --upgrade pip
           pip install pytest ".[dev]"
+      # Zero-trust contributor gate. No contribution is trusted
+      # because of who sent it: LawLib must build with no sorry,
+      # every statute file must compile against LawLib with no
+      # unapproved axioms and text matching its benchmark entry,
+      # and every rule pack and trap must return its declared
+      # verdict. The full suite below runs the same checks again
+      # as tests; these steps name the gate in the build log.
+      - name: Build LawLib (a sorry anywhere fails the build)
+        run: |
+          cd lean/LawLib
+          lake build 2>&1 | tee /tmp/lawlib-build.log
+          ! grep -q "declaration uses 'sorry'" /tmp/lawlib-build.log
+      - name: Build the elaboration exporter
+        run: cd lean/export && lake build semantica_export
+      - name: Check every statute file against LawLib and its source text
+        run: python tools/check_statutes.py
+      - name: Validate rule packs and community traps
+        run: python -m pytest -q tests/test_rule_packs.py tests/test_community_traps.py tests/test_slice_gate.py
       - name: Run the full test suite, including the falsification campaign
         run: python -m pytest -q
+      - name: Proof Lab regeneration is byte-identical
+        run: |
+          python examples/proof-lab/generate_proof_lab.py
+          git diff --exit-code examples/proof-lab/proof-lab.html
       - name: Run the SMT cross-check against the kernel
         run: python tools/smt_crosscheck.py

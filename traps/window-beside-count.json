@@ -1,0 +1,8 @@
+{
+ "id": "window-beside-count",
+ "kind": "refuse",
+ "source": "A person must have at least 1,095 days of presence during the five years immediately before the application date, unless the Minister is satisfied that the person was absent for a reasonable reason.",
+ "expected": "UNSUPPORTED",
+ "why": "Two traps in one sentence: the day count sits beside a five-year window that a lifetime count would drop, and the unless clause turns on 'satisfied that' and 'reasonable', which delegate the outcome.",
+ "source_citation": "constructed, after Citizenship Act s.5(1)"
+}

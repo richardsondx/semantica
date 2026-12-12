@@ -54,6 +54,20 @@ jobs:
         run: python -m pytest -q tests/test_rule_packs.py tests/test_community_traps.py tests/test_slice_gate.py
       - name: Run the full test suite, including the falsification campaign
         run: python -m pytest -q
+      # Prompt 1 release gates. The adversarial corpus runs on
+      # its own line so its skips print with reasons (-rs): a
+      # corpus that quietly thins out is a failed gate, not a
+      # pass. The benchmark runner then re-runs the corpus and
+      # fails the build on any failing case, any skip whose
+      # reason is not a missing optional dependency (z3,
+      # hypothesis, the Lean toolchain), any unresolved backend
+      # disagreement recorded by the corpus, or a timeout
+      # surfacing as anything other than a test error. A known
+      # false verification reproducing fails here first.
+      - name: Run the adversarial corpus with visible skips
+        run: python -m pytest -q -rs tests/adversarial/
+      - name: Adversarial benchmark gate
+        run: python benchmark_adversarial/run.py --gate
       - name: Proof Lab regeneration is byte-identical
         run: |
           python examples/proof-lab/generate_proof_lab.py

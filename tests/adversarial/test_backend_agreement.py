@@ -121,6 +121,39 @@ def test_smt_plain_compare_on_rational_variable_decides():
     assert r.counterexample["rate"] == Fraction(1, 20)
 
 
+@z3_required
+def test_smt_root_force_refutation_carries_a_witness():
+    # PROMPT1-FIX: at 0b70dd0 the SMT root-mode path returned
+    # REFUTED with no counterexample, where the kernel returns
+    # the first admissible world. The differential campaign
+    # (seed 20261212) hit this on 91 of 400 generated pairs.
+    # Every REFUTED from this backend now carries an admissible
+    # witness inside the declared values.
+    ref = Expr.modal("obligation", parse_expression("age >= 18"))
+    cand = Expr.modal("permission", parse_expression("age >= 18"))
+    r = _smt()(ref, cand, AGE_CITIZEN)
+    assert r.state == "REFUTED"
+    assert r.counterexample is not None
+    assert r.counterexample["age"] in range(0, 31)
+    assert r.counterexample["citizen"] in (False, True)
+
+
+@z3_required
+def test_smt_inconsistent_assumptions_outrank_force_mismatch():
+    # PROMPT1-FIX: the same path also outranked the consistency
+    # check: contradictory assumptions with differing root
+    # force drew REFUTED from the SMT backend where the kernel
+    # returns INCONSISTENT. Consistency is checked first now.
+    ref = Expr.modal("obligation", parse_expression("age >= 18"))
+    cand = Expr.modal("permission", parse_expression("age >= 18"))
+    assumptions = [Expr.var("citizen"),
+                   Expr.not_(Expr.var("citizen"))]
+    assert check_equivalence(ref, cand, AGE_CITIZEN,
+                             assumptions=assumptions).state == "INCONSISTENT"
+    assert _smt()(ref, cand, AGE_CITIZEN,
+                  assumptions=assumptions).state == "INCONSISTENT"
+
+
 def test_ambiguity_sees_nested_force_difference():
     # PROMPT1-FIX: check_ambiguity previously compared root
     # modes only and returned None for two readings that differ

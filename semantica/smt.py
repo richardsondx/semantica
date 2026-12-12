@@ -167,12 +167,6 @@ def check_equivalence_smt(reference: Expr, candidate: Expr, domain: Domain,
                 [f"expression uses undeclared variable(s): {sorted(extra)}"])
     ref_mode, ref_inner = _split_modal(reference)
     cand_mode, cand_inner = _split_modal(candidate)
-    if ref_mode != cand_mode:
-        return KernelResult(
-            "REFUTED",
-            [f"deontic force differs: the reference is "
-             f"{ref_mode or 'unmodalized (a bare condition)'} and the "
-             f"candidate is {cand_mode or 'unmodalized (a bare condition)'}"])
 
     ints, bools, reals = {}, {}, {}
     dates = set()
@@ -246,6 +240,29 @@ def check_equivalence_smt(reference: Expr, candidate: Expr, domain: Domain,
             "INCONSISTENT",
             ["declared assumptions admit no world in the domain; "
              "certifying from contradictory premises would be vacuous"])
+    if ref_mode != cand_mode:
+        # Root force mismatch. The exhaustive kernel refutes this
+        # with the first admissible world as witness, and checks
+        # assumption consistency first (above). Mirror both: a
+        # REFUTED from this backend always carries an admissible
+        # witness inside the declared values. (Prompt 1 campaign:
+        # this path previously returned REFUTED with no witness,
+        # and outranked the INCONSISTENT check.)
+        witness = _witness(s.model())
+        if _in_declared_values(witness) and \
+                all(a.evaluate(witness) for a in assumptions):
+            return KernelResult(
+                "REFUTED",
+                [f"deontic force differs: the reference is "
+                 f"{ref_mode or 'unmodalized (a bare condition)'} and the "
+                 f"candidate is "
+                 f"{cand_mode or 'unmodalized (a bare condition)'}"],
+                counterexample=witness)
+        return KernelResult(
+            "UNSUPPORTED",
+            ["deontic force differs, and no admissible witness "
+             "inside the declared values could be produced; "
+             "no verdict is issued"])
     # Deontic force inside a compound claim is part of its meaning,
     # and the encoding below cannot see force: a modal node encodes
     # as its propositional content. The exhaustive kernel compares

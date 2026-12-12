@@ -1,0 +1,8 @@
+{
+ "id": "reasonable-age",
+ "kind": "refuse",
+ "source": "A person must be of a reasonable age to hold the licence.",
+ "expected": "UNSUPPORTED",
+ "why": "Open-textured word: 'reasonable' states no number. A formalization that picks an age invents the rule.",
+ "source_citation": "constructed"
+}

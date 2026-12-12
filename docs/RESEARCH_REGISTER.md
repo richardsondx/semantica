@@ -158,3 +158,37 @@ The verification-integrity commit does what it claims on the cases
 it names, with the single correction in item 1 above. The guarantee
 register in docs/guarantees.json records the status of each
 guarantee with this entry as its evidence base.
+
+## Entry 2, 2026-12-12: correction to entry 1, the kernel model
+
+Entry 1 described the kernel claim through docs/GUARANTEES.md
+alone. A fuller read of the tree found lean/SemanticaKernel.lean,
+which entry 1 did not weigh. The file is a Lean 4 model of the
+kernel decision procedure. It proves three theorems inside
+Lean's own kernel: verified_sound, refuted_valid and
+inconsistent_iff. It contains no sorry. tests/test_lean_kernel.py
+compiles the file with the real toolchain and passed in the
+entry 1 suite runs.
+
+The model states its own scope in its header. It covers the
+integer fragment of the procedure: integer comparisons,
+generalized integer arithmetic terms, boolean structure, the
+unless form, decision lists and deontic modality. Exact rational
+terms have no counterpart in the model. The model does not
+formalize the Python code, the grounding layer or certificates.
+
+Corrections made under this entry:
+
+- Register entry G2.4 split into G2.4a and G2.4b. G2.4a records
+  the model soundness as PROVED, with the three theorems named.
+  G2.4b records the Python kernel's fidelity to the model as
+  PARTIALLY_ESTABLISHED, carried by tests and the SMT
+  cross-check.
+- docs/GUARANTEES.md, docs/KNOWN_LIMITATIONS.md,
+  docs/SEMANTIC_SOUNDNESS.md and docs/TRUST_BOUNDARY.md were
+  corrected to separate the model claim from the Python code
+  claim.
+
+Entry 1 stands as written, with this entry as its correction.
+The lesson is recorded plainly: a register entry is only as
+good as the inspection behind it, and this one missed a file.

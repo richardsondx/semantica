@@ -12,8 +12,10 @@ docs/RESEARCH_REGISTER.md holds the evidence entries behind it.
 - G2. Every supported Lean translation carries an independently
   checked equivalence proof. Status: INDEPENDENTLY_TESTED for
   standalone Lean modules (G2.1). UNESTABLISHED for sibling
-  project imports (G2.2) and for a formal proof of the Python
-  kernel itself (G2.4).
+  project imports (G2.2). The Lean model of the kernel decision
+  procedure is PROVED inside its integer fragment (G2.4a). The
+  Python kernel's fidelity to that model is
+  PARTIALLY_ESTABLISHED (G2.4b).
 - G3. Every interpretation exposes its assumptions, supporting
   evidence, trusted rules, scope and unresolved dependencies.
   Status: INDEPENDENTLY_TESTED for certificate contents (G3.1).
@@ -32,11 +34,14 @@ docs/RESEARCH_REGISTER.md holds the evidence entries behind it.
   infrastructure (G5.2). UNESTABLISHED for measured accuracy on
   unseen legislation (G5.3).
 
-No entry in the register holds PROVED. That status needs a
-machine-checked theorem that states exactly the claim. The
-per-declaration equivalence theorems that Lean checks on the
-bridge path are theorems about individual declarations. They are
-recorded under G2.1.
+One register entry holds PROVED: G2.4a, the soundness of the
+Lean model of the kernel decision procedure, inside the integer
+fragment the model states. That status needs a machine-checked
+theorem that states exactly the claim, and verified_sound,
+refuted_valid and inconsistent_iff in lean/SemanticaKernel.lean
+do that for the model. The per-declaration equivalence theorems
+that Lean checks on the bridge path are theorems about
+individual declarations. They are recorded under G2.1.
 
 The sections below predate the programme. They describe the
 design properties of the kernel and the 15 invariants, with the

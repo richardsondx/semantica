@@ -7,9 +7,12 @@ entry 1 holds the reproduction runs behind several items.
 
 ## Verification core
 
-- The Python kernel has no machine-checked soundness proof.
-  Its soundness is a design argument plus tests. Register
-  entry G2.4.
+- A Lean model of the kernel decision procedure carries
+  proved soundness theorems for its integer fragment
+  (lean/SemanticaKernel.lean, register entry G2.4a). The
+  Python kernel's fidelity to that model has no
+  machine-checked proof. Testing carries it. Register
+  entry G2.4b. Exact rational terms sit outside the model.
 - The bridge proof statement generator is trusted. Lean
   proves the statement it receives. A weaker generated
   statement would yield a valid proof of a weaker claim.

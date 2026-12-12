@@ -70,9 +70,12 @@ tests/test_nat_subtraction.py and examples/lean-condition.
   Grounding rules are declared premises. A sound verdict
   establishes agreement with the reference. It leaves the
   reference open to challenge on its spans and rules.
-- The kernel code carries no formal proof. Register entry
-  G2.4 records this. The design argument and the test suite
-  carry the claim today.
+- The Python kernel code carries no formal proof of its own.
+  A Lean model of its decision procedure does carry proved
+  soundness theorems, inside the integer fragment the model
+  states. Register entries G2.4a and G2.4b separate the two
+  claims. The link between the model and the Python code
+  rests on tests.
 - A bounded verdict says nothing outside its domain. Any
   document that quotes a result must quote its scope with it.
 - An UNSUPPORTED verdict states that the system could not

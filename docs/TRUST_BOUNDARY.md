@@ -27,10 +27,12 @@ in docs/guarantees.json cites this document.
   a rule without challenging the kernel. The kernel never
   upgrades a rule into a fact.
 - The Python kernel and the SIR evaluator. The kernel decides
-  by exhaustive enumeration over the declared domain. Its
-  soundness is argued from that construction in
-  docs/GUARANTEES.md. No machine-checked proof about the Python
-  code exists. Register entry G2.4 records that status.
+  by exhaustive enumeration over the declared domain. A Lean
+  model of the decision procedure, lean/SemanticaKernel.lean,
+  carries proved soundness theorems for its integer fragment.
+  No machine-checked proof about the Python code itself
+  exists, and exact rational terms sit outside the model.
+  Register entries G2.4a and G2.4b record the two statuses.
 
 ## Checked proposers
 

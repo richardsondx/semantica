@@ -299,9 +299,10 @@ Results at the climb commit:
 
 ## Addendum, Dec 12: the contributor architecture, rebased
 
-The contributor architecture was rebased onto main at 4200814.
-That main carries the SCLB-100 layers and the two grounding
-fixes from 569fd8f. All runners below were re-run on the
+The contributor architecture was rebased onto main at 7f2e804.
+That main carries the SCLB-100 layers, the two grounding
+fixes from 569fd8f, and the priority and definition-scope
+layers from 7f2e804. All runners below were re-run on the
 combined tree on Dec 12, 2026.
 
 The slice gate is enforced by a test
@@ -323,7 +324,7 @@ Fresh counts from the combined tree:
   at least one real grounded condition on 60 of 80.
 - Climb standard: 53 of 80 deterministic provisions
   grounded, false accepts 0.
-- Suite: 309 tests collected.
+- Suite: 321 tests collected.
 
 Two counts moved since the arithmetic addendum above, both
 from the 569fd8f fixes on main. cc-s787 (leading "Unless")

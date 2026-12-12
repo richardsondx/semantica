@@ -278,9 +278,20 @@ produces no nested modals. The build_certificate route accepts
 extra interpretations re-parsed from JSON SIR sources, and
 those can carry nested modals. Affected components:
 semantica/kernel.py check_ambiguity. Resolution: the check
-compares a modal signature over the whole claim, root included.
-Regression test: tests/adversarial/test_backend_agreement.py.
-Status: RESOLVED. Commit 2f5a1ce.
+compares the modal subterms below each reading's root, the
+same comparison check_equivalence makes. The first version of
+this fix compared canonical content at the root as well. The
+full suite caught the error: readings the certificate path
+wraps in the source modality, stated as equivalent rewrites
+(age ≥ 18 against age > 17), drew AMBIGUOUS where VERIFIED was
+correct, seven failures across the judge, Pass 2, and audit
+suites. A false AMBIGUOUS is a wrong verdict of the
+non-positive kind. The comparison was narrowed to mirror
+check_equivalence, and both the nested-force case and the
+equivalent-rewrite cases pass. Regression tests:
+tests/adversarial/test_backend_agreement.py and the existing
+level 5 suites. Status: RESOLVED. Commits 2f5a1ce and the
+narrowing commit that follows it on this branch.
 
 ### FV-25. Empty-values domain crash (crash)
 

@@ -82,13 +82,23 @@ A **local pass** means the extracted expression agreed with the project’s prop
 
 [See the next check for each excerpt](assurance/results/roadmap.md) · [Inspect the raw results](assurance/results/provisions.json)
 
+### Does it work on new documents?
+
+![Transfer-100 results on one day-count passage per Act](assurance/results/transfer.svg)
+
+We froze the checker and sampling rules before collecting excerpts from 100 other Canadian Acts. The strict reader declined 100. The flexible reader found a comparison in 51, returned no comparison in 5 and declined 44. It flagged opaque clauses in 49 outputs. A correct number can still be attached to the wrong event.
+
+Separately, we **supplied** an inclusive day limit using the first number from each passage. The checker accepted 100 equivalent rewrites and caught 100 one-day errors at the exact boundary. These are repeated arithmetic tests of one pattern. The original legal deadlines may have different meanings.
+
+[First-run data and sampling limits](transfer100/README.md) · [Source passages](transfer100/sample.json)
+
 ### Canadian Legal Benchmark (SCLB-100)
 
-![100 topics have tests. 15 staged fixtures and 85 synthetic comparisons.](assurance/results/sclb.svg)
+![100 topics have tests. 15 staged fixtures and 85 four-stage simulations.](assurance/results/sclb.svg)
 
-**100 of 100 case topics have runnable tests.** They answer two different questions.
+**100 of 100 case topics have staged tests under two protocols.** They answer two different questions.
 
-- **Can two proposed rules change the answer?** For 85 topics we wrote hypothetical rules and tested all 552 combinations of their stated facts. For example, if someone receives a warning and signs a form without confirming understanding, does the signature suffice? The two rules in case 006 disagree. [Explore each question and the facts that change the answer](benchmark_sclb/RESULTS.md#case-explorer).
+- **Can two proposed rules change the answer?** For 85 topics we wrote hypothetical rules and tested all 552 combinations of their stated facts. For example, if someone receives a warning and signs a form without confirming understanding, does the signature suffice? The two rules in case 006 disagree. Each simulation also adds an exception, removes a fictional higher precedent and checks for tampering with both records. [Explore each question and the facts that change the answer](benchmark_sclb/RESULTS.md#case-explorer).
 - **Does Semantica handle a selected issue as expected?** The 15 staged examples passed their applicable checks. In 7 the expected behavior was to decline a decision. Only these staged examples contribute to the table.
 
 | What the test asks Semantica to do | Passed / applicable |
@@ -98,7 +108,7 @@ A **local pass** means the extracted expression agreed with the project’s prop
 | Change the available precedents | 11 / 11 |
 | Challenge the result with altered inputs or certificates | 15 / 15 |
 
-Staged coverage is 2/2 controls, 13/18 development cases, 0/20 validation cases and 0/60 holdouts. Public hypotheticals expose the topics. They cannot support an unseen-case claim. No blind outcomes were scored.
+Under the original protocol coverage is 2/2 controls, 13/18 development cases, 0/20 validation cases and 0/60 holdouts. Public hypotheticals expose the topics. They cannot support an unseen-case claim. No blind outcomes were scored.
 
 [Case-by-case results](benchmark_sclb/RESULTS.md) · [Benchmark design](benchmark_sclb/README.md)
 

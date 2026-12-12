@@ -82,7 +82,7 @@ def evaluate(case):
     incomplete = Domain({k:v for k,v in domain.variables.items() if k != names[0]})
     require(check_equivalence(*expressions, incomplete).state == 'UNSUPPORTED', case)
     changes = [k for k in names if dict(facts, **{k: not facts[k]}) not in different]
-    return dict(**case, worlds=2**len(names), disagreements=len(different),
+    return dict(**case, interventions=stages(case, expressions, domain), worlds=2**len(names), disagreements=len(different),
                 single_changes_restoring_agreement=changes)
 
 
@@ -111,4 +111,49 @@ def report(cases, results):
         flips = [k.replace('_', ' ') for k in row['single_changes_restoring_agreement']]
         lines.extend([f"- Different answers in {row['disagreements']} of {row['worlds']} combinations",
                       f"- Single changes restoring agreement · {', '.join(flips) or 'none'}", ''])
+        steps = row['interventions']
+        lines.extend([f"- Simulated exception · exclude the facts above → reading {steps['scheme']}",
+                      f"- Fictional higher authority → {steps['higher']}. Remove it → {steps['removed']}.",
+                      "- Both changes to the recorded evidence were detected.", ""])
     return lines[:-1]
+
+
+def stages(case, expressions, domain):
+    """Counterfactual interventions only. No inference about an actual holding."""
+    from semantica.authority import AuthorityGraph, PrecedentNode, chain_for, replay_chain, resolve
+    from semantica.canons import apply_canons
+    from semantica.context import ContextSection, StatutoryContext
+
+    topic = case['question']
+    readings = dict(zip('AB', expressions))
+    # A hypothetical sibling excludes the declared witness and only that world.
+    # Its expected effect follows from the hand-written answers, not kernel output.
+    facts = case['facts']
+    exception = ' ∧ '.join(k if v else '¬ '+k for k,v in facts.items())
+    expected = 'AB'[case['expected'].index(False)]
+    opposite = 'B' if expected == 'A' else 'A'
+    ctx = StatutoryContext(ContextSection('question', topic, '', 'primary'),
+                           [ContextSection('limit', 'Exclude '+exception, '', 'scheme')],
+                           scheme_scope=parse_model_text('¬ ('+exception+')'))
+    data = ctx.to_json()
+    pinned = StatutoryContext.from_json(data)
+    require(not pinned.validation_problems(), topic)
+    def select(canons):
+        return apply_canons(pinned, readings, canons, domain)['selected']
+    require(select([]) is None, topic)
+    chosen = select(['Canon-Statutory-Scheme'])
+    require(chosen == expected, topic)
+    # Stipulate conflicting authorities and then remove the higher one.
+    lower = PrecedentNode('low', 'fictional lower', 'TrialCourt', topic, expected, '2000-01-01')
+    upper = PrecedentNode('high', 'fictional higher', 'SupremeCourt', topic, opposite, '2001-01-01')
+    graph = AuthorityGraph([lower,upper])
+    date = '2001-01-01'
+    require(resolve(graph, topic, '2000-12-31')['selected'] is None, topic)
+    chain = chain_for(graph, topic, date)
+    removed = resolve(AuthorityGraph([lower]), topic, date)['selected']
+    require(chain['selected'] == opposite and removed == expected, topic)
+    require(not replay_chain(chain) and replay_chain(dict(chain, selected=expected)), topic)
+    data['siblings'][0]['text'] += ' changed'
+    require(StatutoryContext.from_json(data).validation_problems(), topic)
+    return dict(excluded=exception, scheme=chosen, higher=chain['selected'], removed=removed,
+                context_tamper_rejected=True, authority_tamper_rejected=True)

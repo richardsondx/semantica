@@ -286,6 +286,14 @@
           "proceeds_named_in_rule": false,
           "sale_proceeds_held": true
         },
+        "interventions": {
+          "authority_tamper_rejected": true,
+          "context_tamper_rejected": true,
+          "excluded": "goods_seized ∧ sale_proceeds_held ∧ ¬ proceeds_named_in_rule",
+          "higher": "A",
+          "removed": "B",
+          "scheme": "B"
+        },
         "question": "Can the court order forfeiture of money from a sale of seized goods?",
         "readings": [
           "goods_seized ∧ sale_proceeds_held",
@@ -309,6 +317,14 @@
           "warning_given": true,
           "written_acknowledgment": true
         },
+        "interventions": {
+          "authority_tamper_rejected": true,
+          "context_tamper_rejected": true,
+          "excluded": "warning_given ∧ ¬ understanding_confirmed ∧ written_acknowledgment",
+          "higher": "B",
+          "removed": "A",
+          "scheme": "A"
+        },
         "question": "Does the warning procedure allow the statement to be used?",
         "readings": [
           "warning_given ∧ understanding_confirmed",
@@ -331,6 +347,14 @@
           "device_arrived_within_minutes": true,
           "device_ready_on_request": false
         },
+        "interventions": {
+          "authority_tamper_rejected": true,
+          "context_tamper_rejected": true,
+          "excluded": "¬ device_ready_on_request ∧ device_arrived_within_minutes",
+          "higher": "B",
+          "removed": "A",
+          "scheme": "A"
+        },
         "question": "Was the requested test available immediately?",
         "readings": [
           "device_ready_on_request",
@@ -352,6 +376,14 @@
           "combined_period_meets_minimum": true,
           "credit_allowed": true,
           "new_period_meets_minimum": false
+        },
+        "interventions": {
+          "authority_tamper_rejected": true,
+          "context_tamper_rejected": true,
+          "excluded": "¬ new_period_meets_minimum ∧ credit_allowed ∧ combined_period_meets_minimum",
+          "higher": "B",
+          "removed": "A",
+          "scheme": "A"
         },
         "question": "Has the driver served the minimum suspension period?",
         "readings": [
@@ -376,6 +408,14 @@
           "test_documented": true,
           "time_limit_met": true
         },
+        "interventions": {
+          "authority_tamper_rejected": true,
+          "context_tamper_rejected": true,
+          "excluded": "test_documented ∧ time_limit_met ∧ ¬ demand_authorized",
+          "higher": "A",
+          "removed": "B",
+          "scheme": "B"
+        },
         "question": "Can the test result trigger the presumption?",
         "readings": [
           "test_documented ∧ time_limit_met",
@@ -398,6 +438,14 @@
           "conviction": true,
           "listed_offence": false,
           "vehicle_used": true
+        },
+        "interventions": {
+          "authority_tamper_rejected": true,
+          "context_tamper_rejected": true,
+          "excluded": "conviction ∧ ¬ listed_offence ∧ vehicle_used",
+          "higher": "B",
+          "removed": "A",
+          "scheme": "A"
         },
         "question": "Can a driving ban follow this conviction?",
         "readings": [
@@ -422,6 +470,14 @@
           "agreed_in_advance": true,
           "agreement_withdrawn": false
         },
+        "interventions": {
+          "authority_tamper_rejected": true,
+          "context_tamper_rejected": true,
+          "excluded": "¬ agreed_at_that_moment ∧ agreed_in_advance ∧ ¬ agreement_withdrawn",
+          "higher": "B",
+          "removed": "A",
+          "scheme": "A"
+        },
         "question": "Does the agreement cover the moment in question?",
         "readings": [
           "agreed_at_that_moment",
@@ -444,6 +500,14 @@
           "conduct_conveys_assent": true,
           "conduct_observed": true,
           "explicit_assent": false
+        },
+        "interventions": {
+          "authority_tamper_rejected": true,
+          "context_tamper_rejected": true,
+          "excluded": "¬ explicit_assent ∧ conduct_observed ∧ conduct_conveys_assent",
+          "higher": "B",
+          "removed": "A",
+          "scheme": "A"
         },
         "question": "Does the record establish agreement?",
         "readings": [
@@ -468,6 +532,14 @@
           "deception_proved": true,
           "harm_risk_is_serious": false
         },
+        "interventions": {
+          "authority_tamper_rejected": true,
+          "context_tamper_rejected": true,
+          "excluded": "agreement_given ∧ deception_proved ∧ ¬ harm_risk_is_serious",
+          "higher": "A",
+          "removed": "B",
+          "scheme": "B"
+        },
         "question": "Does the deception invalidate an agreement?",
         "readings": [
           "agreement_given ∧ deception_proved",
@@ -491,6 +563,14 @@
           "condition_attached": true,
           "condition_met": false
         },
+        "interventions": {
+          "authority_tamper_rejected": true,
+          "context_tamper_rejected": true,
+          "excluded": "agreement_given ∧ condition_attached ∧ ¬ condition_met",
+          "higher": "B",
+          "removed": "A",
+          "scheme": "A"
+        },
         "question": "Does the agreement cover conduct that was subject to a condition?",
         "readings": [
           "agreement_given ∧ (¬ condition_attached ∨ condition_met)",
@@ -513,6 +593,14 @@
           "act_contributed": true,
           "contribution_is_significant": false
         },
+        "interventions": {
+          "authority_tamper_rejected": true,
+          "context_tamper_rejected": true,
+          "excluded": "act_contributed ∧ ¬ contribution_is_significant",
+          "higher": "A",
+          "removed": "B",
+          "scheme": "B"
+        },
         "question": "Is the contribution enough to attribute the outcome to the act?",
         "readings": [
           "act_contributed",
@@ -534,6 +622,14 @@
           "later_event": true,
           "later_event_foreseeable": true,
           "original_act_contributed": true
+        },
+        "interventions": {
+          "authority_tamper_rejected": true,
+          "context_tamper_rejected": true,
+          "excluded": "original_act_contributed ∧ later_event ∧ later_event_foreseeable",
+          "higher": "B",
+          "removed": "A",
+          "scheme": "A"
         },
         "question": "Does the original act still count as a cause after a later event?",
         "readings": [
@@ -558,6 +654,14 @@
           "knew_loss_was_possible": true,
           "knew_of_deception": true
         },
+        "interventions": {
+          "authority_tamper_rejected": true,
+          "context_tamper_rejected": true,
+          "excluded": "knew_of_deception ∧ ¬ intended_loss ∧ knew_loss_was_possible",
+          "higher": "B",
+          "removed": "A",
+          "scheme": "A"
+        },
         "question": "Is the mental element of fraud present?",
         "readings": [
           "knew_of_deception ∧ intended_loss",
@@ -581,6 +685,14 @@
           "knew_of_condition": false,
           "notice_delivered": true
         },
+        "interventions": {
+          "authority_tamper_rejected": true,
+          "context_tamper_rejected": true,
+          "excluded": "condition_breached ∧ ¬ knew_of_condition ∧ notice_delivered",
+          "higher": "B",
+          "removed": "A",
+          "scheme": "A"
+        },
         "question": "Does a breach meet the fault requirement?",
         "readings": [
           "condition_breached ∧ knew_of_condition",
@@ -603,6 +715,14 @@
           "expanded_elements_met": true,
           "historical_elements_met": false
         },
+        "interventions": {
+          "authority_tamper_rejected": true,
+          "context_tamper_rejected": true,
+          "excluded": "¬ historical_elements_met ∧ expanded_elements_met",
+          "higher": "B",
+          "removed": "A",
+          "scheme": "A"
+        },
         "question": "Does the definition apply to conduct outside its historical scope?",
         "readings": [
           "historical_elements_met",
@@ -624,6 +744,14 @@
           "period_elapsed_since_first_exit": true,
           "period_elapsed_since_last_exit": false,
           "returned_to_school": true
+        },
+        "interventions": {
+          "authority_tamper_rejected": true,
+          "context_tamper_rejected": true,
+          "excluded": "period_elapsed_since_first_exit ∧ returned_to_school ∧ ¬ period_elapsed_since_last_exit",
+          "higher": "A",
+          "removed": "B",
+          "scheme": "B"
         },
         "question": "Has the waiting period after leaving school expired?",
         "readings": [
@@ -648,6 +776,14 @@
           "filed_within_period_from_discovery": true,
           "filed_within_period_from_loss": false
         },
+        "interventions": {
+          "authority_tamper_rejected": true,
+          "context_tamper_rejected": true,
+          "excluded": "¬ filed_within_period_from_loss ∧ discovery_delayed ∧ filed_within_period_from_discovery",
+          "higher": "B",
+          "removed": "A",
+          "scheme": "A"
+        },
         "question": "Is the claim timely if the loss was discovered late?",
         "readings": [
           "filed_within_period_from_loss",
@@ -671,6 +807,14 @@
           "liability_confirmed": false,
           "loss_known": true
         },
+        "interventions": {
+          "authority_tamper_rejected": true,
+          "context_tamper_rejected": true,
+          "excluded": "loss_known ∧ evidence_links_defendant ∧ ¬ liability_confirmed",
+          "higher": "A",
+          "removed": "B",
+          "scheme": "B"
+        },
         "question": "Has the claimant discovered enough to start the clock?",
         "readings": [
           "loss_known ∧ evidence_links_defendant",
@@ -693,6 +837,14 @@
           "injury_known": true,
           "severity_threshold_known": false
         },
+        "interventions": {
+          "authority_tamper_rejected": true,
+          "context_tamper_rejected": true,
+          "excluded": "injury_known ∧ ¬ severity_threshold_known",
+          "higher": "A",
+          "removed": "B",
+          "scheme": "B"
+        },
         "question": "Has the injury started the time limit for a claim?",
         "readings": [
           "injury_known",
@@ -713,6 +865,14 @@
         "facts": {
           "extension_granted": true,
           "fixed_deadline_passed": true
+        },
+        "interventions": {
+          "authority_tamper_rejected": true,
+          "context_tamper_rejected": true,
+          "excluded": "fixed_deadline_passed ∧ extension_granted",
+          "higher": "A",
+          "removed": "B",
+          "scheme": "B"
         },
         "question": "Does the fixed filing deadline bar the action?",
         "readings": [
@@ -735,6 +895,14 @@
           "barrier_removed": false,
           "claimant_unable_to_file": false,
           "statutory_barrier_exists": true
+        },
+        "interventions": {
+          "authority_tamper_rejected": true,
+          "context_tamper_rejected": true,
+          "excluded": "¬ claimant_unable_to_file ∧ statutory_barrier_exists ∧ ¬ barrier_removed",
+          "higher": "B",
+          "removed": "A",
+          "scheme": "A"
         },
         "question": "Does the postponement period continue?",
         "readings": [
@@ -759,6 +927,14 @@
           "retrospective_clause": true,
           "sentence_after_change": true
         },
+        "interventions": {
+          "authority_tamper_rejected": true,
+          "context_tamper_rejected": true,
+          "excluded": "¬ offence_after_change ∧ sentence_after_change ∧ retrospective_clause",
+          "higher": "B",
+          "removed": "A",
+          "scheme": "A"
+        },
         "question": "Does the new penalty apply to this sentence?",
         "readings": [
           "offence_after_change",
@@ -781,6 +957,14 @@
           "lower_at_offence": false,
           "lower_at_sentence": false,
           "lower_during_interim": true
+        },
+        "interventions": {
+          "authority_tamper_rejected": true,
+          "context_tamper_rejected": true,
+          "excluded": "¬ lower_at_offence ∧ ¬ lower_at_sentence ∧ lower_during_interim",
+          "higher": "B",
+          "removed": "A",
+          "scheme": "A"
         },
         "question": "Is a lesser penalty available?",
         "readings": [
@@ -805,6 +989,14 @@
           "prior_procedure_preserved": false,
           "selection_after_amendment": true
         },
+        "interventions": {
+          "authority_tamper_rejected": true,
+          "context_tamper_rejected": true,
+          "excluded": "¬ charge_after_amendment ∧ selection_after_amendment ∧ ¬ prior_procedure_preserved",
+          "higher": "B",
+          "removed": "A",
+          "scheme": "A"
+        },
         "question": "Does the amended jury selection procedure apply?",
         "readings": [
           "charge_after_amendment",
@@ -827,6 +1019,14 @@
           "avoidance_transaction": true,
           "defeats_provision_purpose": false,
           "tax_benefit": true
+        },
+        "interventions": {
+          "authority_tamper_rejected": true,
+          "context_tamper_rejected": true,
+          "excluded": "tax_benefit ∧ avoidance_transaction ∧ ¬ defeats_provision_purpose",
+          "higher": "A",
+          "removed": "B",
+          "scheme": "B"
         },
         "question": "Should the reviewer flag a tax benefit as abusive?",
         "readings": [
@@ -851,6 +1051,14 @@
           "directs_operations": true,
           "majority_votes": false
         },
+        "interventions": {
+          "authority_tamper_rejected": true,
+          "context_tamper_rejected": true,
+          "excluded": "¬ majority_votes ∧ ¬ appoints_board ∧ directs_operations",
+          "higher": "B",
+          "removed": "A",
+          "scheme": "A"
+        },
         "question": "Does the buyer control the company?",
         "readings": [
           "majority_votes ∨ appoints_board",
@@ -873,6 +1081,14 @@
           "consistent_with_treaty_purpose": false,
           "covered_sale": true,
           "resident": true
+        },
+        "interventions": {
+          "authority_tamper_rejected": true,
+          "context_tamper_rejected": true,
+          "excluded": "resident ∧ covered_sale ∧ ¬ consistent_with_treaty_purpose",
+          "higher": "A",
+          "removed": "B",
+          "scheme": "B"
         },
         "question": "Does the seller qualify for the treaty exemption?",
         "readings": [
@@ -898,6 +1114,14 @@
           "labelled_interest": true,
           "loan_contract": true
         },
+        "interventions": {
+          "authority_tamper_rejected": true,
+          "context_tamper_rejected": true,
+          "excluded": "loan_contract ∧ labelled_interest ∧ funds_advanced ∧ ¬ fee_for_use_of_funds",
+          "higher": "A",
+          "removed": "B",
+          "scheme": "B"
+        },
         "question": "Should a payment count as interest on a loan?",
         "readings": [
           "loan_contract ∧ labelled_interest",
@@ -919,6 +1143,14 @@
         "facts": {
           "meets_textual_conditions": true,
           "valid_business_purpose": false
+        },
+        "interventions": {
+          "authority_tamper_rejected": true,
+          "context_tamper_rejected": true,
+          "excluded": "meets_textual_conditions ∧ ¬ valid_business_purpose",
+          "higher": "B",
+          "removed": "A",
+          "scheme": "A"
         },
         "question": "Can a restructuring qualify for a tax benefit?",
         "readings": [
@@ -942,6 +1174,14 @@
           "loan_freed_cash": true,
           "loan_paid_for_investment": false
         },
+        "interventions": {
+          "authority_tamper_rejected": true,
+          "context_tamper_rejected": true,
+          "excluded": "¬ loan_paid_for_investment ∧ loan_freed_cash ∧ cash_paid_for_investment",
+          "higher": "B",
+          "removed": "A",
+          "scheme": "A"
+        },
         "question": "Did the borrower use the loan to earn income?",
         "readings": [
           "loan_paid_for_investment",
@@ -964,6 +1204,14 @@
           "expects_dividends": true,
           "income_is_dominant_purpose": false
         },
+        "interventions": {
+          "authority_tamper_rejected": true,
+          "context_tamper_rejected": true,
+          "excluded": "expects_dividends ∧ ¬ income_is_dominant_purpose",
+          "higher": "A",
+          "removed": "B",
+          "scheme": "B"
+        },
         "question": "Did the investor buy the shares to earn income?",
         "readings": [
           "expects_dividends",
@@ -985,6 +1233,14 @@
           "advertises_to_public": true,
           "charges_rent": true,
           "earned_profit": false
+        },
+        "interventions": {
+          "authority_tamper_rejected": true,
+          "context_tamper_rejected": true,
+          "excluded": "charges_rent ∧ ¬ earned_profit ∧ advertises_to_public",
+          "higher": "B",
+          "removed": "A",
+          "scheme": "A"
         },
         "question": "Does a rental activity count as a source of income?",
         "readings": [
@@ -1009,6 +1265,14 @@
           "decisions_made_here": true,
           "trustee_lives_here": false
         },
+        "interventions": {
+          "authority_tamper_rejected": true,
+          "context_tamper_rejected": true,
+          "excluded": "¬ trustee_lives_here ∧ decisions_made_here ∧ assets_managed_here",
+          "higher": "B",
+          "removed": "A",
+          "scheme": "A"
+        },
         "question": "Is the trust resident in the province?",
         "readings": [
           "trustee_lives_here",
@@ -1031,6 +1295,14 @@
           "burdens_observance": false,
           "serves_religious_purpose": true
         },
+        "interventions": {
+          "authority_tamper_rejected": true,
+          "context_tamper_rejected": true,
+          "excluded": "¬ burdens_observance ∧ serves_religious_purpose",
+          "higher": "B",
+          "removed": "A",
+          "scheme": "A"
+        },
         "question": "Does a shop closure rule raise a religious freedom concern?",
         "readings": [
           "burdens_observance",
@@ -1052,6 +1324,14 @@
           "approval_required": true,
           "delay_worsens_health": true,
           "treatment_denied": false
+        },
+        "interventions": {
+          "authority_tamper_rejected": true,
+          "context_tamper_rejected": true,
+          "excluded": "approval_required ∧ ¬ treatment_denied ∧ delay_worsens_health",
+          "higher": "B",
+          "removed": "A",
+          "scheme": "A"
         },
         "question": "Does a treatment approval process put personal security at risk?",
         "readings": [
@@ -1076,6 +1356,14 @@
           "grossly_disproportionate": true,
           "overbroad": false
         },
+        "interventions": {
+          "authority_tamper_rejected": true,
+          "context_tamper_rejected": true,
+          "excluded": "¬ arbitrary ∧ ¬ overbroad ∧ grossly_disproportionate",
+          "higher": "B",
+          "removed": "A",
+          "scheme": "A"
+        },
         "question": "Should a safety restriction fail review?",
         "readings": [
           "arbitrary ∨ overbroad",
@@ -1098,6 +1386,14 @@
           "above_ceiling_before_deductions": true,
           "defence_time_brings_delay_within_ceiling": true
         },
+        "interventions": {
+          "authority_tamper_rejected": true,
+          "context_tamper_rejected": true,
+          "excluded": "above_ceiling_before_deductions ∧ defence_time_brings_delay_within_ceiling",
+          "higher": "A",
+          "removed": "B",
+          "scheme": "B"
+        },
         "question": "Does the trial delay exceed the presumptive ceiling?",
         "readings": [
           "above_ceiling_before_deductions",
@@ -1119,6 +1415,14 @@
           "defence_requested": false,
           "event_unavoidable": false,
           "unexpected_event": true
+        },
+        "interventions": {
+          "authority_tamper_rejected": true,
+          "context_tamper_rejected": true,
+          "excluded": "¬ defence_requested ∧ unexpected_event ∧ ¬ event_unavoidable",
+          "higher": "A",
+          "removed": "B",
+          "scheme": "B"
         },
         "question": "Should the court exclude the postponement from counted delay?",
         "readings": [
@@ -1143,6 +1447,14 @@
           "physical_restraint": false,
           "reasonable_person_feels_compelled": true
         },
+        "interventions": {
+          "authority_tamper_rejected": true,
+          "context_tamper_rejected": true,
+          "excluded": "¬ physical_restraint ∧ ¬ ordered_to_stay ∧ reasonable_person_feels_compelled",
+          "higher": "B",
+          "removed": "A",
+          "scheme": "A"
+        },
         "question": "Does a police encounter count as detention?",
         "readings": [
           "physical_restraint ∨ ordered_to_stay",
@@ -1165,6 +1477,14 @@
           "names_subscriber": false,
           "reveals_sensitive_activity": true
         },
+        "interventions": {
+          "authority_tamper_rejected": true,
+          "context_tamper_rejected": true,
+          "excluded": "¬ names_subscriber ∧ reveals_sensitive_activity",
+          "higher": "B",
+          "removed": "A",
+          "scheme": "A"
+        },
         "question": "Does disclosure of an internet address raise a privacy concern?",
         "readings": [
           "names_subscriber",
@@ -1186,6 +1506,14 @@
           "economically_dependent": true,
           "firm_controls_work": true,
           "signed_employment_contract": false
+        },
+        "interventions": {
+          "authority_tamper_rejected": true,
+          "context_tamper_rejected": true,
+          "excluded": "¬ signed_employment_contract ∧ firm_controls_work ∧ economically_dependent",
+          "higher": "B",
+          "removed": "A",
+          "scheme": "A"
         },
         "question": "Does a partner qualify as an employee?",
         "readings": [
@@ -1210,6 +1538,14 @@
           "actor_is_employer": false,
           "work_related": true
         },
+        "interventions": {
+          "authority_tamper_rejected": true,
+          "context_tamper_rejected": true,
+          "excluded": "work_related ∧ ¬ actor_is_employer ∧ actor_is_contractor",
+          "higher": "B",
+          "removed": "A",
+          "scheme": "A"
+        },
         "question": "Does the workplace discrimination policy cover this incident?",
         "readings": [
           "work_related ∧ actor_is_employer",
@@ -1232,6 +1568,14 @@
           "disproportionate_group_impact": true,
           "explicitly_names_group": false,
           "reduces_pension": true
+        },
+        "interventions": {
+          "authority_tamper_rejected": true,
+          "context_tamper_rejected": true,
+          "excluded": "reduces_pension ∧ ¬ explicitly_names_group ∧ disproportionate_group_impact",
+          "higher": "B",
+          "removed": "A",
+          "scheme": "A"
         },
         "question": "Does a pension rule disadvantage a protected group?",
         "readings": [
@@ -1256,6 +1600,14 @@
           "intended_to_exclude": false,
           "substantial_disadvantage": true
         },
+        "interventions": {
+          "authority_tamper_rejected": true,
+          "context_tamper_rejected": true,
+          "excluded": "conflicts_with_observance ∧ ¬ intended_to_exclude ∧ substantial_disadvantage",
+          "higher": "B",
+          "removed": "A",
+          "scheme": "A"
+        },
         "question": "Does a shift schedule discriminate on religious grounds?",
         "readings": [
           "conflicts_with_observance ∧ intended_to_exclude",
@@ -1278,6 +1630,14 @@
           "adopted_in_good_faith": true,
           "reasonably_necessary": false,
           "related_to_job": true
+        },
+        "interventions": {
+          "authority_tamper_rejected": true,
+          "context_tamper_rejected": true,
+          "excluded": "related_to_job ∧ adopted_in_good_faith ∧ ¬ reasonably_necessary",
+          "higher": "A",
+          "removed": "B",
+          "scheme": "B"
         },
         "question": "Is a fitness threshold justified for the job?",
         "readings": [
@@ -1302,6 +1662,14 @@
           "undue_hardship": true,
           "union_blocks_exchange": true
         },
+        "interventions": {
+          "authority_tamper_rejected": true,
+          "context_tamper_rejected": true,
+          "excluded": "accommodation_needed ∧ union_blocks_exchange ∧ undue_hardship",
+          "higher": "A",
+          "removed": "B",
+          "scheme": "B"
+        },
         "question": "Must the union allow a shift exchange for accommodation?",
         "readings": [
           "accommodation_needed ∧ union_blocks_exchange",
@@ -1324,6 +1692,14 @@
           "bonus_due_during_notice": true,
           "plan_excludes_notice_period": false,
           "still_on_payroll": false
+        },
+        "interventions": {
+          "authority_tamper_rejected": true,
+          "context_tamper_rejected": true,
+          "excluded": "bonus_due_during_notice ∧ ¬ still_on_payroll ∧ ¬ plan_excludes_notice_period",
+          "higher": "B",
+          "removed": "A",
+          "scheme": "A"
         },
         "question": "Should notice pay include the bonus?",
         "readings": [
@@ -1348,6 +1724,14 @@
           "meets_statutory_minimum": false,
           "signed_clause": true
         },
+        "interventions": {
+          "authority_tamper_rejected": true,
+          "context_tamper_rejected": true,
+          "excluded": "signed_clause ∧ ¬ meets_statutory_minimum ∧ employer_topped_up_payment",
+          "higher": "B",
+          "removed": "A",
+          "scheme": "A"
+        },
         "question": "Does the notice clause still govern the length of notice?",
         "readings": [
           "signed_clause ∧ meets_statutory_minimum",
@@ -1371,6 +1755,14 @@
           "sole_cause": false,
           "training_denied": true
         },
+        "interventions": {
+          "authority_tamper_rejected": true,
+          "context_tamper_rejected": true,
+          "excluded": "training_denied ∧ ¬ sole_cause ∧ contributing_factor",
+          "higher": "B",
+          "removed": "A",
+          "scheme": "A"
+        },
         "question": "Did a protected characteristic cause a training refusal?",
         "readings": [
           "training_denied ∧ sole_cause",
@@ -1393,6 +1785,14 @@
           "constitutional_question": false,
           "question_of_central_importance": true
         },
+        "interventions": {
+          "authority_tamper_rejected": true,
+          "context_tamper_rejected": true,
+          "excluded": "¬ constitutional_question ∧ question_of_central_importance",
+          "higher": "B",
+          "removed": "A",
+          "scheme": "A"
+        },
         "question": "Should the panel review the decision for correctness?",
         "readings": [
           "constitutional_question",
@@ -1414,6 +1814,14 @@
           "credibility_is_decisive": true,
           "hearing_requested": true,
           "statute_guarantees_hearing": false
+        },
+        "interventions": {
+          "authority_tamper_rejected": true,
+          "context_tamper_rejected": true,
+          "excluded": "hearing_requested ∧ ¬ statute_guarantees_hearing ∧ credibility_is_decisive",
+          "higher": "B",
+          "removed": "A",
+          "scheme": "A"
         },
         "question": "Does procedural fairness require an oral hearing?",
         "readings": [
@@ -1438,6 +1846,14 @@
           "protects_public": true,
           "within_mandate": true
         },
+        "interventions": {
+          "authority_tamper_rejected": true,
+          "context_tamper_rejected": true,
+          "excluded": "within_mandate ∧ protects_public ∧ ¬ balances_expression_fairly",
+          "higher": "A",
+          "removed": "B",
+          "scheme": "B"
+        },
         "question": "Can a disciplinary sanction restricting expression stand?",
         "readings": [
           "within_mandate ∧ protects_public",
@@ -1460,6 +1876,14 @@
           "advances_curriculum_goal": true,
           "less_restrictive_option_adequate": true
         },
+        "interventions": {
+          "authority_tamper_rejected": true,
+          "context_tamper_rejected": true,
+          "excluded": "advances_curriculum_goal ∧ less_restrictive_option_adequate",
+          "higher": "A",
+          "removed": "B",
+          "scheme": "B"
+        },
         "question": "Is a refusal to exempt the school proportionate?",
         "readings": [
           "advances_curriculum_goal",
@@ -1480,6 +1904,14 @@
         "facts": {
           "national_security_link": false,
           "violent_act": true
+        },
+        "interventions": {
+          "authority_tamper_rejected": true,
+          "context_tamper_rejected": true,
+          "excluded": "violent_act ∧ ¬ national_security_link",
+          "higher": "B",
+          "removed": "A",
+          "scheme": "A"
         },
         "question": "Does a violent act trigger the security exclusion?",
         "readings": [
@@ -1502,6 +1934,14 @@
           "decision_unreasonable": false,
           "listed_ground": true
         },
+        "interventions": {
+          "authority_tamper_rejected": true,
+          "context_tamper_rejected": true,
+          "excluded": "listed_ground ∧ ¬ decision_unreasonable",
+          "higher": "A",
+          "removed": "B",
+          "scheme": "B"
+        },
         "question": "Does a listed review ground justify overturning the decision?",
         "readings": [
           "listed_ground",
@@ -1522,6 +1962,14 @@
         "facts": {
           "income_loss": false,
           "legal_fees": true
+        },
+        "interventions": {
+          "authority_tamper_rejected": true,
+          "context_tamper_rejected": true,
+          "excluded": "¬ income_loss ∧ legal_fees",
+          "higher": "A",
+          "removed": "B",
+          "scheme": "B"
         },
         "question": "Can the tribunal reimburse this expense?",
         "readings": [
@@ -1544,6 +1992,14 @@
           "new_hire": false,
           "reassigned_manager": true,
           "strike_work": true
+        },
+        "interventions": {
+          "authority_tamper_rejected": true,
+          "context_tamper_rejected": true,
+          "excluded": "strike_work ∧ ¬ new_hire ∧ reassigned_manager",
+          "higher": "B",
+          "removed": "A",
+          "scheme": "A"
         },
         "question": "Does the replacement worker restriction cover this assignment?",
         "readings": [
@@ -1568,6 +2024,14 @@
           "express_constitutional_grant": false,
           "express_exclusion": false
         },
+        "interventions": {
+          "authority_tamper_rejected": true,
+          "context_tamper_rejected": true,
+          "excluded": "can_decide_law ∧ ¬ express_constitutional_grant ∧ ¬ express_exclusion",
+          "higher": "B",
+          "removed": "A",
+          "scheme": "A"
+        },
         "question": "May this tribunal decide a constitutional question?",
         "readings": [
           "can_decide_law ∧ express_constitutional_grant",
@@ -1591,6 +2055,14 @@
           "domestic_hardship": false,
           "foreign_hardship": true
         },
+        "interventions": {
+          "authority_tamper_rejected": true,
+          "context_tamper_rejected": true,
+          "excluded": "¬ domestic_hardship ∧ destination_known ∧ foreign_hardship",
+          "higher": "A",
+          "removed": "B",
+          "scheme": "B"
+        },
         "question": "Can the appeal consider the hardship described?",
         "readings": [
           "domestic_hardship ∨ (destination_known ∧ foreign_hardship)",
@@ -1613,6 +2085,14 @@
           "filed_before_change": true,
           "hearing_started_before_change": false
         },
+        "interventions": {
+          "authority_tamper_rejected": true,
+          "context_tamper_rejected": true,
+          "excluded": "filed_before_change ∧ ¬ hearing_started_before_change",
+          "higher": "A",
+          "removed": "B",
+          "scheme": "B"
+        },
         "question": "Does a pending appeal survive the transition?",
         "readings": [
           "filed_before_change",
@@ -1633,6 +2113,14 @@
         "facts": {
           "estimated_cost_above_limit": true,
           "support_plan_inadequate": false
+        },
+        "interventions": {
+          "authority_tamper_rejected": true,
+          "context_tamper_rejected": true,
+          "excluded": "estimated_cost_above_limit ∧ ¬ support_plan_inadequate",
+          "higher": "B",
+          "removed": "A",
+          "scheme": "A"
         },
         "question": "Would this applicant place excessive demand on services?",
         "readings": [
@@ -1656,6 +2144,14 @@
           "member": true,
           "voluntary_contribution": false
         },
+        "interventions": {
+          "authority_tamper_rejected": true,
+          "context_tamper_rejected": true,
+          "excluded": "member ∧ aware_of_conduct ∧ ¬ voluntary_contribution",
+          "higher": "A",
+          "removed": "B",
+          "scheme": "B"
+        },
         "question": "Does the person's role count as complicity?",
         "readings": [
           "member ∧ aware_of_conduct",
@@ -1678,6 +2174,14 @@
           "sentence_completed": true,
           "serious_offence_abroad": true
         },
+        "interventions": {
+          "authority_tamper_rejected": true,
+          "context_tamper_rejected": true,
+          "excluded": "serious_offence_abroad ∧ sentence_completed",
+          "higher": "B",
+          "removed": "A",
+          "scheme": "A"
+        },
         "question": "Does a past offence still trigger the exclusion?",
         "readings": [
           "serious_offence_abroad ∧ ¬ sentence_completed",
@@ -1698,6 +2202,14 @@
         "facts": {
           "assisted_crossing": true,
           "material_benefit": false
+        },
+        "interventions": {
+          "authority_tamper_rejected": true,
+          "context_tamper_rejected": true,
+          "excluded": "assisted_crossing ∧ ¬ material_benefit",
+          "higher": "A",
+          "removed": "B",
+          "scheme": "B"
         },
         "question": "Does assisting a crossing fall within the smuggling category?",
         "readings": [
@@ -1720,6 +2232,14 @@
           "facilitated_entry": true,
           "humanitarian_rescue": true
         },
+        "interventions": {
+          "authority_tamper_rejected": true,
+          "context_tamper_rejected": true,
+          "excluded": "facilitated_entry ∧ humanitarian_rescue",
+          "higher": "B",
+          "removed": "A",
+          "scheme": "A"
+        },
         "question": "Does the prohibition cover emergency assistance?",
         "readings": [
           "facilitated_entry ∧ ¬ humanitarian_rescue",
@@ -1740,6 +2260,14 @@
         "facts": {
           "broader_public_interest_satisfied": false,
           "security_clearance": true
+        },
+        "interventions": {
+          "authority_tamper_rejected": true,
+          "context_tamper_rejected": true,
+          "excluded": "security_clearance ∧ ¬ broader_public_interest_satisfied",
+          "higher": "A",
+          "removed": "B",
+          "scheme": "B"
         },
         "question": "Is the proposed exemption compatible with the national interest?",
         "readings": [
@@ -1762,6 +2290,14 @@
           "group_qualifies": true,
           "harm_sufficiently_severe": false,
           "targeted_for_membership": true
+        },
+        "interventions": {
+          "authority_tamper_rejected": true,
+          "context_tamper_rejected": true,
+          "excluded": "targeted_for_membership ∧ group_qualifies ∧ ¬ harm_sufficiently_severe",
+          "higher": "B",
+          "removed": "A",
+          "scheme": "A"
         },
         "question": "Does the threat qualify as persecution based on group membership?",
         "readings": [
@@ -1786,6 +2322,14 @@
           "research_purpose": true,
           "single_copy": true
         },
+        "interventions": {
+          "authority_tamper_rejected": true,
+          "context_tamper_rejected": true,
+          "excluded": "research_purpose ∧ single_copy ∧ ¬ overall_dealing_fair",
+          "higher": "A",
+          "removed": "B",
+          "scheme": "B"
+        },
         "question": "Does this research copy count as fair dealing?",
         "readings": [
           "research_purpose ∧ single_copy",
@@ -1808,6 +2352,14 @@
           "image_transferred": true,
           "original_remains": false
         },
+        "interventions": {
+          "authority_tamper_rejected": true,
+          "context_tamper_rejected": true,
+          "excluded": "image_transferred ∧ ¬ original_remains",
+          "higher": "B",
+          "removed": "A",
+          "scheme": "A"
+        },
         "question": "Does moving an image onto another surface count as reproduction?",
         "readings": [
           "image_transferred ∧ original_remains",
@@ -1828,6 +2380,14 @@
         "facts": {
           "permanent_download": true,
           "streamed": false
+        },
+        "interventions": {
+          "authority_tamper_rejected": true,
+          "context_tamper_rejected": true,
+          "excluded": "¬ streamed ∧ permanent_download",
+          "higher": "A",
+          "removed": "B",
+          "scheme": "B"
         },
         "question": "Is this digital delivery a communication?",
         "readings": [
@@ -1851,6 +2411,14 @@
           "repeated_individual_streams": true,
           "simultaneous_reception": false
         },
+        "interventions": {
+          "authority_tamper_rejected": true,
+          "context_tamper_rejected": true,
+          "excluded": "open_to_subscribers ∧ ¬ simultaneous_reception ∧ repeated_individual_streams",
+          "higher": "B",
+          "removed": "A",
+          "scheme": "A"
+        },
         "question": "Does a series of transmissions reach the public?",
         "readings": [
           "open_to_subscribers ∧ simultaneous_reception",
@@ -1873,6 +2441,14 @@
           "accessed_by_listener": false,
           "available_online": true
         },
+        "interventions": {
+          "authority_tamper_rejected": true,
+          "context_tamper_rejected": true,
+          "excluded": "available_online ∧ ¬ accessed_by_listener",
+          "higher": "A",
+          "removed": "B",
+          "scheme": "B"
+        },
         "question": "Has the work been communicated online?",
         "readings": [
           "available_online",
@@ -1893,6 +2469,14 @@
         "facts": {
           "covered_use": true,
           "opted_in": false
+        },
+        "interventions": {
+          "authority_tamper_rejected": true,
+          "context_tamper_rejected": true,
+          "excluded": "covered_use ∧ ¬ opted_in",
+          "higher": "B",
+          "removed": "A",
+          "scheme": "A"
         },
         "question": "Does the tariff bind this user?",
         "readings": [
@@ -1915,6 +2499,14 @@
           "distinct_economic_value": false,
           "production_copy": true
         },
+        "interventions": {
+          "authority_tamper_rejected": true,
+          "context_tamper_rejected": true,
+          "excluded": "production_copy ∧ ¬ distinct_economic_value",
+          "higher": "B",
+          "removed": "A",
+          "scheme": "A"
+        },
         "question": "Should a temporary production copy attract a separate fee?",
         "readings": [
           "production_copy ∧ distinct_economic_value",
@@ -1935,6 +2527,14 @@
         "facts": {
           "engineered_cell": false,
           "engineered_whole_organism": true
+        },
+        "interventions": {
+          "authority_tamper_rejected": true,
+          "context_tamper_rejected": true,
+          "excluded": "¬ engineered_cell ∧ engineered_whole_organism",
+          "higher": "A",
+          "removed": "B",
+          "scheme": "B"
         },
         "question": "Does the engineered material fall in the claimed category?",
         "readings": [
@@ -1958,6 +2558,14 @@
           "held_in_reserve": true,
           "retained_feature": true
         },
+        "interventions": {
+          "authority_tamper_rejected": true,
+          "context_tamper_rejected": true,
+          "excluded": "retained_feature ∧ ¬ activated_feature ∧ held_in_reserve",
+          "higher": "B",
+          "removed": "A",
+          "scheme": "A"
+        },
         "question": "Does retaining the patented feature count as use?",
         "readings": [
           "retained_feature ∧ activated_feature",
@@ -1980,6 +2588,14 @@
           "evidence_adequate_for_broader_claim": false,
           "one_demonstrated_use": true
         },
+        "interventions": {
+          "authority_tamper_rejected": true,
+          "context_tamper_rejected": true,
+          "excluded": "one_demonstrated_use ∧ ¬ evidence_adequate_for_broader_claim",
+          "higher": "A",
+          "removed": "B",
+          "scheme": "B"
+        },
         "question": "Does the invention satisfy the proposed utility threshold?",
         "readings": [
           "one_demonstrated_use",
@@ -2000,6 +2616,14 @@
         "facts": {
           "redo_defective_work": false,
           "repair_resulting_damage": true
+        },
+        "interventions": {
+          "authority_tamper_rejected": true,
+          "context_tamper_rejected": true,
+          "excluded": "¬ redo_defective_work ∧ repair_resulting_damage",
+          "higher": "B",
+          "removed": "A",
+          "scheme": "A"
         },
         "question": "Is this repair cost excluded from insurance coverage?",
         "readings": [
@@ -2022,6 +2646,14 @@
           "bid_dispute": true,
           "winner_eligible": false
         },
+        "interventions": {
+          "authority_tamper_rejected": true,
+          "context_tamper_rejected": true,
+          "excluded": "bid_dispute ∧ ¬ winner_eligible",
+          "higher": "A",
+          "removed": "B",
+          "scheme": "B"
+        },
         "question": "Does the exclusion clause cover this bidding dispute?",
         "readings": [
           "bid_dispute",
@@ -2042,6 +2674,14 @@
         "facts": {
           "express_honesty_term": false,
           "implied_duty_justified": true
+        },
+        "interventions": {
+          "authority_tamper_rejected": true,
+          "context_tamper_rejected": true,
+          "excluded": "¬ express_honesty_term ∧ implied_duty_justified",
+          "higher": "B",
+          "removed": "A",
+          "scheme": "A"
         },
         "question": "Does a duty of honest performance apply here?",
         "readings": [
@@ -2065,6 +2705,14 @@
           "false_statement": false,
           "silence_materially_misleading": true
         },
+        "interventions": {
+          "authority_tamper_rejected": true,
+          "context_tamper_rejected": true,
+          "excluded": "¬ false_statement ∧ created_false_impression ∧ silence_materially_misleading",
+          "higher": "A",
+          "removed": "B",
+          "scheme": "B"
+        },
         "question": "Does this conduct breach the honesty requirement?",
         "readings": [
           "false_statement ∨ (created_false_impression ∧ silence_materially_misleading)",
@@ -2087,6 +2735,14 @@
           "allocation_authorized": true,
           "consistent_with_contract_purpose": false
         },
+        "interventions": {
+          "authority_tamper_rejected": true,
+          "context_tamper_rejected": true,
+          "excluded": "allocation_authorized ∧ ¬ consistent_with_contract_purpose",
+          "higher": "B",
+          "removed": "A",
+          "scheme": "A"
+        },
         "question": "Is the allocation decision within the discretion granted?",
         "readings": [
           "allocation_authorized ∧ consistent_with_contract_purpose",
@@ -2107,6 +2763,14 @@
         "facts": {
           "harm_depends_on_conduct": false,
           "material_contribution": true
+        },
+        "interventions": {
+          "authority_tamper_rejected": true,
+          "context_tamper_rejected": true,
+          "excluded": "¬ harm_depends_on_conduct ∧ material_contribution",
+          "higher": "A",
+          "removed": "B",
+          "scheme": "B"
         },
         "question": "Is the causal link established under this test?",
         "readings": [
@@ -2130,6 +2794,14 @@
           "proof_impossible": true,
           "risk_created": true
         },
+        "interventions": {
+          "authority_tamper_rejected": true,
+          "context_tamper_rejected": true,
+          "excluded": "proof_impossible ∧ risk_created ∧ ¬ multiple_possible_causes",
+          "higher": "B",
+          "removed": "A",
+          "scheme": "A"
+        },
         "question": "Can the exceptional causation test be invoked?",
         "readings": [
           "proof_impossible ∧ risk_created ∧ multiple_possible_causes",
@@ -2151,6 +2823,14 @@
         "facts": {
           "reliance_within_undertaking": false,
           "relied_on_audit": true
+        },
+        "interventions": {
+          "authority_tamper_rejected": true,
+          "context_tamper_rejected": true,
+          "excluded": "relied_on_audit ∧ ¬ reliance_within_undertaking",
+          "higher": "A",
+          "removed": "B",
+          "scheme": "B"
         },
         "question": "Does the duty of care extend to this use of an audit?",
         "readings": [
@@ -2234,5 +2914,25 @@
     "exception": 200,
     "hours": 200,
     "interval": 200
+  },
+  "transfer": {
+    "all_day_counts": 49,
+    "changed": {
+      "REFUTED": 100
+    },
+    "compositional": {
+      "comparison": 51,
+      "no_comparison": 5,
+      "refused": 44
+    },
+    "errors": 0,
+    "exact_witness": 100,
+    "opaque": 49,
+    "same": {
+      "VERIFIED": 100
+    },
+    "strict": {
+      "refused": 100
+    }
   }
 }

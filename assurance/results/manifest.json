@@ -3,13 +3,13 @@
     "assurance/Oracle.lean": "5692e5db54a8474534bd1725c0f6c284c3660cdb1eed4eefce2e2e768d76d1c1",
     "assurance/PROTOCOL.md": "8c20108ca0773e30236312519bacd7ed1b2dee9d4623306f66c6b5b2887cf7dc",
     "assurance/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "assurance/charts.py": "780645ade90cbbc96444b601404eb4706f1c7a2955ae41328fb9eac29d8784cf",
+    "assurance/charts.py": "df11e5266912dd563892d22aeb0dc9c7a35c87b08178ccaadcc61e39e4cacb05",
     "assurance/checks.py": "61825f09b9bd643f7748cb10c18b4780dd83163c3d7008706ec85ff14090fbbd",
     "assurance/evidence.py": "43e9e7cbf90ef80f8502fd5f79c6497cfaef9b7fc2374e01a38fadfc0a4bd124",
     "assurance/faults.py": "df798e3e5e1591a28fbd2771c97d05c6b691ccce516ef639f5f9bac4d2c31e0d",
     "assurance/oracle.py": "b682c935cad9932115b733084888456f8fce67d180bd40b34a4118389ccd70ef",
     "assurance/requirements.txt": "2bc40e2fcd7a609ec720d16ae245d16061a265276184c9c9bb7460cc5a0e6d56",
-    "assurance/run.py": "b6cf5e6c23e705e2703cd65842e6427f47828fcd90b08a73eb2b577c2edfc3b4",
+    "assurance/run.py": "b944f04b8418f239fb9ad9b8f114ef0cb3d230726a4bf11d1784bc404758aafe",
     "benchmark100/provisions100.json": "ed681b59b1a04296804a5aebec78eed4f612639b7ec7a269ce75402bfa092512",
     "benchmark100/run_climb.py": "ac0e0399bd3d97c15fe23d89bd81bbadb8d38901a9c4dd6b760b85dd8c2b81fe",
     "benchmark_sclb/arm_outputs/pilot_v2_rescore.json": "48e503a8ef2f851aeae9f32edc676e18c868db75ad244f61d83f672e55a1ef31",
@@ -28,9 +28,9 @@
     "benchmark_sclb/cases/sclb-076.json": "cd773c9be0f1de169a167d10c3e7613e55ef30401dc42f52e4dd0db78edc596c",
     "benchmark_sclb/cases/sclb-091.json": "3c02a54ee2912ba97f97831d36e9c9e1d7b70114548039e8711788b44a6b842a",
     "benchmark_sclb/cases/sclb-097.json": "c40740e7b981fd488059ccf1fd67d80685519dcc39215825abc356ed3b8a40cf",
-    "benchmark_sclb/hypotheticals.py": "1ff8624d74a58f44285a88458132f67863be7235825cd9e362b26b610dd77073",
+    "benchmark_sclb/hypotheticals.py": "deb22d8169343a508d509ba4f9793931feaec443c7a638251c79614a98bbbdbb",
     "benchmark_sclb/manifest.json": "8eeab93e9b8eb064bcd5f27871f34cb545afccf5050886a3bc17ea1e83c32d7e",
-    "benchmark_sclb/run_sclb.py": "618a75af074993bf9bfe66f98257b663b5ed99edee7ae39d35b4d22815f11682",
+    "benchmark_sclb/run_sclb.py": "5e2ee5fa1ac23de8f7469f520beadb88b9afe0ed4e9fa1e621b9f8377c7062be",
     "benchmark_sclb/scenarios/a.tsv": "876fbf53de6decf86d19788a3bd4b3899691966a21f23c8867c2cec2aa2bf3d7",
     "benchmark_sclb/scenarios/b.tsv": "77821e2b80bc3312be487358e449ad8897e4a1ad680a8ada1fcdafeb5c2d2b78",
     "benchmark_sclb/scenarios/c.tsv": "e77e645a20605779119c7ac415fead6da66759c3686968f16a6dcf048cc87e2e",
@@ -73,11 +73,15 @@
     "semantica/rizzo.py": "5490fabd0fd4d8a870681aca419f589821a5d7d2cc7357c9cd93e3af34569bf0",
     "semantica/sir.py": "f661b623abcf4788addcb5427cf3dfd3eb68608fae12c6927790656c8dbc4e93",
     "semantica/smt.py": "66df1b30487c7ae90d7bb627b6294605087d54d09b5e2b338448a8457bf90e9e",
-    "tools/lean_bridge.py": "bd8efd494b39a29222dc7e9a734dc84b9d30dc48175a98f4d623f92131e2ed8a"
+    "tools/lean_bridge.py": "bd8efd494b39a29222dc7e9a734dc84b9d30dc48175a98f4d623f92131e2ed8a",
+    "transfer100/collect.py": "457bdc3f375c06ea9db67083c79d1cb5608a784b627e289acd2e8a9b15500b5a",
+    "transfer100/first.json": "11d7428415d052f21ce830db666f20b503e1c899c3302bb7ef053eef138985a5",
+    "transfer100/run.py": "1cc0e8f546861510376c546efd3b1a7de0bffcf8f2a206845e9b1414adfa15dc",
+    "transfer100/sample.json": "8793a312973af2c9c313f6b5bbac25c7c906d25f1fd644c1403c4468ad2b62d1"
   },
   "results": {
     "candidates.jsonl": "48c32e0f1d0cbe9d14a2145ba197e71206c82541eecaa23f587ae7554e858ada",
     "provisions.json": "ee3df3309bc0293702d531012f853c1d7f2db0eb615c58f1710dc40f155051d8",
-    "summary.json": "d250fa5159746102618ceb70218152891905de8dc1ee884fae76f7814161066d"
+    "summary.json": "daf378c6c6c9522f78a20836acca4172011a8b756e9895e1f77efc0cdb6b0306"
   }
 }

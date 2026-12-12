@@ -378,14 +378,24 @@ def main():
         "reported separately from accuracy.",
         "",
         f"**{populated + len(synthetic)}/100 topics tested** · {populated} staged fixtures and "
-        f"{len(synthetic)} synthetic comparisons. The latter exercise hypothetical rules, "
+        f"{len(synthetic)} four-stage simulations. The latter exercise hypothetical rules, "
         "without evaluating the historical case or any blind answers.",
         "",
         "![Coverage by test type](../assurance/results/sclb.svg)",
         "",
         "[Inspect the facts and readings](#case-explorer)",
         "",
-        "## Staged fixtures only",
+        "## Simulation results",
+        "",
+        f"- {len(synthetic)} pairs disagreed at the supplied facts and agreed elsewhere.",
+        f"- {len(synthetic)} changed from unresolved to one surviving reading under a simulated exception.",
+        f"- {len(synthetic)} switched readings when a fictional higher authority was removed.",
+        f"- {2*len(synthetic)} context and authority edits were detected.",
+        "",
+        "The interventions are designed to flip answers. They test mechanics only. "
+        "They do not count toward the original validation or holdout splits.",
+        "",
+        "## Original staged fixtures only",
         "",
         f"- Cases in the manifest: {len(by_id)}",
         f"- Populated cases evaluated: {populated}",

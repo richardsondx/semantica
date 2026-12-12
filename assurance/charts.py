@@ -170,6 +170,26 @@ def coverage(s, rows):
     return f.finish()
 
 
+def transfer(s):
+    d = s['transfer']
+    f = panel('TRANSFER-100', 'Can it read deadlines in new documents?')
+    f.text(39, 140, 'One public excerpt per Canadian Act. All 100 mention a number of days.', 22, MUTED)
+    for i, (label, n) in enumerate([
+        ('Found at least one comparison', d['compositional']['comparison']),
+        ('Matched the written day counts', d['all_day_counts']),
+        ('Recognized the entire input strictly', d['strict'].get('recognized',0))]):
+        y = 205+i*75
+        f.text(39,y,label,21,weight=700)
+        f.rect(458,y-20,375,24,'#dce7e5',5)
+        if n:
+            f.rect(458,y-20,n*3.75,24,TEAL,5)
+        f.text(960,y,f'{n} / 100',22,TEAL,700,'end')
+    f.rect(39,398,921,1,'#cadbd7')
+    f.text(39,445,'Finding the number can still miss an exception or a start date.',23,weight=700)
+    f.text(39,485,'These results measure extraction. No legal conclusions were scored.',21,MUTED)
+    return f.finish()
+
+
 def sclb(s):
     d = s['legal']
     n, total, extra = d['completed'], d['total'], len(d['scenarios'])
@@ -180,8 +200,8 @@ def sclb(s):
     for i in range(total):
         f.rect(509+(i%20)*23, 172+(i//20)*28, 17, 22, MINT if i<n else '#859dc4', 4)
     for y, color, count, label, detail in [
-        (350, MINT, n, 'Staged tests', 'Check selected issues, including when to abstain.'),
-        (401, '#859dc4', extra, 'Hypothetical tests', 'Find facts that separate two proposed rules.')]:
+        (350, MINT, n, 'Original fixtures', 'Check selected issues, including when to abstain.'),
+        (401, '#859dc4', extra, 'Simulations', 'Vary exceptions and fictional precedents.')]:
         f.rect(40, y-18, 19, 19, color, 4)
         f.text(78, y, f'{count}   {label}', 22, weight=700)
         f.text(370, y, detail, 21, LIGHT)
@@ -214,7 +234,7 @@ def render(summary, rows):
     out = ROOT / 'assurance/results'
     figures = {'election': election, 'workflow': lambda s: pipeline(), 'dispute': dispute,
                'outcomes': controlled, 'coverage': lambda s: coverage(s, rows),
-               'sclb': sclb, 'checks': trust, 'baseline': baseline}
+               'sclb': sclb, 'transfer': transfer, 'checks': trust, 'baseline': baseline}
     return {out / f'{k}.svg': fn(summary) for k, fn in figures.items()}
 
 
@@ -317,20 +337,30 @@ A **local pass** means the extracted expression agreed with the project’s prop
 
 [See the next check for each excerpt](assurance/results/roadmap.md) · [Inspect the raw results](assurance/results/provisions.json)
 
+### Does it work on new documents?
+
+![Transfer-100 results on one day-count passage per Act](assurance/results/transfer.svg)
+
+We froze the checker and sampling rules before collecting excerpts from 100 other Canadian Acts. The strict reader declined {s['transfer']['strict']['refused']}. The flexible reader found a comparison in {s['transfer']['compositional']['comparison']}, returned no comparison in {s['transfer']['compositional']['no_comparison']} and declined {s['transfer']['compositional']['refused']}. It flagged opaque clauses in {s['transfer']['opaque']} outputs. A correct number can still be attached to the wrong event.
+
+Separately, we **supplied** an inclusive day limit using the first number from each passage. The checker accepted {s['transfer']['same']['VERIFIED']} equivalent rewrites and caught {s['transfer']['exact_witness']} one-day errors at the exact boundary. These are repeated arithmetic tests of one pattern. The original legal deadlines may have different meanings.
+
+[First-run data and sampling limits](transfer100/README.md) · [Source passages](transfer100/sample.json)
+
 ### Canadian Legal Benchmark (SCLB-100)
 
-![{legal['total']} topics have tests. {legal['completed']} staged fixtures and {len(legal['scenarios'])} synthetic comparisons.](assurance/results/sclb.svg)
+![{legal['total']} topics have tests. {legal['completed']} staged fixtures and {len(legal['scenarios'])} four-stage simulations.](assurance/results/sclb.svg)
 
-**{legal['total']} of {legal['total']} case topics have runnable tests.** They answer two different questions.
+**{legal['total']} of {legal['total']} case topics have staged tests under two protocols.** They answer two different questions.
 
-- **Can two proposed rules change the answer?** For {len(legal['scenarios'])} topics we wrote hypothetical rules and tested all {legal['worlds']:,} combinations of their stated facts. For example, if someone receives a warning and signs a form without confirming understanding, does the signature suffice? The two rules in case 006 disagree. [Explore each question and the facts that change the answer](benchmark_sclb/RESULTS.md#case-explorer).
+- **Can two proposed rules change the answer?** For {len(legal['scenarios'])} topics we wrote hypothetical rules and tested all {legal['worlds']:,} combinations of their stated facts. For example, if someone receives a warning and signs a form without confirming understanding, does the signature suffice? The two rules in case 006 disagree. Each simulation also adds an exception, removes a fictional higher precedent and checks for tampering with both records. [Explore each question and the facts that change the answer](benchmark_sclb/RESULTS.md#case-explorer).
 - **Does Semantica handle a selected issue as expected?** The {legal['completed']} staged examples passed their applicable checks. In {legal['refusals']} the expected behavior was to decline a decision. Only these staged examples contribute to the table.
 
 | What the test asks Semantica to do | Passed / applicable |
 |---|---:|
 {table}
 
-Staged coverage is {legal['split'].get('control',0)}/2 controls, {legal['split'].get('dev',0)}/18 development cases, {legal['split'].get('val',0)}/20 validation cases and {legal['split'].get('holdout',0)}/60 holdouts. Public hypotheticals expose the topics. They cannot support an unseen-case claim. No blind outcomes were scored.
+Under the original protocol coverage is {legal['split'].get('control',0)}/2 controls, {legal['split'].get('dev',0)}/18 development cases, {legal['split'].get('val',0)}/20 validation cases and {legal['split'].get('holdout',0)}/60 holdouts. Public hypotheticals expose the topics. They cannot support an unseen-case claim. No blind outcomes were scored.
 
 [Case-by-case results](benchmark_sclb/RESULTS.md) · [Benchmark design](benchmark_sclb/README.md)
 

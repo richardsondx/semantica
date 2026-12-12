@@ -10,7 +10,8 @@ Open a PNG and download the original at 1200 × 630. Include the [methods](../RE
 | [Rizzo](dispute.png) | One bankruptcy scenario separates two readings of who ended the employment. |
 | [Controlled errors](outcomes.png) | We tested correct rewrites and deliberate errors on five rule patterns. |
 | [Statutory coverage](coverage.png) | A local match can still leave an exception unresolved. These are public development examples. |
-| [SCLB-100](sclb.png) | 15 staged examples and 85 hypothetical comparisons. No blind court outcomes scored. |
+| [Transfer-100](transfer.png) | Finding a deadline in a new Act can leave its exceptions unresolved. |
+| [SCLB-100](sclb.png) | 15 staged examples and 85 four-stage simulations. No blind court outcomes scored. |
 | [Software checks](checks.png) | We compared implementations, altered certificates and injected defects. |
 
 After updating the canonical SVGs, run `python -m pip install resvg-py==0.5.0` then `python tools/export_social.py` from the repository root. Review font rendering before committing. The [hash list](hashes.json) pairs the published files with their SVG inputs. Platform fonts can change PNG bytes.

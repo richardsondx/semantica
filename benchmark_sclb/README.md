@@ -19,17 +19,26 @@ The first command runs one test for every registered ID plus four checks that re
 | Evidence | IDs | What counts as success |
 |---|---:|---|
 | Staged fixtures | 15 | Pass the applicable tests of readings, refusal, context, authority or tampering. Includes two controls and thirteen development examples. |
-| Public hypothetical comparisons | 85 | Reproduce a supplied disagreement on two rules, find agreement elsewhere and check the entire declared Boolean domain. |
+| Four-stage simulations | 85 | Reproduce a supplied disagreement on two rules, find agreement elsewhere and check the declared domain, exception, precedent and tampering tests. |
 
 The [scenarios](scenarios/) take their topics from the [manifest](manifest.json). Each row supplies the case number, a hypothetical question, readings A and B, facts and expected answers (1 for yes, 0 for no). These are invented alternatives for software testing. They contain no quotations or reference decisions. A judgment such as reasonableness is a supplied fact. A hypothetical attached to a refusal topic does **not** test whether the original question should be refused.
 
 The [scenario runner](hypotheticals.py) compares both readings with a separate Boolean evaluator at every assignment. It checks the exhaustive kernel and Z3 witnesses, asks the ambiguity checker for a separating case and removes a declared variable to test refusal. It reports which single fact changes restore agreement. Agreement between implementations does not validate the modeling choices.
 
+### Four stages of each simulation
+
+1. Find a disagreement on the supplied facts and compare the readings across every combination of facts.
+2. With no canon applied, require no selection. Add a hypothetical rule excluding exactly the supplied facts and apply the statutory scheme canon. Only the reading that said no at those facts should survive.
+3. Assign the survivor to a fictional lower authority and its rival to a later higher authority. Test the day before and the day of the higher decision. Remove the higher node and require the lower reading to return.
+4. Check an intact context and authority chain, then change the sibling text and the recorded winner separately. Both edits must be detected.
+
+These tests deliberately construct the conflict and select the exception using the supplied witness. They measure sensitivity to premises. They cannot establish which exception or precedent belongs in a real dispute.
+
 ## Split integrity
 
 The original split remains 2 controls, 18 development, 20 validation and 60 holdout cases. [HOLDOUT_LOCK.json](HOLDOUT_LOCK.json) still pins the original entries. The hypothetical track uses public challenge descriptions, including the 20 validation and 60 holdout topics. **Treat all 100 topics as exposed.** No blind outcome was tested. Use a newly sequestered set for unseen-topic claims. When promoting a case to the staged track, remove its synthetic row from the active TSV in the same change. Missing or overlapping IDs fail the run.
 
-## Why only 15 staged tests?
+## Why only 15 original fixtures?
 
 The manifest records names, citations, issues and expected regimes. It cannot by itself tell us which words applied at the time, which facts distinguish rival readings or why a particular authority should control. The project labels three fixtures audited, five scoped models and seven operative phrases. Even the staged tests differ in depth.
 
@@ -44,7 +53,7 @@ Run `python benchmark_sclb/validate_bundle.py --missing` to list the development
 
 ### Have we measured performance on 100 unseen topics?
 
-No. To run a programmatic transfer test, freeze the code, test generator, scoring rules and exclusions first. Sample new topic families from an external source after that freeze. Deduplicate against all public examples by issue, statute and rule structure. Use independently executable reference rules for mechanical questions, keep refusals and missing labels visible, and publish the first run before tuning. Record how many sampled topics lack usable reference rules. This measures transfer of formal checks. A source's absence from the repository cannot prove that an external AI never encountered it.
+No. [Transfer-100](../transfer100/README.md) evaluates previously unsampled Acts within one topic family. For a broader programmatic transfer test, freeze the code, test generator, scoring rules and exclusions first. Sample new topic families from an external source after that freeze. Deduplicate against all public examples by issue, statute and rule structure. Use independently executable reference rules for mechanical questions, keep refusals and missing labels visible, and publish the first run before tuning. Record how many sampled topics lack usable reference rules. This measures transfer of formal checks. A source's absence from the repository cannot prove that an external AI never encountered it.
 
 ## Other tools
 

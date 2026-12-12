@@ -24,7 +24,7 @@ def encode(data):
 
 
 def inputs():
-    patterns = ['assurance/*.py', 'assurance/*.lean', 'assurance/PROTOCOL.md', 'assurance/requirements.txt',
+    patterns = ['transfer100/*.py', 'transfer100/*.json', 'assurance/*.py', 'assurance/*.lean', 'assurance/PROTOCOL.md', 'assurance/requirements.txt',
                 'semantica/**/*.py', 'semantica/**/*.json', 'rules/**/*.json',
                 'lean/export/*.lean', 'lean/export/lake-manifest.json', 'lean/export/lean-toolchain', 'tools/lean_bridge.py',
                 'examples/lean-condition/*', 'benchmark100/run_climb.py',
@@ -73,6 +73,10 @@ def measure():
     rows = list(checks.controlled())
     excerpts = list(checks.statutory())
     report.update(summary(rows, excerpts))
+    from transfer100.run import measure as transfer
+    external = transfer()
+    require(external == json.loads((ROOT/'transfer100/first.json').read_text()), 'transfer drift')
+    report['transfer'] = external['totals']
     report.update(election=evidence.election(), legal=evidence.legal(), scope=evidence.scope(excerpts))
     require(len(report['attacks']) == 8 and sum(report['attacks'].values()) == 320,
             'missing attacks')

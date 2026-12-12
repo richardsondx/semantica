@@ -347,6 +347,8 @@ Separately, we **supplied** an inclusive day limit using the first number from e
 
 [First-run data and sampling limits](transfer100/README.md) · [Source passages](transfer100/sample.json)
 
+**Follow-up on the same public sample.** The [timing inspector](docs/DEADLINES.md) located a time condition and its triggering words in {s['timing']['with_clause']} excerpts, including {s['timing']['sitting']} with a sitting-day clock. The checker flags {s['timing']['needs_evidence']} excerpts for additional time evidence. These groups overlap. This is a development diagnostic with different criteria from the frozen run.
+
 ### Canadian Legal Benchmark (SCLB-100)
 
 ![{legal['total']} topics have tests. {legal['completed']} staged fixtures and {len(legal['scenarios'])} four-stage simulations.](assurance/results/sclb.svg)

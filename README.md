@@ -92,6 +92,8 @@ Separately, we **supplied** an inclusive day limit using the first number from e
 
 [First-run data and sampling limits](transfer100/README.md) · [Source passages](transfer100/sample.json)
 
+**Follow-up on the same public sample.** The [timing inspector](docs/DEADLINES.md) located a time condition and its triggering words in 62 excerpts, including 17 with a sitting-day clock. The checker flags 35 excerpts for additional time evidence. These groups overlap. This is a development diagnostic with different criteria from the frozen run.
+
 ### Canadian Legal Benchmark (SCLB-100)
 
 ![100 topics have tests. 15 staged fixtures and 85 four-stage simulations.](assurance/results/sclb.svg)
@@ -177,7 +179,7 @@ python benchmark_sclb/run_sclb.py
 
 [Download the benchmark summary card](assurance/social/summary.png) · [All figures and captions](assurance/social/)
 
-- **448 automated tests** in the suite; **448 of them run in CI** on Python 3.10 to 3.12 on every commit. CI installs Lean via elan, so the Lean bridge tests and the Lean kernel model tests run there too.
+- **459 automated tests** in the suite; **459 of them run in CI** on Python 3.10 to 3.12 on every commit. CI installs Lean via elan, so the Lean bridge tests and the Lean kernel model tests run there too.
 - Property fuzzing (Hypothesis) and the SMT backend tests run in CI. CI also runs the Z3 cross-check tool against the kernel: 96 model pairs, 0 disagreements.
 - The kernel's decision procedure is modelled in Lean 4 (lean/SemanticaKernel.lean) over an integer model of the SIR core, modality and decision lists included, with soundness, counterexample validity, and non-vacuity proved inside Lean's own kernel, no `sorry`. The Python code itself is not verified; the model is the design, proved.
 - Curated benchmark (benchmark/): 32 of 32 entries pass. 13 entries ground, 19 are adversarial refusals, and 20 faulty mutations are all refuted. Expectations were committed before the first run; the baseline run and the final run are both in git history.
@@ -467,15 +469,17 @@ The project investigates:
 
 ## Contributing
 
-Find a sentence that Semantica interprets incorrectly.
+Copy this into your coding agent in a Semantica checkout. Add a sentence you think Semantica gets wrong, or let the agent find one.
 
-Submit the source, the interpretation and a counterexample.
+```text
+Read CONTRIBUTE.txt and use Steward to reproduce one semantic error, add a regression test and prepare a pull request. Show me the change and ask before publishing it.
+```
 
-Every confirmed semantic failure becomes a permanent regression test. The current falsification suite lives in `tests/`; each test names the failure it guards.
+The [contributor guide](CONTRIBUTE.txt) follows [Steward’s review workflow](https://github.com/richardsondx/steward). A useful report includes the source, proposed interpretation and a concrete case where it fails. Every confirmed semantic failure should become a permanent regression test.
 
 ```bash
-pip install pytest
-python -m pytest
+python -m pip install pytest ".[dev]"
+python -m pytest -q
 ```
 
 ## Author

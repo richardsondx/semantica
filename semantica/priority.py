@@ -109,7 +109,8 @@ def make_priority_record(link: PriorityLink, self_expr: Expr,
 
 def unresolved_scope(text):
     """Conservative guard, including headers blanked by phrase maps."""
-    return bool(re.search(
+    from .deadlines import needs_time_evidence
+    return needs_time_evidence(text) or bool(re.search(
         r"\b(?:subject to|notwithstanding|despite|except as|unless otherwise|"
         r"except (?:under|where|when|if)|sous réserve|malgré)\b",
         text, re.IGNORECASE))

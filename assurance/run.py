@@ -74,6 +74,8 @@ def measure():
     excerpts = list(checks.statutory())
     report.update(summary(rows, excerpts))
     from transfer100.run import measure as transfer
+    from transfer100.timing import audit
+    report['timing'] = audit()
     external = transfer()
     require(external == json.loads((ROOT/'transfer100/first.json').read_text()), 'transfer drift')
     report['transfer'] = external['totals']

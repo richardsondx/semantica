@@ -3,13 +3,13 @@
     "assurance/Oracle.lean": "5692e5db54a8474534bd1725c0f6c284c3660cdb1eed4eefce2e2e768d76d1c1",
     "assurance/PROTOCOL.md": "8c20108ca0773e30236312519bacd7ed1b2dee9d4623306f66c6b5b2887cf7dc",
     "assurance/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "assurance/charts.py": "df11e5266912dd563892d22aeb0dc9c7a35c87b08178ccaadcc61e39e4cacb05",
+    "assurance/charts.py": "4d479583dd8a3ac6cd566ccb9d1fa7015bb9edcec2d9d522bd98573375f1676c",
     "assurance/checks.py": "61825f09b9bd643f7748cb10c18b4780dd83163c3d7008706ec85ff14090fbbd",
     "assurance/evidence.py": "43e9e7cbf90ef80f8502fd5f79c6497cfaef9b7fc2374e01a38fadfc0a4bd124",
     "assurance/faults.py": "df798e3e5e1591a28fbd2771c97d05c6b691ccce516ef639f5f9bac4d2c31e0d",
     "assurance/oracle.py": "b682c935cad9932115b733084888456f8fce67d180bd40b34a4118389ccd70ef",
     "assurance/requirements.txt": "2bc40e2fcd7a609ec720d16ae245d16061a265276184c9c9bb7460cc5a0e6d56",
-    "assurance/run.py": "b944f04b8418f239fb9ad9b8f114ef0cb3d230726a4bf11d1784bc404758aafe",
+    "assurance/run.py": "6ba575d15a08ece60cc435b63b626bf24c1d5aebdfbac5d2c5a253e372defddd",
     "benchmark100/provisions100.json": "ed681b59b1a04296804a5aebec78eed4f612639b7ec7a269ce75402bfa092512",
     "benchmark100/run_climb.py": "ac0e0399bd3d97c15fe23d89bd81bbadb8d38901a9c4dd6b760b85dd8c2b81fe",
     "benchmark_sclb/arm_outputs/pilot_v2_rescore.json": "48e503a8ef2f851aeae9f32edc676e18c868db75ad244f61d83f672e55a1ef31",
@@ -56,6 +56,7 @@
     "semantica/cli.py": "eb7cc7358df68ffe406d2d89550f2176371c352627652badb2e4287363b73611",
     "semantica/compositional.py": "01c76edd34b80a7b08eaacaa14f294814bed315bf899bb2d0f8527876e36fe8e",
     "semantica/context.py": "d1a64d107e012e32e763b87ef2cfa0f37c97d0baea4edfca427fea2a1aa55408",
+    "semantica/deadlines.py": "0bedadd43f3bbaf088d68afe7458048b41b8deae94e2cd1462b80bb15e9c4d72",
     "semantica/definitions.py": "e28f69041fb66bb7255f15c8d4cc4005595b092bb4c76ff69d2ded47b12d31e3",
     "semantica/grounding.py": "b220150ec2af3b27071531713258c55d92e5fe795121922d5b32f9e8f110ce8d",
     "semantica/kernel.py": "bbe1b533949b99e1135d8e29c121d785831c3a0c0591a0933cb15341435ce4c4",
@@ -67,7 +68,7 @@
     "semantica/phrase_maps_extra_d1.py": "dcdf1bc8d4aa5ab484174965a4178e1b1eb485ade0459489de66cd7af61a290d",
     "semantica/phrase_maps_extra_d2.py": "a1c1f55c928f603e6a00a4eaeb6352c3c141d42aaf1ca2df7375268f1441ef2a",
     "semantica/phrase_maps_extra_d3.py": "c498d9f1234106d0f6df0a5ec6c3594c8a0065ca7d819d2a4163243fcc70eaa0",
-    "semantica/priority.py": "0d5b94592f5deedd79771461164764b42d722867f0a78bd12f2fb8e9b92a30e9",
+    "semantica/priority.py": "7395bec04ca0b090f1b03b18a86a6dab2a5a6d20c8a05d8e1fafc7f6eb7c2bd8",
     "semantica/proofcheck.py": "12d8e5ed0a792958f9e7f6dcd3ea6864dacb49779295699f6f7915e86c01cb8f",
     "semantica/readings.py": "1b03eaaefc06608c44fcebf100308235902c462527042ab05791fa42a0181ad1",
     "semantica/rizzo.py": "5490fabd0fd4d8a870681aca419f589821a5d7d2cc7357c9cd93e3af34569bf0",
@@ -77,11 +78,12 @@
     "transfer100/collect.py": "457bdc3f375c06ea9db67083c79d1cb5608a784b627e289acd2e8a9b15500b5a",
     "transfer100/first.json": "11d7428415d052f21ce830db666f20b503e1c899c3302bb7ef053eef138985a5",
     "transfer100/run.py": "1cc0e8f546861510376c546efd3b1a7de0bffcf8f2a206845e9b1414adfa15dc",
-    "transfer100/sample.json": "8793a312973af2c9c313f6b5bbac25c7c906d25f1fd644c1403c4468ad2b62d1"
+    "transfer100/sample.json": "8793a312973af2c9c313f6b5bbac25c7c906d25f1fd644c1403c4468ad2b62d1",
+    "transfer100/timing.py": "2fff65f8972b4347c10b2f3ead38e4aa5b42ddafbca48f41259040d3eed5e768"
   },
   "results": {
     "candidates.jsonl": "48c32e0f1d0cbe9d14a2145ba197e71206c82541eecaa23f587ae7554e858ada",
     "provisions.json": "ee3df3309bc0293702d531012f853c1d7f2db0eb615c58f1710dc40f155051d8",
-    "summary.json": "daf378c6c6c9522f78a20836acca4172011a8b756e9895e1f77efc0cdb6b0306"
+    "summary.json": "94457747c44ffc73ae3e368153bd81e2a638939287b8453b9a56684942dbf1dc"
   }
 }

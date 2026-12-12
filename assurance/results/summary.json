@@ -2915,6 +2915,1536 @@
     "hours": 200,
     "interval": 200
   },
+  "timing": {
+    "needs_evidence": 35,
+    "rows": [
+      {
+        "clauses": [
+          {
+            "comparison": "<=",
+            "count": 23,
+            "dependencies": [],
+            "direction": "after",
+            "event": "the day on which it is made",
+            "excerpt": "within 23 days after the day on which it is made",
+            "quantity": "days",
+            "span": [
+              41,
+              89
+            ]
+          }
+        ],
+        "needs_evidence": false,
+        "original": "comparison",
+        "title": "Quarantine Act"
+      },
+      {
+        "clauses": [
+          {
+            "comparison": "<=",
+            "count": 30,
+            "dependencies": [
+              "longer period"
+            ],
+            "direction": "after",
+            "event": "the day on which the notice of violation is served",
+            "excerpt": "within 30 days after the day on which the notice of violation is served",
+            "quantity": "days",
+            "span": [
+              149,
+              220
+            ]
+          }
+        ],
+        "needs_evidence": true,
+        "original": "refused",
+        "title": "Indian Oil and Gas Act"
+      },
+      {
+        "clauses": [
+          {
+            "comparison": "<=",
+            "count": 90,
+            "dependencies": [
+              "longer period"
+            ],
+            "direction": "after",
+            "event": "the day on which the dissatisfied party was notified of the decision",
+            "excerpt": "within 90 days after the day on which the dissatisfied party was notified of the decision",
+            "quantity": "days",
+            "span": [
+              150,
+              239
+            ]
+          }
+        ],
+        "needs_evidence": true,
+        "original": "comparison",
+        "title": "Canadian Forces Superannuation Act"
+      },
+      {
+        "clauses": [
+          {
+            "comparison": "<=",
+            "count": 30,
+            "dependencies": [],
+            "direction": "after",
+            "event": "receiving notification of the decision",
+            "excerpt": "within 30 days after receiving notification of the decision",
+            "quantity": "days",
+            "span": [
+              110,
+              169
+            ]
+          }
+        ],
+        "needs_evidence": false,
+        "original": "comparison",
+        "title": "Nuclear Liability and Compensation Act"
+      },
+      {
+        "clauses": [
+          {
+            "comparison": "<=",
+            "count": 30,
+            "dependencies": [],
+            "direction": "after",
+            "event": "fixing a fee under this Act",
+            "excerpt": "within 30 days after fixing a fee under this Act",
+            "quantity": "days",
+            "span": [
+              20,
+              68
+            ]
+          }
+        ],
+        "needs_evidence": false,
+        "original": "refused",
+        "title": "Oceans Act"
+      },
+      {
+        "clauses": [
+          {
+            "comparison": "<=",
+            "count": 60,
+            "dependencies": [],
+            "direction": "after",
+            "event": "the date of the mailing of the notice",
+            "excerpt": "within 60 days after the date of the mailing of the notice",
+            "quantity": "days",
+            "span": [
+              259,
+              317
+            ]
+          }
+        ],
+        "needs_evidence": false,
+        "original": "comparison",
+        "title": "Animal Pedigree Act"
+      },
+      {
+        "clauses": [
+          {
+            "comparison": ">=",
+            "count": 14,
+            "dependencies": [
+              "shorter period"
+            ],
+            "direction": "before",
+            "event": "the day of argument",
+            "excerpt": "at least 14 days before the day of argument",
+            "quantity": "days",
+            "span": [
+              10,
+              53
+            ]
+          }
+        ],
+        "needs_evidence": true,
+        "original": "comparison",
+        "title": "Labrador Inuit Land Claims Agreement Act"
+      },
+      {
+        "clauses": [
+          {
+            "comparison": "<=",
+            "count": 90,
+            "dependencies": [],
+            "direction": "after",
+            "event": "the day on which the application is received",
+            "excerpt": "within 90 days after the day on which the application is received",
+            "quantity": "days",
+            "span": [
+              93,
+              158
+            ]
+          }
+        ],
+        "needs_evidence": false,
+        "original": "comparison",
+        "title": "Justice for Victims of Corrupt Foreign Officials Act (Sergei Magnitsky Law)"
+      },
+      {
+        "clauses": [
+          {
+            "comparison": "<=",
+            "count": 15,
+            "dependencies": [
+              "House sitting calendar"
+            ],
+            "direction": "after",
+            "event": "the report is so submitted",
+            "excerpt": "on any of the first 15 days on which that House is sitting after the report is so submitted",
+            "quantity": "sitting_day_index",
+            "span": [
+              143,
+              234
+            ]
+          }
+        ],
+        "needs_evidence": true,
+        "original": "refused",
+        "title": "Canadian International Trade Tribunal Act"
+      },
+      {
+        "clauses": [],
+        "needs_evidence": false,
+        "original": "refused",
+        "title": "Bank Act"
+      },
+      {
+        "clauses": [],
+        "needs_evidence": false,
+        "original": "comparison",
+        "title": "Canadian Security Intelligence Service Act"
+      },
+      {
+        "clauses": [],
+        "needs_evidence": false,
+        "original": "no_comparison",
+        "title": "Cooperative Credit Associations Act"
+      },
+      {
+        "clauses": [
+          {
+            "comparison": "<=",
+            "count": 15,
+            "dependencies": [
+              "House sitting calendar"
+            ],
+            "direction": "after",
+            "event": "the Minister receives it",
+            "excerpt": "on any of the first 15 days on which that House is sitting after the Minister receives it",
+            "quantity": "sitting_day_index",
+            "span": [
+              89,
+              178
+            ]
+          }
+        ],
+        "needs_evidence": true,
+        "original": "refused",
+        "title": "Asia-Pacific Foundation of Canada Act"
+      },
+      {
+        "clauses": [
+          {
+            "comparison": "<=",
+            "count": 90,
+            "dependencies": [],
+            "direction": "after",
+            "event": "its seizure",
+            "excerpt": "within 90 days after its seizure",
+            "quantity": "days",
+            "span": [
+              279,
+              311
+            ]
+          }
+        ],
+        "needs_evidence": false,
+        "original": "refused",
+        "title": "Canada National Parks Act"
+      },
+      {
+        "clauses": [],
+        "needs_evidence": false,
+        "original": "refused",
+        "title": "Air Travellers Security Charge Act"
+      },
+      {
+        "clauses": [],
+        "needs_evidence": false,
+        "original": "refused",
+        "title": "Borrowing Authority Act"
+      },
+      {
+        "clauses": [
+          {
+            "comparison": "<=",
+            "count": 30,
+            "dependencies": [],
+            "direction": "after",
+            "event": "it is made",
+            "excerpt": "within 30 days after it is made",
+            "quantity": "days",
+            "span": [
+              142,
+              173
+            ]
+          }
+        ],
+        "needs_evidence": false,
+        "original": "comparison",
+        "title": "Defence Production Act"
+      },
+      {
+        "clauses": [],
+        "needs_evidence": false,
+        "original": "refused",
+        "title": "Indian Act"
+      },
+      {
+        "clauses": [
+          {
+            "comparison": "<=",
+            "count": 15,
+            "dependencies": [
+              "House sitting calendar"
+            ],
+            "direction": "after",
+            "event": "the day on which the Minister receives it",
+            "excerpt": "on any of the first 15 days on which that House is sitting after the day on which the Minister receives it",
+            "quantity": "sitting_day_index",
+            "span": [
+              86,
+              192
+            ]
+          }
+        ],
+        "needs_evidence": true,
+        "original": "refused",
+        "title": "College of Immigration and Citizenship Consultants Act"
+      },
+      {
+        "clauses": [],
+        "needs_evidence": true,
+        "original": "refused",
+        "title": "Secure Air Travel Act"
+      },
+      {
+        "clauses": [],
+        "needs_evidence": false,
+        "original": "comparison",
+        "title": "Business Development Bank of Canada Act"
+      },
+      {
+        "clauses": [
+          {
+            "comparison": "<=",
+            "count": 30,
+            "dependencies": [
+              "House sitting calendar"
+            ],
+            "direction": "after",
+            "event": "the day on which a budget plan is tabled in Parliament",
+            "excerpt": "on any of the first 30 days on which that House is sitting after the day on which a budget plan is tabled in Parliament",
+            "quantity": "sitting_day_index",
+            "span": [
+              69,
+              188
+            ]
+          }
+        ],
+        "needs_evidence": true,
+        "original": "refused",
+        "title": "Canadian Gender Budgeting Act"
+      },
+      {
+        "clauses": [
+          {
+            "comparison": "<=",
+            "count": 60,
+            "dependencies": [],
+            "direction": "after",
+            "event": "the decision statement referred to in subsection 28(5) is made public",
+            "excerpt": "within 60 days after the decision statement referred to in subsection 28(5) is made public",
+            "quantity": "days",
+            "span": [
+              165,
+              255
+            ]
+          }
+        ],
+        "needs_evidence": false,
+        "original": "comparison",
+        "title": "Pest Control Products Act"
+      },
+      {
+        "clauses": [],
+        "needs_evidence": false,
+        "original": "comparison",
+        "title": "Excise Act"
+      },
+      {
+        "clauses": [],
+        "needs_evidence": false,
+        "original": "refused",
+        "title": "Canadian Air Transport Security Authority Act"
+      },
+      {
+        "clauses": [
+          {
+            "comparison": "==",
+            "count": 60,
+            "dependencies": [],
+            "direction": "after",
+            "event": "the day on which this Act receives royal assent",
+            "excerpt": "comes into force 60 days after the day on which this Act receives royal assent",
+            "quantity": "days",
+            "span": [
+              12,
+              90
+            ]
+          }
+        ],
+        "needs_evidence": false,
+        "original": "no_comparison",
+        "title": "Economic Action Plan 2014 Act, No. 1"
+      },
+      {
+        "clauses": [],
+        "needs_evidence": false,
+        "original": "comparison",
+        "title": "Olympic and Paralympic Marks Act"
+      },
+      {
+        "clauses": [
+          {
+            "comparison": "<=",
+            "count": 30,
+            "dependencies": [],
+            "direction": "after",
+            "event": "the making of the order of forfeiture",
+            "excerpt": "within 30 days after the making of the order of forfeiture",
+            "quantity": "days",
+            "span": [
+              312,
+              370
+            ]
+          }
+        ],
+        "needs_evidence": false,
+        "original": "refused",
+        "title": "Electricity and Gas Inspection Act"
+      },
+      {
+        "clauses": [],
+        "needs_evidence": false,
+        "original": "refused",
+        "title": "Canadian Space Agency Act"
+      },
+      {
+        "clauses": [
+          {
+            "comparison": "<=",
+            "count": 90,
+            "dependencies": [],
+            "direction": "after",
+            "event": "the day the notice of the assessment is sent to the person",
+            "excerpt": "within 90 days after the day the notice of the assessment is sent to the person",
+            "quantity": "days",
+            "span": [
+              92,
+              171
+            ]
+          }
+        ],
+        "needs_evidence": false,
+        "original": "comparison",
+        "title": "Customs Act"
+      },
+      {
+        "clauses": [
+          {
+            "comparison": "<=",
+            "count": 15,
+            "dependencies": [
+              "House sitting calendar"
+            ],
+            "direction": "after",
+            "event": "the day on which the report is completed",
+            "excerpt": "on any of the first 15 days on which that House is sitting after the day on which the report is completed",
+            "quantity": "sitting_day_index",
+            "span": [
+              77,
+              182
+            ]
+          }
+        ],
+        "needs_evidence": true,
+        "original": "refused",
+        "title": "Parliamentary Employment and Staff Relations Act"
+      },
+      {
+        "clauses": [
+          {
+            "comparison": "<=",
+            "count": 15,
+            "dependencies": [
+              "House sitting calendar"
+            ],
+            "direction": "after",
+            "event": "the day on which the order is made",
+            "excerpt": "on any of the first 15 days on which that House is sitting after the day on which the order is made",
+            "quantity": "sitting_day_index",
+            "span": [
+              116,
+              215
+            ]
+          }
+        ],
+        "needs_evidence": true,
+        "original": "no_comparison",
+        "title": "Budget 2025 Implementation Act, No. 1"
+      },
+      {
+        "clauses": [
+          {
+            "comparison": "<=",
+            "count": 10,
+            "dependencies": [],
+            "direction": "after",
+            "event": "the time limit set out in paragraph 12(c) expires",
+            "excerpt": "within 10 days after the time limit set out in paragraph 12(c) expires",
+            "quantity": "days",
+            "span": [
+              42,
+              112
+            ]
+          }
+        ],
+        "needs_evidence": false,
+        "original": "comparison",
+        "title": "Service Fees Act"
+      },
+      {
+        "clauses": [],
+        "needs_evidence": false,
+        "original": "refused",
+        "title": "Canadian Net-Zero Emissions Accountability Act"
+      },
+      {
+        "clauses": [
+          {
+            "comparison": "<=",
+            "count": 15,
+            "dependencies": [
+              "House sitting calendar"
+            ],
+            "direction": "after",
+            "event": "the report is completed",
+            "excerpt": "on any of the first 15 days on which that House is sitting after the report is completed",
+            "quantity": "sitting_day_index",
+            "span": [
+              225,
+              313
+            ]
+          }
+        ],
+        "needs_evidence": true,
+        "original": "refused",
+        "title": "National Framework for Diabetes Act"
+      },
+      {
+        "clauses": [],
+        "needs_evidence": false,
+        "original": "comparison",
+        "title": "Youth Criminal Justice Act"
+      },
+      {
+        "clauses": [
+          {
+            "comparison": "<=",
+            "count": 15,
+            "dependencies": [
+              "House sitting calendar"
+            ],
+            "direction": "after",
+            "event": "the review is completed",
+            "excerpt": "on any of the first 15 days on which that House is sitting after the review is completed",
+            "quantity": "sitting_day_index",
+            "span": [
+              238,
+              326
+            ]
+          }
+        ],
+        "needs_evidence": true,
+        "original": "refused",
+        "title": "Preclearance Act, 2016"
+      },
+      {
+        "clauses": [
+          {
+            "comparison": "<=",
+            "count": 120,
+            "dependencies": [],
+            "direction": "after",
+            "event": "the end of the fiscal year",
+            "excerpt": "within 120 days after the end of the fiscal year",
+            "quantity": "days",
+            "span": [
+              103,
+              151
+            ]
+          }
+        ],
+        "needs_evidence": false,
+        "original": "comparison",
+        "title": "First Nations Oil and Gas and Moneys Management Act"
+      },
+      {
+        "clauses": [
+          {
+            "comparison": "<=",
+            "count": 15,
+            "dependencies": [
+              "House sitting calendar"
+            ],
+            "direction": "after",
+            "event": "the day on which the directive is issued",
+            "excerpt": "on any of the first 15 days on which that House is sitting after the day on which the directive is issued",
+            "quantity": "sitting_day_index",
+            "span": [
+              90,
+              195
+            ]
+          }
+        ],
+        "needs_evidence": true,
+        "original": "no_comparison",
+        "title": "Economic Action Plan 2013 Act, No. 1"
+      },
+      {
+        "clauses": [
+          {
+            "comparison": "<=",
+            "count": 30,
+            "dependencies": [
+              "longer period"
+            ],
+            "direction": "after",
+            "event": "the day on which the notice is served",
+            "excerpt": "within 30 days after the day on which the notice is served",
+            "quantity": "days",
+            "span": [
+              84,
+              142
+            ]
+          }
+        ],
+        "needs_evidence": true,
+        "original": "comparison",
+        "title": "Stablecoin Act"
+      },
+      {
+        "clauses": [],
+        "needs_evidence": true,
+        "original": "refused",
+        "title": "Special Import Measures Act"
+      },
+      {
+        "clauses": [],
+        "needs_evidence": false,
+        "original": "comparison",
+        "title": "Feeds Act"
+      },
+      {
+        "clauses": [
+          {
+            "comparison": "<=",
+            "count": 30,
+            "dependencies": [],
+            "direction": "after",
+            "event": "a determination is made under section 40",
+            "excerpt": "Within 30 days after a determination is made under section 40",
+            "quantity": "days",
+            "span": [
+              0,
+              61
+            ]
+          }
+        ],
+        "needs_evidence": false,
+        "original": "comparison",
+        "title": "Railway Safety Act"
+      },
+      {
+        "clauses": [
+          {
+            "comparison": ">=",
+            "count": 14,
+            "dependencies": [
+              "shorter period"
+            ],
+            "direction": "before",
+            "event": "the day on which the issue is to be argued",
+            "excerpt": "at least 14 days before the day on which the issue is to be argued",
+            "quantity": "days",
+            "span": [
+              10,
+              76
+            ]
+          }
+        ],
+        "needs_evidence": true,
+        "original": "comparison",
+        "title": "Déline Final Self-Government Agreement Act"
+      },
+      {
+        "clauses": [
+          {
+            "comparison": "<=",
+            "count": 60,
+            "dependencies": [],
+            "direction": "after",
+            "event": "its entry into force",
+            "excerpt": "within 60 days after its entry into force",
+            "quantity": "days",
+            "span": [
+              185,
+              226
+            ]
+          }
+        ],
+        "needs_evidence": false,
+        "original": "comparison",
+        "title": "Canada–Turkey Tax Convention Act, 2010"
+      },
+      {
+        "clauses": [],
+        "needs_evidence": true,
+        "original": "refused",
+        "title": "Canada Early Learning and Child Care Act"
+      },
+      {
+        "clauses": [
+          {
+            "comparison": ">=",
+            "count": 30,
+            "dependencies": [],
+            "direction": "before",
+            "event": "its proposed effective date",
+            "excerpt": "at least 30 days before its proposed effective date",
+            "quantity": "days",
+            "span": [
+              129,
+              180
+            ]
+          }
+        ],
+        "needs_evidence": false,
+        "original": "refused",
+        "title": "Use of French in Federally Regulated Private Businesses Act"
+      },
+      {
+        "clauses": [
+          {
+            "comparison": "<=",
+            "count": 60,
+            "dependencies": [],
+            "direction": "after",
+            "event": "its entry into force",
+            "excerpt": "within 60 days after its entry into force",
+            "quantity": "days",
+            "span": [
+              156,
+              197
+            ]
+          }
+        ],
+        "needs_evidence": false,
+        "original": "comparison",
+        "title": "Income Tax Conventions Implementation Act, 1999"
+      },
+      {
+        "clauses": [],
+        "needs_evidence": true,
+        "original": "refused",
+        "title": "Investment Canada Act"
+      },
+      {
+        "clauses": [],
+        "needs_evidence": false,
+        "original": "comparison",
+        "title": "Parks Canada Agency Act"
+      },
+      {
+        "clauses": [],
+        "needs_evidence": false,
+        "original": "comparison",
+        "title": "Yukon Act"
+      },
+      {
+        "clauses": [
+          {
+            "comparison": "<=",
+            "count": 30,
+            "dependencies": [],
+            "direction": "after",
+            "event": "the day on which the review is completed",
+            "excerpt": "within 30 days after the day on which the review is completed",
+            "quantity": "days",
+            "span": [
+              69,
+              130
+            ]
+          }
+        ],
+        "needs_evidence": false,
+        "original": "comparison",
+        "title": "Environmental Violations Administrative Monetary Penalties Act"
+      },
+      {
+        "clauses": [
+          {
+            "comparison": "<=",
+            "count": 15,
+            "dependencies": [
+              "House sitting calendar"
+            ],
+            "direction": "after",
+            "event": "the Minister receives it",
+            "excerpt": "on any of the first 15 days on which that House is sitting after the Minister receives it",
+            "quantity": "sitting_day_index",
+            "span": [
+              110,
+              199
+            ]
+          }
+        ],
+        "needs_evidence": true,
+        "original": "refused",
+        "title": "Nunavik Inuit Land Claims Agreement Act"
+      },
+      {
+        "clauses": [],
+        "needs_evidence": true,
+        "original": "comparison",
+        "title": "Witness Protection Program Act"
+      },
+      {
+        "clauses": [],
+        "needs_evidence": false,
+        "original": "comparison",
+        "title": "Wrecked, Abandoned or Hazardous Vessels Act"
+      },
+      {
+        "clauses": [],
+        "needs_evidence": false,
+        "original": "refused",
+        "title": "Injured Military Members Compensation Act"
+      },
+      {
+        "clauses": [],
+        "needs_evidence": false,
+        "original": "comparison",
+        "title": "Canada Student Loans Act"
+      },
+      {
+        "clauses": [],
+        "needs_evidence": true,
+        "original": "refused",
+        "title": "Transportation Appeal Tribunal of Canada Act"
+      },
+      {
+        "clauses": [],
+        "needs_evidence": false,
+        "original": "refused",
+        "title": "Invest in Canada Act"
+      },
+      {
+        "clauses": [],
+        "needs_evidence": false,
+        "original": "refused",
+        "title": "Canada Deposit Insurance Corporation Act"
+      },
+      {
+        "clauses": [],
+        "needs_evidence": false,
+        "original": "refused",
+        "title": "Apprentice Loans Act"
+      },
+      {
+        "clauses": [],
+        "needs_evidence": false,
+        "original": "refused",
+        "title": "Naskapi and the Cree-Naskapi Commission Act"
+      },
+      {
+        "clauses": [
+          {
+            "comparison": "<=",
+            "count": 15,
+            "dependencies": [
+              "House sitting calendar"
+            ],
+            "direction": "after",
+            "event": "the report is completed",
+            "excerpt": "on any of the first 15 days on which that House is sitting after the report is completed",
+            "quantity": "sitting_day_index",
+            "span": [
+              269,
+              357
+            ]
+          }
+        ],
+        "needs_evidence": true,
+        "original": "refused",
+        "title": "National Framework on Cancers Linked to Firefighting Act"
+      },
+      {
+        "clauses": [
+          {
+            "comparison": "<=",
+            "count": 15,
+            "dependencies": [
+              "House sitting calendar"
+            ],
+            "direction": "after",
+            "event": "the Minister receives it",
+            "excerpt": "on any of the first 15 days on which that House is sitting after the Minister receives it",
+            "quantity": "sitting_day_index",
+            "span": [
+              308,
+              397
+            ]
+          }
+        ],
+        "needs_evidence": true,
+        "original": "refused",
+        "title": "Canada Foundation for Sustainable Development Technology Act"
+      },
+      {
+        "clauses": [],
+        "needs_evidence": false,
+        "original": "refused",
+        "title": "Impact Assessment Act"
+      },
+      {
+        "clauses": [
+          {
+            "comparison": "<=",
+            "count": 90,
+            "dependencies": [],
+            "direction": "after",
+            "event": "the day on which the notice was served",
+            "excerpt": "within 90 days after the day on which the notice was served",
+            "quantity": "days",
+            "span": [
+              94,
+              153
+            ]
+          }
+        ],
+        "needs_evidence": false,
+        "original": "comparison",
+        "title": "Underused Housing Tax Act"
+      },
+      {
+        "clauses": [
+          {
+            "comparison": "<=",
+            "count": 23,
+            "dependencies": [],
+            "direction": "after",
+            "event": "it is made",
+            "excerpt": "within 23 days after it is made",
+            "quantity": "days",
+            "span": [
+              41,
+              72
+            ]
+          }
+        ],
+        "needs_evidence": false,
+        "original": "comparison",
+        "title": "Radiation Emitting Devices Act"
+      },
+      {
+        "clauses": [
+          {
+            "comparison": "<=",
+            "count": 90,
+            "dependencies": [],
+            "direction": "after",
+            "event": "the day on which the designated operator becomes a member of a class of operators that is set out in Schedule 2",
+            "excerpt": "within 90 days after the day on which the designated operator becomes a member of a class of operators that is set out in Schedule 2",
+            "quantity": "days",
+            "span": [
+              30,
+              162
+            ]
+          }
+        ],
+        "needs_evidence": false,
+        "original": "comparison",
+        "title": "Critical Cyber Systems Protection Act"
+      },
+      {
+        "clauses": [
+          {
+            "comparison": "<=",
+            "count": 90,
+            "dependencies": [],
+            "direction": "after",
+            "event": "the day on which the notice is received",
+            "excerpt": "within 90 days after the day on which the notice is received",
+            "quantity": "days",
+            "span": [
+              319,
+              379
+            ]
+          }
+        ],
+        "needs_evidence": false,
+        "original": "comparison",
+        "title": "Canada Oil and Gas Operations Act"
+      },
+      {
+        "clauses": [
+          {
+            "comparison": "<=",
+            "count": 90,
+            "dependencies": [],
+            "direction": "after",
+            "event": "its seizure",
+            "excerpt": "within 90 days after its seizure",
+            "quantity": "days",
+            "span": [
+              302,
+              334
+            ]
+          }
+        ],
+        "needs_evidence": false,
+        "original": "refused",
+        "title": "Canada National Marine Conservation Areas Act"
+      },
+      {
+        "clauses": [
+          {
+            "comparison": "<=",
+            "count": 30,
+            "dependencies": [
+              "longer period"
+            ],
+            "direction": "after",
+            "event": "the day on which it is served",
+            "excerpt": "within 30 days after the day on which it is served",
+            "quantity": "days",
+            "span": [
+              55,
+              105
+            ]
+          }
+        ],
+        "needs_evidence": true,
+        "original": "comparison",
+        "title": "Nuclear Safety and Control Act"
+      },
+      {
+        "clauses": [],
+        "needs_evidence": true,
+        "original": "refused",
+        "title": "Canadian Agricultural Loans Act"
+      },
+      {
+        "clauses": [
+          {
+            "comparison": "<=",
+            "count": 90,
+            "dependencies": [],
+            "direction": "after",
+            "event": "the day on which this Division comes into force",
+            "excerpt": "within 90 days after the day on which this Division comes into force",
+            "quantity": "days",
+            "span": [
+              127,
+              195
+            ]
+          }
+        ],
+        "needs_evidence": false,
+        "original": "comparison",
+        "title": "Budget Implementation Act, 2021, No. 1"
+      },
+      {
+        "clauses": [
+          {
+            "comparison": "<=",
+            "count": 30,
+            "dependencies": [],
+            "direction": "after",
+            "event": "the day on which it receives the report",
+            "excerpt": "within 30 days after the day on which it receives the report",
+            "quantity": "days",
+            "span": [
+              30,
+              90
+            ]
+          }
+        ],
+        "needs_evidence": false,
+        "original": "comparison",
+        "title": "Financial Administration Act"
+      },
+      {
+        "clauses": [
+          {
+            "comparison": "<=",
+            "count": 30,
+            "dependencies": [],
+            "direction": "after",
+            "event": "the day on which it receives the proposal",
+            "excerpt": "within 30 days after the day on which it receives the proposal",
+            "quantity": "days",
+            "span": [
+              37,
+              99
+            ]
+          }
+        ],
+        "needs_evidence": false,
+        "original": "comparison",
+        "title": "Security Screening Services Commercialization Act"
+      },
+      {
+        "clauses": [
+          {
+            "comparison": "<=",
+            "count": 15,
+            "dependencies": [
+              "House sitting calendar"
+            ],
+            "direction": "after",
+            "event": "the day on which he",
+            "excerpt": "on any of the first 15 days on which that House is sitting after the day on which he",
+            "quantity": "sitting_day_index",
+            "span": [
+              357,
+              441
+            ]
+          }
+        ],
+        "needs_evidence": true,
+        "original": "no_comparison",
+        "title": "Jobs and Economic Growth Act"
+      },
+      {
+        "clauses": [],
+        "needs_evidence": false,
+        "original": "comparison",
+        "title": "Corrections and Conditional Release Act"
+      },
+      {
+        "clauses": [
+          {
+            "comparison": "<=",
+            "count": 14,
+            "dependencies": [
+              "period may be extended",
+              "additional period"
+            ],
+            "direction": "after",
+            "event": "the day on which they are appointed to endeavour to mediate the matters referred to in paragraph (1)(a)",
+            "excerpt": "not more than 14 days after the day on which they are appointed to endeavour to mediate the matters referred to in paragraph (1)(a)",
+            "quantity": "days",
+            "span": [
+              64,
+              195
+            ]
+          }
+        ],
+        "needs_evidence": true,
+        "original": "comparison",
+        "title": "Port of Montreal Operations Act, 2021"
+      },
+      {
+        "clauses": [
+          {
+            "comparison": "<=",
+            "count": 15,
+            "dependencies": [
+              "House sitting calendar"
+            ],
+            "direction": "after",
+            "event": "the Minister receives the report",
+            "excerpt": "on any of the first 15 days on which that House is sitting after the Minister receives the report",
+            "quantity": "sitting_day_index",
+            "span": [
+              89,
+              186
+            ]
+          }
+        ],
+        "needs_evidence": true,
+        "original": "refused",
+        "title": "Department of Public Works and Government Services Act"
+      },
+      {
+        "clauses": [
+          {
+            "comparison": "<=",
+            "count": 15,
+            "dependencies": [
+              "House sitting calendar"
+            ],
+            "direction": "after",
+            "event": "the Minister receives the report",
+            "excerpt": "on any of the first 15 days on which that House is sitting after the Minister receives the report",
+            "quantity": "sitting_day_index",
+            "span": [
+              79,
+              176
+            ]
+          }
+        ],
+        "needs_evidence": true,
+        "original": "refused",
+        "title": "Public Health Agency of Canada Act"
+      },
+      {
+        "clauses": [
+          {
+            "comparison": "<=",
+            "count": 60,
+            "dependencies": [],
+            "direction": "after",
+            "event": "the day on which the report under subsection (2) is laid",
+            "excerpt": "Within 60 days after the day on which the report under subsection (2) is laid",
+            "quantity": "days",
+            "span": [
+              0,
+              77
+            ]
+          }
+        ],
+        "needs_evidence": false,
+        "original": "comparison",
+        "title": "National Council for Reconciliation Act"
+      },
+      {
+        "clauses": [
+          {
+            "comparison": "<=",
+            "count": 30,
+            "dependencies": [],
+            "direction": "after",
+            "event": "section 14 comes into force",
+            "excerpt": "within 30 days after section 14 comes into force",
+            "quantity": "days",
+            "span": [
+              81,
+              129
+            ]
+          }
+        ],
+        "needs_evidence": false,
+        "original": "comparison",
+        "title": "Species at Risk Act"
+      },
+      {
+        "clauses": [
+          {
+            "comparison": "<=",
+            "count": 120,
+            "dependencies": [],
+            "direction": "after",
+            "event": "the day on which he",
+            "excerpt": "within 120 days after the day on which he",
+            "quantity": "days",
+            "span": [
+              40,
+              81
+            ]
+          }
+        ],
+        "needs_evidence": false,
+        "original": "comparison",
+        "title": "Conflict of Interest Act"
+      },
+      {
+        "clauses": [
+          {
+            "comparison": "<=",
+            "count": 15,
+            "dependencies": [
+              "House sitting calendar"
+            ],
+            "direction": "after",
+            "event": "the report is completed",
+            "excerpt": "on any of the first 15 days on which that House is sitting after the report is completed",
+            "quantity": "sitting_day_index",
+            "span": [
+              379,
+              467
+            ]
+          }
+        ],
+        "needs_evidence": true,
+        "original": "refused",
+        "title": "National Strategy for Alzheimer’s Disease and Other Dementias Act"
+      },
+      {
+        "clauses": [],
+        "needs_evidence": false,
+        "original": "refused",
+        "title": "Greenhouse Gas Pollution Pricing Act"
+      },
+      {
+        "clauses": [],
+        "needs_evidence": false,
+        "original": "refused",
+        "title": "Softwood Lumber Products Export Charge Act, 2006"
+      },
+      {
+        "clauses": [],
+        "needs_evidence": false,
+        "original": "refused",
+        "title": "Courts Administration Service Act"
+      },
+      {
+        "clauses": [
+          {
+            "comparison": "<=",
+            "count": 30,
+            "dependencies": [],
+            "direction": "after",
+            "event": "the day on which the injury occurred",
+            "excerpt": "within 30 days after the day on which the injury occurred",
+            "quantity": "days",
+            "span": [
+              26,
+              83
+            ]
+          }
+        ],
+        "needs_evidence": false,
+        "original": "comparison",
+        "title": "Veterans Well-being Act"
+      },
+      {
+        "clauses": [],
+        "needs_evidence": false,
+        "original": "comparison",
+        "title": "Mackenzie Valley Resource Management Act"
+      },
+      {
+        "clauses": [],
+        "needs_evidence": false,
+        "original": "refused",
+        "title": "Extractive Sector Transparency Measures Act"
+      },
+      {
+        "clauses": [
+          {
+            "comparison": "<=",
+            "count": 10,
+            "dependencies": [
+              "further time"
+            ],
+            "direction": "after",
+            "event": "the date of the determination appealed from",
+            "excerpt": "within 10 days after the date of the determination appealed from",
+            "quantity": "days",
+            "span": [
+              49,
+              113
+            ]
+          }
+        ],
+        "needs_evidence": true,
+        "original": "comparison",
+        "title": "Canada Evidence Act"
+      },
+      {
+        "clauses": [
+          {
+            "comparison": "<=",
+            "count": 60,
+            "dependencies": [],
+            "direction": "after",
+            "event": "its entry into force",
+            "excerpt": "within 60 days after its entry into force",
+            "quantity": "days",
+            "span": [
+              184,
+              225
+            ]
+          }
+        ],
+        "needs_evidence": false,
+        "original": "comparison",
+        "title": "Canada — Kuwait Tax Agreement Act, 2002"
+      },
+      {
+        "clauses": [],
+        "needs_evidence": true,
+        "original": "refused",
+        "title": "Canada Transportation Act"
+      },
+      {
+        "clauses": [
+          {
+            "comparison": "<=",
+            "count": 15,
+            "dependencies": [],
+            "direction": "after",
+            "event": "the day on which the order is made",
+            "excerpt": "within 15 days after the day on which the order is made",
+            "quantity": "days",
+            "span": [
+              166,
+              221
+            ]
+          }
+        ],
+        "needs_evidence": false,
+        "original": "comparison",
+        "title": "Royal Canadian Mounted Police Act"
+      },
+      {
+        "clauses": [
+          {
+            "comparison": "<=",
+            "count": 30,
+            "dependencies": [
+              "House sitting calendar"
+            ],
+            "direction": "after",
+            "event": "the report is completed",
+            "excerpt": "on any of the first 30 days on which that House is sitting after the report is completed",
+            "quantity": "sitting_day_index",
+            "span": [
+              86,
+              174
+            ]
+          }
+        ],
+        "needs_evidence": true,
+        "original": "refused",
+        "title": "Canada–Indonesia Comprehensive Economic Partnership Agreement Implementation Act"
+      },
+      {
+        "clauses": [
+          {
+            "comparison": "<=",
+            "count": 10,
+            "dependencies": [],
+            "direction": "after",
+            "event": "the day on which they are notified of the suspension",
+            "excerpt": "within 10 days after the day on which they are notified of the suspension",
+            "quantity": "days",
+            "span": [
+              16,
+              89
+            ]
+          }
+        ],
+        "needs_evidence": false,
+        "original": "comparison",
+        "title": "Hazardous Materials Information Review Act"
+      },
+      {
+        "clauses": [
+          {
+            "comparison": "<=",
+            "count": 90,
+            "dependencies": [],
+            "direction": "after",
+            "event": "the end the calendar year in which the request was made",
+            "excerpt": "within 90 days after the end the calendar year in which the request was made",
+            "quantity": "days",
+            "span": [
+              79,
+              155
+            ]
+          }
+        ],
+        "needs_evidence": false,
+        "original": "comparison",
+        "title": "Canada Business Corporations Act"
+      },
+      {
+        "clauses": [
+          {
+            "comparison": "<=",
+            "count": 30,
+            "dependencies": [
+              "longer period"
+            ],
+            "direction": "after",
+            "event": "the notice is served",
+            "excerpt": "within 30 days after the notice is served",
+            "quantity": "days",
+            "span": [
+              64,
+              105
+            ]
+          }
+        ],
+        "needs_evidence": true,
+        "original": "comparison",
+        "title": "Financial Consumer Agency of Canada Act"
+      },
+      {
+        "clauses": [
+          {
+            "comparison": "<=",
+            "count": 10,
+            "dependencies": [],
+            "direction": "after",
+            "event": "the day on which the report is tabled in Parliament",
+            "excerpt": "within 10 days after the day on which the report is tabled in Parliament",
+            "quantity": "days",
+            "span": [
+              114,
+              186
+            ]
+          }
+        ],
+        "needs_evidence": false,
+        "original": "comparison",
+        "title": "Reduction of Recidivism Framework Act"
+      },
+      {
+        "clauses": [
+          {
+            "comparison": ">=",
+            "count": 14,
+            "dependencies": [
+              "shorter period"
+            ],
+            "direction": "before",
+            "event": "the day on which the issue is to be argued",
+            "excerpt": "at least 14 days before the day on which the issue is to be argued",
+            "quantity": "days",
+            "span": [
+              242,
+              308
+            ]
+          }
+        ],
+        "needs_evidence": true,
+        "original": "comparison",
+        "title": "Final Self-Government Agreement for the Tłegǫ́hłı̨ Got’įnę Act"
+      }
+    ],
+    "sitting": 17,
+    "with_clause": 62
+  },
   "transfer": {
     "all_day_counts": 49,
     "changed": {

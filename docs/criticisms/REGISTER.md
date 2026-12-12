@@ -166,9 +166,30 @@ examples/proof-lab/.
     never verified). Regression tests:
     tests/test_sclb_arm_harness.py. The 0/4 pilot stands
     in arm_outputs/ as the old harness's record, unaltered.
-    The full study has not been rerun: no credits were
-    spent on these fixes, and the entry stays partial
-    until it is.
+    The v2 run followed on Dec 12, 2026: the fixed harness,
+    6 cases (the 4 resolvable plus sclb-041 and sclb-061),
+    Gemini 4 Hydrogen, raw replies in
+    arm_outputs/pilot_v2.json. As the committed scorer
+    graded them: AI alone 5 of 6, AI + Lean 3 of 6 with 1
+    false verification, AI + Semantica 3 of 6 with 0 false
+    verifications. Unsoftened: on sclb-003 all three arms
+    failed; AI + Lean type-checked a formalization of the
+    wrong reading (the false verification), while the
+    kernel REFUTED the Semantica arm's candidate with a
+    concrete counterexample, so that error was caught, not
+    certified. On both EXPECT_REFUSE cases the model
+    abstained correctly in all three arms, yet the scorer
+    marked the two tool arms incorrect: the Lean arm
+    supplied trivial compiling code beside its abstention,
+    and the Semantica arm put the literal UNSUPPORTED in
+    its expression field, which the scorer treats as a
+    guessed expression (rejected, never verified, not a
+    false verification). Those two marks are scorer
+    strictness, recorded so they are not mistaken for
+    model errors; the stored replies allow offline
+    re-scoring if the scorer is ever revised. At n=6
+    nothing is statistically significant; the entry stays
+    partial pending the audited corpus and a powered run.
 
 15. **Missing facts must produce "unknown", with kinds distinguished.**
     ANSWERED. Three distinct states exist and are tested:

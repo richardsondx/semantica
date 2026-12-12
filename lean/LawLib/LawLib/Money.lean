@@ -36,3 +36,21 @@ theorem percentOfCents_example : percentOfCents 10000 55 = 5500 := by
 
 theorem percentOfCents_zero : percentOfCents 10000 0 = 0 := by
   decide
+
+/-- `percent amount pct` is `pct` percent of `amount` cents. Same
+computation as `percentOfCents`; the short name is the one statute
+files use. -/
+def percent (amount : Cents) (pct : Percent) : Cents :=
+  percentOfCents amount pct
+
+/-- The amount of `amount` cents that falls inside a tax bracket
+from `lower` cents up to `upper` cents: nothing below the lower
+edge, nothing above the upper edge, the overlap between them. -/
+def bracketAmount (amount lower upper : Cents) : Cents :=
+  min (max (amount - lower) 0) (upper - lower)
+
+theorem bracketAmount_inside : bracketAmount 500000 200000 400000 = 200000 := by
+  decide
+
+theorem bracketAmount_below : bracketAmount 100000 200000 400000 = 0 := by
+  decide

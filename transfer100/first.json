@@ -1,0 +1,1658 @@
+{
+  "totals": {
+    "strict": {
+      "refused": 100
+    },
+    "compositional": {
+      "comparison": 51,
+      "refused": 44,
+      "no_comparison": 5
+    },
+    "same": {
+      "VERIFIED": 100
+    },
+    "changed": {
+      "REFUTED": 100
+    },
+    "opaque": 49,
+    "all_day_counts": 49,
+    "errors": 0,
+    "exact_witness": 100
+  },
+  "rows": [
+    {
+      "title": "Quarantine Act",
+      "numbers": [
+        23
+      ],
+      "strict": "refused",
+      "compositional": "comparison",
+      "opaque": false,
+      "day_values": [
+        23
+      ],
+      "expression": "(days ≤ 23 ∧ published_canada_gazette_day)",
+      "all_day_counts": true,
+      "same": "VERIFIED",
+      "changed": "REFUTED",
+      "witness": {
+        "days": 23
+      }
+    },
+    {
+      "title": "Indian Oil and Gas Act",
+      "numbers": [
+        30
+      ],
+      "strict": "refused",
+      "compositional": "refused",
+      "same": "VERIFIED",
+      "changed": "REFUTED",
+      "witness": {
+        "days": 30
+      }
+    },
+    {
+      "title": "Canadian Forces Superannuation Act",
+      "numbers": [
+        90,
+        90
+      ],
+      "strict": "refused",
+      "compositional": "comparison",
+      "opaque": true,
+      "day_values": [
+        90
+      ],
+      "expression": "(((((((person_dissatisfied_any_decision ∨ their_entitlement_benefits) ∨ under_act) ∨ (days ≤ 90 ∧ day_dissatisfied_party_notified)) ∨ within_any_longer_period) ∨ after_expiration_those_days) ∧ make_request_minister_form) ∧ manner_prescribed_regulation_reconsideration)",
+      "all_day_counts": false,
+      "same": "VERIFIED",
+      "changed": "REFUTED",
+      "witness": {
+        "days": 90
+      }
+    },
+    {
+      "title": "Nuclear Liability and Compensation Act",
+      "numbers": [
+        30
+      ],
+      "strict": "refused",
+      "compositional": "comparison",
+      "opaque": true,
+      "day_values": [
+        30
+      ],
+      "expression": "((((if_claim_has_been ∨ claimant) ∨ operator) ∧ (days ≤ 30 ∧ receiving_notification_decision)) ∧ apply_writing_chairperson_leave)",
+      "all_day_counts": true,
+      "same": "VERIFIED",
+      "changed": "REFUTED",
+      "witness": {
+        "days": 30
+      }
+    },
+    {
+      "title": "Oceans Act",
+      "numbers": [
+        30
+      ],
+      "strict": "refused",
+      "compositional": "refused",
+      "same": "VERIFIED",
+      "changed": "REFUTED",
+      "witness": {
+        "days": 30
+      }
+    },
+    {
+      "title": "Animal Pedigree Act",
+      "numbers": [
+        60
+      ],
+      "strict": "refused",
+      "compositional": "comparison",
+      "opaque": true,
+      "day_values": [
+        60
+      ],
+      "expression": "(must((where_minister_issues_order ∧ minister_forthwith_cause_association)) unless ((association_files ∧ (days ≤ 60 ∧ date_mailing_notice)) ∧ articles_amendment_transform_association))",
+      "all_day_counts": true,
+      "same": "VERIFIED",
+      "changed": "REFUTED",
+      "witness": {
+        "days": 60
+      }
+    },
+    {
+      "title": "Labrador Inuit Land Claims Agreement Act",
+      "numbers": [
+        14
+      ],
+      "strict": "refused",
+      "compositional": "comparison",
+      "opaque": true,
+      "day_values": [
+        14
+      ],
+      "expression": "((days ≥ 14 ∧ served_before_day_argument) unless (court ∨ tribunal_authorizes_shorter_period))",
+      "all_day_counts": true,
+      "same": "VERIFIED",
+      "changed": "REFUTED",
+      "witness": {
+        "days": 14
+      }
+    },
+    {
+      "title": "Justice for Victims of Corrupt Foreign Officials Act (Sergei Magnitsky Law)",
+      "numbers": [
+        90
+      ],
+      "strict": "refused",
+      "compositional": "comparison",
+      "opaque": true,
+      "day_values": [
+        90
+      ],
+      "expression": "((minister_make_decision_application ∧ if_applicable) ∧ (days ≤ 90 ∧ issue_certificate_day_application))",
+      "all_day_counts": true,
+      "same": "VERIFIED",
+      "changed": "REFUTED",
+      "witness": {
+        "days": 90
+      }
+    },
+    {
+      "title": "Canadian International Trade Tribunal Act",
+      "numbers": [
+        15
+      ],
+      "strict": "refused",
+      "compositional": "refused",
+      "same": "VERIFIED",
+      "changed": "REFUTED",
+      "witness": {
+        "days": 15
+      }
+    },
+    {
+      "title": "Bank Act",
+      "numbers": [
+        15
+      ],
+      "strict": "refused",
+      "compositional": "refused",
+      "same": "VERIFIED",
+      "changed": "REFUTED",
+      "witness": {
+        "days": 15
+      }
+    },
+    {
+      "title": "Canadian Security Intelligence Service Act",
+      "numbers": [
+        30
+      ],
+      "strict": "refused",
+      "compositional": "comparison",
+      "opaque": true,
+      "day_values": [
+        30
+      ],
+      "expression": "(if_service_does_request ∧ (days ≤ 30 ∧ service_destroy_dataset_expiry))",
+      "all_day_counts": true,
+      "same": "VERIFIED",
+      "changed": "REFUTED",
+      "witness": {
+        "days": 30
+      }
+    },
+    {
+      "title": "Cooperative Credit Associations Act",
+      "numbers": [
+        30
+      ],
+      "strict": "refused",
+      "compositional": "no_comparison",
+      "opaque": true,
+      "day_values": [],
+      "expression": "(sum_all_amounts_each ∧ payable_canada)",
+      "all_day_counts": false,
+      "same": "VERIFIED",
+      "changed": "REFUTED",
+      "witness": {
+        "days": 30
+      }
+    },
+    {
+      "title": "Asia-Pacific Foundation of Canada Act",
+      "numbers": [
+        15
+      ],
+      "strict": "refused",
+      "compositional": "refused",
+      "same": "VERIFIED",
+      "changed": "REFUTED",
+      "witness": {
+        "days": 15
+      }
+    },
+    {
+      "title": "Canada National Parks Act",
+      "numbers": [
+        90
+      ],
+      "strict": "refused",
+      "compositional": "refused",
+      "same": "VERIFIED",
+      "changed": "REFUTED",
+      "witness": {
+        "days": 90
+      }
+    },
+    {
+      "title": "Air Travellers Security Charge Act",
+      "numbers": [
+        30
+      ],
+      "strict": "refused",
+      "compositional": "refused",
+      "same": "VERIFIED",
+      "changed": "REFUTED",
+      "witness": {
+        "days": 30
+      }
+    },
+    {
+      "title": "Borrowing Authority Act",
+      "numbers": [
+        30
+      ],
+      "strict": "refused",
+      "compositional": "refused",
+      "same": "VERIFIED",
+      "changed": "REFUTED",
+      "witness": {
+        "days": 30
+      }
+    },
+    {
+      "title": "Defence Production Act",
+      "numbers": [
+        30
+      ],
+      "strict": "refused",
+      "compositional": "comparison",
+      "opaque": true,
+      "day_values": [
+        30
+      ],
+      "expression": "((every_regulation ∧ defined_statutory_instruments_act) ∧ (days ≤ 30 ∧ made_under_authority_part))",
+      "all_day_counts": true,
+      "same": "VERIFIED",
+      "changed": "REFUTED",
+      "witness": {
+        "days": 30
+      }
+    },
+    {
+      "title": "Indian Act",
+      "numbers": [
+        30
+      ],
+      "strict": "refused",
+      "compositional": "refused",
+      "same": "VERIFIED",
+      "changed": "REFUTED",
+      "witness": {
+        "days": 30
+      }
+    },
+    {
+      "title": "College of Immigration and Citizenship Consultants Act",
+      "numbers": [
+        15
+      ],
+      "strict": "refused",
+      "compositional": "refused",
+      "same": "VERIFIED",
+      "changed": "REFUTED",
+      "witness": {
+        "days": 15
+      }
+    },
+    {
+      "title": "Secure Air Travel Act",
+      "numbers": [
+        60
+      ],
+      "strict": "refused",
+      "compositional": "refused",
+      "same": "VERIFIED",
+      "changed": "REFUTED",
+      "witness": {
+        "days": 60
+      }
+    },
+    {
+      "title": "Business Development Bank of Canada Act",
+      "numbers": [
+        180
+      ],
+      "strict": "refused",
+      "compositional": "comparison",
+      "opaque": true,
+      "day_values": [
+        180
+      ],
+      "expression": "((((if_chairperson_absent ∨ unable_act) ∨ office_chairperson_vacant) ∧ board_authorize_one_other) ∧ (days > 180 ∧ but_authorized_act_chairperson))",
+      "all_day_counts": true,
+      "same": "VERIFIED",
+      "changed": "REFUTED",
+      "witness": {
+        "days": 180
+      }
+    },
+    {
+      "title": "Canadian Gender Budgeting Act",
+      "numbers": [
+        30
+      ],
+      "strict": "refused",
+      "compositional": "refused",
+      "same": "VERIFIED",
+      "changed": "REFUTED",
+      "witness": {
+        "days": 30
+      }
+    },
+    {
+      "title": "Pest Control Products Act",
+      "numbers": [
+        60
+      ],
+      "strict": "refused",
+      "compositional": "comparison",
+      "opaque": true,
+      "day_values": [
+        60
+      ],
+      "expression": "((((any_person_file_minister ∧ form) ∧ manner_directed_minister) ∨ notice_objection_decision_referred) ∨ (days ≤ 60 ∧ b_decision_statement_referred))",
+      "all_day_counts": true,
+      "same": "VERIFIED",
+      "changed": "REFUTED",
+      "witness": {
+        "days": 60
+      }
+    },
+    {
+      "title": "Excise Act",
+      "numbers": [
+        60
+      ],
+      "strict": "refused",
+      "compositional": "comparison",
+      "opaque": true,
+      "day_values": [
+        60
+      ],
+      "expression": "((((new_brewer_liable ∧ (days ≤ 60 ∧ combination)) ∧ report) ∧ pay_any_difference_between) ∧ amounts_paid_predecessor_brewers)",
+      "all_day_counts": true,
+      "same": "VERIFIED",
+      "changed": "REFUTED",
+      "witness": {
+        "days": 60
+      }
+    },
+    {
+      "title": "Canadian Air Transport Security Authority Act",
+      "numbers": [
+        90
+      ],
+      "strict": "refused",
+      "compositional": "refused",
+      "same": "VERIFIED",
+      "changed": "REFUTED",
+      "witness": {
+        "days": 90
+      }
+    },
+    {
+      "title": "Economic Action Plan 2014 Act, No. 1",
+      "numbers": [
+        60
+      ],
+      "strict": "refused",
+      "compositional": "no_comparison",
+      "opaque": true,
+      "day_values": [],
+      "expression": "section_comes_into_force",
+      "all_day_counts": false,
+      "same": "VERIFIED",
+      "changed": "REFUTED",
+      "witness": {
+        "days": 60
+      }
+    },
+    {
+      "title": "Olympic and Paralympic Marks Act",
+      "numbers": [
+        10
+      ],
+      "strict": "refused",
+      "compositional": "comparison",
+      "opaque": true,
+      "day_values": [
+        10
+      ],
+      "expression": "((((((((((((organizing_committee ∨ person_uses_olympic) ∨ paralympic_mark_written_consent) ∨ if_committee) ∨ person) ∨ has_obtained_during_period) ∨ cpc_s_written_authorization) ∨ has_made_written_request) ∨ cpc_authorization_coc) ∨ cpc) ∧ has_responded) ∧ writing) ∧ (days ≤ 10 ∧ receipt_request))",
+      "all_day_counts": true,
+      "same": "VERIFIED",
+      "changed": "REFUTED",
+      "witness": {
+        "days": 10
+      }
+    },
+    {
+      "title": "Electricity and Gas Inspection Act",
+      "numbers": [
+        30
+      ],
+      "strict": "refused",
+      "compositional": "refused",
+      "same": "VERIFIED",
+      "changed": "REFUTED",
+      "witness": {
+        "days": 30
+      }
+    },
+    {
+      "title": "Canadian Space Agency Act",
+      "numbers": [
+        90
+      ],
+      "strict": "refused",
+      "compositional": "refused",
+      "same": "VERIFIED",
+      "changed": "REFUTED",
+      "witness": {
+        "days": 90
+      }
+    },
+    {
+      "title": "Customs Act",
+      "numbers": [
+        90
+      ],
+      "strict": "refused",
+      "compositional": "comparison",
+      "opaque": true,
+      "day_values": [
+        90
+      ],
+      "expression": "(((((any_person_has_been ∧ objects_assessment) ∧ (days ≤ 90 ∧ day_notice_assessment_sent)) ∧ file_minister_notice_objection) ∧ manner_filing_setting_out) ∧ all_relevant_facts)",
+      "all_day_counts": true,
+      "same": "VERIFIED",
+      "changed": "REFUTED",
+      "witness": {
+        "days": 90
+      }
+    },
+    {
+      "title": "Parliamentary Employment and Staff Relations Act",
+      "numbers": [
+        15
+      ],
+      "strict": "refused",
+      "compositional": "refused",
+      "same": "VERIFIED",
+      "changed": "REFUTED",
+      "witness": {
+        "days": 15
+      }
+    },
+    {
+      "title": "Budget 2025 Implementation Act, No. 1",
+      "numbers": [
+        15
+      ],
+      "strict": "refused",
+      "compositional": "no_comparison",
+      "opaque": true,
+      "day_values": [],
+      "expression": "minister_cause_copy_order",
+      "all_day_counts": false,
+      "same": "VERIFIED",
+      "changed": "REFUTED",
+      "witness": {
+        "days": 15
+      }
+    },
+    {
+      "title": "Service Fees Act",
+      "numbers": [
+        10
+      ],
+      "strict": "refused",
+      "compositional": "comparison",
+      "opaque": true,
+      "day_values": [
+        10
+      ],
+      "expression": "(((interested_person ∨ organization) ∧ (days ≤ 10 ∧ time_limit_set_out)) ∧ submit_complaint_writing_responsible)",
+      "all_day_counts": true,
+      "same": "VERIFIED",
+      "changed": "REFUTED",
+      "witness": {
+        "days": 10
+      }
+    },
+    {
+      "title": "Canadian Net-Zero Emissions Accountability Act",
+      "numbers": [
+        30
+      ],
+      "strict": "refused",
+      "compositional": "refused",
+      "same": "VERIFIED",
+      "changed": "REFUTED",
+      "witness": {
+        "days": 30
+      }
+    },
+    {
+      "title": "National Framework for Diabetes Act",
+      "numbers": [
+        15
+      ],
+      "strict": "refused",
+      "compositional": "refused",
+      "same": "VERIFIED",
+      "changed": "REFUTED",
+      "witness": {
+        "days": 15
+      }
+    },
+    {
+      "title": "Youth Criminal Justice Act",
+      "numbers": [
+        10
+      ],
+      "strict": "refused",
+      "compositional": "comparison",
+      "opaque": true,
+      "day_values": [
+        10
+      ],
+      "expression": "((((((((((((after_fixing_time ∧ place_hearing) ∧ cause_sent_confirmed_delivery) ∧ (days < 10 ∧ before_time_so_fixed)) ∧ each_principal) ∧ surety_named_undertaking) ∨ release_order) ∨ recognizance) ∧ directed_their_latest_known) ∧ notice_requiring_them_appear) ∧ place_fixed_judge_show) ∨ release_order) ∨ recognizance_should_forfeited)",
+      "all_day_counts": true,
+      "same": "VERIFIED",
+      "changed": "REFUTED",
+      "witness": {
+        "days": 10
+      }
+    },
+    {
+      "title": "Preclearance Act, 2016",
+      "numbers": [
+        15
+      ],
+      "strict": "refused",
+      "compositional": "refused",
+      "same": "VERIFIED",
+      "changed": "REFUTED",
+      "witness": {
+        "days": 15
+      }
+    },
+    {
+      "title": "First Nations Oil and Gas and Moneys Management Act",
+      "numbers": [
+        120
+      ],
+      "strict": "refused",
+      "compositional": "comparison",
+      "opaque": true,
+      "day_values": [
+        120
+      ],
+      "expression": "(((financial_statements ∧ audited_under_subsection) ∧ (days ≤ 120 ∧ made_available_first_nation)) ∧ copy_provided_any_member)",
+      "all_day_counts": true,
+      "same": "VERIFIED",
+      "changed": "REFUTED",
+      "witness": {
+        "days": 120
+      }
+    },
+    {
+      "title": "Economic Action Plan 2013 Act, No. 1",
+      "numbers": [
+        15
+      ],
+      "strict": "refused",
+      "compositional": "no_comparison",
+      "opaque": true,
+      "day_values": [],
+      "expression": "minister_cause_copy_directive",
+      "all_day_counts": false,
+      "same": "VERIFIED",
+      "changed": "REFUTED",
+      "witness": {
+        "days": 15
+      }
+    },
+    {
+      "title": "Stablecoin Act",
+      "numbers": [
+        30
+      ],
+      "strict": "refused",
+      "compositional": "comparison",
+      "opaque": true,
+      "day_values": [
+        30
+      ],
+      "expression": "(((person_notice_decision_made ∨ (days ≤ 30 ∧ day_notice_served)) ∨ within_any_longer_period) ∧ appeal_decision_court)",
+      "all_day_counts": true,
+      "same": "VERIFIED",
+      "changed": "REFUTED",
+      "witness": {
+        "days": 30
+      }
+    },
+    {
+      "title": "Special Import Measures Act",
+      "numbers": [
+        240
+      ],
+      "strict": "refused",
+      "compositional": "refused",
+      "same": "VERIFIED",
+      "changed": "REFUTED",
+      "witness": {
+        "days": 240
+      }
+    },
+    {
+      "title": "Feeds Act",
+      "numbers": [
+        90
+      ],
+      "strict": "refused",
+      "compositional": "comparison",
+      "opaque": true,
+      "day_values": [
+        90
+      ],
+      "expression": "((((((if_feed_removed_from ∨ destroyed_within_period_specified) ∨ if_period_specified) ∨ (days ≤ 90 ∧ day_notice_delivered)) ∨ sent) ∧ forfeited_her_majesty_right) ∧ disposed_minister_direct)",
+      "all_day_counts": true,
+      "same": "VERIFIED",
+      "changed": "REFUTED",
+      "witness": {
+        "days": 90
+      }
+    },
+    {
+      "title": "Railway Safety Act",
+      "numbers": [
+        30
+      ],
+      "strict": "refused",
+      "compositional": "comparison",
+      "opaque": true,
+      "day_values": [
+        30
+      ],
+      "expression": "((days ≤ 30 ∧ determination_made_under_section) ∨ person_whom_applies_appeal)",
+      "all_day_counts": true,
+      "same": "VERIFIED",
+      "changed": "REFUTED",
+      "witness": {
+        "days": 30
+      }
+    },
+    {
+      "title": "Déline Final Self-Government Agreement Act",
+      "numbers": [
+        14
+      ],
+      "strict": "refused",
+      "compositional": "comparison",
+      "opaque": true,
+      "day_values": [
+        14
+      ],
+      "expression": "((days ≥ 14 ∧ served_before_day_issue) unless (court ∨ tribunal_authorizes_shorter_period))",
+      "all_day_counts": true,
+      "same": "VERIFIED",
+      "changed": "REFUTED",
+      "witness": {
+        "days": 14
+      }
+    },
+    {
+      "title": "Canada–Turkey Tax Convention Act, 2010",
+      "numbers": [
+        60
+      ],
+      "strict": "refused",
+      "compositional": "comparison",
+      "opaque": true,
+      "day_values": [
+        60
+      ],
+      "expression": "((minister_finance_cause_notice ∧ (days ≤ 60 ∧ day_ceases_effect_published)) ∨ termination)",
+      "all_day_counts": true,
+      "same": "VERIFIED",
+      "changed": "REFUTED",
+      "witness": {
+        "days": 60
+      }
+    },
+    {
+      "title": "Canada Early Learning and Child Care Act",
+      "numbers": [
+        15
+      ],
+      "strict": "refused",
+      "compositional": "refused",
+      "same": "VERIFIED",
+      "changed": "REFUTED",
+      "witness": {
+        "days": 15
+      }
+    },
+    {
+      "title": "Use of French in Federally Regulated Private Businesses Act",
+      "numbers": [
+        30
+      ],
+      "strict": "refused",
+      "compositional": "refused",
+      "same": "VERIFIED",
+      "changed": "REFUTED",
+      "witness": {
+        "days": 30
+      }
+    },
+    {
+      "title": "Income Tax Conventions Implementation Act, 1999",
+      "numbers": [
+        60
+      ],
+      "strict": "refused",
+      "compositional": "comparison",
+      "opaque": false,
+      "day_values": [
+        60
+      ],
+      "expression": "(days ≤ 60 ∧ minister_finance_cause_notice)",
+      "all_day_counts": true,
+      "same": "VERIFIED",
+      "changed": "REFUTED",
+      "witness": {
+        "days": 60
+      }
+    },
+    {
+      "title": "Investment Canada Act",
+      "numbers": [
+        30
+      ],
+      "strict": "refused",
+      "compositional": "refused",
+      "same": "VERIFIED",
+      "changed": "REFUTED",
+      "witness": {
+        "days": 30
+      }
+    },
+    {
+      "title": "Parks Canada Agency Act",
+      "numbers": [
+        180
+      ],
+      "strict": "refused",
+      "compositional": "comparison",
+      "opaque": false,
+      "day_values": [
+        180
+      ],
+      "expression": "(days ≤ 180 ∧ minister_respond_any_written)",
+      "all_day_counts": true,
+      "same": "VERIFIED",
+      "changed": "REFUTED",
+      "witness": {
+        "days": 180
+      }
+    },
+    {
+      "title": "Yukon Act",
+      "numbers": [
+        60,
+        45
+      ],
+      "strict": "refused",
+      "compositional": "comparison",
+      "opaque": true,
+      "day_values": [
+        60,
+        45
+      ],
+      "expression": "((subsection_applies_only_if ∨ (days ≥ 60 ∧ completed_hearing_begins)) ∨ (days ≥ 45 ∧ decision_given_completion_hearing))",
+      "all_day_counts": true,
+      "same": "VERIFIED",
+      "changed": "REFUTED",
+      "witness": {
+        "days": 60
+      }
+    },
+    {
+      "title": "Environmental Violations Administrative Monetary Penalties Act",
+      "numbers": [
+        30
+      ],
+      "strict": "refused",
+      "compositional": "comparison",
+      "opaque": true,
+      "day_values": [
+        30
+      ],
+      "expression": "(((((((tribunal_render_determination ∧ reasons) ∧ (days ≤ 30 ∧ writing_day_review_completed)) ∧ without_delay) ∧ provide_minister) ∨ ship) ∨ vessel_determination_relates_copy) ∧ reasons)",
+      "all_day_counts": true,
+      "same": "VERIFIED",
+      "changed": "REFUTED",
+      "witness": {
+        "days": 30
+      }
+    },
+    {
+      "title": "Nunavik Inuit Land Claims Agreement Act",
+      "numbers": [
+        15
+      ],
+      "strict": "refused",
+      "compositional": "refused",
+      "same": "VERIFIED",
+      "changed": "REFUTED",
+      "witness": {
+        "days": 15
+      }
+    },
+    {
+      "title": "Witness Protection Program Act",
+      "numbers": [
+        90,
+        90
+      ],
+      "strict": "refused",
+      "compositional": "comparison",
+      "opaque": true,
+      "day_values": [
+        90,
+        90
+      ],
+      "expression": "(((((commissioner ∧ case_emergency) ∧ (days > 90 ∧ period)) ∧ provide_protection_person_has) ∧ if_emergency_persists) ∧ (days > 90 ∧ provide_protection_additional_period))",
+      "all_day_counts": true,
+      "same": "VERIFIED",
+      "changed": "REFUTED",
+      "witness": {
+        "days": 90
+      }
+    },
+    {
+      "title": "Wrecked, Abandoned or Hazardous Vessels Act",
+      "numbers": [
+        30
+      ],
+      "strict": "refused",
+      "compositional": "comparison",
+      "opaque": true,
+      "day_values": [
+        30
+      ],
+      "expression": "((((disposition_made_under_paragraph ∧ minister_fisheries) ∧ (days < 30 ∧ oceans_opinion_made_period)) ∨ mitigate) ∨ eliminate_hazard)",
+      "all_day_counts": true,
+      "same": "VERIFIED",
+      "changed": "REFUTED",
+      "witness": {
+        "days": 30
+      }
+    },
+    {
+      "title": "Injured Military Members Compensation Act",
+      "numbers": [
+        180
+      ],
+      "strict": "refused",
+      "compositional": "refused",
+      "same": "VERIFIED",
+      "changed": "REFUTED",
+      "witness": {
+        "days": 180
+      }
+    },
+    {
+      "title": "Canada Student Loans Act",
+      "numbers": [
+        30
+      ],
+      "strict": "refused",
+      "compositional": "comparison",
+      "opaque": true,
+      "day_values": [
+        30
+      ],
+      "expression": "(((if_borrower_dies ∧ (days ≥ 30 ∧ notice_borrower_s_death)) ∧ then) ∧ day_amount_determined_prescribed)",
+      "all_day_counts": true,
+      "same": "VERIFIED",
+      "changed": "REFUTED",
+      "witness": {
+        "days": 30
+      }
+    },
+    {
+      "title": "Transportation Appeal Tribunal of Canada Act",
+      "numbers": [
+        15
+      ],
+      "strict": "refused",
+      "compositional": "refused",
+      "same": "VERIFIED",
+      "changed": "REFUTED",
+      "witness": {
+        "days": 15
+      }
+    },
+    {
+      "title": "Invest in Canada Act",
+      "numbers": [
+        90
+      ],
+      "strict": "refused",
+      "compositional": "refused",
+      "same": "VERIFIED",
+      "changed": "REFUTED",
+      "witness": {
+        "days": 90
+      }
+    },
+    {
+      "title": "Canada Deposit Insurance Corporation Act",
+      "numbers": [
+        90
+      ],
+      "strict": "refused",
+      "compositional": "refused",
+      "same": "VERIFIED",
+      "changed": "REFUTED",
+      "witness": {
+        "days": 90
+      }
+    },
+    {
+      "title": "Apprentice Loans Act",
+      "numbers": [
+        60
+      ],
+      "strict": "refused",
+      "compositional": "refused",
+      "same": "VERIFIED",
+      "changed": "REFUTED",
+      "witness": {
+        "days": 60
+      }
+    },
+    {
+      "title": "Naskapi and the Cree-Naskapi Commission Act",
+      "numbers": [
+        60
+      ],
+      "strict": "refused",
+      "compositional": "refused",
+      "same": "VERIFIED",
+      "changed": "REFUTED",
+      "witness": {
+        "days": 60
+      }
+    },
+    {
+      "title": "National Framework on Cancers Linked to Firefighting Act",
+      "numbers": [
+        15
+      ],
+      "strict": "refused",
+      "compositional": "refused",
+      "same": "VERIFIED",
+      "changed": "REFUTED",
+      "witness": {
+        "days": 15
+      }
+    },
+    {
+      "title": "Canada Foundation for Sustainable Development Technology Act",
+      "numbers": [
+        15
+      ],
+      "strict": "refused",
+      "compositional": "refused",
+      "same": "VERIFIED",
+      "changed": "REFUTED",
+      "witness": {
+        "days": 15
+      }
+    },
+    {
+      "title": "Impact Assessment Act",
+      "numbers": [
+        90
+      ],
+      "strict": "refused",
+      "compositional": "refused",
+      "same": "VERIFIED",
+      "changed": "REFUTED",
+      "witness": {
+        "days": 90
+      }
+    },
+    {
+      "title": "Underused Housing Tax Act",
+      "numbers": [
+        90
+      ],
+      "strict": "refused",
+      "compositional": "comparison",
+      "opaque": true,
+      "day_values": [
+        90
+      ],
+      "expression": "(((((if_person_served ∨ sent_notice_requirement_under) ∨ person) ∨ (days ≤ 90 ∧ day_notice_served)) ∨ sent) ∧ apply_judge_review_requirement)",
+      "all_day_counts": true,
+      "same": "VERIFIED",
+      "changed": "REFUTED",
+      "witness": {
+        "days": 90
+      }
+    },
+    {
+      "title": "Radiation Emitting Devices Act",
+      "numbers": [
+        23
+      ],
+      "strict": "refused",
+      "compositional": "comparison",
+      "opaque": false,
+      "day_values": [
+        23
+      ],
+      "expression": "(days ≤ 23 ∧ published_canada_gazette_made)",
+      "all_day_counts": true,
+      "same": "VERIFIED",
+      "changed": "REFUTED",
+      "witness": {
+        "days": 23
+      }
+    },
+    {
+      "title": "Critical Cyber Systems Protection Act",
+      "numbers": [
+        90
+      ],
+      "strict": "refused",
+      "compositional": "comparison",
+      "opaque": true,
+      "day_values": [
+        90
+      ],
+      "expression": "((((designated_operator ∨ (days ≤ 90 ∧ day_designated_operator_becomes)) ∨ make_available_appropriate_regulator) ∧ if_manner_so_prescribed) ∧ manner_appropriate_regulator_considers)",
+      "all_day_counts": true,
+      "same": "VERIFIED",
+      "changed": "REFUTED",
+      "witness": {
+        "days": 90
+      }
+    },
+    {
+      "title": "Canada Oil and Gas Operations Act",
+      "numbers": [
+        90
+      ],
+      "strict": "refused",
+      "compositional": "comparison",
+      "opaque": true,
+      "day_values": [
+        90
+      ],
+      "expression": "((((((if_canadian_energy_regulator ∨ if_applicable) ∨ whether_there_reason_believe) ∨ commission_canadian_energy_regulator) ∨ (days ≤ 90 ∧ day_notice_received)) ∨ inform_regulator_agreement) ∨ disagreement_content_notice)",
+      "all_day_counts": true,
+      "same": "VERIFIED",
+      "changed": "REFUTED",
+      "witness": {
+        "days": 90
+      }
+    },
+    {
+      "title": "Canada National Marine Conservation Areas Act",
+      "numbers": [
+        90
+      ],
+      "strict": "refused",
+      "compositional": "refused",
+      "same": "VERIFIED",
+      "changed": "REFUTED",
+      "witness": {
+        "days": 90
+      }
+    },
+    {
+      "title": "Nuclear Safety and Control Act",
+      "numbers": [
+        30
+      ],
+      "strict": "refused",
+      "compositional": "comparison",
+      "opaque": true,
+      "day_values": [
+        30
+      ],
+      "expression": "(((((person_served_notice_violation ∨ (days ≤ 30 ∧ day_served)) ∨ within_any_longer_period) ∨ make_request_commission_review) ∨ facts_violation) ∨ both)",
+      "all_day_counts": true,
+      "same": "VERIFIED",
+      "changed": "REFUTED",
+      "witness": {
+        "days": 30
+      }
+    },
+    {
+      "title": "Canadian Agricultural Loans Act",
+      "numbers": [
+        15
+      ],
+      "strict": "refused",
+      "compositional": "refused",
+      "same": "VERIFIED",
+      "changed": "REFUTED",
+      "witness": {
+        "days": 15
+      }
+    },
+    {
+      "title": "Budget Implementation Act, 2021, No. 1",
+      "numbers": [
+        90
+      ],
+      "strict": "refused",
+      "compositional": "comparison",
+      "opaque": true,
+      "day_values": [
+        90
+      ],
+      "expression": "((days ≤ 90 ∧ appeal_decision_made_general) ∧ leave_necessary)",
+      "all_day_counts": true,
+      "same": "VERIFIED",
+      "changed": "REFUTED",
+      "witness": {
+        "days": 90
+      }
+    },
+    {
+      "title": "Financial Administration Act",
+      "numbers": [
+        30
+      ],
+      "strict": "refused",
+      "compositional": "comparison",
+      "opaque": true,
+      "day_values": [
+        30
+      ],
+      "expression": "(((board_directors ∧ (days ≤ 30 ∧ day_receives_report)) ∧ submit_report_appropriate_minister) ∧ president_treasury_board)",
+      "all_day_counts": true,
+      "same": "VERIFIED",
+      "changed": "REFUTED",
+      "witness": {
+        "days": 30
+      }
+    },
+    {
+      "title": "Security Screening Services Commercialization Act",
+      "numbers": [
+        30
+      ],
+      "strict": "refused",
+      "compositional": "comparison",
+      "opaque": true,
+      "day_values": [
+        30
+      ],
+      "expression": "((days ≤ 30 ∧ agency_make_determination_day) ∧ notify_designated_screening_authority)",
+      "all_day_counts": true,
+      "same": "VERIFIED",
+      "changed": "REFUTED",
+      "witness": {
+        "days": 30
+      }
+    },
+    {
+      "title": "Jobs and Economic Growth Act",
+      "numbers": [
+        15
+      ],
+      "strict": "refused",
+      "compositional": "no_comparison",
+      "opaque": true,
+      "day_values": [],
+      "expression": "(((((however ∨ if_minister_opinion_publishing) ∨ commercial_interests_aecl) ∨ corporation) ∨ other_entity_whom_directive) ∧ minister_cause_copy_directive)",
+      "all_day_counts": false,
+      "same": "VERIFIED",
+      "changed": "REFUTED",
+      "witness": {
+        "days": 15
+      }
+    },
+    {
+      "title": "Corrections and Conditional Release Act",
+      "numbers": [
+        14
+      ],
+      "strict": "refused",
+      "compositional": "comparison",
+      "opaque": true,
+      "day_values": [
+        14
+      ],
+      "expression": "(must(commissioner_disclose_information_referred) unless (practicable_do_so ∧ (days ≥ 14 ∧ commissioner_disclose_before_day)))",
+      "all_day_counts": true,
+      "same": "VERIFIED",
+      "changed": "REFUTED",
+      "witness": {
+        "days": 14
+      }
+    },
+    {
+      "title": "Port of Montreal Operations Act, 2021",
+      "numbers": [
+        14
+      ],
+      "strict": "refused",
+      "compositional": "comparison",
+      "opaque": false,
+      "day_values": [
+        14,
+        7
+      ],
+      "expression": "((days > 14 ∧ mediator_arbitrator_period_after) ∧ (days > 7 ∧ bring_about_agreement_between))",
+      "all_day_counts": false,
+      "same": "VERIFIED",
+      "changed": "REFUTED",
+      "witness": {
+        "days": 14
+      }
+    },
+    {
+      "title": "Department of Public Works and Government Services Act",
+      "numbers": [
+        15
+      ],
+      "strict": "refused",
+      "compositional": "refused",
+      "same": "VERIFIED",
+      "changed": "REFUTED",
+      "witness": {
+        "days": 15
+      }
+    },
+    {
+      "title": "Public Health Agency of Canada Act",
+      "numbers": [
+        15
+      ],
+      "strict": "refused",
+      "compositional": "refused",
+      "same": "VERIFIED",
+      "changed": "REFUTED",
+      "witness": {
+        "days": 15
+      }
+    },
+    {
+      "title": "National Council for Reconciliation Act",
+      "numbers": [
+        60
+      ],
+      "strict": "refused",
+      "compositional": "comparison",
+      "opaque": true,
+      "day_values": [
+        60
+      ],
+      "expression": "((((days ≤ 60 ∧ day_report_under_subsection) ∧ prime_minister) ∧ behalf_government_canada) ∧ respond_matters_addressed_report)",
+      "all_day_counts": true,
+      "same": "VERIFIED",
+      "changed": "REFUTED",
+      "witness": {
+        "days": 60
+      }
+    },
+    {
+      "title": "Species at Risk Act",
+      "numbers": [
+        30
+      ],
+      "strict": "refused",
+      "compositional": "comparison",
+      "opaque": false,
+      "day_values": [
+        30
+      ],
+      "expression": "(days ≤ 30 ∧ species_set_out_schedule)",
+      "all_day_counts": true,
+      "same": "VERIFIED",
+      "changed": "REFUTED",
+      "witness": {
+        "days": 30
+      }
+    },
+    {
+      "title": "Conflict of Interest Act",
+      "numbers": [
+        120
+      ],
+      "strict": "refused",
+      "compositional": "comparison",
+      "opaque": true,
+      "day_values": [
+        120
+      ],
+      "expression": "((reporting_public_office_holder ∧ (days ≤ 120 ∧ day_he_she_appointed)) ∧ make_public_declaration_all)",
+      "all_day_counts": true,
+      "same": "VERIFIED",
+      "changed": "REFUTED",
+      "witness": {
+        "days": 120
+      }
+    },
+    {
+      "title": "National Strategy for Alzheimer’s Disease and Other Dementias Act",
+      "numbers": [
+        15
+      ],
+      "strict": "refused",
+      "compositional": "refused",
+      "same": "VERIFIED",
+      "changed": "REFUTED",
+      "witness": {
+        "days": 15
+      }
+    },
+    {
+      "title": "Greenhouse Gas Pollution Pricing Act",
+      "numbers": [
+        30,
+        30
+      ],
+      "strict": "refused",
+      "compositional": "refused",
+      "same": "VERIFIED",
+      "changed": "REFUTED",
+      "witness": {
+        "days": 30
+      }
+    },
+    {
+      "title": "Softwood Lumber Products Export Charge Act, 2006",
+      "numbers": [
+        30
+      ],
+      "strict": "refused",
+      "compositional": "refused",
+      "same": "VERIFIED",
+      "changed": "REFUTED",
+      "witness": {
+        "days": 30
+      }
+    },
+    {
+      "title": "Courts Administration Service Act",
+      "numbers": [
+        90
+      ],
+      "strict": "refused",
+      "compositional": "refused",
+      "same": "VERIFIED",
+      "changed": "REFUTED",
+      "witness": {
+        "days": 90
+      }
+    },
+    {
+      "title": "Veterans Well-being Act",
+      "numbers": [
+        30
+      ],
+      "strict": "refused",
+      "compositional": "comparison",
+      "opaque": true,
+      "day_values": [
+        30
+      ],
+      "expression": "((days ≤ 30 ∧ member_s_death_occurs) ∨ disease_contracted)",
+      "all_day_counts": true,
+      "same": "VERIFIED",
+      "changed": "REFUTED",
+      "witness": {
+        "days": 30
+      }
+    },
+    {
+      "title": "Mackenzie Valley Resource Management Act",
+      "numbers": [
+        35
+      ],
+      "strict": "refused",
+      "compositional": "comparison",
+      "opaque": true,
+      "day_values": [
+        35
+      ],
+      "expression": "((board_give_notice_public ∧ if_there_such_newspaper) ∧ (days ≥ 35 ∧ any_other_manner_board))",
+      "all_day_counts": true,
+      "same": "VERIFIED",
+      "changed": "REFUTED",
+      "witness": {
+        "days": 35
+      }
+    },
+    {
+      "title": "Extractive Sector Transparency Measures Act",
+      "numbers": [
+        150
+      ],
+      "strict": "refused",
+      "compositional": "refused",
+      "same": "VERIFIED",
+      "changed": "REFUTED",
+      "witness": {
+        "days": 150
+      }
+    },
+    {
+      "title": "Canada Evidence Act",
+      "numbers": [
+        10
+      ],
+      "strict": "refused",
+      "compositional": "comparison",
+      "opaque": true,
+      "day_values": [
+        10
+      ],
+      "expression": "((days ≤ 10 ∧ appeal_under_subsection_brought) ∨ within_any_further_time)",
+      "all_day_counts": true,
+      "same": "VERIFIED",
+      "changed": "REFUTED",
+      "witness": {
+        "days": 10
+      }
+    },
+    {
+      "title": "Canada — Kuwait Tax Agreement Act, 2002",
+      "numbers": [
+        60
+      ],
+      "strict": "refused",
+      "compositional": "comparison",
+      "opaque": true,
+      "day_values": [
+        60
+      ],
+      "expression": "((minister_finance_cause_notice ∧ (days ≤ 60 ∧ day_ceases_effect_published)) ∨ termination)",
+      "all_day_counts": true,
+      "same": "VERIFIED",
+      "changed": "REFUTED",
+      "witness": {
+        "days": 60
+      }
+    },
+    {
+      "title": "Canada Transportation Act",
+      "numbers": [
+        150,
+        280
+      ],
+      "strict": "refused",
+      "compositional": "refused",
+      "same": "VERIFIED",
+      "changed": "REFUTED",
+      "witness": {
+        "days": 150
+      }
+    },
+    {
+      "title": "Royal Canadian Mounted Police Act",
+      "numbers": [
+        15
+      ],
+      "strict": "refused",
+      "compositional": "comparison",
+      "opaque": false,
+      "day_values": [
+        15
+      ],
+      "expression": "(days ≤ 15 ∧ only_make_application_if)",
+      "all_day_counts": true,
+      "same": "VERIFIED",
+      "changed": "REFUTED",
+      "witness": {
+        "days": 15
+      }
+    },
+    {
+      "title": "Canada–Indonesia Comprehensive Economic Partnership Agreement Implementation Act",
+      "numbers": [
+        30
+      ],
+      "strict": "refused",
+      "compositional": "refused",
+      "same": "VERIFIED",
+      "changed": "REFUTED",
+      "witness": {
+        "days": 30
+      }
+    },
+    {
+      "title": "Hazardous Materials Information Review Act",
+      "numbers": [
+        10
+      ],
+      "strict": "refused",
+      "compositional": "comparison",
+      "opaque": true,
+      "day_values": [
+        10
+      ],
+      "expression": "((((person ∨ (days ≤ 10 ∧ day_they_notified_suspension)) ∨ cancellation) ∨ provide_minister_reasons_why) ∨ cancellation_unfounded)",
+      "all_day_counts": true,
+      "same": "VERIFIED",
+      "changed": "REFUTED",
+      "witness": {
+        "days": 10
+      }
+    },
+    {
+      "title": "Canada Business Corporations Act",
+      "numbers": [
+        90
+      ],
+      "strict": "refused",
+      "compositional": "comparison",
+      "opaque": true,
+      "day_values": [
+        90
+      ],
+      "expression": "(((((every_investigative_body_makes ∧ (days ≤ 90 ∧ calendar_request_made)) ∧ provide_director_report_setting) ∧ royal_canadian_mounted_police) ∧ canada_revenue_agency) ∧ number_requests_made_each)",
+      "all_day_counts": true,
+      "same": "VERIFIED",
+      "changed": "REFUTED",
+      "witness": {
+        "days": 90
+      }
+    },
+    {
+      "title": "Financial Consumer Agency of Canada Act",
+      "numbers": [
+        30
+      ],
+      "strict": "refused",
+      "compositional": "comparison",
+      "opaque": true,
+      "day_values": [
+        30
+      ],
+      "expression": "(((person_whom_notice_under ∨ (days ≤ 30 ∧ notice_served)) ∨ within_any_longer_period) ∧ appeal_decision_federal_court)",
+      "all_day_counts": true,
+      "same": "VERIFIED",
+      "changed": "REFUTED",
+      "witness": {
+        "days": 30
+      }
+    },
+    {
+      "title": "Reduction of Recidivism Framework Act",
+      "numbers": [
+        10
+      ],
+      "strict": "refused",
+      "compositional": "comparison",
+      "opaque": true,
+      "day_values": [
+        10
+      ],
+      "expression": "(minister_publish_report_website ∧ (days ≤ 10 ∧ emergency_preparedness_day_report))",
+      "all_day_counts": true,
+      "same": "VERIFIED",
+      "changed": "REFUTED",
+      "witness": {
+        "days": 10
+      }
+    },
+    {
+      "title": "Final Self-Government Agreement for the Tłegǫ́hłı̨ Got’įnę Act",
+      "numbers": [
+        14
+      ],
+      "strict": "refused",
+      "compositional": "comparison",
+      "opaque": true,
+      "day_values": [
+        14
+      ],
+      "expression": "(must((((notice_describe_proceeding ∧ state_issue) ∧ day_argued) ∧ give_particulars_necessary_show)) unless ((court ∨ tribunal_authorizes_shorter_period) ∧ (days ≥ 14 ∧ served_before_day_issue)))",
+      "all_day_counts": true,
+      "same": "VERIFIED",
+      "changed": "REFUTED",
+      "witness": {
+        "days": 14
+      }
+    }
+  ]
+}

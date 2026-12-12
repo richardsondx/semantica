@@ -18,3 +18,5 @@ import LawLib.Defeasible
 import LawLib.CA
 import LawLib.Bilingual
 import LawLib.Invalidation
+import LawLib.Priority
+import LawLib.Definitions

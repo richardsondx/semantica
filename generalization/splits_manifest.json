@@ -1,0 +1,2924 @@
+{
+ "study": "semantica-generalization",
+ "version": 1,
+ "frozen_on": "2026-12-13",
+ "partition_rule": "sha256('semantica-generalization-v1:' + id), first eight hex digits, modulo 10: 0-4 dev, 5-6 validation, 7-9 holdout. SCLB partitions are the frozen benchmark_sclb splits, adopted unchanged.",
+ "evidence_class": "declared references only. No case in this manifest carries an independently reviewed label.",
+ "corpora": {
+  "benchmark100": {
+   "source": "benchmark100/provisions100.json",
+   "source_sha256": "ed681b59b1a04296804a5aebec78eed4f612639b7ec7a269ce75402bfa092512",
+   "cases": [
+    {
+     "id": "cea-s3",
+     "partition": "validation",
+     "categories": {
+      "act_family": "Canada Elections Act",
+      "structure": "deterministic",
+      "ambiguity_type": "none declared",
+      "dependency_complexity": "none declared",
+      "language": "en+fr",
+      "origin": "real"
+     }
+    },
+    {
+     "id": "cc-s320.14",
+     "partition": "holdout",
+     "categories": {
+      "act_family": "Criminal Code",
+      "structure": "deterministic",
+      "ambiguity_type": "none declared",
+      "dependency_complexity": "unresolved dependency",
+      "language": "en",
+      "origin": "real"
+     }
+    },
+    {
+     "id": "cc-s235",
+     "partition": "dev",
+     "categories": {
+      "act_family": "Criminal Code",
+      "structure": "open_or_delegated",
+      "ambiguity_type": "open or delegated",
+      "dependency_complexity": "none declared",
+      "language": "en",
+      "origin": "real"
+     }
+    },
+    {
+     "id": "cc-s151",
+     "partition": "dev",
+     "categories": {
+      "act_family": "Criminal Code",
+      "structure": "mixed",
+      "ambiguity_type": "mixed content",
+      "dependency_complexity": "none declared",
+      "language": "en",
+      "origin": "real"
+     }
+    },
+    {
+     "id": "cc-s334",
+     "partition": "dev",
+     "categories": {
+      "act_family": "Criminal Code",
+      "structure": "deterministic",
+      "ambiguity_type": "none declared",
+      "dependency_complexity": "unresolved dependency",
+      "language": "en",
+      "origin": "real"
+     }
+    },
+    {
+     "id": "cc-s745",
+     "partition": "dev",
+     "categories": {
+      "act_family": "Criminal Code",
+      "structure": "deterministic",
+      "ambiguity_type": "none declared",
+      "dependency_complexity": "unresolved dependency",
+      "language": "en",
+      "origin": "real"
+     }
+    },
+    {
+     "id": "cc-s380",
+     "partition": "dev",
+     "categories": {
+      "act_family": "Criminal Code",
+      "structure": "mixed",
+      "ambiguity_type": "mixed content",
+      "dependency_complexity": "none declared",
+      "language": "en",
+      "origin": "real"
+     }
+    },
+    {
+     "id": "cc-s718.2",
+     "partition": "holdout",
+     "categories": {
+      "act_family": "Criminal Code",
+      "structure": "open_or_delegated",
+      "ambiguity_type": "open or delegated",
+      "dependency_complexity": "none declared",
+      "language": "en",
+      "origin": "real"
+     }
+    },
+    {
+     "id": "cc-s810",
+     "partition": "dev",
+     "categories": {
+      "act_family": "Criminal Code",
+      "structure": "mixed",
+      "ambiguity_type": "mixed content",
+      "dependency_complexity": "none declared",
+      "language": "en",
+      "origin": "real"
+     }
+    },
+    {
+     "id": "cit-s5",
+     "partition": "validation",
+     "categories": {
+      "act_family": "Citizenship Act",
+      "structure": "deterministic",
+      "ambiguity_type": "none declared",
+      "dependency_complexity": "none declared",
+      "language": "en",
+      "origin": "real"
+     }
+    },
+    {
+     "id": "cit-s5-1d",
+     "partition": "dev",
+     "categories": {
+      "act_family": "Citizenship Act",
+      "structure": "mixed",
+      "ambiguity_type": "mixed content",
+      "dependency_complexity": "none declared",
+      "language": "en",
+      "origin": "real"
+     }
+    },
+    {
+     "id": "cit-s3",
+     "partition": "holdout",
+     "categories": {
+      "act_family": "Citizenship Act",
+      "structure": "deterministic",
+      "ambiguity_type": "none declared",
+      "dependency_complexity": "none declared",
+      "language": "en",
+      "origin": "real"
+     }
+    },
+    {
+     "id": "irpa-s28",
+     "partition": "validation",
+     "categories": {
+      "act_family": "Immigration and Refugee Protection Act",
+      "structure": "open_or_delegated",
+      "ambiguity_type": "open or delegated",
+      "dependency_complexity": "none declared",
+      "language": "en",
+      "origin": "real"
+     }
+    },
+    {
+     "id": "irpa-s36",
+     "partition": "holdout",
+     "categories": {
+      "act_family": "Immigration and Refugee Protection Act",
+      "structure": "deterministic",
+      "ambiguity_type": "none declared",
+      "dependency_complexity": "none declared",
+      "language": "en",
+      "origin": "real"
+     }
+    },
+    {
+     "id": "clc-s171",
+     "partition": "dev",
+     "categories": {
+      "act_family": "Canada Labour Code",
+      "structure": "mixed",
+      "ambiguity_type": "mixed content",
+      "dependency_complexity": "cross-reference marker",
+      "language": "en",
+      "origin": "real"
+     }
+    },
+    {
+     "id": "clc-s169",
+     "partition": "holdout",
+     "categories": {
+      "act_family": "Canada Labour Code",
+      "structure": "deterministic",
+      "ambiguity_type": "none declared",
+      "dependency_complexity": "unresolved dependency",
+      "language": "en",
+      "origin": "real"
+     }
+    },
+    {
+     "id": "clc-s174",
+     "partition": "holdout",
+     "categories": {
+      "act_family": "Canada Labour Code",
+      "structure": "deterministic",
+      "ambiguity_type": "none declared",
+      "dependency_complexity": "unresolved dependency",
+      "language": "en",
+      "origin": "real"
+     }
+    },
+    {
+     "id": "clc-s179",
+     "partition": "dev",
+     "categories": {
+      "act_family": "Canada Labour Code",
+      "structure": "mixed",
+      "ambiguity_type": "mixed content",
+      "dependency_complexity": "cross-reference marker",
+      "language": "en",
+      "origin": "real"
+     }
+    },
+    {
+     "id": "clc-s230",
+     "partition": "validation",
+     "categories": {
+      "act_family": "Canada Labour Code",
+      "structure": "deterministic",
+      "ambiguity_type": "none declared",
+      "dependency_complexity": "none declared",
+      "language": "en",
+      "origin": "real"
+     }
+    },
+    {
+     "id": "clc-s124",
+     "partition": "holdout",
+     "categories": {
+      "act_family": "Canada Labour Code",
+      "structure": "open_or_delegated",
+      "ambiguity_type": "open or delegated",
+      "dependency_complexity": "none declared",
+      "language": "en",
+      "origin": "real"
+     }
+    },
+    {
+     "id": "ei-s14",
+     "partition": "dev",
+     "categories": {
+      "act_family": "Employment Insurance Act",
+      "structure": "deterministic",
+      "ambiguity_type": "none declared",
+      "dependency_complexity": "none declared",
+      "language": "en",
+      "origin": "real"
+     }
+    },
+    {
+     "id": "ei-s30",
+     "partition": "validation",
+     "categories": {
+      "act_family": "Employment Insurance Act",
+      "structure": "mixed",
+      "ambiguity_type": "mixed content",
+      "dependency_complexity": "none declared",
+      "language": "en",
+      "origin": "real"
+     }
+    },
+    {
+     "id": "ei-s7",
+     "partition": "holdout",
+     "categories": {
+      "act_family": "Employment Insurance Act",
+      "structure": "open_or_delegated",
+      "ambiguity_type": "open or delegated",
+      "dependency_complexity": "none declared",
+      "language": "en",
+      "origin": "real"
+     }
+    },
+    {
+     "id": "fda-s3",
+     "partition": "validation",
+     "categories": {
+      "act_family": "Food and Drugs Act",
+      "structure": "deterministic",
+      "ambiguity_type": "none declared",
+      "dependency_complexity": "none declared",
+      "language": "en",
+      "origin": "real"
+     }
+    },
+    {
+     "id": "fda-s30",
+     "partition": "dev",
+     "categories": {
+      "act_family": "Food and Drugs Act",
+      "structure": "open_or_delegated",
+      "ambiguity_type": "open or delegated",
+      "dependency_complexity": "none declared",
+      "language": "en",
+      "origin": "real"
+     }
+    },
+    {
+     "id": "ita-s117",
+     "partition": "dev",
+     "categories": {
+      "act_family": "Income Tax Act",
+      "structure": "deterministic",
+      "ambiguity_type": "none declared",
+      "dependency_complexity": "none declared",
+      "language": "en",
+      "origin": "real"
+     }
+    },
+    {
+     "id": "ita-s2",
+     "partition": "validation",
+     "categories": {
+      "act_family": "Income Tax Act",
+      "structure": "open_or_delegated",
+      "ambiguity_type": "open or delegated",
+      "dependency_complexity": "none declared",
+      "language": "en",
+      "origin": "real"
+     }
+    },
+    {
+     "id": "ita-s150",
+     "partition": "dev",
+     "categories": {
+      "act_family": "Income Tax Act",
+      "structure": "deterministic",
+      "ambiguity_type": "none declared",
+      "dependency_complexity": "none declared",
+      "language": "en",
+      "origin": "real"
+     }
+    },
+    {
+     "id": "ita-s162",
+     "partition": "dev",
+     "categories": {
+      "act_family": "Income Tax Act",
+      "structure": "deterministic",
+      "ambiguity_type": "none declared",
+      "dependency_complexity": "none declared",
+      "language": "en",
+      "origin": "real"
+     }
+    },
+    {
+     "id": "cpp-s8",
+     "partition": "holdout",
+     "categories": {
+      "act_family": "Canada Pension Plan",
+      "structure": "deterministic",
+      "ambiguity_type": "none declared",
+      "dependency_complexity": "none declared",
+      "language": "en",
+      "origin": "real"
+     }
+    },
+    {
+     "id": "cpp-s44",
+     "partition": "validation",
+     "categories": {
+      "act_family": "Canada Pension Plan",
+      "structure": "deterministic",
+      "ambiguity_type": "none declared",
+      "dependency_complexity": "unresolved dependency",
+      "language": "en",
+      "origin": "real"
+     }
+    },
+    {
+     "id": "oas-s19",
+     "partition": "dev",
+     "categories": {
+      "act_family": "Old Age Security Act",
+      "structure": "deterministic",
+      "ambiguity_type": "none declared",
+      "dependency_complexity": "none declared",
+      "language": "en",
+      "origin": "real"
+     }
+    },
+    {
+     "id": "cea-s22",
+     "partition": "validation",
+     "categories": {
+      "act_family": "Canada Elections Act",
+      "structure": "deterministic",
+      "ambiguity_type": "none declared",
+      "dependency_complexity": "unresolved dependency",
+      "language": "en",
+      "origin": "real"
+     }
+    },
+    {
+     "id": "cea-s143",
+     "partition": "dev",
+     "categories": {
+      "act_family": "Canada Elections Act",
+      "structure": "deterministic",
+      "ambiguity_type": "none declared",
+      "dependency_complexity": "none declared",
+      "language": "en",
+      "origin": "real"
+     }
+    },
+    {
+     "id": "cc-s21",
+     "partition": "validation",
+     "categories": {
+      "act_family": "Criminal Code",
+      "structure": "open_or_delegated",
+      "ambiguity_type": "open or delegated",
+      "dependency_complexity": "none declared",
+      "language": "en",
+      "origin": "real"
+     }
+    },
+    {
+     "id": "cc-s265",
+     "partition": "validation",
+     "categories": {
+      "act_family": "Criminal Code",
+      "structure": "open_or_delegated",
+      "ambiguity_type": "open or delegated",
+      "dependency_complexity": "none declared",
+      "language": "en",
+      "origin": "real"
+     }
+    },
+    {
+     "id": "cc-s322",
+     "partition": "dev",
+     "categories": {
+      "act_family": "Criminal Code",
+      "structure": "open_or_delegated",
+      "ambiguity_type": "open or delegated",
+      "dependency_complexity": "none declared",
+      "language": "en",
+      "origin": "real"
+     }
+    },
+    {
+     "id": "cc-s734",
+     "partition": "dev",
+     "categories": {
+      "act_family": "Criminal Code",
+      "structure": "open_or_delegated",
+      "ambiguity_type": "open or delegated",
+      "dependency_complexity": "cross-reference marker",
+      "language": "en",
+      "origin": "real"
+     }
+    },
+    {
+     "id": "cc-s753",
+     "partition": "dev",
+     "categories": {
+      "act_family": "Criminal Code",
+      "structure": "mixed",
+      "ambiguity_type": "mixed content",
+      "dependency_complexity": "none declared",
+      "language": "en",
+      "origin": "real"
+     }
+    },
+    {
+     "id": "cc-s787",
+     "partition": "dev",
+     "categories": {
+      "act_family": "Criminal Code",
+      "structure": "deterministic",
+      "ambiguity_type": "none declared",
+      "dependency_complexity": "none declared",
+      "language": "en",
+      "origin": "real"
+     }
+    },
+    {
+     "id": "ita-s118",
+     "partition": "validation",
+     "categories": {
+      "act_family": "Income Tax Act",
+      "structure": "deterministic",
+      "ambiguity_type": "none declared",
+      "dependency_complexity": "none declared",
+      "language": "en",
+      "origin": "real"
+     }
+    },
+    {
+     "id": "ita-s63",
+     "partition": "dev",
+     "categories": {
+      "act_family": "Income Tax Act",
+      "structure": "mixed",
+      "ambiguity_type": "mixed content",
+      "dependency_complexity": "none declared",
+      "language": "en",
+      "origin": "real"
+     }
+    },
+    {
+     "id": "ei-s12",
+     "partition": "holdout",
+     "categories": {
+      "act_family": "Employment Insurance Act",
+      "structure": "open_or_delegated",
+      "ambiguity_type": "open or delegated",
+      "dependency_complexity": "none declared",
+      "language": "en",
+      "origin": "real"
+     }
+    },
+    {
+     "id": "ei-s18",
+     "partition": "dev",
+     "categories": {
+      "act_family": "Employment Insurance Act",
+      "structure": "open_or_delegated",
+      "ambiguity_type": "open or delegated",
+      "dependency_complexity": "none declared",
+      "language": "en",
+      "origin": "real"
+     }
+    },
+    {
+     "id": "cpp-s9",
+     "partition": "holdout",
+     "categories": {
+      "act_family": "Canada Pension Plan",
+      "structure": "deterministic",
+      "ambiguity_type": "none declared",
+      "dependency_complexity": "none declared",
+      "language": "en",
+      "origin": "real"
+     }
+    },
+    {
+     "id": "oas-s22",
+     "partition": "dev",
+     "categories": {
+      "act_family": "Old Age Security Act",
+      "structure": "open_or_delegated",
+      "ambiguity_type": "open or delegated",
+      "dependency_complexity": "none declared",
+      "language": "en",
+      "origin": "real"
+     }
+    },
+    {
+     "id": "oas-s33",
+     "partition": "holdout",
+     "categories": {
+      "act_family": "Old Age Security Act",
+      "structure": "open_or_delegated",
+      "ambiguity_type": "open or delegated",
+      "dependency_complexity": "none declared",
+      "language": "en",
+      "origin": "real"
+     }
+    },
+    {
+     "id": "irpa-s16",
+     "partition": "holdout",
+     "categories": {
+      "act_family": "Immigration and Refugee Protection Act",
+      "structure": "mixed",
+      "ambiguity_type": "mixed content",
+      "dependency_complexity": "none declared",
+      "language": "en",
+      "origin": "real"
+     }
+    },
+    {
+     "id": "irpa-s34",
+     "partition": "dev",
+     "categories": {
+      "act_family": "Immigration and Refugee Protection Act",
+      "structure": "open_or_delegated",
+      "ambiguity_type": "open or delegated",
+      "dependency_complexity": "none declared",
+      "language": "en",
+      "origin": "real"
+     }
+    },
+    {
+     "id": "irpa-s38",
+     "partition": "validation",
+     "categories": {
+      "act_family": "Immigration and Refugee Protection Act",
+      "structure": "open_or_delegated",
+      "ambiguity_type": "open or delegated",
+      "dependency_complexity": "none declared",
+      "language": "en",
+      "origin": "real"
+     }
+    },
+    {
+     "id": "irpa-s44",
+     "partition": "dev",
+     "categories": {
+      "act_family": "Immigration and Refugee Protection Act",
+      "structure": "open_or_delegated",
+      "ambiguity_type": "open or delegated",
+      "dependency_complexity": "none declared",
+      "language": "en",
+      "origin": "real"
+     }
+    },
+    {
+     "id": "fda-s5",
+     "partition": "validation",
+     "categories": {
+      "act_family": "Food and Drugs Act",
+      "structure": "open_or_delegated",
+      "ambiguity_type": "open or delegated",
+      "dependency_complexity": "none declared",
+      "language": "en",
+      "origin": "real"
+     }
+    },
+    {
+     "id": "fda-s23",
+     "partition": "dev",
+     "categories": {
+      "act_family": "Food and Drugs Act",
+      "structure": "deterministic",
+      "ambiguity_type": "none declared",
+      "dependency_complexity": "none declared",
+      "language": "en",
+      "origin": "real"
+     }
+    },
+    {
+     "id": "fda-s31",
+     "partition": "dev",
+     "categories": {
+      "act_family": "Food and Drugs Act",
+      "structure": "deterministic",
+      "ambiguity_type": "none declared",
+      "dependency_complexity": "unresolved dependency",
+      "language": "en",
+      "origin": "real"
+     }
+    },
+    {
+     "id": "clc-s186",
+     "partition": "dev",
+     "categories": {
+      "act_family": "Canada Labour Code",
+      "structure": "deterministic",
+      "ambiguity_type": "none declared",
+      "dependency_complexity": "none declared",
+      "language": "en",
+      "origin": "real"
+     }
+    },
+    {
+     "id": "clc-s182",
+     "partition": "dev",
+     "categories": {
+      "act_family": "Canada Labour Code",
+      "structure": "open_or_delegated",
+      "ambiguity_type": "open or delegated",
+      "dependency_complexity": "none declared",
+      "language": "en",
+      "origin": "real"
+     }
+    },
+    {
+     "id": "clc-s185",
+     "partition": "dev",
+     "categories": {
+      "act_family": "Canada Labour Code",
+      "structure": "deterministic",
+      "ambiguity_type": "none declared",
+      "dependency_complexity": "none declared",
+      "language": "en",
+      "origin": "real"
+     }
+    },
+    {
+     "id": "ei-s10",
+     "partition": "dev",
+     "categories": {
+      "act_family": "Employment Insurance Act",
+      "structure": "deterministic",
+      "ambiguity_type": "none declared",
+      "dependency_complexity": "unresolved dependency",
+      "language": "en",
+      "origin": "real"
+     }
+    },
+    {
+     "id": "ei-s40",
+     "partition": "dev",
+     "categories": {
+      "act_family": "Employment Insurance Act",
+      "structure": "deterministic",
+      "ambiguity_type": "none declared",
+      "dependency_complexity": "none declared",
+      "language": "en",
+      "origin": "real"
+     }
+    },
+    {
+     "id": "cit-s11",
+     "partition": "holdout",
+     "categories": {
+      "act_family": "Citizenship Act",
+      "structure": "deterministic",
+      "ambiguity_type": "none declared",
+      "dependency_complexity": "unresolved dependency",
+      "language": "en",
+      "origin": "real"
+     }
+    },
+    {
+     "id": "cit-s22",
+     "partition": "dev",
+     "categories": {
+      "act_family": "Citizenship Act",
+      "structure": "deterministic",
+      "ambiguity_type": "none declared",
+      "dependency_complexity": "unresolved dependency",
+      "language": "en",
+      "origin": "real"
+     }
+    },
+    {
+     "id": "ita-s238",
+     "partition": "holdout",
+     "categories": {
+      "act_family": "Income Tax Act",
+      "structure": "deterministic",
+      "ambiguity_type": "none declared",
+      "dependency_complexity": "none declared",
+      "language": "en",
+      "origin": "real"
+     }
+    },
+    {
+     "id": "ita-s230",
+     "partition": "holdout",
+     "categories": {
+      "act_family": "Income Tax Act",
+      "structure": "deterministic",
+      "ambiguity_type": "none declared",
+      "dependency_complexity": "none declared",
+      "language": "en",
+      "origin": "real"
+     }
+    },
+    {
+     "id": "ita-s227",
+     "partition": "dev",
+     "categories": {
+      "act_family": "Income Tax Act",
+      "structure": "mixed",
+      "ambiguity_type": "mixed content",
+      "dependency_complexity": "cross-reference marker",
+      "language": "en",
+      "origin": "real"
+     }
+    },
+    {
+     "id": "cc-s46",
+     "partition": "dev",
+     "categories": {
+      "act_family": "Criminal Code",
+      "structure": "open_or_delegated",
+      "ambiguity_type": "open or delegated",
+      "dependency_complexity": "none declared",
+      "language": "en",
+      "origin": "real"
+     }
+    },
+    {
+     "id": "cc-s122",
+     "partition": "dev",
+     "categories": {
+      "act_family": "Criminal Code",
+      "structure": "mixed",
+      "ambiguity_type": "mixed content",
+      "dependency_complexity": "none declared",
+      "language": "en",
+      "origin": "real"
+     }
+    },
+    {
+     "id": "cc-s173",
+     "partition": "holdout",
+     "categories": {
+      "act_family": "Criminal Code",
+      "structure": "mixed",
+      "ambiguity_type": "mixed content",
+      "dependency_complexity": "none declared",
+      "language": "en",
+      "origin": "real"
+     }
+    },
+    {
+     "id": "cc-s229",
+     "partition": "holdout",
+     "categories": {
+      "act_family": "Criminal Code",
+      "structure": "open_or_delegated",
+      "ambiguity_type": "open or delegated",
+      "dependency_complexity": "cross-reference marker",
+      "language": "en",
+      "origin": "real"
+     }
+    },
+    {
+     "id": "cc-s348",
+     "partition": "dev",
+     "categories": {
+      "act_family": "Criminal Code",
+      "structure": "mixed",
+      "ambiguity_type": "mixed content",
+      "dependency_complexity": "none declared",
+      "language": "en",
+      "origin": "real"
+     }
+    },
+    {
+     "id": "cc-s515",
+     "partition": "dev",
+     "categories": {
+      "act_family": "Criminal Code",
+      "structure": "mixed",
+      "ambiguity_type": "mixed content",
+      "dependency_complexity": "cross-reference marker",
+      "language": "en",
+      "origin": "real"
+     }
+    },
+    {
+     "id": "cc-s215",
+     "partition": "dev",
+     "categories": {
+      "act_family": "Criminal Code",
+      "structure": "mixed",
+      "ambiguity_type": "mixed content",
+      "dependency_complexity": "none declared",
+      "language": "en",
+      "origin": "real"
+     }
+    },
+    {
+     "id": "cc-s430",
+     "partition": "holdout",
+     "categories": {
+      "act_family": "Criminal Code",
+      "structure": "deterministic",
+      "ambiguity_type": "none declared",
+      "dependency_complexity": "none declared",
+      "language": "en",
+      "origin": "real"
+     }
+    },
+    {
+     "id": "cc-s131",
+     "partition": "dev",
+     "categories": {
+      "act_family": "Criminal Code",
+      "structure": "open_or_delegated",
+      "ambiguity_type": "open or delegated",
+      "dependency_complexity": "cross-reference marker",
+      "language": "en",
+      "origin": "real"
+     }
+    },
+    {
+     "id": "ei-s23",
+     "partition": "holdout",
+     "categories": {
+      "act_family": "Employment Insurance Act",
+      "structure": "deterministic",
+      "ambiguity_type": "none declared",
+      "dependency_complexity": "none declared",
+      "language": "en",
+      "origin": "real"
+     }
+    },
+    {
+     "id": "cpp-s21",
+     "partition": "validation",
+     "categories": {
+      "act_family": "Canada Pension Plan",
+      "structure": "deterministic",
+      "ambiguity_type": "none declared",
+      "dependency_complexity": "none declared",
+      "language": "en",
+      "origin": "real"
+     }
+    },
+    {
+     "id": "irpa-s25",
+     "partition": "holdout",
+     "categories": {
+      "act_family": "Immigration and Refugee Protection Act",
+      "structure": "deterministic",
+      "ambiguity_type": "none declared",
+      "dependency_complexity": "none declared",
+      "language": "en",
+      "origin": "real"
+     }
+    },
+    {
+     "id": "clc-s206",
+     "partition": "holdout",
+     "categories": {
+      "act_family": "Canada Labour Code",
+      "structure": "deterministic",
+      "ambiguity_type": "none declared",
+      "dependency_complexity": "none declared",
+      "language": "en",
+      "origin": "real"
+     }
+    },
+    {
+     "id": "clc-s242",
+     "partition": "validation",
+     "categories": {
+      "act_family": "Canada Labour Code",
+      "structure": "deterministic",
+      "ambiguity_type": "none declared",
+      "dependency_complexity": "none declared",
+      "language": "en",
+      "origin": "real"
+     }
+    },
+    {
+     "id": "oas-s12",
+     "partition": "dev",
+     "categories": {
+      "act_family": "Old Age Security Act",
+      "structure": "deterministic",
+      "ambiguity_type": "none declared",
+      "dependency_complexity": "unresolved dependency",
+      "language": "en",
+      "origin": "real"
+     }
+    },
+    {
+     "id": "cit-s28",
+     "partition": "validation",
+     "categories": {
+      "act_family": "Citizenship Act",
+      "structure": "open_or_delegated",
+      "ambiguity_type": "open or delegated",
+      "dependency_complexity": "none declared",
+      "language": "en",
+      "origin": "real"
+     }
+    },
+    {
+     "id": "cc-s25",
+     "partition": "dev",
+     "categories": {
+      "act_family": "Criminal Code",
+      "structure": "open_or_delegated",
+      "ambiguity_type": "open or delegated",
+      "dependency_complexity": "none declared",
+      "language": "en",
+      "origin": "real"
+     }
+    },
+    {
+     "id": "cc-s139",
+     "partition": "holdout",
+     "categories": {
+      "act_family": "Criminal Code",
+      "structure": "mixed",
+      "ambiguity_type": "mixed content",
+      "dependency_complexity": "none declared",
+      "language": "en",
+      "origin": "real"
+     }
+    },
+    {
+     "id": "ei-s54",
+     "partition": "holdout",
+     "categories": {
+      "act_family": "Employment Insurance Act",
+      "structure": "open_or_delegated",
+      "ambiguity_type": "open or delegated",
+      "dependency_complexity": "none declared",
+      "language": "en",
+      "origin": "real"
+     }
+    },
+    {
+     "id": "ita-s6",
+     "partition": "validation",
+     "categories": {
+      "act_family": "Income Tax Act",
+      "structure": "deterministic",
+      "ambiguity_type": "none declared",
+      "dependency_complexity": "none declared",
+      "language": "en",
+      "origin": "real"
+     }
+    },
+    {
+     "id": "cpp-s12",
+     "partition": "holdout",
+     "categories": {
+      "act_family": "Canada Pension Plan",
+      "structure": "deterministic",
+      "ambiguity_type": "none declared",
+      "dependency_complexity": "none declared",
+      "language": "en",
+      "origin": "real"
+     }
+    },
+    {
+     "id": "irpa-s63",
+     "partition": "dev",
+     "categories": {
+      "act_family": "Immigration and Refugee Protection Act",
+      "structure": "deterministic",
+      "ambiguity_type": "none declared",
+      "dependency_complexity": "none declared",
+      "language": "en",
+      "origin": "real"
+     }
+    },
+    {
+     "id": "cc-s319",
+     "partition": "dev",
+     "categories": {
+      "act_family": "Criminal Code",
+      "structure": "open_or_delegated",
+      "ambiguity_type": "open or delegated",
+      "dependency_complexity": "none declared",
+      "language": "en",
+      "origin": "real"
+     }
+    },
+    {
+     "id": "cc-s462.31",
+     "partition": "dev",
+     "categories": {
+      "act_family": "Criminal Code",
+      "structure": "deterministic",
+      "ambiguity_type": "none declared",
+      "dependency_complexity": "none declared",
+      "language": "en",
+      "origin": "real"
+     }
+    },
+    {
+     "id": "ei-s46",
+     "partition": "validation",
+     "categories": {
+      "act_family": "Employment Insurance Act",
+      "structure": "open_or_delegated",
+      "ambiguity_type": "open or delegated",
+      "dependency_complexity": "none declared",
+      "language": "en",
+      "origin": "real"
+     }
+    },
+    {
+     "id": "ita-s81",
+     "partition": "validation",
+     "categories": {
+      "act_family": "Income Tax Act",
+      "structure": "deterministic",
+      "ambiguity_type": "none declared",
+      "dependency_complexity": "none declared",
+      "language": "en",
+      "origin": "real"
+     }
+    },
+    {
+     "id": "cpp-s10",
+     "partition": "dev",
+     "categories": {
+      "act_family": "Canada Pension Plan",
+      "structure": "deterministic",
+      "ambiguity_type": "none declared",
+      "dependency_complexity": "none declared",
+      "language": "en",
+      "origin": "real"
+     }
+    },
+    {
+     "id": "ei-s67",
+     "partition": "holdout",
+     "categories": {
+      "act_family": "Employment Insurance Act",
+      "structure": "deterministic",
+      "ambiguity_type": "none declared",
+      "dependency_complexity": "unresolved dependency",
+      "language": "en",
+      "origin": "real"
+     }
+    },
+    {
+     "id": "clc-s239",
+     "partition": "holdout",
+     "categories": {
+      "act_family": "Canada Labour Code",
+      "structure": "deterministic",
+      "ambiguity_type": "none declared",
+      "dependency_complexity": "unresolved dependency",
+      "language": "en",
+      "origin": "real"
+     }
+    },
+    {
+     "id": "irpa-s72",
+     "partition": "holdout",
+     "categories": {
+      "act_family": "Immigration and Refugee Protection Act",
+      "structure": "deterministic",
+      "ambiguity_type": "none declared",
+      "dependency_complexity": "cross-reference marker",
+      "language": "en",
+      "origin": "real"
+     }
+    },
+    {
+     "id": "ita-s38",
+     "partition": "validation",
+     "categories": {
+      "act_family": "Income Tax Act",
+      "structure": "deterministic",
+      "ambiguity_type": "none declared",
+      "dependency_complexity": "unresolved dependency",
+      "language": "en",
+      "origin": "real"
+     }
+    },
+    {
+     "id": "ei-s36",
+     "partition": "holdout",
+     "categories": {
+      "act_family": "Employment Insurance Act",
+      "structure": "deterministic",
+      "ambiguity_type": "none declared",
+      "dependency_complexity": "unresolved dependency",
+      "language": "en",
+      "origin": "real"
+     }
+    },
+    {
+     "id": "clc-s251",
+     "partition": "holdout",
+     "categories": {
+      "act_family": "Canada Labour Code",
+      "structure": "deterministic",
+      "ambiguity_type": "none declared",
+      "dependency_complexity": "none declared",
+      "language": "en",
+      "origin": "real"
+     }
+    },
+    {
+     "id": "irpa-s101",
+     "partition": "holdout",
+     "categories": {
+      "act_family": "Immigration and Refugee Protection Act",
+      "structure": "deterministic",
+      "ambiguity_type": "none declared",
+      "dependency_complexity": "none declared",
+      "language": "en",
+      "origin": "real"
+     }
+    },
+    {
+     "id": "ei-s25",
+     "partition": "holdout",
+     "categories": {
+      "act_family": "Employment Insurance Act",
+      "structure": "open_or_delegated",
+      "ambiguity_type": "open or delegated",
+      "dependency_complexity": "none declared",
+      "language": "en",
+      "origin": "real"
+     }
+    },
+    {
+     "id": "clc-s190",
+     "partition": "dev",
+     "categories": {
+      "act_family": "Canada Labour Code",
+      "structure": "open_or_delegated",
+      "ambiguity_type": "open or delegated",
+      "dependency_complexity": "none declared",
+      "language": "en",
+      "origin": "real"
+     }
+    },
+    {
+     "id": "oas-s11-1",
+     "partition": "holdout",
+     "categories": {
+      "act_family": "Old Age Security Act",
+      "structure": "open_or_delegated",
+      "ambiguity_type": "open or delegated",
+      "dependency_complexity": "cross-reference marker",
+      "language": "en",
+      "origin": "real"
+     }
+    },
+    {
+     "id": "oas-s11-3-1",
+     "partition": "validation",
+     "categories": {
+      "act_family": "Old Age Security Act",
+      "structure": "mixed",
+      "ambiguity_type": "mixed content",
+      "dependency_complexity": "none declared",
+      "language": "en",
+      "origin": "real"
+     }
+    },
+    {
+     "id": "oas-s11-7-c",
+     "partition": "dev",
+     "categories": {
+      "act_family": "Old Age Security Act",
+      "structure": "deterministic",
+      "ambiguity_type": "none declared",
+      "dependency_complexity": "none declared",
+      "language": "en",
+      "origin": "real"
+     }
+    },
+    {
+     "id": "oas-s19-2",
+     "partition": "dev",
+     "categories": {
+      "act_family": "Old Age Security Act",
+      "structure": "deterministic",
+      "ambiguity_type": "none declared",
+      "dependency_complexity": "none declared",
+      "language": "en",
+      "origin": "real"
+     }
+    },
+    {
+     "id": "oas-s19-6-f",
+     "partition": "dev",
+     "categories": {
+      "act_family": "Old Age Security Act",
+      "structure": "deterministic",
+      "ambiguity_type": "none declared",
+      "dependency_complexity": "unresolved dependency",
+      "language": "en",
+      "origin": "real"
+     }
+    },
+    {
+     "id": "oas-s21-1",
+     "partition": "dev",
+     "categories": {
+      "act_family": "Old Age Security Act",
+      "structure": "deterministic",
+      "ambiguity_type": "none declared",
+      "dependency_complexity": "cross-reference marker",
+      "language": "en",
+      "origin": "real"
+     }
+    },
+    {
+     "id": "oas-s21-2",
+     "partition": "dev",
+     "categories": {
+      "act_family": "Old Age Security Act",
+      "structure": "deterministic",
+      "ambiguity_type": "none declared",
+      "dependency_complexity": "none declared",
+      "language": "en",
+      "origin": "real"
+     }
+    },
+    {
+     "id": "oas-s21-8",
+     "partition": "holdout",
+     "categories": {
+      "act_family": "Old Age Security Act",
+      "structure": "deterministic",
+      "ambiguity_type": "none declared",
+      "dependency_complexity": "none declared",
+      "language": "en",
+      "origin": "real"
+     }
+    },
+    {
+     "id": "oas-s12-1",
+     "partition": "dev",
+     "categories": {
+      "act_family": "Old Age Security Act",
+      "structure": "deterministic",
+      "ambiguity_type": "none declared",
+      "dependency_complexity": "none declared",
+      "language": "en",
+      "origin": "real"
+     }
+    },
+    {
+     "id": "cit-s5-1-04-b",
+     "partition": "dev",
+     "categories": {
+      "act_family": "Citizenship Act",
+      "structure": "mixed",
+      "ambiguity_type": "mixed content",
+      "dependency_complexity": "none declared",
+      "language": "en",
+      "origin": "real"
+     }
+    },
+    {
+     "id": "cit-s5-5-c",
+     "partition": "dev",
+     "categories": {
+      "act_family": "Citizenship Act",
+      "structure": "deterministic",
+      "ambiguity_type": "none declared",
+      "dependency_complexity": "none declared",
+      "language": "en",
+      "origin": "real"
+     }
+    },
+    {
+     "id": "irpa-s28-2-a",
+     "partition": "validation",
+     "categories": {
+      "act_family": "Immigration and Refugee Protection Act",
+      "structure": "mixed",
+      "ambiguity_type": "mixed content",
+      "dependency_complexity": "none declared",
+      "language": "en",
+      "origin": "real"
+     }
+    },
+    {
+     "id": "ei-s7-1",
+     "partition": "dev",
+     "categories": {
+      "act_family": "Employment Insurance Act",
+      "structure": "open_or_delegated",
+      "ambiguity_type": "open or delegated",
+      "dependency_complexity": "none declared",
+      "language": "en",
+      "origin": "real"
+     }
+    },
+    {
+     "id": "ei-s7-2",
+     "partition": "holdout",
+     "categories": {
+      "act_family": "Employment Insurance Act",
+      "structure": "open_or_delegated",
+      "ambiguity_type": "open or delegated",
+      "dependency_complexity": "none declared",
+      "language": "en",
+      "origin": "real"
+     }
+    },
+    {
+     "id": "oas-s11-2",
+     "partition": "holdout",
+     "categories": {
+      "act_family": "Old Age Security Act",
+      "structure": "deterministic",
+      "ambiguity_type": "none declared",
+      "dependency_complexity": "unresolved dependency",
+      "language": "en",
+      "origin": "real"
+     }
+    },
+    {
+     "id": "cpp-s42-1-dependent-child",
+     "partition": "dev",
+     "categories": {
+      "act_family": "Canada Pension Plan",
+      "structure": "mixed",
+      "ambiguity_type": "mixed content",
+      "dependency_complexity": "none declared",
+      "language": "en",
+      "origin": "real"
+     }
+    },
+    {
+     "id": "cpp-s44-1-d-i-a",
+     "partition": "validation",
+     "categories": {
+      "act_family": "Canada Pension Plan",
+      "structure": "deterministic",
+      "ambiguity_type": "none declared",
+      "dependency_complexity": "none declared",
+      "language": "en",
+      "origin": "real"
+     }
+    },
+    {
+     "id": "cpp-s44-1-h",
+     "partition": "dev",
+     "categories": {
+      "act_family": "Canada Pension Plan",
+      "structure": "mixed",
+      "ambiguity_type": "mixed content",
+      "dependency_complexity": "none declared",
+      "language": "en",
+      "origin": "real"
+     }
+    },
+    {
+     "id": "cit-s3-3-a-ii",
+     "partition": "dev",
+     "categories": {
+      "act_family": "Citizenship Act",
+      "structure": "deterministic",
+      "ambiguity_type": "none declared",
+      "dependency_complexity": "none declared",
+      "language": "en",
+      "origin": "real"
+     }
+    },
+    {
+     "id": "ei-s8-1",
+     "partition": "dev",
+     "categories": {
+      "act_family": "Employment Insurance Act",
+      "structure": "deterministic",
+      "ambiguity_type": "none declared",
+      "dependency_complexity": "unresolved dependency",
+      "language": "en",
+      "origin": "real"
+     }
+    },
+    {
+     "id": "ei-s8-7",
+     "partition": "dev",
+     "categories": {
+      "act_family": "Employment Insurance Act",
+      "structure": "deterministic",
+      "ambiguity_type": "none declared",
+      "dependency_complexity": "none declared",
+      "language": "en",
+      "origin": "real"
+     }
+    },
+    {
+     "id": "ei-s12-3-a",
+     "partition": "dev",
+     "categories": {
+      "act_family": "Employment Insurance Act",
+      "structure": "deterministic",
+      "ambiguity_type": "none declared",
+      "dependency_complexity": "none declared",
+      "language": "en",
+      "origin": "real"
+     }
+    },
+    {
+     "id": "ei-s12-6",
+     "partition": "validation",
+     "categories": {
+      "act_family": "Employment Insurance Act",
+      "structure": "deterministic",
+      "ambiguity_type": "none declared",
+      "dependency_complexity": "cross-reference marker",
+      "language": "en",
+      "origin": "real"
+     }
+    },
+    {
+     "id": "oas-s14-1",
+     "partition": "dev",
+     "categories": {
+      "act_family": "Old Age Security Act",
+      "structure": "deterministic",
+      "ambiguity_type": "none declared",
+      "dependency_complexity": "none declared",
+      "language": "en",
+      "origin": "real"
+     }
+    },
+    {
+     "id": "fd-s3-2",
+     "partition": "validation",
+     "categories": {
+      "act_family": "Food and Drugs Act",
+      "structure": "deterministic",
+      "ambiguity_type": "none declared",
+      "dependency_complexity": "none declared",
+      "language": "en",
+      "origin": "real"
+     }
+    },
+    {
+     "id": "oas-s15-1",
+     "partition": "dev",
+     "categories": {
+      "act_family": "Old Age Security Act",
+      "structure": "deterministic",
+      "ambiguity_type": "none declared",
+      "dependency_complexity": "none declared",
+      "language": "en",
+      "origin": "real"
+     }
+    },
+    {
+     "id": "oas-s15-2-4",
+     "partition": "dev",
+     "categories": {
+      "act_family": "Old Age Security Act",
+      "structure": "deterministic",
+      "ambiguity_type": "none declared",
+      "dependency_complexity": "none declared",
+      "language": "en",
+      "origin": "real"
+     }
+    },
+    {
+     "id": "ei-s10-14",
+     "partition": "dev",
+     "categories": {
+      "act_family": "Employment Insurance Act",
+      "structure": "deterministic",
+      "ambiguity_type": "none declared",
+      "dependency_complexity": "none declared",
+      "language": "en",
+      "origin": "real"
+     }
+    },
+    {
+     "id": "irpa-s38-2",
+     "partition": "dev",
+     "categories": {
+      "act_family": "Immigration and Refugee Protection Act",
+      "structure": "deterministic",
+      "ambiguity_type": "none declared",
+      "dependency_complexity": "none declared",
+      "language": "en",
+      "origin": "real"
+     }
+    },
+    {
+     "id": "fd-s30-1",
+     "partition": "dev",
+     "categories": {
+      "act_family": "Food and Drugs Act",
+      "structure": "open_or_delegated",
+      "ambiguity_type": "open or delegated",
+      "dependency_complexity": "none declared",
+      "language": "en",
+      "origin": "real"
+     }
+    },
+    {
+     "id": "cpp-s63-2",
+     "partition": "dev",
+     "categories": {
+      "act_family": "Canada Pension Plan",
+      "structure": "deterministic",
+      "ambiguity_type": "none declared",
+      "dependency_complexity": "none declared",
+      "language": "en",
+      "origin": "real"
+     }
+    },
+    {
+     "id": "cpp-s63-7",
+     "partition": "dev",
+     "categories": {
+      "act_family": "Canada Pension Plan",
+      "structure": "mixed",
+      "ambiguity_type": "mixed content",
+      "dependency_complexity": "none declared",
+      "language": "en",
+      "origin": "real"
+     }
+    },
+    {
+     "id": "ei-s30-5",
+     "partition": "dev",
+     "categories": {
+      "act_family": "Employment Insurance Act",
+      "structure": "mixed",
+      "ambiguity_type": "mixed content",
+      "dependency_complexity": "none declared",
+      "language": "en",
+      "origin": "real"
+     }
+    },
+    {
+     "id": "irpa-s44-2",
+     "partition": "dev",
+     "categories": {
+      "act_family": "Immigration and Refugee Protection Act",
+      "structure": "open_or_delegated",
+      "ambiguity_type": "open or delegated",
+      "dependency_complexity": "cross-reference marker",
+      "language": "en",
+      "origin": "real"
+     }
+    },
+    {
+     "id": "ei-s14-1-1",
+     "partition": "holdout",
+     "categories": {
+      "act_family": "Employment Insurance Act",
+      "structure": "deterministic",
+      "ambiguity_type": "none declared",
+      "dependency_complexity": "none declared",
+      "language": "en",
+      "origin": "real"
+     }
+    },
+    {
+     "id": "cit-s22-1-f",
+     "partition": "holdout",
+     "categories": {
+      "act_family": "Citizenship Act",
+      "structure": "deterministic",
+      "ambiguity_type": "none declared",
+      "dependency_complexity": "none declared",
+      "language": "en",
+      "origin": "real"
+     }
+    },
+    {
+     "id": "cit-s22-2",
+     "partition": "holdout",
+     "categories": {
+      "act_family": "Citizenship Act",
+      "structure": "deterministic",
+      "ambiguity_type": "none declared",
+      "dependency_complexity": "unresolved dependency",
+      "language": "en",
+      "origin": "real"
+     }
+    },
+    {
+     "id": "cpp-s66-1",
+     "partition": "validation",
+     "categories": {
+      "act_family": "Canada Pension Plan",
+      "structure": "deterministic",
+      "ambiguity_type": "none declared",
+      "dependency_complexity": "none declared",
+      "language": "en",
+      "origin": "real"
+     }
+    },
+    {
+     "id": "irpa-s47",
+     "partition": "dev",
+     "categories": {
+      "act_family": "Immigration and Refugee Protection Act",
+      "structure": "deterministic",
+      "ambiguity_type": "none declared",
+      "dependency_complexity": "none declared",
+      "language": "en",
+      "origin": "real"
+     }
+    }
+   ]
+  },
+  "sclb": {
+   "source": "benchmark_sclb/manifest.json",
+   "source_sha256": "8eeab93e9b8eb064bcd5f27871f34cb545afccf5050886a3bc17ea1e83c32d7e",
+   "note": "Splits adopted unchanged from the frozen SCLB manifest. val and holdout stay sealed; the review store refuses holdout assignments and formalizations.",
+   "cases": [
+    {
+     "id": "sclb-001",
+     "partition": "control",
+     "categories": {
+      "act_family": "court case",
+      "structure": "RESOLVABLE",
+      "ambiguity_type": "Direct vs. indirect causation",
+      "dependency_complexity": "none declared",
+      "language": "en",
+      "origin": "real"
+     }
+    },
+    {
+     "id": "sclb-002",
+     "partition": "control",
+     "categories": {
+      "act_family": "court case",
+      "structure": "RESOLVABLE",
+      "ambiguity_type": "Genuine statutory ambiguity",
+      "dependency_complexity": "none declared",
+      "language": "en",
+      "origin": "real"
+     }
+    },
+    {
+     "id": "sclb-003",
+     "partition": "dev",
+     "categories": {
+      "act_family": "court case",
+      "structure": "RESOLVABLE",
+      "ambiguity_type": "Implicit statutory conditions",
+      "dependency_complexity": "none declared",
+      "language": "en",
+      "origin": "real"
+     }
+    },
+    {
+     "id": "sclb-004",
+     "partition": "dev",
+     "categories": {
+      "act_family": "court case",
+      "structure": "RESOLVABLE",
+      "ambiguity_type": "Bilingual shared meaning",
+      "dependency_complexity": "none declared",
+      "language": "bilingual",
+      "origin": "real"
+     }
+    },
+    {
+     "id": "sclb-005",
+     "partition": "val",
+     "categories": {
+      "act_family": "court case",
+      "structure": "RESOLVABLE",
+      "ambiguity_type": "Scope of statutory forfeiture powers",
+      "dependency_complexity": "none declared",
+      "language": "en",
+      "origin": "real"
+     }
+    },
+    {
+     "id": "sclb-006",
+     "partition": "val",
+     "categories": {
+      "act_family": "court case",
+      "structure": "RESOLVABLE",
+      "ambiguity_type": "Mandatory procedural requirements",
+      "dependency_complexity": "none declared",
+      "language": "en",
+      "origin": "real"
+     }
+    },
+    {
+     "id": "sclb-007",
+     "partition": "holdout",
+     "categories": {
+      "act_family": "court case",
+      "structure": "RESOLVABLE",
+      "ambiguity_type": "Temporal meaning of immediacy",
+      "dependency_complexity": "none declared",
+      "language": "en",
+      "origin": "real"
+     }
+    },
+    {
+     "id": "sclb-008",
+     "partition": "dev",
+     "categories": {
+      "act_family": "court case",
+      "structure": "RESOLVABLE",
+      "ambiguity_type": "Statutory minimums and common-law discretion",
+      "dependency_complexity": "none declared",
+      "language": "en",
+      "origin": "real"
+     }
+    },
+    {
+     "id": "sclb-009",
+     "partition": "val",
+     "categories": {
+      "act_family": "court case",
+      "structure": "RESOLVABLE",
+      "ambiguity_type": "Implicit prerequisites for statutory presumptions",
+      "dependency_complexity": "none declared",
+      "language": "en",
+      "origin": "real"
+     }
+    },
+    {
+     "id": "sclb-010",
+     "partition": "holdout",
+     "categories": {
+      "act_family": "court case",
+      "structure": "RESOLVABLE",
+      "ambiguity_type": "Scope of statutory driving prohibitions",
+      "dependency_complexity": "none declared",
+      "language": "en",
+      "origin": "real"
+     }
+    },
+    {
+     "id": "sclb-011",
+     "partition": "dev",
+     "categories": {
+      "act_family": "court case",
+      "structure": "EXPECT_REFUSE",
+      "ambiguity_type": "A person's role in an incident",
+      "dependency_complexity": "none declared",
+      "language": "en",
+      "origin": "real"
+     }
+    },
+    {
+     "id": "sclb-012",
+     "partition": "val",
+     "categories": {
+      "act_family": "court case",
+      "structure": "RESOLVABLE",
+      "ambiguity_type": "Temporal scope of consent",
+      "dependency_complexity": "none declared",
+      "language": "en",
+      "origin": "real"
+     }
+    },
+    {
+     "id": "sclb-013",
+     "partition": "holdout",
+     "categories": {
+      "act_family": "court case",
+      "structure": "EXPECT_REFUSE",
+      "ambiguity_type": "Express versus implied consent",
+      "dependency_complexity": "none declared",
+      "language": "en",
+      "origin": "real"
+     }
+    },
+    {
+     "id": "sclb-014",
+     "partition": "holdout",
+     "categories": {
+      "act_family": "court case",
+      "structure": "EXPECT_REFUSE",
+      "ambiguity_type": "Consent and fraud",
+      "dependency_complexity": "none declared",
+      "language": "en",
+      "origin": "real"
+     }
+    },
+    {
+     "id": "sclb-015",
+     "partition": "holdout",
+     "categories": {
+      "act_family": "court case",
+      "structure": "RESOLVABLE",
+      "ambiguity_type": "Conditions attached to consent",
+      "dependency_complexity": "none declared",
+      "language": "en",
+      "origin": "real"
+     }
+    },
+    {
+     "id": "sclb-016",
+     "partition": "holdout",
+     "categories": {
+      "act_family": "court case",
+      "structure": "EXPECT_REFUSE",
+      "ambiguity_type": "Legal causation",
+      "dependency_complexity": "none declared",
+      "language": "en",
+      "origin": "real"
+     }
+    },
+    {
+     "id": "sclb-017",
+     "partition": "holdout",
+     "categories": {
+      "act_family": "court case",
+      "structure": "EXPECT_REFUSE",
+      "ambiguity_type": "Intervening causes",
+      "dependency_complexity": "none declared",
+      "language": "en",
+      "origin": "real"
+     }
+    },
+    {
+     "id": "sclb-018",
+     "partition": "holdout",
+     "categories": {
+      "act_family": "court case",
+      "structure": "RESOLVABLE",
+      "ambiguity_type": "Mental elements of fraud",
+      "dependency_complexity": "none declared",
+      "language": "en",
+      "origin": "real"
+     }
+    },
+    {
+     "id": "sclb-019",
+     "partition": "val",
+     "categories": {
+      "act_family": "court case",
+      "structure": "RESOLVABLE",
+      "ambiguity_type": "Knowledge and subjective fault",
+      "dependency_complexity": "none declared",
+      "language": "en",
+      "origin": "real"
+     }
+    },
+    {
+     "id": "sclb-020",
+     "partition": "holdout",
+     "categories": {
+      "act_family": "court case",
+      "structure": "RESOLVABLE",
+      "ambiguity_type": "Historical versus expanded statutory definitions",
+      "dependency_complexity": "none declared",
+      "language": "en",
+      "origin": "real"
+     }
+    },
+    {
+     "id": "sclb-021",
+     "partition": "dev",
+     "categories": {
+      "act_family": "court case",
+      "structure": "RESOLVABLE",
+      "ambiguity_type": "Identifying the relevant cessation date",
+      "dependency_complexity": "none declared",
+      "language": "en",
+      "origin": "real"
+     }
+    },
+    {
+     "id": "sclb-022",
+     "partition": "val",
+     "categories": {
+      "act_family": "court case",
+      "structure": "RESOLVABLE",
+      "ambiguity_type": "Limitation periods and discoverability",
+      "dependency_complexity": "none declared",
+      "language": "en",
+      "origin": "real"
+     }
+    },
+    {
+     "id": "sclb-023",
+     "partition": "val",
+     "categories": {
+      "act_family": "court case",
+      "structure": "RESOLVABLE",
+      "ambiguity_type": "Meaning of discovery of a claim",
+      "dependency_complexity": "none declared",
+      "language": "en",
+      "origin": "real"
+     }
+    },
+    {
+     "id": "sclb-024",
+     "partition": "holdout",
+     "categories": {
+      "act_family": "court case",
+      "structure": "RESOLVABLE",
+      "ambiguity_type": "Discoverability of actionable injuries",
+      "dependency_complexity": "none declared",
+      "language": "en",
+      "origin": "real"
+     }
+    },
+    {
+     "id": "sclb-025",
+     "partition": "holdout",
+     "categories": {
+      "act_family": "court case",
+      "structure": "RESOLVABLE",
+      "ambiguity_type": "Fixed statutory deadlines",
+      "dependency_complexity": "none declared",
+      "language": "en",
+      "origin": "real"
+     }
+    },
+    {
+     "id": "sclb-026",
+     "partition": "holdout",
+     "categories": {
+      "act_family": "court case",
+      "structure": "RESOLVABLE",
+      "ambiguity_type": "Postponement of limitation periods",
+      "dependency_complexity": "none declared",
+      "language": "en",
+      "origin": "real"
+     }
+    },
+    {
+     "id": "sclb-027",
+     "partition": "holdout",
+     "categories": {
+      "act_family": "court case",
+      "structure": "RESOLVABLE",
+      "ambiguity_type": "Retrospective application of punishment",
+      "dependency_complexity": "none declared",
+      "language": "en",
+      "origin": "real"
+     }
+    },
+    {
+     "id": "sclb-028",
+     "partition": "dev",
+     "categories": {
+      "act_family": "court case",
+      "structure": "RESOLVABLE",
+      "ambiguity_type": "Procedural versus substantive amendments",
+      "dependency_complexity": "none declared",
+      "language": "en",
+      "origin": "real"
+     }
+    },
+    {
+     "id": "sclb-029",
+     "partition": "val",
+     "categories": {
+      "act_family": "court case",
+      "structure": "RESOLVABLE",
+      "ambiguity_type": "Temporal scope of lesser punishment",
+      "dependency_complexity": "none declared",
+      "language": "en",
+      "origin": "real"
+     }
+    },
+    {
+     "id": "sclb-030",
+     "partition": "val",
+     "categories": {
+      "act_family": "court case",
+      "structure": "RESOLVABLE",
+      "ambiguity_type": "Transitional application of procedural amendments",
+      "dependency_complexity": "none declared",
+      "language": "en",
+      "origin": "real"
+     }
+    },
+    {
+     "id": "sclb-031",
+     "partition": "holdout",
+     "categories": {
+      "act_family": "court case",
+      "structure": "EXPECT_REFUSE",
+      "ambiguity_type": "Misuse and abuse of tax provisions",
+      "dependency_complexity": "none declared",
+      "language": "en",
+      "origin": "real"
+     }
+    },
+    {
+     "id": "sclb-032",
+     "partition": "dev",
+     "categories": {
+      "act_family": "court case",
+      "structure": "RESOLVABLE",
+      "ambiguity_type": "Meaning of a series of transactions",
+      "dependency_complexity": "none declared",
+      "language": "en",
+      "origin": "real"
+     }
+    },
+    {
+     "id": "sclb-033",
+     "partition": "val",
+     "categories": {
+      "act_family": "court case",
+      "structure": "RESOLVABLE",
+      "ambiguity_type": "Formal control versus functional control",
+      "dependency_complexity": "none declared",
+      "language": "en",
+      "origin": "real"
+     }
+    },
+    {
+     "id": "sclb-034",
+     "partition": "holdout",
+     "categories": {
+      "act_family": "court case",
+      "structure": "EXPECT_REFUSE",
+      "ambiguity_type": "Treaty language versus underlying purpose",
+      "dependency_complexity": "none declared",
+      "language": "en",
+      "origin": "real"
+     }
+    },
+    {
+     "id": "sclb-035",
+     "partition": "holdout",
+     "categories": {
+      "act_family": "court case",
+      "structure": "RESOLVABLE",
+      "ambiguity_type": "Legal form versus economic substance",
+      "dependency_complexity": "none declared",
+      "language": "en",
+      "origin": "real"
+     }
+    },
+    {
+     "id": "sclb-036",
+     "partition": "holdout",
+     "categories": {
+      "act_family": "court case",
+      "structure": "EXPECT_REFUSE",
+      "ambiguity_type": "Business purpose and statutory interpretation",
+      "dependency_complexity": "none declared",
+      "language": "en",
+      "origin": "real"
+     }
+    },
+    {
+     "id": "sclb-037",
+     "partition": "holdout",
+     "categories": {
+      "act_family": "court case",
+      "structure": "RESOLVABLE",
+      "ambiguity_type": "Direct versus indirect use of borrowed money",
+      "dependency_complexity": "none declared",
+      "language": "en",
+      "origin": "real"
+     }
+    },
+    {
+     "id": "sclb-038",
+     "partition": "holdout",
+     "categories": {
+      "act_family": "court case",
+      "structure": "EXPECT_REFUSE",
+      "ambiguity_type": "Purpose of earning income",
+      "dependency_complexity": "none declared",
+      "language": "en",
+      "origin": "real"
+     }
+    },
+    {
+     "id": "sclb-039",
+     "partition": "holdout",
+     "categories": {
+      "act_family": "court case",
+      "structure": "RESOLVABLE",
+      "ambiguity_type": "Meaning of a source of income",
+      "dependency_complexity": "none declared",
+      "language": "en",
+      "origin": "real"
+     }
+    },
+    {
+     "id": "sclb-040",
+     "partition": "holdout",
+     "categories": {
+      "act_family": "court case",
+      "structure": "RESOLVABLE",
+      "ambiguity_type": "Residence of a trust",
+      "dependency_complexity": "none declared",
+      "language": "en",
+      "origin": "real"
+     }
+    },
+    {
+     "id": "sclb-041",
+     "partition": "dev",
+     "categories": {
+      "act_family": "court case",
+      "structure": "EXPECT_REFUSE",
+      "ambiguity_type": "Reasonable limits and proportionality",
+      "dependency_complexity": "none declared",
+      "language": "en",
+      "origin": "real"
+     }
+    },
+    {
+     "id": "sclb-042",
+     "partition": "val",
+     "categories": {
+      "act_family": "court case",
+      "structure": "EXPECT_REFUSE",
+      "ambiguity_type": "Legislative purpose and religious freedom",
+      "dependency_complexity": "none declared",
+      "language": "en",
+      "origin": "real"
+     }
+    },
+    {
+     "id": "sclb-043",
+     "partition": "val",
+     "categories": {
+      "act_family": "court case",
+      "structure": "RESOLVABLE",
+      "ambiguity_type": "Security of the person",
+      "dependency_complexity": "none declared",
+      "language": "en",
+      "origin": "real"
+     }
+    },
+    {
+     "id": "sclb-044",
+     "partition": "dev",
+     "categories": {
+      "act_family": "court case",
+      "structure": "RESOLVABLE",
+      "ambiguity_type": "Scope of life, liberty and security",
+      "dependency_complexity": "none declared",
+      "language": "en",
+      "origin": "real"
+     }
+    },
+    {
+     "id": "sclb-045",
+     "partition": "holdout",
+     "categories": {
+      "act_family": "court case",
+      "structure": "EXPECT_REFUSE",
+      "ambiguity_type": "Arbitrariness, overbreadth and disproportionality",
+      "dependency_complexity": "none declared",
+      "language": "en",
+      "origin": "real"
+     }
+    },
+    {
+     "id": "sclb-046",
+     "partition": "holdout",
+     "categories": {
+      "act_family": "court case",
+      "structure": "RESOLVABLE",
+      "ambiguity_type": "Reasonable time and presumptive ceilings",
+      "dependency_complexity": "none declared",
+      "language": "en",
+      "origin": "real"
+     }
+    },
+    {
+     "id": "sclb-047",
+     "partition": "val",
+     "categories": {
+      "act_family": "court case",
+      "structure": "EXPECT_REFUSE",
+      "ambiguity_type": "Exceptional circumstances and attributable delay",
+      "dependency_complexity": "none declared",
+      "language": "en",
+      "origin": "real"
+     }
+    },
+    {
+     "id": "sclb-048",
+     "partition": "holdout",
+     "categories": {
+      "act_family": "court case",
+      "structure": "EXPECT_REFUSE",
+      "ambiguity_type": "Meaning of psychological detention",
+      "dependency_complexity": "none declared",
+      "language": "en",
+      "origin": "real"
+     }
+    },
+    {
+     "id": "sclb-049",
+     "partition": "dev",
+     "categories": {
+      "act_family": "court case",
+      "structure": "EXPECT_REFUSE",
+      "ambiguity_type": "Reasonable expectation of privacy",
+      "dependency_complexity": "none declared",
+      "language": "en",
+      "origin": "real"
+     }
+    },
+    {
+     "id": "sclb-050",
+     "partition": "holdout",
+     "categories": {
+      "act_family": "court case",
+      "structure": "EXPECT_REFUSE",
+      "ambiguity_type": "Scope of informational privacy",
+      "dependency_complexity": "none declared",
+      "language": "en",
+      "origin": "real"
+     }
+    },
+    {
+     "id": "sclb-051",
+     "partition": "holdout",
+     "categories": {
+      "act_family": "court case",
+      "structure": "EXPECT_REFUSE",
+      "ambiguity_type": "Meaning of employment",
+      "dependency_complexity": "none declared",
+      "language": "en",
+      "origin": "real"
+     }
+    },
+    {
+     "id": "sclb-052",
+     "partition": "val",
+     "categories": {
+      "act_family": "court case",
+      "structure": "RESOLVABLE",
+      "ambiguity_type": "Scope of discrimination in employment",
+      "dependency_complexity": "none declared",
+      "language": "en",
+      "origin": "real"
+     }
+    },
+    {
+     "id": "sclb-053",
+     "partition": "holdout",
+     "categories": {
+      "act_family": "court case",
+      "structure": "EXPECT_REFUSE",
+      "ambiguity_type": "Adverse-impact discrimination",
+      "dependency_complexity": "none declared",
+      "language": "en",
+      "origin": "real"
+     }
+    },
+    {
+     "id": "sclb-054",
+     "partition": "holdout",
+     "categories": {
+      "act_family": "court case",
+      "structure": "EXPECT_REFUSE",
+      "ambiguity_type": "Discriminatory effects versus intent",
+      "dependency_complexity": "none declared",
+      "language": "en",
+      "origin": "real"
+     }
+    },
+    {
+     "id": "sclb-055",
+     "partition": "holdout",
+     "categories": {
+      "act_family": "court case",
+      "structure": "EXPECT_REFUSE",
+      "ambiguity_type": "Bona fide occupational requirements",
+      "dependency_complexity": "none declared",
+      "language": "en",
+      "origin": "real"
+     }
+    },
+    {
+     "id": "sclb-056",
+     "partition": "holdout",
+     "categories": {
+      "act_family": "court case",
+      "structure": "EXPECT_REFUSE",
+      "ambiguity_type": "Scope of accommodation obligations",
+      "dependency_complexity": "none declared",
+      "language": "en",
+      "origin": "real"
+     }
+    },
+    {
+     "id": "sclb-057",
+     "partition": "dev",
+     "categories": {
+      "act_family": "court case",
+      "structure": "EXPECT_REFUSE",
+      "ambiguity_type": "Meaning and limits of undue hardship",
+      "dependency_complexity": "none declared",
+      "language": "en",
+      "origin": "real"
+     }
+    },
+    {
+     "id": "sclb-058",
+     "partition": "holdout",
+     "categories": {
+      "act_family": "court case",
+      "structure": "RESOLVABLE",
+      "ambiguity_type": "Compensation during reasonable notice",
+      "dependency_complexity": "none declared",
+      "language": "en",
+      "origin": "real"
+     }
+    },
+    {
+     "id": "sclb-059",
+     "partition": "holdout",
+     "categories": {
+      "act_family": "court case",
+      "structure": "RESOLVABLE",
+      "ambiguity_type": "Interaction of statutory minimums and contractual terms",
+      "dependency_complexity": "none declared",
+      "language": "en",
+      "origin": "real"
+     }
+    },
+    {
+     "id": "sclb-060",
+     "partition": "holdout",
+     "categories": {
+      "act_family": "court case",
+      "structure": "EXPECT_REFUSE",
+      "ambiguity_type": "Causal connection in discrimination",
+      "dependency_complexity": "none declared",
+      "language": "en",
+      "origin": "real"
+     }
+    },
+    {
+     "id": "sclb-061",
+     "partition": "dev",
+     "categories": {
+      "act_family": "court case",
+      "structure": "EXPECT_REFUSE",
+      "ambiguity_type": "Reasonableness and statutory constraints",
+      "dependency_complexity": "none declared",
+      "language": "en",
+      "origin": "real"
+     }
+    },
+    {
+     "id": "sclb-062",
+     "partition": "holdout",
+     "categories": {
+      "act_family": "court case",
+      "structure": "EXPECT_REFUSE",
+      "ambiguity_type": "Categories of judicial review",
+      "dependency_complexity": "none declared",
+      "language": "en",
+      "origin": "real"
+     }
+    },
+    {
+     "id": "sclb-063",
+     "partition": "holdout",
+     "categories": {
+      "act_family": "court case",
+      "structure": "EXPECT_REFUSE",
+      "ambiguity_type": "Scope of procedural fairness",
+      "dependency_complexity": "none declared",
+      "language": "en",
+      "origin": "real"
+     }
+    },
+    {
+     "id": "sclb-064",
+     "partition": "holdout",
+     "categories": {
+      "act_family": "court case",
+      "structure": "EXPECT_REFUSE",
+      "ambiguity_type": "Administrative discretion and Charter protections",
+      "dependency_complexity": "none declared",
+      "language": "en",
+      "origin": "real"
+     }
+    },
+    {
+     "id": "sclb-065",
+     "partition": "holdout",
+     "categories": {
+      "act_family": "court case",
+      "structure": "EXPECT_REFUSE",
+      "ambiguity_type": "Proportionality of administrative decisions",
+      "dependency_complexity": "none declared",
+      "language": "en",
+      "origin": "real"
+     }
+    },
+    {
+     "id": "sclb-066",
+     "partition": "val",
+     "categories": {
+      "act_family": "court case",
+      "structure": "RESOLVABLE",
+      "ambiguity_type": "Scope of security-related inadmissibility",
+      "dependency_complexity": "none declared",
+      "language": "en",
+      "origin": "real"
+     }
+    },
+    {
+     "id": "sclb-067",
+     "partition": "holdout",
+     "categories": {
+      "act_family": "court case",
+      "structure": "EXPECT_REFUSE",
+      "ambiguity_type": "Statutory grounds and standards of review",
+      "dependency_complexity": "none declared",
+      "language": "en",
+      "origin": "real"
+     }
+    },
+    {
+     "id": "sclb-068",
+     "partition": "holdout",
+     "categories": {
+      "act_family": "court case",
+      "structure": "RESOLVABLE",
+      "ambiguity_type": "Scope of compensation powers",
+      "dependency_complexity": "none declared",
+      "language": "en",
+      "origin": "real"
+     }
+    },
+    {
+     "id": "sclb-069",
+     "partition": "holdout",
+     "categories": {
+      "act_family": "court case",
+      "structure": "RESOLVABLE",
+      "ambiguity_type": "Ambiguous statutory restrictions",
+      "dependency_complexity": "none declared",
+      "language": "en",
+      "origin": "real"
+     }
+    },
+    {
+     "id": "sclb-070",
+     "partition": "holdout",
+     "categories": {
+      "act_family": "court case",
+      "structure": "RESOLVABLE",
+      "ambiguity_type": "Tribunal jurisdiction over legal questions",
+      "dependency_complexity": "none declared",
+      "language": "en",
+      "origin": "real"
+     }
+    },
+    {
+     "id": "sclb-071",
+     "partition": "holdout",
+     "categories": {
+      "act_family": "court case",
+      "structure": "RESOLVABLE",
+      "ambiguity_type": "Scope of relevant circumstances in immigration appeals",
+      "dependency_complexity": "none declared",
+      "language": "en",
+      "origin": "real"
+     }
+    },
+    {
+     "id": "sclb-072",
+     "partition": "val",
+     "categories": {
+      "act_family": "court case",
+      "structure": "RESOLVABLE",
+      "ambiguity_type": "Transitional provisions and appeal rights",
+      "dependency_complexity": "none declared",
+      "language": "en",
+      "origin": "real"
+     }
+    },
+    {
+     "id": "sclb-073",
+     "partition": "holdout",
+     "categories": {
+      "act_family": "court case",
+      "structure": "EXPECT_REFUSE",
+      "ambiguity_type": "Excessive demand on social services",
+      "dependency_complexity": "none declared",
+      "language": "en",
+      "origin": "real"
+     }
+    },
+    {
+     "id": "sclb-074",
+     "partition": "holdout",
+     "categories": {
+      "act_family": "court case",
+      "structure": "RESOLVABLE",
+      "ambiguity_type": "Meaning of complicity",
+      "dependency_complexity": "none declared",
+      "language": "en",
+      "origin": "real"
+     }
+    },
+    {
+     "id": "sclb-075",
+     "partition": "dev",
+     "categories": {
+      "act_family": "court case",
+      "structure": "RESOLVABLE",
+      "ambiguity_type": "Scope of refugee exclusion clauses",
+      "dependency_complexity": "none declared",
+      "language": "en",
+      "origin": "real"
+     }
+    },
+    {
+     "id": "sclb-076",
+     "partition": "dev",
+     "categories": {
+      "act_family": "court case",
+      "structure": "EXPECT_REFUSE",
+      "ambiguity_type": "Humanitarian and compassionate considerations",
+      "dependency_complexity": "none declared",
+      "language": "en",
+      "origin": "real"
+     }
+    },
+    {
+     "id": "sclb-077",
+     "partition": "val",
+     "categories": {
+      "act_family": "court case",
+      "structure": "RESOLVABLE",
+      "ambiguity_type": "Scope of human smuggling",
+      "dependency_complexity": "none declared",
+      "language": "en",
+      "origin": "real"
+     }
+    },
+    {
+     "id": "sclb-078",
+     "partition": "holdout",
+     "categories": {
+      "act_family": "court case",
+      "structure": "RESOLVABLE",
+      "ambiguity_type": "Humanitarian assistance and statutory prohibitions",
+      "dependency_complexity": "none declared",
+      "language": "en",
+      "origin": "real"
+     }
+    },
+    {
+     "id": "sclb-079",
+     "partition": "holdout",
+     "categories": {
+      "act_family": "court case",
+      "structure": "EXPECT_REFUSE",
+      "ambiguity_type": "Meaning of national interest",
+      "dependency_complexity": "none declared",
+      "language": "en",
+      "origin": "real"
+     }
+    },
+    {
+     "id": "sclb-080",
+     "partition": "holdout",
+     "categories": {
+      "act_family": "court case",
+      "structure": "EXPECT_REFUSE",
+      "ambiguity_type": "Meaning of persecution and particular social group",
+      "dependency_complexity": "none declared",
+      "language": "en",
+      "origin": "real"
+     }
+    },
+    {
+     "id": "sclb-081",
+     "partition": "holdout",
+     "categories": {
+      "act_family": "court case",
+      "structure": "EXPECT_REFUSE",
+      "ambiguity_type": "Meaning of fair dealing",
+      "dependency_complexity": "none declared",
+      "language": "en",
+      "origin": "real"
+     }
+    },
+    {
+     "id": "sclb-082",
+     "partition": "val",
+     "categories": {
+      "act_family": "court case",
+      "structure": "RESOLVABLE",
+      "ambiguity_type": "Meaning of reproduction",
+      "dependency_complexity": "none declared",
+      "language": "en",
+      "origin": "real"
+     }
+    },
+    {
+     "id": "sclb-083",
+     "partition": "dev",
+     "categories": {
+      "act_family": "court case",
+      "structure": "RESOLVABLE",
+      "ambiguity_type": "Downloads versus telecommunications",
+      "dependency_complexity": "none declared",
+      "language": "en",
+      "origin": "real"
+     }
+    },
+    {
+     "id": "sclb-084",
+     "partition": "holdout",
+     "categories": {
+      "act_family": "court case",
+      "structure": "RESOLVABLE",
+      "ambiguity_type": "Meaning of communication to the public",
+      "dependency_complexity": "none declared",
+      "language": "en",
+      "origin": "real"
+     }
+    },
+    {
+     "id": "sclb-085",
+     "partition": "holdout",
+     "categories": {
+      "act_family": "court case",
+      "structure": "RESOLVABLE",
+      "ambiguity_type": "Making available versus communicating",
+      "dependency_complexity": "none declared",
+      "language": "en",
+      "origin": "real"
+     }
+    },
+    {
+     "id": "sclb-086",
+     "partition": "holdout",
+     "categories": {
+      "act_family": "court case",
+      "structure": "RESOLVABLE",
+      "ambiguity_type": "Mandatory versus voluntary tariffs",
+      "dependency_complexity": "none declared",
+      "language": "en",
+      "origin": "real"
+     }
+    },
+    {
+     "id": "sclb-087",
+     "partition": "holdout",
+     "categories": {
+      "act_family": "court case",
+      "structure": "EXPECT_REFUSE",
+      "ambiguity_type": "Technological neutrality and incidental copies",
+      "dependency_complexity": "none declared",
+      "language": "en",
+      "origin": "real"
+     }
+    },
+    {
+     "id": "sclb-088",
+     "partition": "holdout",
+     "categories": {
+      "act_family": "court case",
+      "structure": "RESOLVABLE",
+      "ambiguity_type": "Meaning of manufacture and composition of matter",
+      "dependency_complexity": "none declared",
+      "language": "en",
+      "origin": "real"
+     }
+    },
+    {
+     "id": "sclb-089",
+     "partition": "holdout",
+     "categories": {
+      "act_family": "court case",
+      "structure": "RESOLVABLE",
+      "ambiguity_type": "Meaning of patent use",
+      "dependency_complexity": "none declared",
+      "language": "en",
+      "origin": "real"
+     }
+    },
+    {
+     "id": "sclb-090",
+     "partition": "holdout",
+     "categories": {
+      "act_family": "court case",
+      "structure": "EXPECT_REFUSE",
+      "ambiguity_type": "Meaning of patent utility",
+      "dependency_complexity": "none declared",
+      "language": "en",
+      "origin": "real"
+     }
+    },
+    {
+     "id": "sclb-091",
+     "partition": "dev",
+     "categories": {
+      "act_family": "court case",
+      "structure": "RESOLVABLE",
+      "ambiguity_type": "Contractual text versus surrounding circumstances",
+      "dependency_complexity": "none declared",
+      "language": "en",
+      "origin": "real"
+     }
+    },
+    {
+     "id": "sclb-092",
+     "partition": "val",
+     "categories": {
+      "act_family": "court case",
+      "structure": "RESOLVABLE",
+      "ambiguity_type": "Scope of insurance exclusions",
+      "dependency_complexity": "none declared",
+      "language": "en",
+      "origin": "real"
+     }
+    },
+    {
+     "id": "sclb-093",
+     "partition": "holdout",
+     "categories": {
+      "act_family": "court case",
+      "structure": "RESOLVABLE",
+      "ambiguity_type": "Applicability of exclusion clauses",
+      "dependency_complexity": "none declared",
+      "language": "en",
+      "origin": "real"
+     }
+    },
+    {
+     "id": "sclb-094",
+     "partition": "holdout",
+     "categories": {
+      "act_family": "court case",
+      "structure": "EXPECT_REFUSE",
+      "ambiguity_type": "Implicit contractual duties",
+      "dependency_complexity": "none declared",
+      "language": "en",
+      "origin": "real"
+     }
+    },
+    {
+     "id": "sclb-095",
+     "partition": "holdout",
+     "categories": {
+      "act_family": "court case",
+      "structure": "EXPECT_REFUSE",
+      "ambiguity_type": "Dishonesty and misleading conduct",
+      "dependency_complexity": "none declared",
+      "language": "en",
+      "origin": "real"
+     }
+    },
+    {
+     "id": "sclb-096",
+     "partition": "holdout",
+     "categories": {
+      "act_family": "court case",
+      "structure": "EXPECT_REFUSE",
+      "ambiguity_type": "Scope of contractual discretion",
+      "dependency_complexity": "none declared",
+      "language": "en",
+      "origin": "real"
+     }
+    },
+    {
+     "id": "sclb-097",
+     "partition": "dev",
+     "categories": {
+      "act_family": "court case",
+      "structure": "EXPECT_REFUSE",
+      "ambiguity_type": "Meaning of unconscionability",
+      "dependency_complexity": "none declared",
+      "language": "en",
+      "origin": "real"
+     }
+    },
+    {
+     "id": "sclb-098",
+     "partition": "dev",
+     "categories": {
+      "act_family": "court case",
+      "structure": "RESOLVABLE",
+      "ambiguity_type": "But-for causation and material contribution",
+      "dependency_complexity": "none declared",
+      "language": "en",
+      "origin": "real"
+     }
+    },
+    {
+     "id": "sclb-099",
+     "partition": "val",
+     "categories": {
+      "act_family": "court case",
+      "structure": "RESOLVABLE",
+      "ambiguity_type": "Exceptional causation rules",
+      "dependency_complexity": "none declared",
+      "language": "en",
+      "origin": "real"
+     }
+    },
+    {
+     "id": "sclb-100",
+     "partition": "holdout",
+     "categories": {
+      "act_family": "court case",
+      "structure": "EXPECT_REFUSE",
+      "ambiguity_type": "Scope and purpose of a duty of care",
+      "dependency_complexity": "none declared",
+      "language": "en",
+      "origin": "real"
+     }
+    }
+   ]
+  },
+  "synthetic": [
+   {
+    "corpus": "benchmark_adversarial",
+    "source": "benchmark_adversarial/results.json",
+    "source_sha256": "444be1f3d3bf8eabb0ba6606b420a98b56a26fbcc057316a38ec1f65f6073228",
+    "cases": 1305,
+    "origin": "synthetic",
+    "note": "Generated adversarial cases from Prompt 1. Development-side by construction. Scored by the adversarial gate, not by the arm runners."
+   },
+   {
+    "corpus": "sclb_simulations",
+    "source": "benchmark_sclb/RESULTS.md",
+    "source_sha256": "b7fe7d065d250970739c9baeb2a5e4f0e3f2d9ec89a6e2ad23d1b59739f63533",
+    "cases": 85,
+    "origin": "synthetic",
+    "note": "Four-stage simulations on the 85 unpopulated SCLB topics. They exercise mechanics on hypothetical rules and evaluate no historical case."
+   },
+   {
+    "corpus": "traps",
+    "source": "traps/",
+    "source_sha256": null,
+    "cases": 5,
+    "origin": "synthetic",
+    "note": "Hand-built trap cases. Development-side."
+   }
+  ],
+  "transfer100": {
+   "source": "transfer100/first.json",
+   "source_sha256": "11d7428415d052f21ce830db666f20b503e1c899c3302bb7ef053eef138985a5",
+   "cases": 100,
+   "origin": "real",
+   "note": "External Canadian Acts from the frozen first transfer run. Development-side record; the arm runners do not re-run it."
+  }
+ },
+ "freeze_hash": "c0a9c39242b8ec94d8fea6d6fc81d16580e9716c84d0fd86cad9968d6535f5c5"
+}

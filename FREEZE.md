@@ -1,5 +1,29 @@
 # Protocol Freeze — Semantica Universal Integration
 
+## Addendum, merge onto current main
+
+On Dec 13, 2026 the universal integration branch was merged
+with current main (`dd7d1e3b11fdce95d6d339b035be3ead8ce166e9`,
+the Prompts 1 to 7 programme) on branch
+`steward/universal-merge`. Three files conflicted: `.gitignore`
+(both sides' entries kept), `README.md` (the universal frame
+kept, current main's factual updates and sections folded in),
+and `lean/export/Main.lean` (the programme track's comparison
+dispatch and axiom reporting kept; the exporter's v4.23.0
+portability restored where the merged code had lost it: `Rat`
+matched by name in `paramKind`, and the axioms substring test
+written with `splitOn`). One universal test expectation moved
+with main: Nat parameters now report kind `nat`, as the typed
+proof path on main expects, and the workspace bridge passes
+that kind through unchanged.
+
+Full suite on the merged tree: **2021 passed, 0 failed**
+(collected total 2021, README synced). Root Lake package
+builds. Freeze spot checks rerun on the merged tree: the SDK
+forgery test, the extension protocol tests, the route B and C
+tests, and the CLI doctor all pass. Protocol versions are
+unchanged. The freeze holds on the merged tree.
+
 ## Addendum, defect fix: route B/C verdict classification
 
 The Part II consumer (Lean Canadian Law) found a defect,

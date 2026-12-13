@@ -337,3 +337,138 @@ General sibling imports stay refused. Register entry G2.2
 records the LawLib special case and the general gap. Enum
 labels, dates, and string comparisons stay outside the typed
 path. Division and modulo stay refused on every Lean path.
+
+## Entry 5, 2026-12-13: Prompt 3, evidence-carrying interpretations
+
+Scope: branch steward/prompt3-evidence-interpretations, based on
+main at 25e32d2 (Prompts 1 and 2 merged). Code commits 77c6a0d,
+3c25f45, 27fce73, 3554c9e and e2a269a. The full suite and the
+adversarial gate ran on the tree at e2a269a. The README count
+fix is 93b5970, and the register re-assessment points at it.
+
+### What was built
+
+semantica/bundle.py defines the InterpretationBundle schema
+(interpretation-bundle/1): source sections carried verbatim
+with a hash, evidence spans, the semantic expression and
+domain, quantities and units, premises, definitions,
+declared dependencies, canons, an authority graph,
+competing readings, provenance links, a claimed scope and a
+review status. Every premise and every evidence span
+carries a kind from a fixed list of seven. Two validators
+run: validate_bundle_data on the raw JSON, which catches a
+missing field and a premise with no kind, and validate_bundle
+on the object, which re-checks every span against the
+carried section text and rejects an unknown kind, a
+tampered source hash, and a resolved dependency that
+carries no target text.
+
+Five worked bundles are built from material the repository
+already carries, in semantica/bundle_fixtures.py, with JSON
+files under examples/interpretation-bundles/: Rizzo 1998,
+Bell ExpressVu 2002, the lean-condition elector sentence
+(Canada Elections Act s. 3), Income Tax Act s. 162(3), and
+Criminal Code s. 320.14(1)(b). A test holds the files and
+the builders in step.
+
+semantica/provenance.py builds the provenance graph: every
+leaf of the expression needs a link to a span, a rule or a
+premise. Its coverage check gives every declared material
+clause exactly one disposition from a fixed list of seven.
+A clause with no disposition fails the check, a duplicate
+disposition fails the check, and two grounded clauses that
+overlap in one section are reported.
+
+semantica/dependencies.py builds the versioned dependency
+graph. Each dependency receives an effective status:
+resolved, unresolved, circular or conflicting. Cycles and
+conflicting priority claims are findings. The engine
+reports them and selects no winner. A material dependency
+with an effective status other than resolved blocks the
+whole-provision scope.
+
+semantica/completeness.py runs nine checks: missing
+material clauses, unresolved external dependencies,
+unjustified assumptions, unsupported quantities, omitted
+exception guards, incompatible effective dates, unverified
+external definitions, conflicting authoritative sources,
+and entirely opaque interpretations. assess_bundle states
+INSUFFICIENT for a claimed scope the evidence falls short
+of, and states the strongest supported scope beside it.
+
+semantica/challenge.py and the semantica bundle CLI group
+provide validate, explain, evidence, dependencies,
+completeness, challenge and compare. A challenge copies
+the bundle and reassesses the copy through assess_bundle.
+The original bundle is never mutated; a test checks the
+bundle hash before and after both challenge operations.
+
+### Observed results
+
+All five worked bundles validate, with full clause
+coverage and no provenance problems. Rizzo and Bell
+ExpressVu support their whole-provision claims; in both,
+the bundle expression is the literal reading and the
+declared authority graph governs the other reading at the
+bundle date, and the assessment states both facts with the
+counterexample world that separates the readings. The
+elector bundle supports its whole-provision claim. The
+s. 162(3) bundle claims the local-condition scope and
+supports it; its s. 150(3) dependency blocks any wider
+claim. The s. 320.14(1)(b) bundle claims the
+whole-provision scope and receives INSUFFICIENT: the
+subsection (5) exception dependency is unresolved, the
+supported scope is local-condition, and the findings name
+the unresolved dependency and the omitted exception guard.
+
+Removing the premise that carries the Supreme Court node
+in the Rizzo bundle changes the governing reading from
+SCC-contextual to ONCA-narrow. Removing the premise that
+carries the remedial canon leaves the governing reading
+and the supported scope unchanged. Removing the
+unresolved-question premise in the s. 320.14 bundle removes
+nothing else, and the dependency stays unresolved.
+
+### Counts
+
+With the dev dependencies installed, the suite collected
+1804 tests at the base and 1843 after this prompt. The full
+run on the Prompt 3 tree gave 1842 passed and one failure,
+test_readme_sync on the stale README count; the count fix
+and a re-run of the affected files give 48 passed across
+test_readme_sync, test_interpretation_bundles and
+test_guarantee_register. The Prompt 1 adversarial gate
+prints GATE: PASS on this tree. In a pytest-only
+environment the base run gave 1260 passed, 112 failed and
+413 skipped, and the Prompt 3 run gave 1322 passed, 89
+failed and 413 skipped, with one collection error in both
+runs (tests/test_assurance.py imports z3 at module level).
+Every failure in the Prompt 3 run that exists at the base
+was re-run at the base and fails there too. The failures
+are missing-z3 failures, including 85 SCLB case-coverage
+tests. One new test, the s. 320.14 replay in
+test_interpretation_bundles.py, fails in that environment
+for the same missing-z3 reason as its twin in
+tests/test_integrity.py.
+
+### Register changes
+
+G3.1 stays INDEPENDENTLY_TESTED; its evidence gains the
+bundle surface. G3.2 moves to INDEPENDENTLY_TESTED: the
+versioned dependency graph its earlier text recorded as
+missing now exists for bundles, with the scoping enforced
+by assessment and covered by tests. G3.3 stays
+PARTIALLY_ESTABLISHED: bundles carry an effective date and
+an authority window, and certificates still carry no
+validity window.
+
+### What remains open
+
+The dependency graph runs over dependencies the bundle
+author declares. A cross-reference the author never
+declares is invisible to the graph, and the coverage check
+audits declared clauses only. The certificate path has no
+dependency graph; the priority marker guard is still its
+only dependency discipline. Authority stays modelled only
+inside declared bundles and graphs. Certificates carry no
+validity window.

@@ -1,0 +1,117 @@
+{
+  "consumer": "consumer_a_legal",
+  "passed": 22,
+  "total": 22,
+  "items": [
+    {
+      "item": "binding-manifests-validate",
+      "pass": true,
+      "evidence": "2 workflow bindings, 2 route A bindings"
+    },
+    {
+      "item": "route-a-workspace-resolution",
+      "pass": true,
+      "evidence": "status=ok sir={'kind': 'compare', 'var': 'age', 'op': '>=', 'value': 18} reason="
+    },
+    {
+      "item": "route-a-verified",
+      "pass": true,
+      "evidence": "state=VERIFIED"
+    },
+    {
+      "item": "route-a-refuted-with-counterexample",
+      "pass": true,
+      "evidence": "state=REFUTED counterexample={'age': 18}"
+    },
+    {
+      "item": "envelope-replay",
+      "pass": true,
+      "evidence": "ok=True problems=[]"
+    },
+    {
+      "item": "envelope-tamper-detected",
+      "pass": true,
+      "evidence": "ok=False problems=['envelope_id does not match envelope contents (envelope was tampered with)']"
+    },
+    {
+      "item": "envelope-stale-on-input-change",
+      "pass": true,
+      "evidence": "freshness={'status': 'stale', 'changed': ['source_sha256']}"
+    },
+    {
+      "item": "envelope-fresh-when-unchanged",
+      "pass": true,
+      "evidence": "freshness={'status': 'fresh', 'changed': []}"
+    },
+    {
+      "item": "sir-rent-floor-verified",
+      "pass": true,
+      "evidence": "state=VERIFIED sir={'kind': 'compare', 'var': 'rent', 'op': '>=', 'value': 1200}"
+    },
+    {
+      "item": "sir-rent-floor-refuted",
+      "pass": true,
+      "evidence": "state=REFUTED counterexample={'rent': 1200}"
+    },
+    {
+      "item": "sir-notice-deadline-verified",
+      "pass": true,
+      "evidence": "state=VERIFIED sir={'kind': 'compare', 'var': 'days', 'op': '>=', 'value': 30}"
+    },
+    {
+      "item": "sir-notice-deadline-refuted",
+      "pass": true,
+      "evidence": "state=REFUTED counterexample={'days': 30}"
+    },
+    {
+      "item": "sir-maintenance-dose-verified",
+      "pass": true,
+      "evidence": "state=VERIFIED sir={'kind': 'compare', 'var': 'dose', 'op': '<=', 'value': 500}"
+    },
+    {
+      "item": "sir-maintenance-dose-refuted",
+      "pass": true,
+      "evidence": "state=REFUTED counterexample={'dose': 500}"
+    },
+    {
+      "item": "competing-interpretations-compared",
+      "pass": true,
+      "evidence": "state=AMBIGUOUS distinguishing_world={'age': 18}"
+    },
+    {
+      "item": "unsupported-declaration-refused",
+      "pass": true,
+      "evidence": "status=unsupported reason=structure projection outside the fragment"
+    },
+    {
+      "item": "workflow-lease.status-adapter",
+      "pass": true,
+      "evidence": "state=VERIFIED action=verified envelope=semantic/envelopes/lease.status-adapter.json"
+    },
+    {
+      "item": "workflow-lease.status-native",
+      "pass": true,
+      "evidence": "state=VERIFIED action=verified envelope=semantic/envelopes/lease.status-native.json"
+    },
+    {
+      "item": "cli-doctor-healthy",
+      "pass": true,
+      "evidence": "exit=0 healthy=True"
+    },
+    {
+      "item": "cross-project-urn-resolution",
+      "pass": true,
+      "evidence": "level=independently_verified verified=True"
+    },
+    {
+      "item": "cross-project-retrieval-not-verified",
+      "pass": true,
+      "evidence": "verified flag follows the resolution level, never retrieval alone"
+    },
+    {
+      "item": "cross-project-dependency-stale-on-revision-change",
+      "pass": true,
+      "evidence": "freshness={'status': 'stale', 'changed': ['snapshot_revision'], 'pinned_revision': 'r1', 'snapshot_revision': 'r2'}"
+    }
+  ]
+}

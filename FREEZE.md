@@ -1,5 +1,40 @@
 # Protocol Freeze — Semantica Universal Integration
 
+## Addendum, defect fix: route B/C verdict classification
+
+The Part II consumer (Lean Canadian Law) found a defect,
+recorded in its `semantic/reports/protocol-gaps.md` as gap 1:
+routes B and C (`semantica/leanproof.py`, protocol
+`semantica-leanproof/1`) returned `REFUTED` when a binding's
+Lean module did not exist at all. The underlying failure is an
+import / object-file-not-found error, which is operational, not
+semantic; the workspace bridge returns `operational_error` for
+the identical input. An execution failure must never become a
+semantic verdict.
+
+The fix (commit `9ac44cc`): the shared route B/C checker now
+classifies consumer build failures, module import and
+object-file load failures, and unresolved theorem or
+declaration names as `operational_error` (state left
+`INSUFFICIENT`, the reason naming the failure). A genuine proof
+mismatch on a declaration that was found and elaborated still
+returns `REFUTED`; the existing false-preservation regression
+test pins that. Five regression tests cover the missing-module
+route B case, the missing-module route C case, a missing
+declaration in an existing module, and the classifier itself.
+Full suite at the fix commit: **415 passed, 0 failed** (410 at
+the freeze, plus the 5 new tests).
+
+This addendum AMENDS the freeze: the new freeze tip is commit
+`9ac44cc` (this file is committed directly on top of it and
+changes no code). Protocol versions are unchanged; the change
+is a verdict-classification correction, not a protocol change
+and not a domain change. Consumer D's blind-challenge result
+stands: it never hit this path (its bindings all named modules
+that exist), and its zero-diff pass is unaffected. The gap is
+closed upstream as a defect fix; the consumer repo was not
+touched by this fix.
+
 ## Addendum, Phase 7 documentation pass
 
 After this freeze record was written, a documentation pass

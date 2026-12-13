@@ -20,7 +20,17 @@ compares them with the inputs pinned in the stored envelope through
 ``semantica.envelope.check_freshness``. A binding is re-verified
 only when an input changed or no envelope exists yet; a fresh
 binding is reported as skipped, never silently re-verified and
-never silently trusted beyond the hash comparison. Here the
+never silently trusted beyond the hash comparison.
+
+One exception, learned from the Phase 5 conformance run on
+Consumer B: an envelope whose state is not a terminal verdict
+(``VERIFIED`` or ``REFUTED``) NEVER counts as fresh. A stored
+``INSUFFICIENT``, ``UNSUPPORTED``, or operational-failure result
+usually means the verification never really ran (for example the
+consumer build failed); skipping it on the next run would freeze
+that failure in place even after the cause is fixed. Such a
+binding is always re-verified, with ``non_verified_envelope``
+named among the changed inputs. Here the
 declaration fingerprint is the SHA-256 of the Lean module file
 that declares the binding's declaration: a conservative
 project-level fingerprint (any edit to that module invalidates).
@@ -285,9 +295,18 @@ def verify_binding(root: Path, binding) -> dict:
             "envelope": str(out.relative_to(root))}
 
 
+# States that settle a binding. Only an envelope in one of these
+# states may be skipped as fresh; every other stored state
+# (INSUFFICIENT, UNSUPPORTED, AMBIGUOUS, INCONSISTENT, an
+# operational failure, a missing state) is re-verified.
+TERMINAL_STATES = ("VERIFIED", "REFUTED")
+
+
 def check_changed(root) -> dict:
     """Verify only bindings whose freshness inputs changed (hash
-    comparison against the stored envelope; see module docstring)."""
+    comparison against the stored envelope; see module docstring).
+    A stored envelope in a non-terminal state never counts as
+    fresh, whatever its freshness inputs say."""
     root = Path(root)
     outcomes = []
     for binding in discover_bindings(root):
@@ -297,6 +316,18 @@ def check_changed(root) -> dict:
             envelope = json.loads(env_path.read_text(encoding="utf-8"))
             freshness = check_freshness(
                 envelope, current_freshness_inputs(root, binding))
+            if envelope.get("state") not in TERMINAL_STATES:
+                changed = list(freshness["changed"]) + \
+                    ["non_verified_envelope"]
+                outcome = verify_binding(root, binding)
+                outcome["changed"] = changed
+                outcome["reasons"] = list(outcome.get("reasons") or []) + \
+                    [f"stored envelope state "
+                     f"{envelope.get('state')!r} is not a terminal "
+                     f"verdict; non-verified envelopes never count "
+                     f"as fresh, so the binding was re-verified"]
+                outcomes.append(outcome)
+                continue
             if freshness["status"] == "fresh":
                 outcomes.append({
                     "semantic_id": binding.semantic_id,
@@ -404,7 +435,8 @@ def init_project(root, project_id: str = "my-project") -> dict:
 
 
 __all__ = [
-    "PROJECT_CONFIG", "current_freshness_inputs", "discover",
+    "PROJECT_CONFIG", "TERMINAL_STATES", "current_freshness_inputs",
+    "discover",
     "discover_bindings", "discover_declarations", "doctor",
     "check_changed", "report", "init_project", "verify_binding",
     "source_text_for",

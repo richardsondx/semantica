@@ -171,6 +171,88 @@ def test_check_changed_verifies_then_skips_fresh_then_selective(
     assert by_id["residency.native"]["action"] == "skipped_fresh"
 
 
+@pytest.mark.skipif(not HAS_LAKE, reason="no elan/lake toolchain available")
+def test_check_changed_reverifies_after_build_failure(
+        project_copy, capsys):
+    """Phase 6 regression for the Phase 5 Consumer B finding: a run
+    during a build failure stores INSUFFICIENT envelopes; the next
+    run, after the failure is fixed, must re-verify and reach the
+    real verdict WITHOUT anyone deleting the envelopes by hand.
+    The break is in Consumer/Basic.lean, which is not a freshness
+    input of the residency bindings, so hash freshness alone would
+    (wrongly) call the stored envelopes fresh."""
+    basic = project_copy / "Consumer" / "Basic.lean"
+    original = basic.read_text()
+    basic.write_text(original + "\ndef broken : Nat := \"not a nat\"\n")
+    code, out = run_cli(capsys, "check", "--changed",
+                        "--project", str(project_copy), "--json")
+    by_id = {b["semantic_id"]: b for b in json.loads(out)["bindings"]}
+    assert by_id["residency.adapter"]["state"] == "INSUFFICIENT"
+    assert by_id["residency.native"]["state"] == "INSUFFICIENT"
+    stored = json.loads((project_copy / "semantic" / "envelopes" /
+                         "residency.adapter.json").read_text())
+    assert stored["state"] == "INSUFFICIENT"
+
+    # Fix the build failure. Nothing else changes.
+    basic.write_text(original)
+    code, out = run_cli(capsys, "check", "--changed",
+                        "--project", str(project_copy), "--json")
+    assert code == 0, out
+    by_id = {b["semantic_id"]: b for b in json.loads(out)["bindings"]}
+    for binding in by_id.values():
+        assert binding["action"] == "verified", binding
+        assert binding["state"] == "VERIFIED", binding
+        assert "non_verified_envelope" in binding["changed"]
+
+    # And once a terminal verdict is stored, freshness applies again.
+    code, out = run_cli(capsys, "check", "--changed",
+                        "--project", str(project_copy), "--json")
+    assert code == 0, out
+    by_id = {b["semantic_id"]: b for b in json.loads(out)["bindings"]}
+    assert all(b["action"] == "skipped_fresh" for b in by_id.values())
+
+
+@pytest.mark.skipif(not HAS_LAKE, reason="no elan/lake toolchain available")
+def test_check_changed_never_skips_non_verified_envelope(
+        project_copy, capsys):
+    """Every non-terminal stored state is re-verified even when its
+    freshness inputs are unchanged; a REFUTED envelope (a terminal
+    verdict) keeps the normal freshness behaviour."""
+    code, out = run_cli(capsys, "check", "--changed",
+                        "--project", str(project_copy), "--json")
+    assert code == 0, out
+    env_path = project_copy / "semantic" / "envelopes" / \
+        "residency.adapter.json"
+
+    for state in ("INSUFFICIENT", "UNSUPPORTED", "AMBIGUOUS",
+                  "INCONSISTENT"):
+        stored = json.loads(env_path.read_text())
+        stored["state"] = state
+        env_path.write_text(json.dumps(stored))
+        code, out = run_cli(capsys, "check", "--changed",
+                            "--project", str(project_copy), "--json")
+        assert code == 0, out
+        by_id = {b["semantic_id"]: b
+                 for b in json.loads(out)["bindings"]}
+        assert by_id["residency.adapter"]["action"] == "verified", state
+        assert by_id["residency.adapter"]["state"] == "VERIFIED", state
+        assert "non_verified_envelope" in \
+            by_id["residency.adapter"]["changed"]
+
+    stored = json.loads(env_path.read_text())
+    stored["state"] = "REFUTED"
+    env_path.write_text(json.dumps(stored))
+    code, out = run_cli(capsys, "check", "--changed",
+                        "--project", str(project_copy), "--json")
+    # Exit 1 is the documented CLI code for "any binding REFUTED";
+    # the point here is the action: a terminal REFUTED envelope is
+    # skipped as fresh, not re-verified.
+    assert code == 1, out
+    by_id = {b["semantic_id"]: b for b in json.loads(out)["bindings"]}
+    assert by_id["residency.adapter"]["action"] == "skipped_fresh"
+    assert by_id["residency.adapter"]["state"] == "REFUTED"
+
+
 # ---------------------------------------------------------------- report
 
 @pytest.mark.skipif(not HAS_LAKE, reason="no elan/lake toolchain available")

@@ -434,9 +434,15 @@ def verify(cert, source_text, module_bytes, symbol):
         candidate = Expr.from_json(cert["candidate_sir"])
     except (SIRerror, KeyError, TypeError, ValueError) as exc:
         return problems + [f"candidate SIR does not parse: {exc}"]
-    model = Expr.modal(interp.modality, candidate) if interp.modality \
-        else candidate
-    outcome = check_equivalence(interp.expr, model, interp.domain, [])
+    # The source's deontic force is part of the claim: the kernel
+    # wraps both the reference and the candidate in it before
+    # comparing, exactly as certificate issuance does.
+    reference = interp.expr
+    model = candidate
+    if interp.modality:
+        reference = Expr.modal(interp.modality, reference)
+        model = Expr.modal(interp.modality, candidate)
+    outcome = check_equivalence(reference, model, interp.domain, [])
     check(outcome.state == state,
           f"kernel verdict {outcome.state} does not match the "
           f"certificate state {state}")

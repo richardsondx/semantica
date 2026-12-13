@@ -1,17 +1,33 @@
 # Interpretation sensitivity analysis
 
-This document describes the planned capability and its
-current status. It reflects commit
-f5065ddb8199f2e3713e6c7d0bbec742d58ad72e.
+This document describes the capability and its current
+status. The design text below predates the engine; the
+status section records what Prompt 6 of the programme
+built on top of it.
 
 ## Current status
 
-The sensitivity engine does not exist. No module in
-semantica/ computes premise influence, canon sensitivity or
-precedent removal across interpretations. Prompt 6 of the
-programme builds it. This document records the design and
-the pieces that already exist, so a reader can tell the two
-apart.
+The sensitivity engine exists. semantica/sensitivity.py
+computes premise influence, canon sweeps, precedent
+removal and replacement, temporal reassessment at
+declared dates, disagreement witnesses and stability
+classifications over interpretation bundles, and issues a
+reproducible sensitivity certificate per bundle. The
+worked results stand in sensitivity/RESULTS.md, with one
+certificate per worked bundle in
+sensitivity/certificates/. docs/SENSITIVITY_CERTIFICATES.md
+is the guide to reading a certificate.
+
+The engine runs over declared material only: a bundle's
+declared readings, premises, canons, authority graph,
+domain and dates, plus the variant declarations in
+sensitivity/declared_variants.json. Dimensions with no
+declared alternative on the worked material (definition,
+modality and quantifier scope readings) produce no
+variants, and the report says so. Temporal sensitivity
+covers the dates a bundle declares; amendment versioning
+on dependencies is declared in no worked bundle, so that
+part of the design below stays unbuilt.
 
 ## The question
 
@@ -52,19 +68,32 @@ exhaustive, symbolic or sampled.
   against a local rule and returns a conditional kernel
   result.
 
-## Pieces that do not exist
+## Pieces that did not exist at the design date
 
-- A general premise dependency analysis: minimal sufficient
-  premise sets, redundant premises, joint necessity.
+Prompt 6 built most of this list. The status of each
+piece:
+
+- A general premise dependency analysis: built as
+  single-premise operations (remove, weaken, strengthen,
+  replace) with a criticality ranking. Minimal sufficient
+  premise sets, redundant premises and joint necessity
+  stay unbuilt; the engine tests one premise at a time.
 - Counterfactual evaluation across the authority graph:
-  removing a precedent and recomputing every dependent
-  conclusion.
-- Canon sensitivity sweeps: each canon alone, each canon
-  removed, alternative priority orders.
-- Robustness classification of conclusions, such as fact
-  sensitive, canon sensitive, precedent sensitive or
-  invariant within scope.
-- Sensitivity certificates that a third party can replay.
+  built for the bundle's own conclusion. Removing or
+  replacing a precedent recomputes the bundle's
+  assessment. Recomputing every dependent conclusion
+  across bundles stays unbuilt.
+- Canon sensitivity sweeps: built. Each canon alone and
+  each canon removed run through semantica/canons.py.
+  Alternative priority orders stay unbuilt; the sweep
+  uses the declared priority order.
+- Robustness classification of conclusions: built, as
+  the four labels robust, premise-sensitive,
+  contradicted and underdetermined.
+- Sensitivity certificates that a third party can
+  replay: built. A certificate is deterministic data;
+  the test suite regenerates each recorded certificate
+  and the report byte for byte.
 
 ## Acceptance shape for the future work
 

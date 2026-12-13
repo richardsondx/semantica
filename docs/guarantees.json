@@ -434,13 +434,128 @@
     "Prompt 4 of the programme built the review machinery, the completion queue, the freeze record and the scoring harness. The gap stays because no reviewer has been recruited and no review has taken place. Prompt 5 has not run."
    ],
    "verification_status": "UNESTABLISHED"
+  },
+  {
+   "exact_claim": "For every worked interpretation bundle, the effect of removing, weakening, strengthening or replacing each declared premise is computed on a copy and recorded, and the premises are ranked by the effect of their removal under a stated tie rule.",
+   "formal_theorems": [],
+   "guarantee_id": "G6.1",
+   "independent_tests": [
+    "tests/test_sensitivity.py"
+   ],
+   "known_counterexamples": [],
+   "last_verified_commit": "b2e4393b339c39f33a9727611539c6b7ed427b8c",
+   "scope": "semantica/sensitivity.py premise operations over the five worked bundles in semantica/bundle_fixtures.py, reassessed through semantica/completeness.py and semantica/challenge.py.",
+   "supporting_evidence": [
+    "Prompt 6 (2026-12-13): tests/test_sensitivity.py pins the rankings on the worked bundles. Removing premise-rizzo-scc flips the Rizzo governing reading from SCC-contextual to ONCA-narrow (effect level 3) and ranks first; removing premise-bell-scc flips Bell ExpressVu from SCC-scheme-licensed to BCCA-broad-lawful. Removing any other single premise in the five bundles changes no conclusion.",
+    "Replacement is defined only where a bundle declares an alternative premise. tests/test_sensitivity.py records replacement as applicable for the two Supreme Court premises and not applicable, with the reason, for the elector bundle's premises.",
+    "A test weakens a user-supplied assumption to an unresolved question on a copy and records that the canon it alone supported leaves the copy. A test hashes each worked bundle before and after a full analysis and records no mutation."
+   ],
+   "trust_assumptions": [
+    "A premise is material exactly as the bundle declares it: its kind, its statement and the items listed in its supports field.",
+    "Weakening and strengthening use the evidence-kind ladder declared in semantica/sensitivity.py. The ladder orders the seven premise kinds of semantica/bundle.py; it is a stated convention, not a legal rule."
+   ],
+   "unresolved_dependencies": [
+    "Premise operations test one premise at a time. Joint necessity, redundant premises and minimal sufficient premise sets are unbuilt, and docs/INTERPRETATION_SENSITIVITY.md says so."
+   ],
+   "verification_status": "INDEPENDENTLY_TESTED"
+  },
+  {
+   "exact_claim": "For every pair of expressions the sensitivity engine tests (a bundle baseline and its declared variants), a separating world inside the declared domain is reported with the first such world and the smallest such world under a stated ordering, or the pair is reported as agreeing on every world of the declared domain.",
+   "formal_theorems": [],
+   "guarantee_id": "G6.2",
+   "independent_tests": [
+    "tests/test_sensitivity.py"
+   ],
+   "known_counterexamples": [],
+   "last_verified_commit": "b2e4393b339c39f33a9727611539c6b7ed427b8c",
+   "scope": "semantica/sensitivity.py find_witness and witness_search over the declared domains of the five worked bundles and their variants.",
+   "supporting_evidence": [
+    "Prompt 6 (2026-12-13): on the Rizzo bundle the baseline and the SCC-contextual variant separate at 20 searched worlds; the smallest separating world is direct_agent=employee, termination_cause=bankruptcy_order. On the s.320.14 bundle the baseline and the speculative guard variant separate only at worlds where the three guard facts hold, over an extended domain of 192 worlds.",
+    "tests/test_sensitivity.py pins a force-only pair (obligation against permission over the same content) as separated with kind deontic force, and an equivalent pair (age >= 18 against age > 17) as not separated over its full domain."
+   ],
+   "trust_assumptions": [
+    "The declared domain of a bundle is the search space. Agreement and separation are decided inside it; the certificate states this scope and claims nothing outside it.",
+    "Deontic force is compared structurally, mirroring the kernel: two expressions that differ only in force evaluate identically, and the witness for such a pair is the first world of the domain with the kind stated as deontic force."
+   ],
+   "unresolved_dependencies": [
+    "The witness search enumerates the declared finite domain. A claim of agreement over an unbounded domain would need the symbolic machinery of the kernel's large-domain path, which the sensitivity engine does not invoke."
+   ],
+   "verification_status": "INDEPENDENTLY_TESTED"
+  },
+  {
+   "exact_claim": "For a bundle that declares interpretive canons and carries a declared statutory context, the effect of the declared canon set, of each canon applied alone, and of each canon removed is computed through the canon machinery, and two canons selecting different readings are reported as a conflict with both outcomes.",
+   "formal_theorems": [],
+   "guarantee_id": "G6.3",
+   "independent_tests": [
+    "tests/test_sensitivity.py"
+   ],
+   "known_counterexamples": [],
+   "last_verified_commit": "b2e4393b339c39f33a9727611539c6b7ed427b8c",
+   "scope": "semantica/sensitivity.py canon_sensitivity over the Rizzo and Bell ExpressVu bundles, run through semantica/canons.py apply_canons in the declared priority order.",
+   "supporting_evidence": [
+    "Prompt 6 (2026-12-13): on Rizzo, Canon-Remedial-Liberal applied alone selects SCC-contextual, and removing it leaves the declared set selecting nothing. On Bell ExpressVu, Canon-Statutory-Scheme applied alone selects SCC-scheme-licensed and rejects BCCA-broad-lawful. tests/test_sensitivity.py pins both sweeps.",
+    "No canon conflict occurs on the worked material: each bundle declares one canon, and the selecting canons agree with the governing reading. The conflict rule is implemented and stated in the certificate format; it has no worked instance."
+   ],
+   "trust_assumptions": [
+    "The canon machinery quantifies over the scope predicates of a declared StatutoryContext. The repository carries such a context for the Rizzo and Bell ExpressVu bundles only, so the sweep is scoped to bundles with a declared context."
+   ],
+   "unresolved_dependencies": [
+    "Bundles without a declared statutory context report canon sensitivity as not applicable. Building contexts for further bundles is case work no prompt has done.",
+    "Alternative canon priority orders are untested; the sweep runs the declared priority order of semantica/canons.py."
+   ],
+   "verification_status": "INDEPENDENTLY_TESTED"
+  },
+  {
+   "exact_claim": "For a bundle that declares an authority graph, the effect of removing each precedent and of replacing the governing precedent with each declared alternative is computed, and a graph whose nodes adopt different readings is reported as a disagreement finding with both outcomes and the resolution at the bundle date.",
+   "formal_theorems": [],
+   "guarantee_id": "G6.4",
+   "independent_tests": [
+    "tests/test_sensitivity.py"
+   ],
+   "known_counterexamples": [],
+   "last_verified_commit": "b2e4393b339c39f33a9727611539c6b7ed427b8c",
+   "scope": "semantica/sensitivity.py precedent_sensitivity over the Rizzo and Bell ExpressVu bundles, reassessed through semantica/completeness.py and semantica/authority.py.",
+   "supporting_evidence": [
+    "Prompt 6 (2026-12-13): on Rizzo, removing the onca-1995 node changes nothing, removing the rizzo-scc-1998 node flips the governing reading to ONCA-narrow, and replacing the governing node with onca-1995 leaves ONCA-narrow governing. Bell ExpressVu shows the same shape with bcca-2000 and scc-2002. tests/test_sensitivity.py pins both.",
+    "Both worked graphs carry a precedent disagreement finding naming both readings and the resolution at the bundle date."
+   ],
+   "trust_assumptions": [
+    "The authority graph is declared data. Resolution by tier and date follows semantica/authority.py; the sensitivity engine reports the resolution and its fragility, and never substitutes its own."
+   ],
+   "unresolved_dependencies": [
+    "The engine recomputes the conclusion of the bundle under analysis only. Recomputing every conclusion in other bundles that cite the same precedent is unbuilt."
+   ],
+   "verification_status": "INDEPENDENTLY_TESTED"
+  },
+  {
+   "exact_claim": "For a bundle whose authority graph or dependencies declare effective dates, the conclusion is reassessed at each declared date and every date where the conclusion changes is reported as a change point.",
+   "formal_theorems": [],
+   "guarantee_id": "G6.5",
+   "independent_tests": [
+    "tests/test_sensitivity.py"
+   ],
+   "known_counterexamples": [],
+   "last_verified_commit": "b2e4393b339c39f33a9727611539c6b7ed427b8c",
+   "scope": "semantica/sensitivity.py temporal_sensitivity over the worked bundles. Two bundles declare dates: Rizzo (1995-01-01, 1998-01-22) and Bell ExpressVu (2000-09-01, 2002-04-26).",
+   "supporting_evidence": [
+    "Prompt 6 (2026-12-13): the Rizzo conclusion changes at 1998-01-22, the Supreme Court node's first active date, from no governing reading to SCC-contextual. The Bell ExpressVu conclusion changes at 2002-04-26 in the same shape. tests/test_sensitivity.py pins both change points and records the three dateless bundles as not applicable, with the reason stated."
+   ],
+   "trust_assumptions": [
+    "Dates are taken from the bundle's own declarations: its effective date, its authority nodes' first and last active dates, and its dependencies' effective dates. No date is supplied from outside the bundle."
+   ],
+   "unresolved_dependencies": [
+    "No worked bundle declares an amendment, a dependency version or a dependency effective date, so sensitivity to amendments and versions has no worked instance.",
+    "Certificates carry no validity window (register entry G3.3); temporal sensitivity is a bundle-level analysis and gives certificates no window."
+   ],
+   "verification_status": "PARTIALLY_ESTABLISHED"
   }
  ],
  "notes": [
   "PROVED is reserved for claims established by a machine-checked theorem that states exactly the claim. One entry holds PROVED in this version: G2.4a, the soundness of the Lean model of the kernel decision procedure, inside its stated fragment, which now covers exact rationals and nested deontic force. Every other entry is INDEPENDENTLY_TESTED, PARTIALLY_ESTABLISHED or UNESTABLISHED.",
   "Every entry was assessed against commit f5065dd during the Master Prompt opening entry in docs/RESEARCH_REGISTER.md.",
   "The LawLib package layout at lean/LawLib/LawLib/ is present in this tree. PR #1 merged into main at 0b70dd0. The bridge supports import LawLib as a special case. G2.2 records the remaining general gap.",
-  "G2 entries were re-assessed during Prompt 2, entry 4 in docs/RESEARCH_REGISTER.md. Their last_verified_commit names the Prompt 2 verification commit."
+  "G2 entries were re-assessed during Prompt 2, entry 4 in docs/RESEARCH_REGISTER.md. Their last_verified_commit names the Prompt 2 verification commit.",
+  "G6 entries were added during Prompt 6, entry 8 in docs/RESEARCH_REGISTER.md. Their last_verified_commit names the Prompt 6 verification commit."
  ],
  "register": "semantica-guarantees",
  "statuses": [

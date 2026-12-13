@@ -1,8 +1,8 @@
 # Guarantees and invariants
 
-## The five programme guarantees
+## The programme guarantees
 
-The research programme that opened on 2026-12-12 tracks five
+The research programme that opened on 2026-12-12 tracks six
 guarantees. The machine-readable register is docs/guarantees.json.
 docs/RESEARCH_REGISTER.md holds the evidence entries behind it.
 
@@ -33,6 +33,15 @@ docs/RESEARCH_REGISTER.md holds the evidence entries behind it.
   labelling (G5.1). PARTIALLY_ESTABLISHED for blind evaluation
   infrastructure (G5.2). UNESTABLISHED for measured accuracy on
   unseen legislation (G5.3).
+- G6. Every interpretation that rests on contestable
+  choices exposes its sensitivity to those choices.
+  Status: INDEPENDENTLY_TESTED for premise sensitivity
+  (G6.1), disagreement witnesses (G6.2), canon sensitivity
+  (G6.3) and precedent sensitivity (G6.4), each inside its
+  declared scope. PARTIALLY_ESTABLISHED for temporal
+  sensitivity (G6.5): two worked bundles carry declared
+  dates, and no worked bundle declares an amendment or a
+  versioned dependency.
 
 One register entry holds PROVED: G2.4a, the soundness of the
 Lean model of the kernel decision procedure, inside the integer

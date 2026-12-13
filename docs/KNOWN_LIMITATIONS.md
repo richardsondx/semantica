@@ -51,6 +51,19 @@ entry 1 holds the reproduction runs behind several items.
 - Authority is modelled only inside declared bundles and
   graphs. Outside them, a certificate says nothing about
   precedent.
+- Sensitivity analysis (semantica/sensitivity.py) runs
+  over declared material only: a bundle's declared
+  readings, premises, canons, authority graph, domain
+  and dates. The canon sweep needs a declared statutory
+  context, which the repository carries for the Rizzo
+  and Bell ExpressVu bundles only. Temporal sensitivity
+  needs declared dates; three of the five worked bundles
+  declare none and report not applicable. Premise
+  operations test one premise at a time; joint necessity
+  and minimal sufficient premise sets are unbuilt. No
+  worked bundle declares an alternative definition,
+  modality reading or scope reading, so those variant
+  dimensions produce no variants on current material.
 
 ## Benchmarks and evaluation
 

@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 525" width="1000" height="525" role="img"><title>Can the reader answer the whole question?</title>
+<rect x="0" y="0" width="1000" height="525" rx="18" fill="#f6f8f6"/>
+<rect x="38" y="27" width="4" height="22" rx="0" fill="#00836b"/>
+<rect x="38" y="33" width="16" height="4" rx="0" fill="#00836b"/>
+<rect x="38" y="41" width="16" height="4" rx="0" fill="#00836b"/>
+<text x="67" y="44" font-family="Menlo,Consolas,monospace" font-size="16" text-anchor="start" font-weight="700" fill="#00836b">SEMANTICA   /   CANADIAN STATUTES</text>
+<text x="961" y="44" font-family="Menlo,Consolas,monospace" font-size="16" text-anchor="end" font-weight="400" fill="#456268"></text>
+<text x="38" y="96" font-family="Helvetica Neue,Arial,sans-serif" font-size="34" text-anchor="start" font-weight="700" fill="#102c31">Can the reader answer the whole question?</text>
+<text x="960" y="44" font-family="Menlo,Consolas,monospace" font-size="15" text-anchor="end" font-weight="400" fill="#456268">github.com/richardsondx/semantica</text>
+<text x="40" y="139" font-family="Helvetica Neue,Arial,sans-serif" font-size="22" text-anchor="start" font-weight="400" fill="#456268">Five selected provisions compared with published federal guidance.</text>
+<text x="442" y="187" font-family="Helvetica Neue,Arial,sans-serif" font-size="20" text-anchor="middle" font-weight="700" fill="#102c31">Strict</text>
+<text x="635" y="187" font-family="Helvetica Neue,Arial,sans-serif" font-size="20" text-anchor="middle" font-weight="700" fill="#102c31">Flexible</text>
+<text x="850" y="187" font-family="Helvetica Neue,Arial,sans-serif" font-size="20" text-anchor="middle" font-weight="700" fill="#102c31">New schedules</text>
+<text x="40" y="233" font-family="Helvetica Neue,Arial,sans-serif" font-size="20" text-anchor="start" font-weight="600" fill="#102c31">Voter age and citizenship</text>
+<rect x="353" y="208" width="178" height="36" rx="7" fill="#00836b"/>
+<text x="442" y="233" font-family="Helvetica Neue,Arial,sans-serif" font-size="19" text-anchor="middle" font-weight="700" fill="#f6f8f6">Matched</text>
+<rect x="546" y="208" width="178" height="36" rx="7" fill="#00836b"/>
+<text x="635" y="233" font-family="Helvetica Neue,Arial,sans-serif" font-size="19" text-anchor="middle" font-weight="700" fill="#f6f8f6">Matched</text>
+<rect x="761" y="208" width="178" height="36" rx="7" fill="#e1e9eb"/>
+<text x="850" y="233" font-family="Helvetica Neue,Arial,sans-serif" font-size="19" text-anchor="middle" font-weight="700" fill="#456268">Declined</text>
+<text x="40" y="280" font-family="Helvetica Neue,Arial,sans-serif" font-size="20" text-anchor="start" font-weight="600" fill="#102c31">Vacation weeks</text>
+<rect x="353" y="255" width="178" height="36" rx="7" fill="#e1e9eb"/>
+<text x="442" y="280" font-family="Helvetica Neue,Arial,sans-serif" font-size="19" text-anchor="middle" font-weight="700" fill="#456268">Declined</text>
+<rect x="546" y="255" width="178" height="36" rx="7" fill="#fee1ad"/>
+<text x="635" y="280" font-family="Helvetica Neue,Arial,sans-serif" font-size="19" text-anchor="middle" font-weight="700" fill="#102c31">Partial</text>
+<rect x="761" y="255" width="178" height="36" rx="7" fill="#00836b"/>
+<text x="850" y="280" font-family="Helvetica Neue,Arial,sans-serif" font-size="19" text-anchor="middle" font-weight="700" fill="#f6f8f6">Matched</text>
+<text x="40" y="327" font-family="Helvetica Neue,Arial,sans-serif" font-size="20" text-anchor="start" font-weight="600" fill="#102c31">Vacation pay rate</text>
+<rect x="353" y="302" width="178" height="36" rx="7" fill="#e1e9eb"/>
+<text x="442" y="327" font-family="Helvetica Neue,Arial,sans-serif" font-size="19" text-anchor="middle" font-weight="700" fill="#456268">Declined</text>
+<rect x="546" y="302" width="178" height="36" rx="7" fill="#fee1ad"/>
+<text x="635" y="327" font-family="Helvetica Neue,Arial,sans-serif" font-size="19" text-anchor="middle" font-weight="700" fill="#102c31">Partial</text>
+<rect x="761" y="302" width="178" height="36" rx="7" fill="#00836b"/>
+<text x="850" y="327" font-family="Helvetica Neue,Arial,sans-serif" font-size="19" text-anchor="middle" font-weight="700" fill="#f6f8f6">Matched</text>
+<text x="40" y="374" font-family="Helvetica Neue,Arial,sans-serif" font-size="20" text-anchor="start" font-weight="600" fill="#102c31">Notice period</text>
+<rect x="353" y="349" width="178" height="36" rx="7" fill="#e1e9eb"/>
+<text x="442" y="374" font-family="Helvetica Neue,Arial,sans-serif" font-size="19" text-anchor="middle" font-weight="700" fill="#456268">Declined</text>
+<rect x="546" y="349" width="178" height="36" rx="7" fill="#fee1ad"/>
+<text x="635" y="374" font-family="Helvetica Neue,Arial,sans-serif" font-size="19" text-anchor="middle" font-weight="700" fill="#102c31">Partial</text>
+<rect x="761" y="349" width="178" height="36" rx="7" fill="#00836b"/>
+<text x="850" y="374" font-family="Helvetica Neue,Arial,sans-serif" font-size="19" text-anchor="middle" font-weight="700" fill="#f6f8f6">Matched</text>
+<text x="40" y="421" font-family="Helvetica Neue,Arial,sans-serif" font-size="20" text-anchor="start" font-weight="600" fill="#102c31">Severance with just cause</text>
+<rect x="353" y="396" width="178" height="36" rx="7" fill="#e1e9eb"/>
+<text x="442" y="421" font-family="Helvetica Neue,Arial,sans-serif" font-size="19" text-anchor="middle" font-weight="700" fill="#456268">Declined</text>
+<rect x="546" y="396" width="178" height="36" rx="7" fill="#e1e9eb"/>
+<text x="635" y="421" font-family="Helvetica Neue,Arial,sans-serif" font-size="19" text-anchor="middle" font-weight="700" fill="#456268">Declined</text>
+<rect x="761" y="396" width="178" height="36" rx="7" fill="#e1e9eb"/>
+<text x="850" y="421" font-family="Helvetica Neue,Arial,sans-serif" font-size="19" text-anchor="middle" font-weight="700" fill="#456268">Declined</text>
+<text x="40" y="484" font-family="Helvetica Neue,Arial,sans-serif" font-size="20" text-anchor="start" font-weight="400" fill="#456268">The new schedule reader was built using these examples. This was an open test.</text>
+</svg>

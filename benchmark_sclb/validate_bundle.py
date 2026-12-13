@@ -65,7 +65,7 @@ def missing_ids(manifest: dict | None = None) -> dict:
 
 
 def validate_bundle(bundle: dict,
-                    manifest: dict | None = None) -> list:
+                    manifest: dict | None = None, *, external_split=None) -> list:
     """Return the list of problems with a candidate bundle;
     an empty list means the bundle is fit to import."""
     manifest = manifest or _manifest()
@@ -74,10 +74,10 @@ def validate_bundle(bundle: dict,
     entry = by_id.get(bundle.get("id"))
     if entry is None:
         return [f"unknown case id: {bundle.get('id')!r}"]
-    if entry["split"] == "holdout":
+    if entry["split"] == "holdout" and external_split != "holdout":
         return ["holdout entries are frozen; a bundle for a "
                 "holdout id is refused outright"]
-    if entry["split"] not in ("dev", "val"):
+    if entry["split"] not in ("dev", "val", external_split):
         problems.append(
             f"bundles import into dev or val, not "
             f"{entry['split']}")

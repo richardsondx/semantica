@@ -16,6 +16,15 @@ these hold (the standard set by the programme's quality rules):
 Mixed and open_or_delegated provisions must refuse. Any that
 grounds at all is a false accept and is reported in full.
 
+Scope discipline: a grounded provision whose text trips the
+unresolved scope guard in semantica.priority carries a
+material dependency the local model does not resolve. Its
+record states scope "local-condition" and names the
+unresolved dependency on the record itself. A grounded
+record with no such dependency states scope
+"whole-provision". No grounded record presents a local
+result as an unqualified whole-provision claim.
+
 Run: python3 benchmark100/run_climb.py [--ids a,b,c]
 Writes benchmark100/CLIMB.md.
 """
@@ -129,6 +138,13 @@ def evaluate(p):
         out["reason"] = f"{bad[0][1]}: {bad[0][0][:80]}"
         return out
     out["status"] = "grounded"
+    from semantica.priority import unresolved_dependency_name
+    dependency = unresolved_dependency_name(p["text_en"])
+    if dependency is not None:
+        out["scope"] = "local-condition"
+        out["unresolved_dependency"] = dependency
+    else:
+        out["scope"] = "whole-provision"
     return out
 
 
@@ -165,6 +181,8 @@ def main():
     if "--ids" in sys.argv:
         only = set(sys.argv[sys.argv.index("--ids") + 1].split(","))
     lines = ["# Deterministic-slice climb", ""]
+    from semantica.priority import unresolved_scope
+    flagged = []
     det_grounded = 0
     det_total = 0
     false_accepts = []
@@ -180,6 +198,8 @@ def main():
             det_total += 1
             if r["status"] == "grounded":
                 det_grounded += 1
+                if unresolved_scope(p["text_en"]):
+                    flagged.append(p["id"])
         else:
             # A false accept is a mixed or open provision that
             # acquired a grounded condition. A provision carried
@@ -189,7 +209,10 @@ def main():
                 false_accepts.append(r)
             elif r["status"] != "refused":
                 opaque_only.append(r)
-    lines.append(f"- deterministic grounded: {det_grounded}/{det_total}")
+    lines.append(f"- Local models passing mutation checks: {det_grounded}/{det_total}")
+    lines.append(f"- Of those, {len(flagged)} trigger the unresolved scope guard. "
+                 "These local results cannot certify the whole provision.")
+    lines.append("- Flagged provisions: " + ", ".join(flagged))
     lines.append(f"- false accepts (mixed/open with a grounded "
                  f"condition): {len(false_accepts)}")
     lines.append(f"- mixed/open carried opaque-only (no grounded "
@@ -198,11 +221,15 @@ def main():
                  f"{sum(1 for r in rows if r['slice'] != 'deterministic' and r['status'] == 'refused')}")
     lines.append("")
     for r in rows:
-        lines.append(f"- {r['id']} [{r['slice']}]: {r['status']}"
-                     + (f" ({r.get('reason', '')})" if r["status"]
-                        != "grounded" else "")
-                     + (f" :: {r.get('reference', '')[:90]}"
-                        if r.get("reference") else ""))
+        line = (f"- {r['id']} [{r['slice']}]: {r['status']}"
+                + (f" ({r.get('reason', '')})" if r["status"]
+                   != "grounded" else "")
+                + (f" :: {r.get('reference', '')[:90]}"
+                   if r.get("reference") else ""))
+        if r.get("scope") == "local-condition":
+            line += (f" [scope: local-condition; unresolved "
+                     f"dependency: {r['unresolved_dependency']}]")
+        lines.append(line)
     (HERE / "CLIMB.md").write_text("\n".join(lines) + "\n")
     print(f"deterministic grounded {det_grounded}/{det_total}, "
           f"false accepts {len(false_accepts)}")

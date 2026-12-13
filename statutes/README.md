@@ -18,6 +18,15 @@ statutes/<jurisdiction>/<act>/<section>.lean
 
 Example: `statutes/ca/canada-elections-act/s3.lean`.
 
+Beside every Lean file sits a meta file with the same name plus
+`.meta.json`: `s3.meta.json`. The meta file holds the official
+`source_uri`, the verbatim `text_en` and `text_fr`, the attested
+`validity_window` (a read date and a note; no amendment window is
+asserted beyond the read date), the `symbol` the Lean file
+defines, and the `benchmark_id` when the section is a
+benchmark100 entry. `tools/check_statutes.py` compares the meta
+text against the benchmark entry character for character.
+
 ## What a statute file carries
 
 Every statute file opens with a header comment that states:

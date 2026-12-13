@@ -1,0 +1,13 @@
+{
+ "benchmark_id": "cit-s3",
+ "act": "Citizenship Act",
+ "section": "3(1)(a)",
+ "symbol": "citizenByBirth",
+ "source_uri": "https://laws-lois.justice.gc.ca/eng/acts/C-29/section-3.html",
+ "text_en": "the person was born in Canada after February 14, 1977;",
+ "text_fr": null,
+ "validity_window": {
+  "read_date": "2026-12-11",
+  "note": "Text as published at source_uri on the read date, carried verbatim in benchmark100/provisions100.json entry cit-s3. No amendment window is asserted beyond the read date."
+ }
+}

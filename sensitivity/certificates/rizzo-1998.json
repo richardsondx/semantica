@@ -1,0 +1,459 @@
+{
+  "baseline": {
+    "claimed_scope": "whole-provision",
+    "disagreements": [
+      "SCC-contextual"
+    ],
+    "expression": "direct_agent = #employer",
+    "expression_reading": "ONCA-narrow",
+    "governing_reading": "SCC-contextual",
+    "scope_result": "SUPPORTED",
+    "supported_scope": "whole-provision"
+  },
+  "bundle_hash": "a4a3ced3cba104a261ba8dce307b35d3810d1ad1a886ca9694815f667ec40410",
+  "canon_sensitivity": {
+    "applicable": true,
+    "conflicts": [],
+    "declared_canons": [
+      "Canon-Remedial-Liberal"
+    ],
+    "declared_set": {
+      "canons": [
+        "Canon-Remedial-Liberal"
+      ],
+      "rejected": [],
+      "selected": "SCC-contextual"
+    },
+    "each_alone": {
+      "Canon-Remedial-Liberal": {
+        "canons": [
+          "Canon-Remedial-Liberal"
+        ],
+        "rejected": [],
+        "selected": "SCC-contextual"
+      }
+    },
+    "each_removed": {
+      "Canon-Remedial-Liberal": {
+        "canons": [],
+        "rejected": [],
+        "selected": null
+      }
+    }
+  },
+  "certificate_id": "d85c4890339f573c14d6721aadf7d267076dbcd6348ca1a4af8089b62fc0d793",
+  "certificate_version": "sensitivity-certificate/1",
+  "conflicts": [
+    {
+      "consequence": "precedents declared in the same graph adopt different readings; the graph resolves the disagreement at the bundle date by tier and date, and the sensitivity results record what each removal and replacement does to that resolution",
+      "items": [
+        "onca-1995",
+        "rizzo-scc-1998"
+      ],
+      "kind": "precedent disagreement",
+      "outcomes": {
+        "onca-1995": "ONCA-narrow",
+        "rizzo-scc-1998": "SCC-contextual"
+      },
+      "resolution_at_bundle_date": "SCC-contextual"
+    }
+  ],
+  "evidence_gaps": [],
+  "interpretation_id": "rizzo-1998",
+  "precedent_sensitivity": {
+    "applicable": true,
+    "conflicts": [
+      {
+        "consequence": "precedents declared in the same graph adopt different readings; the graph resolves the disagreement at the bundle date by tier and date, and the sensitivity results record what each removal and replacement does to that resolution",
+        "items": [
+          "onca-1995",
+          "rizzo-scc-1998"
+        ],
+        "kind": "precedent disagreement",
+        "outcomes": {
+          "onca-1995": "ONCA-narrow",
+          "rizzo-scc-1998": "SCC-contextual"
+        },
+        "resolution_at_bundle_date": "SCC-contextual"
+      }
+    ],
+    "removals": [
+      {
+        "after": {
+          "governing_reading": "SCC-contextual",
+          "scope_result": "SUPPORTED",
+          "supported_scope": "whole-provision"
+        },
+        "effect": "no change to the conclusion",
+        "effect_level": 0,
+        "node": "onca-1995",
+        "reading": "ONCA-narrow"
+      },
+      {
+        "after": {
+          "governing_reading": "ONCA-narrow",
+          "scope_result": "SUPPORTED",
+          "supported_scope": "whole-provision"
+        },
+        "effect": "the governing reading changes from SCC-contextual to ONCA-narrow",
+        "effect_level": 3,
+        "node": "rizzo-scc-1998",
+        "reading": "SCC-contextual"
+      }
+    ],
+    "replacements": [
+      {
+        "after": {
+          "governing_reading": "ONCA-narrow",
+          "scope_result": "SUPPORTED",
+          "supported_scope": "whole-provision"
+        },
+        "alternative_node": "onca-1995",
+        "alternative_reading": "ONCA-narrow",
+        "effect": "the governing reading changes from SCC-contextual to ONCA-narrow",
+        "effect_level": 3,
+        "replaced_node": "rizzo-scc-1998"
+      }
+    ]
+  },
+  "premise_ranking": [
+    {
+      "premise": "premise-rizzo-scc",
+      "removal_effect": "the governing reading changes from SCC-contextual to ONCA-narrow",
+      "removal_effect_level": 3
+    },
+    {
+      "premise": "premise-rizzo-ia10",
+      "removal_effect": "no change to the conclusion",
+      "removal_effect_level": 0
+    },
+    {
+      "premise": "premise-rizzo-literal",
+      "removal_effect": "no change to the conclusion",
+      "removal_effect_level": 0
+    },
+    {
+      "premise": "premise-rizzo-onca",
+      "removal_effect": "no change to the conclusion",
+      "removal_effect_level": 0
+    }
+  ],
+  "premise_sensitivity": [
+    {
+      "kind": "explicitly declared interpretation",
+      "operations": [
+        {
+          "after": {
+            "governing_reading": "SCC-contextual",
+            "scope_result": "SUPPORTED",
+            "supported_scope": "whole-provision"
+          },
+          "applicable": true,
+          "effect": "no change to the conclusion",
+          "effect_level": 0,
+          "operation": "remove",
+          "removed_items": []
+        },
+        {
+          "after": {
+            "governing_reading": "SCC-contextual",
+            "scope_result": "SUPPORTED",
+            "supported_scope": "whole-provision"
+          },
+          "applicable": true,
+          "effect": "no change to the conclusion",
+          "effect_level": 0,
+          "new_kind": "inferred consequence",
+          "operation": "weaken",
+          "removed_items": []
+        },
+        {
+          "after": {
+            "governing_reading": "SCC-contextual",
+            "scope_result": "SUPPORTED",
+            "supported_scope": "whole-provision"
+          },
+          "applicable": true,
+          "effect": "no change to the conclusion",
+          "effect_level": 0,
+          "new_kind": "trusted external fact",
+          "operation": "strengthen"
+        },
+        {
+          "after": {
+            "governing_reading": "SCC-contextual",
+            "scope_result": "SUPPORTED",
+            "supported_scope": "whole-provision"
+          },
+          "applicable": false,
+          "effect": "not applicable",
+          "effect_level": 0,
+          "operation": "replace",
+          "reason": "the bundle declares no alternative premise for this premise: it supports no authority node with a rival declared reading"
+        }
+      ],
+      "premise": "premise-rizzo-literal"
+    },
+    {
+      "kind": "judicially established premise",
+      "operations": [
+        {
+          "after": {
+            "governing_reading": "SCC-contextual",
+            "scope_result": "SUPPORTED",
+            "supported_scope": "whole-provision"
+          },
+          "applicable": true,
+          "effect": "no change to the conclusion",
+          "effect_level": 0,
+          "operation": "remove",
+          "removed_items": [
+            "onca-1995"
+          ]
+        },
+        {
+          "after": {
+            "governing_reading": "SCC-contextual",
+            "scope_result": "SUPPORTED",
+            "supported_scope": "whole-provision"
+          },
+          "applicable": true,
+          "effect": "no change to the conclusion",
+          "effect_level": 0,
+          "new_kind": "trusted external fact",
+          "operation": "weaken",
+          "removed_items": []
+        },
+        {
+          "after": {
+            "governing_reading": "SCC-contextual",
+            "scope_result": "SUPPORTED",
+            "supported_scope": "whole-provision"
+          },
+          "applicable": true,
+          "effect": "no change to the conclusion",
+          "effect_level": 0,
+          "new_kind": "direct source evidence",
+          "operation": "strengthen"
+        },
+        {
+          "after": {
+            "governing_reading": "SCC-contextual",
+            "scope_result": "SUPPORTED",
+            "supported_scope": "whole-provision"
+          },
+          "alternative_premise": "premise-rizzo-scc",
+          "alternative_reading": "SCC-contextual",
+          "applicable": true,
+          "effect": "the disagreements or findings change; the governing reading and the supported scope stay",
+          "effect_level": 1,
+          "operation": "replace"
+        }
+      ],
+      "premise": "premise-rizzo-onca"
+    },
+    {
+      "kind": "judicially established premise",
+      "operations": [
+        {
+          "after": {
+            "governing_reading": "ONCA-narrow",
+            "scope_result": "SUPPORTED",
+            "supported_scope": "whole-provision"
+          },
+          "applicable": true,
+          "effect": "the governing reading changes from SCC-contextual to ONCA-narrow",
+          "effect_level": 3,
+          "operation": "remove",
+          "removed_items": [
+            "rizzo-scc-1998"
+          ]
+        },
+        {
+          "after": {
+            "governing_reading": "SCC-contextual",
+            "scope_result": "SUPPORTED",
+            "supported_scope": "whole-provision"
+          },
+          "applicable": true,
+          "effect": "no change to the conclusion",
+          "effect_level": 0,
+          "new_kind": "trusted external fact",
+          "operation": "weaken",
+          "removed_items": []
+        },
+        {
+          "after": {
+            "governing_reading": "SCC-contextual",
+            "scope_result": "SUPPORTED",
+            "supported_scope": "whole-provision"
+          },
+          "applicable": true,
+          "effect": "no change to the conclusion",
+          "effect_level": 0,
+          "new_kind": "direct source evidence",
+          "operation": "strengthen"
+        },
+        {
+          "after": {
+            "governing_reading": "ONCA-narrow",
+            "scope_result": "SUPPORTED",
+            "supported_scope": "whole-provision"
+          },
+          "alternative_premise": "premise-rizzo-onca",
+          "alternative_reading": "ONCA-narrow",
+          "applicable": true,
+          "effect": "the governing reading changes from SCC-contextual to ONCA-narrow",
+          "effect_level": 3,
+          "operation": "replace"
+        }
+      ],
+      "premise": "premise-rizzo-scc"
+    },
+    {
+      "kind": "direct source evidence",
+      "operations": [
+        {
+          "after": {
+            "governing_reading": "SCC-contextual",
+            "scope_result": "SUPPORTED",
+            "supported_scope": "whole-provision"
+          },
+          "applicable": true,
+          "effect": "no change to the conclusion",
+          "effect_level": 0,
+          "operation": "remove",
+          "removed_items": [
+            "canon-remedial-liberal"
+          ]
+        },
+        {
+          "after": {
+            "governing_reading": "SCC-contextual",
+            "scope_result": "SUPPORTED",
+            "supported_scope": "whole-provision"
+          },
+          "applicable": true,
+          "effect": "no change to the conclusion",
+          "effect_level": 0,
+          "new_kind": "judicially established premise",
+          "operation": "weaken",
+          "removed_items": []
+        },
+        {
+          "after": {
+            "governing_reading": "SCC-contextual",
+            "scope_result": "SUPPORTED",
+            "supported_scope": "whole-provision"
+          },
+          "applicable": false,
+          "effect": "not applicable",
+          "effect_level": 0,
+          "operation": "strengthen",
+          "reason": "the premise already stands at the strongest kind on the ladder, direct source evidence"
+        },
+        {
+          "after": {
+            "governing_reading": "SCC-contextual",
+            "scope_result": "SUPPORTED",
+            "supported_scope": "whole-provision"
+          },
+          "applicable": false,
+          "effect": "not applicable",
+          "effect_level": 0,
+          "operation": "replace",
+          "reason": "the bundle declares no alternative premise for this premise: it supports no authority node with a rival declared reading"
+        }
+      ],
+      "premise": "premise-rizzo-ia10"
+    }
+  ],
+  "stability_classification": "contradicted",
+  "temporal_sensitivity": {
+    "applicable": true,
+    "change_points": [
+      "1998-01-22"
+    ],
+    "points": [
+      {
+        "date": "1995-01-01",
+        "governing_reading": null,
+        "scope_result": "SUPPORTED",
+        "supported_scope": "whole-provision"
+      },
+      {
+        "date": "1998-01-22",
+        "governing_reading": "SCC-contextual",
+        "scope_result": "SUPPORTED",
+        "supported_scope": "whole-provision"
+      }
+    ]
+  },
+  "unresolved_dependencies": [],
+  "variants": [
+    {
+      "basis": "authority node(s) rizzo-scc-1998 adopt this reading; premise premise-rizzo-scc carries the node(s)",
+      "dimension": "precedent selection",
+      "evidence_label": "evidence-supported",
+      "expression": "(termination_cause = #employer_voluntary \u2228 termination_cause = #bankruptcy_order)",
+      "id": "variant-reading-scc-contextual",
+      "name": "SCC-contextual"
+    },
+    {
+      "basis": "canon Canon-Remedial-Liberal, declared in this bundle, selects this reading when applied alone over the declared readings",
+      "dimension": "canon selection",
+      "evidence_label": "evidence-supported",
+      "expression": "(termination_cause = #employer_voluntary \u2228 termination_cause = #bankruptcy_order)",
+      "id": "variant-canon-canon-remedial-liberal",
+      "name": "SCC-contextual"
+    }
+  ],
+  "verification_scope": "Sensitivity is computed over the bundle's declared domain, declared readings, declared premises, declared canons, declared authority graph and declared dates. A result states what happens under those declared changes only. It claims nothing about readings, premises or dates the bundle and the repository do not declare.",
+  "witnesses": [
+    {
+      "a": "baseline",
+      "b": "variant-reading-scc-contextual",
+      "first_world": {
+        "direct_agent": "employer",
+        "termination_cause": "employee_quit"
+      },
+      "kind": "evaluation",
+      "note": "",
+      "scope": "The search enumerated every world in the declared domain (20 worlds); the result decides separation inside the declared domain only.",
+      "separated": true,
+      "smallest_world": {
+        "direct_agent": "employee",
+        "termination_cause": "bankruptcy_order"
+      },
+      "worlds_searched": 20
+    },
+    {
+      "a": "baseline",
+      "b": "variant-canon-canon-remedial-liberal",
+      "first_world": {
+        "direct_agent": "employer",
+        "termination_cause": "employee_quit"
+      },
+      "kind": "evaluation",
+      "note": "",
+      "scope": "The search enumerated every world in the declared domain (20 worlds); the result decides separation inside the declared domain only.",
+      "separated": true,
+      "smallest_world": {
+        "direct_agent": "employee",
+        "termination_cause": "bankruptcy_order"
+      },
+      "worlds_searched": 20
+    },
+    {
+      "a": "variant-reading-scc-contextual",
+      "b": "variant-canon-canon-remedial-liberal",
+      "first_world": null,
+      "kind": "none",
+      "note": "the two expressions are identical; they agree on every world in the declared domain by construction",
+      "scope": "The search enumerated every world in the declared domain (20 worlds); the result decides separation inside the declared domain only.",
+      "separated": false,
+      "smallest_world": null,
+      "worlds_searched": 20
+    }
+  ]
+}

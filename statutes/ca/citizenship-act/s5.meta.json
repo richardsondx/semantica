@@ -1,0 +1,13 @@
+{
+ "benchmark_id": "cit-s5",
+ "act": "Citizenship Act",
+ "section": "5(1)(c)(i)",
+ "symbol": "physicalPresence",
+ "source_uri": "https://laws-lois.justice.gc.ca/eng/acts/C-29/section-5.html",
+ "text_en": "been physically present in Canada for at least 1,095 days during the five years immediately before the date of his or her application",
+ "text_fr": null,
+ "validity_window": {
+  "read_date": "2026-12-11",
+  "note": "Text as published at source_uri on the read date, carried verbatim in benchmark100/provisions100.json entry cit-s5. No amendment window is asserted beyond the read date."
+ }
+}

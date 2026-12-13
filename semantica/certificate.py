@@ -218,6 +218,14 @@ SMT_ENUMERATION_LIMIT = 10_000
 def _decide(source_text, reference, candidate, domain, assumptions, spans,
             extras, modality=None, backend="exhaustive") -> KernelResult:
     """The one decision procedure, shared by issuance and verification."""
+    from .priority import unresolved_scope
+    if spans and all(span.get("opaque_fallback") for span in spans):
+        return KernelResult("INSUFFICIENT", [
+            "Every source span is an opaque fallback. No independent condition to check."])
+    if unresolved_scope(source_text):
+        return KernelResult("INSUFFICIENT", [
+            "External priority or exception unresolved. Only the local condition "
+            "was extracted. Supply a separate linked interpretation."])
     if modality:
         # The source's deontic force is part of the claim. Wrap the
         # bare reference so the kernel's modal guard compares force

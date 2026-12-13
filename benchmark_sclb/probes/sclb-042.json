@@ -1,0 +1,9 @@
+{
+  "id": "sclb-042",
+  "kind": "refuse",
+  "text_status": "operative_phrase",
+  "source": "The initial test of constitutionality must be whether or not the legislation’s purpose is valid",
+  "source_uri": "https://decisions.scc-csc.ca/scc-csc/scc-csc/en/43/1/document.do#page=2",
+  "source_sha256": "0dce8493924d26e5e0224deb8905c99447e4898f60de044352b04244705c9c97",
+  "scope": "Big M, reported headnote at page 296. This probes validity of purpose only."
+}

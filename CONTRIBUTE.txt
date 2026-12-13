@@ -1,0 +1,67 @@
+For a new jurisdiction, follow docs/JURISDICTIONS.md and Steward's review
+workflow (https://github.com/richardsondx/steward) in a separate repository.
+Keep this checkout read-only. Agree on scope before editing and ask before
+publishing. The steps below apply only to a separate upstream contribution.
+
+Semantica · one contribution with Steward
+
+Use the review-branch workflow from https://github.com/richardsondx/steward
+for one Semantica pull request. Read its README and the repository instructions.
+This is a finite contribution. Do not start a maintenance lease, enable scheduled
+jobs, change repository settings, merge a PR or install an assumed Steward CLI.
+
+1. Establish scope
+   Inspect git status, remotes, upstream default branch, open issues and PRs.
+   Preserve unrelated edits. Use a fresh topic branch from the intended base.
+   Confirm which branch contains the affected code. Do not duplicate pending work.
+   Use the contributor's example if provided. Otherwise find one reproducible
+   interpretation error in a public example. Never publish private client text.
+
+2. Steward baseline and Charter
+   Record the commit, environment, current result and proposed scope. Show the
+   contributor a short Charter with the example, allowed changes, success criteria
+   and proposed PR destination. Ask for approval before editing or publishing
+   unless the contributor has already approved that scope and action. For a
+   repository with an existing Steward Charter, respect its tighter boundaries.
+
+3. Reproduce before fixing
+   In a trusted checkout use Python 3.11, a virtual environment, and elan for Lean.
+   Run these commands from the root, adapting activation to the local shell.
+     python3.11 -m venv .venv
+     . .venv/bin/activate
+     python -m pip install pytest ".[dev]"
+     python -m pytest -q
+   Save the smallest source and candidate, version or public URL, assumptions,
+   actual verdict and expected verdict. Give concrete facts that separate them,
+   or name the missing premise that should force refusal. Verify the expected
+   result separately from Semantica. Distinguish disagreement over a legal premise
+   from a software defect. If the issue does not reproduce, report why and stop.
+
+4. Make one change
+   Add a failing regression test in tests/ first. Record its failure. Change only
+   the responsible general rule, then add neighboring cases and an unsupported
+   input. Never special-case a case ID, weaken a refusal to raise coverage, or
+   edit frozen results, holdout labels or benchmark thresholds to get a pass.
+   A test-only contribution is useful when the solution is uncertain. Keep a
+   known failing test in a draft PR and describe its status accurately.
+
+5. Verify
+   Run the focused tests, the full suite and the checks in .github/workflows/ci.yml.
+   Update both collected test counts in README.md if needed. Follow assurance/README.md
+   for generated files. Inspect any change before refreshing snapshots. Preserve
+   transfer100/first.json. Refuse to hide regressions. Check git diff --check.
+   Have a separate verifier reproduce the witness if available and authorized.
+   Report self-review honestly. Leave final judgment to a maintainer.
+
+6. Prepare and submit
+   Follow .github/PULL_REQUEST_TEMPLATE.md. Include the source, candidate, separating
+   facts, before/after verdict, remaining limits, exact commands and results.
+   Show the diff summary, branch, destination and PR body before publication.
+   With authorization, commit only related files, push the topic branch to the
+   contributor's fork or authorized remote, and open a PR against the agreed base.
+   Use the GitHub integration or authenticated gh CLI, for example
+     gh pr create --repo richardsondx/semantica --base BASE --head USER:BRANCH --title TITLE --body-file BODY
+   Replace placeholders. Use --draft for incomplete checks. Do not force push.
+   Check CI and return the PR URL, commit, checks and any unresolved problems.
+   Without access or authorization, leave a ready-to-submit patch and PR body
+   locally and explain which action remains. Never request a token in chat.

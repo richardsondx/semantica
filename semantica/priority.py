@@ -105,3 +105,87 @@ def make_priority_record(link: PriorityLink, self_expr: Expr,
               "target_guard": str(target_guard)}
     return {**inputs, "resolved": str(resolved),
             "input_hash": _record_hash(inputs)}
+
+
+_SCOPE_MARKER_RE = re.compile(
+    r"\b(?:subject to|notwithstanding|despite|except as|unless otherwise|"
+    r"except (?:under|where|when|if)|sous réserve|malgré)\b",
+    re.IGNORECASE)
+
+
+def unresolved_scope(text):
+    """Conservative guard, including headers blanked by phrase maps."""
+    from .deadlines import needs_time_evidence
+    return needs_time_evidence(text) or bool(
+        _SCOPE_MARKER_RE.search(text or ""))
+
+
+def scope_guard_markers(text):
+    """The markers that make the scope guard fire, each named
+    as written in the text with up to eight of the words that
+    follow it, so a record can name what it flags. A text
+    that needs time evidence and carries no marker is named
+    for that need."""
+    from .deadlines import needs_time_evidence
+    names = []
+    for m in _SCOPE_MARKER_RE.finditer(text or ""):
+        following = (text[m.end():].split(",", 1)[0]).split()
+        words = following[:8]
+        while words and words[-1].casefold() in (
+                "and", "or", "the", "a", "an", "to", "of", "in"):
+            words.pop()
+        name = m.group(0)
+        if words:
+            name += " " + " ".join(words)
+        names.append(name)
+    if not names and needs_time_evidence(text):
+        names.append("time evidence")
+    return names
+
+
+def unresolved_dependency_name(text):
+    """The name a record gives the unresolved dependency the
+    scope guard flags in a text: the target reference of a
+    leading priority header where the text carries one, else
+    the first scope guard marker as written. None when the
+    guard does not fire."""
+    header = parse_priority_header(text)
+    if header:
+        return header[1]
+    markers = scope_guard_markers(text)
+    return markers[0] if markers else None
+
+
+def check_linked_exception(source, target, target_text, guard, candidate):
+    """Check a declared subject-to exception. The guard is an explicit
+    premise supplied by the reviewer, never inferred from the target text.
+    Only conjunctive boolean facts and locally grounded conditions are used.
+    """
+    from .compositional import interpret_source_compositional
+    from .kernel import KernelResult, check_equivalence, sha256_text
+    from .sir import Domain, merge_domains
+    from .parser import parse_model_text
+
+    header = parse_priority_header(source)
+    if (not header or header[:2] != ("subject_to", target)
+            or not target_text.strip() or unresolved_scope(target_text)
+            or unresolved_scope(header[2])):
+        return KernelResult("INSUFFICIENT", ["missing or nested priority link"])
+    local = interpret_source_compositional(header[2])
+    if local.modality or not any(e.kind == "compare" for e in local.expr.walk()):
+        return KernelResult("UNSUPPORTED", ["expected a bare local condition"])
+    exception = parse_model_text(guard)
+    if (not exception.variables() or exception.variables() & local.expr.variables()
+            or any(n.kind not in ("and", "var") for n in exception.walk())):
+        return KernelResult("UNSUPPORTED", ["expected distinct exception facts"])
+    facts = Domain(variables={v: {"type": "bool", "values": [False, True]}
+                              for v in sorted(exception.variables())})
+    domain = merge_domains(local.domain, facts)
+    resolved = resolve_priority("subject_to", local.expr, local.expr,
+                                Expr.const(False), exception)
+    from .smt import check_equivalence_smt
+    check = check_equivalence_smt if domain.size() > 100000 else check_equivalence
+    out = check(resolved, parse_model_text(candidate), domain, [])
+    out.reasons.append(f"Declared exception {target} ({sha256_text(target_text)}): "
+                       f"{guard}. Review this premise against the target text.")
+    return out

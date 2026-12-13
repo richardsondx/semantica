@@ -23,6 +23,9 @@ open Lean Elab Frontend
 def jStr (s : String) : String :=
   let s := s.replace "\\" "\\\\"
   let s := s.replace "\"" "\\\""
+  let s := s.replace "\n" "\\n"
+  let s := s.replace "\r" "\\r"
+  let s := s.replace "\t" "\\t"
   "\"" ++ s ++ "\""
 
 def jObj (fields : List (String × String)) : String :=
@@ -211,6 +214,28 @@ def isTypeName (env : Environment) (e : Expr) (n : Name) : Bool :=
   | .const m _ => m == n
   | _ => false
 
+-- Preserve truncation at every Nat subtraction, including nested terms.
+partial def typedTerm (e : Expr) : Except String String := do
+  let num := fun n : Nat => jObj [("kind", jStr "num"), ("value", toString n)]
+  let pair := fun op a b => jObj [("kind", jStr "arith"), ("value", jStr op),
+                                    ("args", jArr [a, b])]
+  if let some n := natLit? e then return num n
+  if let .fvar id := e then return sirVar id.name.toString
+  let args := e.getAppArgs
+  let some fn := e.getAppFn.constName? | throw "unsupported term"
+  if !(fn == ``HSub.hSub || fn == ``HAdd.hAdd || fn == ``HMul.hMul) then
+    throw "unsupported arithmetic operator"
+  if args.size < 6 then throw "missing arithmetic types"
+  let ty := args[0]!
+  if !(ty.isConstOf ``Nat || ty.isConstOf ``Int) ||
+     args[1]! != ty || args[2]! != ty then throw "unsupported mixed arithmetic"
+  let a ← typedTerm args[args.size - 2]!
+  let b ← typedTerm args[args.size - 1]!
+  if fn == ``HAdd.hAdd then return pair "add" a b
+  if fn == ``HMul.hMul then return pair "mul" a b
+  let d := pair "sub" a b
+  return if ty.isConstOf ``Nat then pair "max" (num 0) d else d
+
 mutual
 
 /-- Lower an arithmetic expression to a linear form. -/
@@ -226,22 +251,14 @@ partial def lowerLin (ctx : LowerCtx) (locals : List (String × Expr)) :
           let a ← lowerLin ctx locals args[args.size - 2]!
           let b ← lowerLin ctx locals args[args.size - 1]!
           return a.add b
-      | some ``HSub.hSub =>
-          let a ← lowerLin ctx locals args[args.size - 2]!
-          let b ← lowerLin ctx locals args[args.size - 1]!
-          return a.sub b
+      | some ``HSub.hSub => throw "subtraction requires typed lowering"
       | some ``HMul.hMul =>
           let a ← lowerLin ctx locals args[args.size - 2]!
           let b ← lowerLin ctx locals args[args.size - 1]!
           if a.coeffs.isEmpty then return b.scale a.const
           else if b.coeffs.isEmpty then return a.scale b.const
           else throw "non-linear multiplication is outside the fragment"
-      | some ``HDiv.hDiv =>
-          let a ← lowerLin ctx locals args[args.size - 2]!
-          let b ← lowerLin ctx locals args[args.size - 1]!
-          if b.coeffs.isEmpty && b.const != 0 then
-            return a.scale (1 / b.const)
-          else throw "division by a non-constant is outside the fragment"
+      | some ``HDiv.hDiv => throw "division semantics unsupported"
       | some ``Neg.neg =>
           let a ← lowerLin ctx locals args[args.size - 1]!
           return a.neg
@@ -311,16 +328,16 @@ partial def lowerProp (ctx : LowerCtx) (locals : List (String × Expr)) :
         else throw s!"malformed application {e}"
       match fn.constName? with
       | some n =>
-          if n == ``LE.le || n == ``LT.lt || n == ``GE.ge || n == ``GT.gt then
-            -- The comparison constants are NOT structure projections
-            -- for our purposes: LE.le and LT.lt happen to also be
-            -- projection functions (the fields of the LE and LT
-            -- classes), so the projection check below would swallow
-            -- every `a ≤ b` and `a < b` and refuse it as a
-            -- "structure projection". Send all four comparisons
-            -- straight to the dispatch, which handles them by name.
+          -- The comparison constants are NOT structure projections
+          -- for our purposes: LE.le and LT.lt happen to also be
+          -- projection functions (the fields of the LE and LT
+          -- classes), so the projection check below would swallow
+          -- every `a ≤ b` and `a < b` and refuse it as a
+          -- "structure projection". Send all four comparisons
+          -- straight to the dispatch, which handles them by name.
+          if [``LE.le, ``LT.lt, ``GE.ge, ``GT.gt].contains n then
             return ← lowerPropDispatch ctx locals e fn args
-          else if let some info := ctx.env.getProjectionFnInfo? n then
+          if let some info := ctx.env.getProjectionFnInfo? n then
             let arg := args[args.size - 1]!
             match arg, ctx.env.getProjectionStructureName? n with
             | .fvar id, some sname =>
@@ -401,9 +418,7 @@ partial def lowerEq (ctx : LowerCtx) (locals : List (String × Expr))
       let inner ← lowerProp ctx locals a
       return if v then inner else sirNot inner
   | _, _ =>
-      let la ← lowerLin ctx locals a
-      let lb ← lowerLin ctx locals b
-      return ← compareOfLin "==" la lb
+      return ← lowerCompare ctx locals "==" a b
 
 /-- Normalize a comparison of two linear forms to var OP const,
 dividing through by a single variable's coefficient. -/
@@ -429,6 +444,12 @@ partial def compareOfLin (op : String) (a b : Lin) : Except String String := do
 
 partial def lowerCompare (ctx : LowerCtx) (locals : List (String × Expr))
     (op : String) (a b : Expr) : Except String String := do
+  let hasSub := fun (x : Expr) => (x.find? (fun z => z.isConstOf ``HSub.hSub)).isSome
+  if hasSub a || hasSub b then
+    let x ← typedTerm a
+    let y ← typedTerm b
+    return jObj [("kind", jStr "compare"), ("op", jStr op), ("var", jStr ""),
+                 ("value", "null"), ("args", jArr [x, y])]
   let la ← lowerLin ctx locals a
   let lb ← lowerLin ctx locals b
   return ← compareOfLin op la lb
@@ -493,16 +514,116 @@ end
 
 def paramKind (env : Environment) (type : Expr) : String :=
   match type.getAppFn.constName? with
-  | some n =>
-      if n == ``Nat || n == ``Int then "int"
-      else if n == Name.mkStr1 "Rat" then "rat"
-      else if n == ``Bool then "bool"
-      else if (getStructureFields? env type).isSome then "struct"
-      else "prop"
+  | some ``Nat => "nat"
+  | some ``Int => "int"
+  | some ``Rat => "rat"
+  | some ``Bool => "bool"
   | _ =>
       if type.isAppOf ``Bool then "bool"
       else if (getStructureFields? env type).isSome then "struct"
       else "prop"
+
+/-- The axioms a definition may use. Anything else, including
+`sorryAx` from a `sorry` anywhere in the file's dependency chain,
+is rejected by the bridge: a proof that rests on an unlisted axiom
+is not a proof this repository accepts. -/
+def allowedAxioms : List String :=
+  ["propext", "Classical.choice", "Quot.sound"]
+
+/-- Run `#print axioms` for `defName` in `env` and parse the names
+Lean reports. Returns the axiom names, empty when Lean reports
+that the definition depends on no axioms. -/
+def axiomsOf (env : Environment) (defName : String) : IO (List String) := do
+  let input := s!"#print axioms {defName}\n"
+  let (_, msgs) ← process input env {} "axioms.lean"
+  let mut names : List String := []
+  for msg in msgs.toList do
+    let s ← msg.toString
+    if s.contains "does not depend on any axioms" then
+      continue
+    match s.splitOn "[" with
+    | _ :: rest :: _ =>
+        let inner := (rest.splitOn "]").headD ""
+        for part in inner.splitOn "," do
+          let n := (part.replace " " "").replace "\n" ""
+          if !n.isEmpty then names := names ++ [n]
+    | _ => continue
+  return names
+
+/-- Run `#print <name>` in `env` and return the printed text. The
+bridge hashes this text into the declaration fingerprint in the
+Lean certificate, so a changed declaration is visible to the
+independent verifier. -/
+def printOf (env : Environment) (defName : String) : IO String := do
+  let input := s!"#print {defName}\n"
+  let (_, msgs) ← process input env {} "print.lean"
+  let mut out := ""
+  for msg in msgs.toList do
+    out := out ++ (← msg.toString)
+  return out
+
+/-- Constants an expression mentions. -/
+partial def constsOf : Expr → List Name
+  | .const n _ => [n]
+  | .app a b => constsOf a ++ constsOf b
+  | .lam _ t b _ => constsOf t ++ constsOf b
+  | .forallE _ t b _ => constsOf t ++ constsOf b
+  | .letE _ t v b _ => constsOf t ++ constsOf v ++ constsOf b
+  | .mdata _ e => constsOf e
+  | .proj _ _ e => constsOf e
+  | _ => []
+
+/-- The name of the module that defines a constant, or the empty
+string for a constant defined by the file under processing
+itself. -/
+def moduleNameOf (env : Environment) (n : Name) : String :=
+  match env.getModuleIdxFor? n with
+  | some idx =>
+      match env.header.moduleNames[idx]? with
+      | some m => m.toString
+      | none => ""
+  | none => ""
+
+/-- Toolchain modules ship with Lean itself. Their constants are
+pinned by the recorded Lean version, so dependency fingerprints
+cover only declarations outside them. -/
+def toolchainModule (m : String) : Bool :=
+  m.startsWith "Init" || m.startsWith "Lean" || m.startsWith "Std"
+    || m.startsWith "Lake"
+
+/-- Every definition, theorem, or inductive reachable from the
+declaration and defined outside the toolchain modules, paired
+with its `#print` text. The verifier recomputes this list from
+the module and compares fingerprints, so changing a helper
+definition changes the certificate. -/
+partial def dependencyPrints (env : Environment) (root : Name) :
+    IO (List (String × String)) := do
+  let mut seen : List Name := []
+  let mut work : List Name := []
+  let mut out : List (String × String) := []
+  match env.find? root with
+  | some (.defnInfo d) => work := constsOf d.type ++ constsOf d.value
+  | some (.thmInfo d) => work := constsOf d.type ++ constsOf d.value
+  | _ => pure ()
+  while !work.isEmpty do
+    let n := work.head!
+    work := work.tail!
+    if seen.contains n then continue
+    seen := n :: seen
+    if n == root then continue
+    let mod := moduleNameOf env n
+    if toolchainModule mod then continue
+    match env.find? n with
+    | some (.defnInfo d) =>
+        out := (n.toString, ← printOf env n.toString) :: out
+        work := work ++ constsOf d.type ++ constsOf d.value
+    | some (.thmInfo d) =>
+        out := (n.toString, ← printOf env n.toString) :: out
+        work := work ++ constsOf d.type ++ constsOf d.value
+    | some (.inductInfo _) =>
+        out := (n.toString, ← printOf env n.toString) :: out
+    | _ => pure ()
+  return out.reverse
 
 def exportFrom (env : Environment) (defName : String) : IO UInt32 := do
   let name := defName.toName
@@ -533,6 +654,11 @@ def exportFrom (env : Environment) (defName : String) : IO UInt32 := do
         IO.eprintln s!"BODY: {body}"
       let ctx : LowerCtx := { env := env, vars := params, depth := 0 }
       locals := params.map fun (pname, _) => (pname, .fvar (⟨pname.toName⟩ : FVarId))
+      let axioms ← axiomsOf env defName
+      let axiomJson := jArr (axioms.map jStr)
+      let declPrint ← printOf env defName
+      let depPrints ← dependencyPrints env name
+      let depJson := jObj (depPrints.map fun (n, t) => (n, jStr t))
       match lowerProp ctx locals body with
       | .ok sir =>
           let paramJson := jArr (params.map fun (p, k) =>
@@ -540,10 +666,14 @@ def exportFrom (env : Environment) (defName : String) : IO UInt32 := do
           IO.println (jObj [("status", jStr "ok"),
                             ("sir", sir),
                             ("params", paramJson),
+                            ("axioms", axiomJson),
+                            ("decl_print", jStr declPrint),
+                            ("dependency_prints", depJson),
                             ("lean_version", jStr Lean.versionString)])
           return 0
       | .error msg =>
           IO.println (jObj [("status", jStr "unsupported"),
+                            ("axioms", axiomJson),
                             ("reason", jStr msg)])
           return 0
   | _ =>

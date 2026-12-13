@@ -19,7 +19,7 @@ function here raises SMTUnavailable.
 """
 from __future__ import annotations
 
-from .kernel import KernelResult, _split_modal
+from .kernel import KernelResult, _modal_subterms, _split_modal
 from .sir import Domain, Expr
 
 
@@ -94,6 +94,23 @@ def _to_z3(z3, expr, ints, bools, dates, reals=None, enums=None):
             import datetime as _dt
             v = _dt.date.fromisoformat(expr.value).toordinal()
             return _OPS[expr.op](ints[expr.var], v)
+        if reals and expr.var in reals:
+            # A plain comparison on a rational variable: the
+            # variable is a Z3 Real, not an Int. (This branch
+            # previously read ints[var] and raised KeyError.)
+            if isinstance(expr.value, Fraction):
+                rhs = z3.Q(expr.value.numerator, expr.value.denominator)
+            else:
+                rhs = z3.RealVal(expr.value)
+            return _OPS[expr.op](reals[expr.var], rhs)
+        if expr.var in bools:
+            # A comparison on a boolean variable: equality only.
+            if expr.op not in ("==", "!="):
+                raise SMTUnavailable(
+                    f"ordered comparison {expr.op} on boolean "
+                    f"variable {expr.var} has no SMT encoding")
+            return _OPS[expr.op](bools[expr.var],
+                                 z3.BoolVal(bool(expr.value)))
         if isinstance(expr.value, Fraction):
             return _OPS[expr.op](z3.ToReal(ints[expr.var]),
                                  z3.Q(expr.value.numerator,
@@ -132,6 +149,15 @@ def check_equivalence_smt(reference: Expr, candidate: Expr, domain: Domain,
     check_equivalence, which callers run for those guards)."""
     z3 = _z3()
     assumptions = assumptions or []
+    if any(len(spec["values"]) == 0
+           for spec in domain.variables.values()):
+        # No world exists, as in the exhaustive kernel. (The
+        # bounds below would otherwise raise on min() of an
+        # empty list. Prompt 1 campaign.)
+        return KernelResult(
+            "INCONSISTENT",
+            ["a declared variable has no values; no world exists "
+             "in the domain"])
     declared = set(domain.variables.keys())
     for e in (reference, candidate, *assumptions):
         extra = e.variables() - declared
@@ -141,12 +167,6 @@ def check_equivalence_smt(reference: Expr, candidate: Expr, domain: Domain,
                 [f"expression uses undeclared variable(s): {sorted(extra)}"])
     ref_mode, ref_inner = _split_modal(reference)
     cand_mode, cand_inner = _split_modal(candidate)
-    if ref_mode != cand_mode:
-        return KernelResult(
-            "REFUTED",
-            [f"deontic force differs: the reference is "
-             f"{ref_mode or 'unmodalized (a bare condition)'} and the "
-             f"candidate is {cand_mode or 'unmodalized (a bare condition)'}"])
 
     ints, bools, reals = {}, {}, {}
     dates = set()
@@ -184,6 +204,35 @@ def check_equivalence_smt(reference: Expr, candidate: Expr, domain: Domain,
                    var <= z3.Q(hi.numerator, hi.denominator)]
     asm = [_to_z3(z3, a, ints, bools, dates, reals, enums) for a in assumptions]
 
+    def _witness(m):
+        witness = {}
+        for name, var in reals.items():
+            from fractions import Fraction
+            v = m[var]
+            if v is None:
+                witness[name] = min(domain.variables[name]["values"])
+            else:
+                witness[name] = Fraction(v.numerator_as_long(),
+                                         v.denominator_as_long())
+        for name, var in ints.items():
+            if name in enums:
+                code = m[var].as_long() if m[var] is not None else 0
+                witness[name] = enums[name][code]
+            elif name in dates:
+                import datetime as _dt
+                ordinal = m[var].as_long() if m[var] is not None else \
+                    _dt.date.fromisoformat(min(domain.variables[name]["values"])).toordinal()
+                witness[name] = _dt.date.fromordinal(ordinal).isoformat()
+            else:
+                witness[name] = m[var].as_long() if m[var] is not None else min(domain.variables[name]["values"])
+        for name, var in bools.items():
+            witness[name] = bool(z3.is_true(m[var])) if m[var] is not None else False
+        return witness
+
+    def _in_declared_values(witness):
+        return all(witness.get(name) in spec["values"]
+                   for name, spec in domain.variables.items())
+
     s = z3.Solver()
     s.add(bounds + asm)
     if s.check() == z3.unsat:
@@ -191,6 +240,54 @@ def check_equivalence_smt(reference: Expr, candidate: Expr, domain: Domain,
             "INCONSISTENT",
             ["declared assumptions admit no world in the domain; "
              "certifying from contradictory premises would be vacuous"])
+    if ref_mode != cand_mode:
+        # Root force mismatch. The exhaustive kernel refutes this
+        # with the first admissible world as witness, and checks
+        # assumption consistency first (above). Mirror both: a
+        # REFUTED from this backend always carries an admissible
+        # witness inside the declared values. (Prompt 1 campaign:
+        # this path previously returned REFUTED with no witness,
+        # and outranked the INCONSISTENT check.)
+        witness = _witness(s.model())
+        if _in_declared_values(witness) and \
+                all(a.evaluate(witness) for a in assumptions):
+            return KernelResult(
+                "REFUTED",
+                [f"deontic force differs: the reference is "
+                 f"{ref_mode or 'unmodalized (a bare condition)'} and the "
+                 f"candidate is "
+                 f"{cand_mode or 'unmodalized (a bare condition)'}"],
+                counterexample=witness)
+        return KernelResult(
+            "UNSUPPORTED",
+            ["deontic force differs, and no admissible witness "
+             "inside the declared values could be produced; "
+             "no verdict is issued"])
+    # Deontic force inside a compound claim is part of its meaning,
+    # and the encoding below cannot see force: a modal node encodes
+    # as its propositional content. The exhaustive kernel compares
+    # the modal skeleton structurally and refutes a force mismatch.
+    # Mirror that check here, before any encoding is trusted: a
+    # pair whose contents agree and whose force differs must not
+    # receive VERIFIED from this backend. (Prompt 1 campaign: this
+    # check was absent, and the backend returned VERIFIED for
+    # must(age >= 18) and may(citizen) against must(age >= 18) and
+    # must_not(citizen), where the kernel returns REFUTED.)
+    if _modal_subterms(ref_inner) != _modal_subterms(cand_inner):
+        witness = _witness(s.model())
+        if _in_declared_values(witness) and \
+                all(a.evaluate(witness) for a in assumptions):
+            return KernelResult(
+                "REFUTED",
+                ["deontic force differs inside the claim: the modal "
+                 "subterms of the reference and the candidate do not "
+                 "match in force and content"],
+                counterexample=witness)
+        return KernelResult(
+            "UNSUPPORTED",
+            ["deontic force differs inside the claim, and no "
+             "admissible witness inside the declared values could "
+             "be produced; no verdict is issued"])
     s.add(_to_z3(z3, ref_inner, ints, bools, dates, reals, enums)
           != _to_z3(z3, cand_inner, ints, bools, dates, reals, enums))
     if s.check() == z3.unsat:
@@ -203,29 +300,20 @@ def check_equivalence_smt(reference: Expr, candidate: Expr, domain: Domain,
             ["SMT backend could not decide the arithmetic "
              "comparison (nonlinear or otherwise undecided); "
              "no verdict is issued"])
-    m = s.model()
-    witness = {}
-    for name, var in reals.items():
-        from fractions import Fraction
-        v = m[var]
-        if v is None:
-            witness[name] = min(domain.variables[name]["values"])
-        else:
-            witness[name] = Fraction(v.numerator_as_long(),
-                                     v.denominator_as_long())
-    for name, var in ints.items():
-        if name in enums:
-            code = m[var].as_long() if m[var] is not None else 0
-            witness[name] = enums[name][code]
-        elif name in dates:
-            import datetime as _dt
-            ordinal = m[var].as_long() if m[var] is not None else \
-                _dt.date.fromisoformat(min(domain.variables[name]["values"])).toordinal()
-            witness[name] = _dt.date.fromordinal(ordinal).isoformat()
-        else:
-            witness[name] = m[var].as_long() if m[var] is not None else min(domain.variables[name]["values"])
-    for name, var in bools.items():
-        witness[name] = bool(z3.is_true(m[var])) if m[var] is not None else False
+    witness = _witness(s.model())
+    # The solver reasons over the bounding interval of each
+    # variable's declared values. On a domain whose values are not
+    # contiguous, a model can name a value the domain does not
+    # contain. Such a witness is not a world, and a REFUTED that
+    # rests on it is false: the exhaustive kernel decides the same
+    # pair from the declared values alone. (Prompt 1 campaign: on
+    # values [0, 10], x >= 5 against x >= 10 drew REFUTED with
+    # witness x = 5, where the kernel returns VERIFIED.)
+    if not _in_declared_values(witness):
+        return KernelResult(
+            "UNSUPPORTED",
+            ["SMT backend produced a witness outside the declared "
+             "values; the backend's answer is not believed"])
     # Witness replay: the only reason to believe an SMT model is that
     # the expressions themselves, evaluated directly, agree it
     # distinguishes them under the assumptions.

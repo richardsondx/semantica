@@ -162,7 +162,8 @@ def test_decide_order_matters_exactly_on_overlap(a, b):
 def test_date_domain_boundaries(day):
     domain = date_domain("d", "2027-01-01", "2027-01-31")
     iso = f"2027-01-{day:02d}"
-    r = check_equivalence(Expr.compare("d", ">=", iso),
-                          Expr.compare("d", ">", iso), domain, [])
+    r = check_equivalence(Expr.compare("d", ">=", iso, unit="date"),
+                          Expr.compare("d", ">", iso, unit="date"),
+                          domain, [])
     assert r.state == "REFUTED"
     assert r.counterexample == {"d": iso}

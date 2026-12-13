@@ -1,0 +1,463 @@
+{
+  "baseline": {
+    "claimed_scope": "whole-provision",
+    "disagreements": [
+      "SCC-scheme-licensed"
+    ],
+    "expression": "(distributor_license = #canadian_crtc_licensed \u2228 distributor_license = #foreign_us_licensed)",
+    "expression_reading": "BCCA-broad-lawful",
+    "governing_reading": "SCC-scheme-licensed",
+    "scope_result": "SUPPORTED",
+    "supported_scope": "whole-provision"
+  },
+  "bundle_hash": "1ce8a6627f2f2edcaa4fe94436e1aaf57be5bd13ad69584a533d07fc559d482e",
+  "canon_sensitivity": {
+    "applicable": true,
+    "conflicts": [],
+    "declared_canons": [
+      "Canon-Statutory-Scheme"
+    ],
+    "declared_set": {
+      "canons": [
+        "Canon-Statutory-Scheme"
+      ],
+      "rejected": [
+        "BCCA-broad-lawful"
+      ],
+      "selected": "SCC-scheme-licensed"
+    },
+    "each_alone": {
+      "Canon-Statutory-Scheme": {
+        "canons": [
+          "Canon-Statutory-Scheme"
+        ],
+        "rejected": [
+          "BCCA-broad-lawful"
+        ],
+        "selected": "SCC-scheme-licensed"
+      }
+    },
+    "each_removed": {
+      "Canon-Statutory-Scheme": {
+        "canons": [],
+        "rejected": [],
+        "selected": null
+      }
+    }
+  },
+  "certificate_id": "3910dd7a09748ce5a27484bb02c737b604a8d1eb80db7a81e75857848cacb5e8",
+  "certificate_version": "sensitivity-certificate/1",
+  "conflicts": [
+    {
+      "consequence": "precedents declared in the same graph adopt different readings; the graph resolves the disagreement at the bundle date by tier and date, and the sensitivity results record what each removal and replacement does to that resolution",
+      "items": [
+        "bcca-2000",
+        "scc-2002"
+      ],
+      "kind": "precedent disagreement",
+      "outcomes": {
+        "bcca-2000": "BCCA-broad-lawful",
+        "scc-2002": "SCC-scheme-licensed"
+      },
+      "resolution_at_bundle_date": "SCC-scheme-licensed"
+    }
+  ],
+  "evidence_gaps": [],
+  "interpretation_id": "bell-expressvu-2002",
+  "precedent_sensitivity": {
+    "applicable": true,
+    "conflicts": [
+      {
+        "consequence": "precedents declared in the same graph adopt different readings; the graph resolves the disagreement at the bundle date by tier and date, and the sensitivity results record what each removal and replacement does to that resolution",
+        "items": [
+          "bcca-2000",
+          "scc-2002"
+        ],
+        "kind": "precedent disagreement",
+        "outcomes": {
+          "bcca-2000": "BCCA-broad-lawful",
+          "scc-2002": "SCC-scheme-licensed"
+        },
+        "resolution_at_bundle_date": "SCC-scheme-licensed"
+      }
+    ],
+    "removals": [
+      {
+        "after": {
+          "governing_reading": "SCC-scheme-licensed",
+          "scope_result": "SUPPORTED",
+          "supported_scope": "whole-provision"
+        },
+        "effect": "no change to the conclusion",
+        "effect_level": 0,
+        "node": "bcca-2000",
+        "reading": "BCCA-broad-lawful"
+      },
+      {
+        "after": {
+          "governing_reading": "BCCA-broad-lawful",
+          "scope_result": "SUPPORTED",
+          "supported_scope": "whole-provision"
+        },
+        "effect": "the governing reading changes from SCC-scheme-licensed to BCCA-broad-lawful",
+        "effect_level": 3,
+        "node": "scc-2002",
+        "reading": "SCC-scheme-licensed"
+      }
+    ],
+    "replacements": [
+      {
+        "after": {
+          "governing_reading": "BCCA-broad-lawful",
+          "scope_result": "SUPPORTED",
+          "supported_scope": "whole-provision"
+        },
+        "alternative_node": "bcca-2000",
+        "alternative_reading": "BCCA-broad-lawful",
+        "effect": "the governing reading changes from SCC-scheme-licensed to BCCA-broad-lawful",
+        "effect_level": 3,
+        "replaced_node": "scc-2002"
+      }
+    ]
+  },
+  "premise_ranking": [
+    {
+      "premise": "premise-bell-scc",
+      "removal_effect": "the governing reading changes from SCC-scheme-licensed to BCCA-broad-lawful",
+      "removal_effect_level": 3
+    },
+    {
+      "premise": "premise-bell-bcca",
+      "removal_effect": "no change to the conclusion",
+      "removal_effect_level": 0
+    },
+    {
+      "premise": "premise-bell-literal",
+      "removal_effect": "no change to the conclusion",
+      "removal_effect_level": 0
+    },
+    {
+      "premise": "premise-bell-scheme",
+      "removal_effect": "no change to the conclusion",
+      "removal_effect_level": 0
+    }
+  ],
+  "premise_sensitivity": [
+    {
+      "kind": "explicitly declared interpretation",
+      "operations": [
+        {
+          "after": {
+            "governing_reading": "SCC-scheme-licensed",
+            "scope_result": "SUPPORTED",
+            "supported_scope": "whole-provision"
+          },
+          "applicable": true,
+          "effect": "no change to the conclusion",
+          "effect_level": 0,
+          "operation": "remove",
+          "removed_items": []
+        },
+        {
+          "after": {
+            "governing_reading": "SCC-scheme-licensed",
+            "scope_result": "SUPPORTED",
+            "supported_scope": "whole-provision"
+          },
+          "applicable": true,
+          "effect": "no change to the conclusion",
+          "effect_level": 0,
+          "new_kind": "inferred consequence",
+          "operation": "weaken",
+          "removed_items": []
+        },
+        {
+          "after": {
+            "governing_reading": "SCC-scheme-licensed",
+            "scope_result": "SUPPORTED",
+            "supported_scope": "whole-provision"
+          },
+          "applicable": true,
+          "effect": "no change to the conclusion",
+          "effect_level": 0,
+          "new_kind": "trusted external fact",
+          "operation": "strengthen"
+        },
+        {
+          "after": {
+            "governing_reading": "SCC-scheme-licensed",
+            "scope_result": "SUPPORTED",
+            "supported_scope": "whole-provision"
+          },
+          "applicable": false,
+          "effect": "not applicable",
+          "effect_level": 0,
+          "operation": "replace",
+          "reason": "the bundle declares no alternative premise for this premise: it supports no authority node with a rival declared reading"
+        }
+      ],
+      "premise": "premise-bell-literal"
+    },
+    {
+      "kind": "judicially established premise",
+      "operations": [
+        {
+          "after": {
+            "governing_reading": "SCC-scheme-licensed",
+            "scope_result": "SUPPORTED",
+            "supported_scope": "whole-provision"
+          },
+          "applicable": true,
+          "effect": "no change to the conclusion",
+          "effect_level": 0,
+          "operation": "remove",
+          "removed_items": [
+            "bcca-2000"
+          ]
+        },
+        {
+          "after": {
+            "governing_reading": "SCC-scheme-licensed",
+            "scope_result": "SUPPORTED",
+            "supported_scope": "whole-provision"
+          },
+          "applicable": true,
+          "effect": "no change to the conclusion",
+          "effect_level": 0,
+          "new_kind": "trusted external fact",
+          "operation": "weaken",
+          "removed_items": []
+        },
+        {
+          "after": {
+            "governing_reading": "SCC-scheme-licensed",
+            "scope_result": "SUPPORTED",
+            "supported_scope": "whole-provision"
+          },
+          "applicable": true,
+          "effect": "no change to the conclusion",
+          "effect_level": 0,
+          "new_kind": "direct source evidence",
+          "operation": "strengthen"
+        },
+        {
+          "after": {
+            "governing_reading": "SCC-scheme-licensed",
+            "scope_result": "SUPPORTED",
+            "supported_scope": "whole-provision"
+          },
+          "alternative_premise": "premise-bell-scc",
+          "alternative_reading": "SCC-scheme-licensed",
+          "applicable": true,
+          "effect": "the disagreements or findings change; the governing reading and the supported scope stay",
+          "effect_level": 1,
+          "operation": "replace"
+        }
+      ],
+      "premise": "premise-bell-bcca"
+    },
+    {
+      "kind": "judicially established premise",
+      "operations": [
+        {
+          "after": {
+            "governing_reading": "BCCA-broad-lawful",
+            "scope_result": "SUPPORTED",
+            "supported_scope": "whole-provision"
+          },
+          "applicable": true,
+          "effect": "the governing reading changes from SCC-scheme-licensed to BCCA-broad-lawful",
+          "effect_level": 3,
+          "operation": "remove",
+          "removed_items": [
+            "scc-2002"
+          ]
+        },
+        {
+          "after": {
+            "governing_reading": "SCC-scheme-licensed",
+            "scope_result": "SUPPORTED",
+            "supported_scope": "whole-provision"
+          },
+          "applicable": true,
+          "effect": "no change to the conclusion",
+          "effect_level": 0,
+          "new_kind": "trusted external fact",
+          "operation": "weaken",
+          "removed_items": []
+        },
+        {
+          "after": {
+            "governing_reading": "SCC-scheme-licensed",
+            "scope_result": "SUPPORTED",
+            "supported_scope": "whole-provision"
+          },
+          "applicable": true,
+          "effect": "no change to the conclusion",
+          "effect_level": 0,
+          "new_kind": "direct source evidence",
+          "operation": "strengthen"
+        },
+        {
+          "after": {
+            "governing_reading": "BCCA-broad-lawful",
+            "scope_result": "SUPPORTED",
+            "supported_scope": "whole-provision"
+          },
+          "alternative_premise": "premise-bell-bcca",
+          "alternative_reading": "BCCA-broad-lawful",
+          "applicable": true,
+          "effect": "the governing reading changes from SCC-scheme-licensed to BCCA-broad-lawful",
+          "effect_level": 3,
+          "operation": "replace"
+        }
+      ],
+      "premise": "premise-bell-scc"
+    },
+    {
+      "kind": "direct source evidence",
+      "operations": [
+        {
+          "after": {
+            "governing_reading": "SCC-scheme-licensed",
+            "scope_result": "SUPPORTED",
+            "supported_scope": "whole-provision"
+          },
+          "applicable": true,
+          "effect": "no change to the conclusion",
+          "effect_level": 0,
+          "operation": "remove",
+          "removed_items": [
+            "canon-statutory-scheme"
+          ]
+        },
+        {
+          "after": {
+            "governing_reading": "SCC-scheme-licensed",
+            "scope_result": "SUPPORTED",
+            "supported_scope": "whole-provision"
+          },
+          "applicable": true,
+          "effect": "no change to the conclusion",
+          "effect_level": 0,
+          "new_kind": "judicially established premise",
+          "operation": "weaken",
+          "removed_items": []
+        },
+        {
+          "after": {
+            "governing_reading": "SCC-scheme-licensed",
+            "scope_result": "SUPPORTED",
+            "supported_scope": "whole-provision"
+          },
+          "applicable": false,
+          "effect": "not applicable",
+          "effect_level": 0,
+          "operation": "strengthen",
+          "reason": "the premise already stands at the strongest kind on the ladder, direct source evidence"
+        },
+        {
+          "after": {
+            "governing_reading": "SCC-scheme-licensed",
+            "scope_result": "SUPPORTED",
+            "supported_scope": "whole-provision"
+          },
+          "applicable": false,
+          "effect": "not applicable",
+          "effect_level": 0,
+          "operation": "replace",
+          "reason": "the bundle declares no alternative premise for this premise: it supports no authority node with a rival declared reading"
+        }
+      ],
+      "premise": "premise-bell-scheme"
+    }
+  ],
+  "stability_classification": "contradicted",
+  "temporal_sensitivity": {
+    "applicable": true,
+    "change_points": [
+      "2002-04-26"
+    ],
+    "points": [
+      {
+        "date": "2000-09-01",
+        "governing_reading": null,
+        "scope_result": "SUPPORTED",
+        "supported_scope": "whole-provision"
+      },
+      {
+        "date": "2002-04-26",
+        "governing_reading": "SCC-scheme-licensed",
+        "scope_result": "SUPPORTED",
+        "supported_scope": "whole-provision"
+      }
+    ]
+  },
+  "unresolved_dependencies": [],
+  "variants": [
+    {
+      "basis": "authority node(s) scc-2002 adopt this reading; premise premise-bell-scc carries the node(s)",
+      "dimension": "precedent selection",
+      "evidence_label": "evidence-supported",
+      "expression": "distributor_license = #canadian_crtc_licensed",
+      "id": "variant-reading-scc-scheme",
+      "name": "SCC-scheme-licensed"
+    },
+    {
+      "basis": "canon Canon-Statutory-Scheme, declared in this bundle, selects this reading when applied alone over the declared readings",
+      "dimension": "canon selection",
+      "evidence_label": "evidence-supported",
+      "expression": "distributor_license = #canadian_crtc_licensed",
+      "id": "variant-canon-canon-statutory-scheme",
+      "name": "SCC-scheme-licensed"
+    }
+  ],
+  "verification_scope": "Sensitivity is computed over the bundle's declared domain, declared readings, declared premises, declared canons, declared authority graph and declared dates. A result states what happens under those declared changes only. It claims nothing about readings, premises or dates the bundle and the repository do not declare.",
+  "witnesses": [
+    {
+      "a": "baseline",
+      "b": "variant-reading-scc-scheme",
+      "first_world": {
+        "distributor_license": "foreign_us_licensed",
+        "signal_origin": "domestic_signal"
+      },
+      "kind": "evaluation",
+      "note": "",
+      "scope": "The search enumerated every world in the declared domain (6 worlds); the result decides separation inside the declared domain only.",
+      "separated": true,
+      "smallest_world": {
+        "distributor_license": "foreign_us_licensed",
+        "signal_origin": "domestic_signal"
+      },
+      "worlds_searched": 6
+    },
+    {
+      "a": "baseline",
+      "b": "variant-canon-canon-statutory-scheme",
+      "first_world": {
+        "distributor_license": "foreign_us_licensed",
+        "signal_origin": "domestic_signal"
+      },
+      "kind": "evaluation",
+      "note": "",
+      "scope": "The search enumerated every world in the declared domain (6 worlds); the result decides separation inside the declared domain only.",
+      "separated": true,
+      "smallest_world": {
+        "distributor_license": "foreign_us_licensed",
+        "signal_origin": "domestic_signal"
+      },
+      "worlds_searched": 6
+    },
+    {
+      "a": "variant-reading-scc-scheme",
+      "b": "variant-canon-canon-statutory-scheme",
+      "first_world": null,
+      "kind": "none",
+      "note": "the two expressions are identical; they agree on every world in the declared domain by construction",
+      "scope": "The search enumerated every world in the declared domain (6 worlds); the result decides separation inside the declared domain only.",
+      "separated": false,
+      "smallest_world": null,
+      "worlds_searched": 6
+    }
+  ]
+}

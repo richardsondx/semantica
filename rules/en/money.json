@@ -1,0 +1,53 @@
+{
+ "rule_id": "en-money-and-percent-thresholds",
+ "premise": "A money threshold grounds in whole cents, the unit the amount domain declares: 'at least $3,000' is amount at least 300000. A percent threshold grounds in whole percent. The conversion is stated here so a model written in dollars, or in a fraction, is a different model and is refuted.",
+ "positive": [
+  {
+   "source": "The amount payable must be at least $3,000.",
+   "model": "(amount ≥ 300000 ∧ amount_payable)",
+   "via": "compositional"
+  },
+  {
+   "source": "The fee shall not exceed $500.",
+   "model": "(amount ≤ 50000 ∧ fee)",
+   "via": "compositional"
+  },
+  {
+   "source": "The rate must be at least 55%.",
+   "model": "(percent ≥ 55 ∧ rate)",
+   "via": "compositional"
+  }
+ ],
+ "negative_traps": [
+  {
+   "source": "The amount payable must be a reasonable sum.",
+   "why": "Open-textured word: 'reasonable' states no amount, and this pack invents none.",
+   "via": "compositional"
+  },
+  {
+   "source": "The penalty is $3,000.",
+   "why": "No threshold: a stated figure with no comparison is not a threshold rule for the strict pipeline.",
+   "via": "strict"
+  }
+ ],
+ "mutations": [
+  {
+   "source": "The amount payable must be at least $3,000.",
+   "model": "(amount ≥ 3000 ∧ amount_payable)",
+   "why": "Wrong unit: 3000 cents is $30, not $3,000. The dollar figure converts to cents at grounding time.",
+   "via": "compositional"
+  },
+  {
+   "source": "The rate must be at least 55%.",
+   "model": "(percent ≥ 56 ∧ rate)",
+   "why": "Raised floor: a rate of exactly 55 percent meets the text.",
+   "via": "compositional"
+  },
+  {
+   "source": "The fee shall not exceed $500.",
+   "model": "(amount ≤ 50001 ∧ fee)",
+   "why": "Off-by-one cent: $500.01 exceeds the cap.",
+   "via": "compositional"
+  }
+ ]
+}

@@ -1,0 +1,265 @@
+{
+  "schema_version": "interpretation-bundle/1",
+  "interpretation_id": "ita-s162",
+  "source_document": "Income Tax Act, s. 162(3)",
+  "source_version": "text carried in benchmark100, entry ita-s162",
+  "jurisdiction": "Canada",
+  "effective_date": "",
+  "source_hash": "dacaa448e423739946e0b8b5414b619f58c7edfaf90c98e947f8976a30240648",
+  "sections": [
+    {
+      "id": "ita-s162",
+      "text": "Every person who fails to file a return as required by subsection 150(3) is liable to a penalty of $10 for each day of default but not exceeding $50.",
+      "uri": "https://laws-lois.justice.gc.ca/eng/acts/I-3.3/section-162.html",
+      "role": "primary"
+    }
+  ],
+  "evidence_spans": [
+    {
+      "id": "span-ita-duty",
+      "section_id": "ita-s162",
+      "start": 17,
+      "end": 72,
+      "text": "fails to file a return as required by subsection 150(3)",
+      "kind": "direct source evidence"
+    },
+    {
+      "id": "span-ita-daily",
+      "section_id": "ita-s162",
+      "start": 99,
+      "end": 126,
+      "text": "$10 for each day of default",
+      "kind": "direct source evidence"
+    },
+    {
+      "id": "span-ita-cap",
+      "section_id": "ita-s162",
+      "start": 145,
+      "end": 148,
+      "text": "$50",
+      "kind": "direct source evidence"
+    }
+  ],
+  "clauses": [
+    {
+      "id": "clause-ita-duty",
+      "section_id": "ita-s162",
+      "start": 0,
+      "end": 72,
+      "text": "Every person who fails to file a return as required by subsection 150(3)"
+    },
+    {
+      "id": "clause-ita-daily",
+      "section_id": "ita-s162",
+      "start": 73,
+      "end": 126,
+      "text": "is liable to a penalty of $10 for each day of default"
+    },
+    {
+      "id": "clause-ita-cap",
+      "section_id": "ita-s162",
+      "start": 127,
+      "end": 149,
+      "text": "but not exceeding $50."
+    }
+  ],
+  "dispositions": [
+    {
+      "clause_id": "clause-ita-duty",
+      "disposition": "unresolved",
+      "detail": "The duty to file arises under subsection 150(3); its text is not carried in this bundle.",
+      "span_ids": [],
+      "dependency_id": "dep-ita-150-3"
+    },
+    {
+      "clause_id": "clause-ita-daily",
+      "disposition": "grounded",
+      "detail": "",
+      "span_ids": [
+        "span-ita-daily"
+      ],
+      "dependency_id": ""
+    },
+    {
+      "clause_id": "clause-ita-cap",
+      "disposition": "grounded",
+      "detail": "",
+      "span_ids": [
+        "span-ita-cap"
+      ],
+      "dependency_id": ""
+    }
+  ],
+  "semantic_expression": {
+    "kind": "compare",
+    "var": "",
+    "op": "==",
+    "value": null,
+    "args": [
+      {
+        "kind": "var",
+        "var": "penalty"
+      },
+      {
+        "kind": "arith",
+        "value": "min",
+        "args": [
+          {
+            "kind": "arith",
+            "value": "mul",
+            "args": [
+              {
+                "kind": "num",
+                "value": 1000
+              },
+              {
+                "kind": "var",
+                "var": "days_of_default"
+              }
+            ]
+          },
+          {
+            "kind": "num",
+            "value": 5000
+          }
+        ]
+      }
+    ]
+  },
+  "quantities": [
+    {
+      "name": "daily_penalty",
+      "value": "10",
+      "unit": "dollars",
+      "span_id": "span-ita-daily"
+    },
+    {
+      "name": "penalty_cap",
+      "value": "50",
+      "unit": "dollars",
+      "span_id": "span-ita-cap"
+    }
+  ],
+  "units": {
+    "daily_penalty": "dollars",
+    "penalty_cap": "dollars"
+  },
+  "domain": {
+    "variables": {
+      "days_of_default": {
+        "type": "int",
+        "values": [
+          0,
+          1,
+          2,
+          5,
+          10
+        ]
+      },
+      "penalty": {
+        "type": "int",
+        "values": [
+          0,
+          1000,
+          2000,
+          5000,
+          10000
+        ]
+      }
+    }
+  },
+  "modality": "",
+  "premises": [
+    {
+      "id": "premise-ita-model",
+      "statement": "The benchmark100 faithful model is the declared local model of the penalty formula.",
+      "kind": "explicitly declared interpretation",
+      "justification": "benchmark100 entry ita-s162 declares the faithful model for this provision.",
+      "supports": []
+    },
+    {
+      "id": "premise-ita-cents",
+      "statement": "Dollar amounts are canonicalized to cents in the model: $10 is 1000 and $50 is 5000.",
+      "kind": "explicitly declared interpretation",
+      "justification": "semantica/sir.py states that dollar constants are canonicalized at parse time.",
+      "supports": []
+    }
+  ],
+  "assumptions": [],
+  "grounding_rules": [],
+  "opaque_predicates": [],
+  "definitions": [],
+  "dependencies": [
+    {
+      "id": "dep-ita-150-3",
+      "from_id": "ita-s162",
+      "target": "subsection 150(3)",
+      "kind": "section",
+      "reference_form": "plain",
+      "status": "unresolved",
+      "version": "",
+      "effective_date": "",
+      "target_text": "",
+      "note": "The duty to file a return arises under subsection 150(3). Its text is not carried in this bundle.",
+      "material": true
+    }
+  ],
+  "exceptions": [],
+  "cross_references": [
+    "dep-ita-150-3"
+  ],
+  "interpretive_canons": [],
+  "authority_graph": null,
+  "competing_interpretations": [],
+  "unresolved_dependencies": [
+    "dep-ita-150-3"
+  ],
+  "provenance": [
+    {
+      "node": "expr/0",
+      "spans": [
+        "span-ita-daily"
+      ],
+      "rules": [],
+      "premises": [
+        "premise-ita-model",
+        "premise-ita-cents"
+      ]
+    },
+    {
+      "node": "expr/1/0/0",
+      "spans": [
+        "span-ita-daily"
+      ],
+      "rules": [],
+      "premises": [
+        "premise-ita-model",
+        "premise-ita-cents"
+      ]
+    },
+    {
+      "node": "expr/1/0/1",
+      "spans": [
+        "span-ita-daily"
+      ],
+      "rules": [],
+      "premises": [
+        "premise-ita-model",
+        "premise-ita-cents"
+      ]
+    },
+    {
+      "node": "expr/1/1",
+      "spans": [
+        "span-ita-daily"
+      ],
+      "rules": [],
+      "premises": [
+        "premise-ita-model",
+        "premise-ita-cents"
+      ]
+    }
+  ],
+  "review_status": "declared",
+  "verification_scope": "local-condition"
+}

@@ -14,22 +14,33 @@ the text is doing something a quick reading flattens.
 
 ## How to submit
 
-Open a pull request adding one small text file per trap to
+Open a pull request adding one small JSON file per trap to
 this folder, named for the trap in lowercase with hyphens, for
-example `reasonable-person-standard.txt`. The file states four
-things, in this order:
+example `reasonable-person-standard.json`. The file is data,
+not code. It states:
 
-```
-Sentence: <the sentence, verbatim, with its source if it is real>
-Expected: <UNSUPPORTED, or the pair verdict for a two-sentence trap>
-Why: <one or two sentences naming the trap>
-Source: <act, section, and URI, or "constructed" for an invented sentence>
+```json
+{
+ "id": "reasonable-person-standard",
+ "kind": "refuse",
+ "source": "<the sentence, verbatim, with its source if it is real>",
+ "expected": "UNSUPPORTED",
+ "why": "<one or two sentences naming the trap>",
+ "source_citation": "<act, section, and URI, or \"constructed\" for an invented sentence>"
+}
 ```
 
 For a pair trap (an English and French pair that diverge, or
-two English sentences that differ by one word), include both
-sentences, labelled A and B, and state what the difference does
-to the meaning.
+two English sentences that differ by one word), use
+`"kind": "pair-divergence"` with `source_a` and `source_b`
+instead of `source`, `"expected": "DIFFERENT"`, and a `why`
+that states what the difference does to the meaning.
+
+The runner is `tests/test_community_traps.py`. A `refuse` trap
+passes when the strict pipeline returns UNSUPPORTED and the
+compositional pipeline grounds no condition in the sentence. A
+`pair-divergence` trap passes when both sentences ground and
+their grounded references differ.
 
 ## What makes a good trap
 

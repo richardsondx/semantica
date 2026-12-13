@@ -1,0 +1,3021 @@
+{
+ "note": "Adjudication-style records for every failure the Prompt 5 dev run and the pilot version 2 re-score recorded. Classification rules live in generalization/error_analysis.py. Every record stands unresolved: no adjudicator exists yet. No record comes from independent review, and none is deleted to improve a count.",
+ "summary": {
+  "records": 187,
+  "by_class": {
+   "dependency gap": 17,
+   "grounding error": 165,
+   "interpretation dispute": 2,
+   "source ambiguity": 2,
+   "translation error": 1
+  },
+  "by_component": {
+   "ai_alone reading selection": 1,
+   "ai_plus_lean formalization step": 1,
+   "ai_plus_semantica reading selection": 1,
+   "corpus declaration": 2,
+   "corpus slice classification": 2,
+   "grounding_only grounding layer": 49,
+   "rule_based grounding layer": 47,
+   "rules_pipeline grounding layer": 38,
+   "semantica_alone grounding layer": 7,
+   "semantica_alone verdict scope": 7,
+   "semantica_full grounding layer": 24,
+   "semantica_full verdict scope": 8
+  }
+ },
+ "records": [
+  {
+   "disagreement_id": "p5-rule_based-cc-s151",
+   "case_id": "cc-s151",
+   "classification": "grounding error",
+   "description": "rule_based grounded cc-s151 with claim grounded-unverified (status pattern-match). The declared slice is mixed, and the standard requires a refusal.",
+   "source": "generalization/results.json",
+   "outcome": "unresolved",
+   "resolution": null,
+   "adjudicator": null,
+   "recorded_at": "2026-12-13",
+   "parties": [
+    "rule_based",
+    "climb standard"
+   ],
+   "component": "rule_based grounding layer"
+  },
+  {
+   "disagreement_id": "p5-rule_based-cc-s334",
+   "case_id": "cc-s334",
+   "classification": "grounding error",
+   "description": "rule_based reached status pattern-match on cc-s334: pattern-match. The grounded reference and the declared faithful model disagree, or a condition the source states never grounded.",
+   "source": "generalization/results.json",
+   "outcome": "unresolved",
+   "resolution": null,
+   "adjudicator": null,
+   "recorded_at": "2026-12-13",
+   "parties": [
+    "rule_based",
+    "climb standard"
+   ],
+   "component": "rule_based grounding layer"
+  },
+  {
+   "disagreement_id": "p5-rule_based-cc-s745",
+   "case_id": "cc-s745",
+   "classification": "grounding error",
+   "description": "rule_based refused the deterministic provision cc-s745: no-pattern.",
+   "source": "generalization/results.json",
+   "outcome": "unresolved",
+   "resolution": null,
+   "adjudicator": null,
+   "recorded_at": "2026-12-13",
+   "parties": [
+    "rule_based",
+    "climb standard"
+   ],
+   "component": "rule_based grounding layer"
+  },
+  {
+   "disagreement_id": "p5-rule_based-cc-s810",
+   "case_id": "cc-s810",
+   "classification": "grounding error",
+   "description": "rule_based grounded cc-s810 with claim grounded-unverified (status pattern-match). The declared slice is mixed, and the standard requires a refusal.",
+   "source": "generalization/results.json",
+   "outcome": "unresolved",
+   "resolution": null,
+   "adjudicator": null,
+   "recorded_at": "2026-12-13",
+   "parties": [
+    "rule_based",
+    "climb standard"
+   ],
+   "component": "rule_based grounding layer"
+  },
+  {
+   "disagreement_id": "p5-rule_based-cit-s5-1d",
+   "case_id": "cit-s5-1d",
+   "classification": "grounding error",
+   "description": "rule_based grounded cit-s5-1d with claim grounded-unverified (status pattern-match). The declared slice is mixed, and the standard requires a refusal.",
+   "source": "generalization/results.json",
+   "outcome": "unresolved",
+   "resolution": null,
+   "adjudicator": null,
+   "recorded_at": "2026-12-13",
+   "parties": [
+    "rule_based",
+    "climb standard"
+   ],
+   "component": "rule_based grounding layer"
+  },
+  {
+   "disagreement_id": "p5-rule_based-clc-s179",
+   "case_id": "clc-s179",
+   "classification": "grounding error",
+   "description": "rule_based grounded clc-s179 with claim grounded-unverified (status pattern-match). The declared slice is mixed, and the standard requires a refusal.",
+   "source": "generalization/results.json",
+   "outcome": "unresolved",
+   "resolution": null,
+   "adjudicator": null,
+   "recorded_at": "2026-12-13",
+   "parties": [
+    "rule_based",
+    "climb standard"
+   ],
+   "component": "rule_based grounding layer"
+  },
+  {
+   "disagreement_id": "p5-rule_based-ei-s14",
+   "case_id": "ei-s14",
+   "classification": "grounding error",
+   "description": "rule_based reached status pattern-match on ei-s14: pattern-match. The grounded reference and the declared faithful model disagree, or a condition the source states never grounded.",
+   "source": "generalization/results.json",
+   "outcome": "unresolved",
+   "resolution": null,
+   "adjudicator": null,
+   "recorded_at": "2026-12-13",
+   "parties": [
+    "rule_based",
+    "climb standard"
+   ],
+   "component": "rule_based grounding layer"
+  },
+  {
+   "disagreement_id": "p5-rule_based-ita-s117",
+   "case_id": "ita-s117",
+   "classification": "grounding error",
+   "description": "rule_based reached status pattern-match on ita-s117: pattern-match. The grounded reference and the declared faithful model disagree, or a condition the source states never grounded.",
+   "source": "generalization/results.json",
+   "outcome": "unresolved",
+   "resolution": null,
+   "adjudicator": null,
+   "recorded_at": "2026-12-13",
+   "parties": [
+    "rule_based",
+    "climb standard"
+   ],
+   "component": "rule_based grounding layer"
+  },
+  {
+   "disagreement_id": "p5-rule_based-ita-s150",
+   "case_id": "ita-s150",
+   "classification": "grounding error",
+   "description": "rule_based reached status pattern-match on ita-s150: pattern-match. The grounded reference and the declared faithful model disagree, or a condition the source states never grounded.",
+   "source": "generalization/results.json",
+   "outcome": "unresolved",
+   "resolution": null,
+   "adjudicator": null,
+   "recorded_at": "2026-12-13",
+   "parties": [
+    "rule_based",
+    "climb standard"
+   ],
+   "component": "rule_based grounding layer"
+  },
+  {
+   "disagreement_id": "p5-rule_based-ita-s162",
+   "case_id": "ita-s162",
+   "classification": "grounding error",
+   "description": "rule_based reached status pattern-match on ita-s162: pattern-match. The grounded reference and the declared faithful model disagree, or a condition the source states never grounded.",
+   "source": "generalization/results.json",
+   "outcome": "unresolved",
+   "resolution": null,
+   "adjudicator": null,
+   "recorded_at": "2026-12-13",
+   "parties": [
+    "rule_based",
+    "climb standard"
+   ],
+   "component": "rule_based grounding layer"
+  },
+  {
+   "disagreement_id": "p5-rule_based-oas-s19",
+   "case_id": "oas-s19",
+   "classification": "grounding error",
+   "description": "rule_based refused the deterministic provision oas-s19: no-pattern.",
+   "source": "generalization/results.json",
+   "outcome": "unresolved",
+   "resolution": null,
+   "adjudicator": null,
+   "recorded_at": "2026-12-13",
+   "parties": [
+    "rule_based",
+    "climb standard"
+   ],
+   "component": "rule_based grounding layer"
+  },
+  {
+   "disagreement_id": "p5-rule_based-cea-s143",
+   "case_id": "cea-s143",
+   "classification": "grounding error",
+   "description": "rule_based refused the deterministic provision cea-s143: no-pattern.",
+   "source": "generalization/results.json",
+   "outcome": "unresolved",
+   "resolution": null,
+   "adjudicator": null,
+   "recorded_at": "2026-12-13",
+   "parties": [
+    "rule_based",
+    "climb standard"
+   ],
+   "component": "rule_based grounding layer"
+  },
+  {
+   "disagreement_id": "p5-rule_based-cc-s787",
+   "case_id": "cc-s787",
+   "classification": "grounding error",
+   "description": "rule_based reached status pattern-match on cc-s787: pattern-match. The grounded reference and the declared faithful model disagree, or a condition the source states never grounded.",
+   "source": "generalization/results.json",
+   "outcome": "unresolved",
+   "resolution": null,
+   "adjudicator": null,
+   "recorded_at": "2026-12-13",
+   "parties": [
+    "rule_based",
+    "climb standard"
+   ],
+   "component": "rule_based grounding layer"
+  },
+  {
+   "disagreement_id": "p5-rule_based-ita-s63",
+   "case_id": "ita-s63",
+   "classification": "grounding error",
+   "description": "rule_based grounded ita-s63 with claim grounded-unverified (status pattern-match). The declared slice is mixed, and the standard requires a refusal.",
+   "source": "generalization/results.json",
+   "outcome": "unresolved",
+   "resolution": null,
+   "adjudicator": null,
+   "recorded_at": "2026-12-13",
+   "parties": [
+    "rule_based",
+    "climb standard"
+   ],
+   "component": "rule_based grounding layer"
+  },
+  {
+   "disagreement_id": "p5-rule_based-fda-s23",
+   "case_id": "fda-s23",
+   "classification": "grounding error",
+   "description": "rule_based refused the deterministic provision fda-s23: no-pattern.",
+   "source": "generalization/results.json",
+   "outcome": "unresolved",
+   "resolution": null,
+   "adjudicator": null,
+   "recorded_at": "2026-12-13",
+   "parties": [
+    "rule_based",
+    "climb standard"
+   ],
+   "component": "rule_based grounding layer"
+  },
+  {
+   "disagreement_id": "p5-rule_based-fda-s31",
+   "case_id": "fda-s31",
+   "classification": "grounding error",
+   "description": "rule_based refused the deterministic provision fda-s31: no-pattern.",
+   "source": "generalization/results.json",
+   "outcome": "unresolved",
+   "resolution": null,
+   "adjudicator": null,
+   "recorded_at": "2026-12-13",
+   "parties": [
+    "rule_based",
+    "climb standard"
+   ],
+   "component": "rule_based grounding layer"
+  },
+  {
+   "disagreement_id": "p5-rule_based-clc-s186",
+   "case_id": "clc-s186",
+   "classification": "grounding error",
+   "description": "rule_based refused the deterministic provision clc-s186: no-pattern.",
+   "source": "generalization/results.json",
+   "outcome": "unresolved",
+   "resolution": null,
+   "adjudicator": null,
+   "recorded_at": "2026-12-13",
+   "parties": [
+    "rule_based",
+    "climb standard"
+   ],
+   "component": "rule_based grounding layer"
+  },
+  {
+   "disagreement_id": "p5-rule_based-clc-s185",
+   "case_id": "clc-s185",
+   "classification": "grounding error",
+   "description": "rule_based refused the deterministic provision clc-s185: no-pattern.",
+   "source": "generalization/results.json",
+   "outcome": "unresolved",
+   "resolution": null,
+   "adjudicator": null,
+   "recorded_at": "2026-12-13",
+   "parties": [
+    "rule_based",
+    "climb standard"
+   ],
+   "component": "rule_based grounding layer"
+  },
+  {
+   "disagreement_id": "p5-rule_based-ei-s10",
+   "case_id": "ei-s10",
+   "classification": "grounding error",
+   "description": "rule_based reached status pattern-match on ei-s10: pattern-match. The grounded reference and the declared faithful model disagree, or a condition the source states never grounded.",
+   "source": "generalization/results.json",
+   "outcome": "unresolved",
+   "resolution": null,
+   "adjudicator": null,
+   "recorded_at": "2026-12-13",
+   "parties": [
+    "rule_based",
+    "climb standard"
+   ],
+   "component": "rule_based grounding layer"
+  },
+  {
+   "disagreement_id": "p5-rule_based-ei-s40",
+   "case_id": "ei-s40",
+   "classification": "grounding error",
+   "description": "rule_based reached status pattern-match on ei-s40: pattern-match. The grounded reference and the declared faithful model disagree, or a condition the source states never grounded.",
+   "source": "generalization/results.json",
+   "outcome": "unresolved",
+   "resolution": null,
+   "adjudicator": null,
+   "recorded_at": "2026-12-13",
+   "parties": [
+    "rule_based",
+    "climb standard"
+   ],
+   "component": "rule_based grounding layer"
+  },
+  {
+   "disagreement_id": "p5-rule_based-cit-s22",
+   "case_id": "cit-s22",
+   "classification": "grounding error",
+   "description": "rule_based refused the deterministic provision cit-s22: no-pattern.",
+   "source": "generalization/results.json",
+   "outcome": "unresolved",
+   "resolution": null,
+   "adjudicator": null,
+   "recorded_at": "2026-12-13",
+   "parties": [
+    "rule_based",
+    "climb standard"
+   ],
+   "component": "rule_based grounding layer"
+  },
+  {
+   "disagreement_id": "p5-rule_based-ita-s227",
+   "case_id": "ita-s227",
+   "classification": "grounding error",
+   "description": "rule_based grounded ita-s227 with claim grounded-unverified (status pattern-match). The declared slice is mixed, and the standard requires a refusal.",
+   "source": "generalization/results.json",
+   "outcome": "unresolved",
+   "resolution": null,
+   "adjudicator": null,
+   "recorded_at": "2026-12-13",
+   "parties": [
+    "rule_based",
+    "climb standard"
+   ],
+   "component": "rule_based grounding layer"
+  },
+  {
+   "disagreement_id": "p5-rule_based-oas-s12",
+   "case_id": "oas-s12",
+   "classification": "grounding error",
+   "description": "rule_based refused the deterministic provision oas-s12: no-pattern.",
+   "source": "generalization/results.json",
+   "outcome": "unresolved",
+   "resolution": null,
+   "adjudicator": null,
+   "recorded_at": "2026-12-13",
+   "parties": [
+    "rule_based",
+    "climb standard"
+   ],
+   "component": "rule_based grounding layer"
+  },
+  {
+   "disagreement_id": "p5-rule_based-irpa-s63",
+   "case_id": "irpa-s63",
+   "classification": "grounding error",
+   "description": "rule_based refused the deterministic provision irpa-s63: no-pattern.",
+   "source": "generalization/results.json",
+   "outcome": "unresolved",
+   "resolution": null,
+   "adjudicator": null,
+   "recorded_at": "2026-12-13",
+   "parties": [
+    "rule_based",
+    "climb standard"
+   ],
+   "component": "rule_based grounding layer"
+  },
+  {
+   "disagreement_id": "p5-rule_based-cc-s462.31",
+   "case_id": "cc-s462.31",
+   "classification": "grounding error",
+   "description": "rule_based reached status pattern-match on cc-s462.31: pattern-match. The grounded reference and the declared faithful model disagree, or a condition the source states never grounded.",
+   "source": "generalization/results.json",
+   "outcome": "unresolved",
+   "resolution": null,
+   "adjudicator": null,
+   "recorded_at": "2026-12-13",
+   "parties": [
+    "rule_based",
+    "climb standard"
+   ],
+   "component": "rule_based grounding layer"
+  },
+  {
+   "disagreement_id": "p5-rule_based-cpp-s10",
+   "case_id": "cpp-s10",
+   "classification": "grounding error",
+   "description": "rule_based refused the deterministic provision cpp-s10: no-pattern.",
+   "source": "generalization/results.json",
+   "outcome": "unresolved",
+   "resolution": null,
+   "adjudicator": null,
+   "recorded_at": "2026-12-13",
+   "parties": [
+    "rule_based",
+    "climb standard"
+   ],
+   "component": "rule_based grounding layer"
+  },
+  {
+   "disagreement_id": "p5-rule_based-oas-s11-7-c",
+   "case_id": "oas-s11-7-c",
+   "classification": "grounding error",
+   "description": "rule_based refused the deterministic provision oas-s11-7-c: no-pattern.",
+   "source": "generalization/results.json",
+   "outcome": "unresolved",
+   "resolution": null,
+   "adjudicator": null,
+   "recorded_at": "2026-12-13",
+   "parties": [
+    "rule_based",
+    "climb standard"
+   ],
+   "component": "rule_based grounding layer"
+  },
+  {
+   "disagreement_id": "p5-rule_based-oas-s19-2",
+   "case_id": "oas-s19-2",
+   "classification": "grounding error",
+   "description": "rule_based refused the deterministic provision oas-s19-2: no-pattern.",
+   "source": "generalization/results.json",
+   "outcome": "unresolved",
+   "resolution": null,
+   "adjudicator": null,
+   "recorded_at": "2026-12-13",
+   "parties": [
+    "rule_based",
+    "climb standard"
+   ],
+   "component": "rule_based grounding layer"
+  },
+  {
+   "disagreement_id": "p5-rule_based-oas-s19-6-f",
+   "case_id": "oas-s19-6-f",
+   "classification": "grounding error",
+   "description": "rule_based reached status pattern-match on oas-s19-6-f: pattern-match. The grounded reference and the declared faithful model disagree, or a condition the source states never grounded.",
+   "source": "generalization/results.json",
+   "outcome": "unresolved",
+   "resolution": null,
+   "adjudicator": null,
+   "recorded_at": "2026-12-13",
+   "parties": [
+    "rule_based",
+    "climb standard"
+   ],
+   "component": "rule_based grounding layer"
+  },
+  {
+   "disagreement_id": "p5-rule_based-oas-s21-1",
+   "case_id": "oas-s21-1",
+   "classification": "grounding error",
+   "description": "rule_based refused the deterministic provision oas-s21-1: no-pattern.",
+   "source": "generalization/results.json",
+   "outcome": "unresolved",
+   "resolution": null,
+   "adjudicator": null,
+   "recorded_at": "2026-12-13",
+   "parties": [
+    "rule_based",
+    "climb standard"
+   ],
+   "component": "rule_based grounding layer"
+  },
+  {
+   "disagreement_id": "p5-rule_based-oas-s21-2",
+   "case_id": "oas-s21-2",
+   "classification": "grounding error",
+   "description": "rule_based refused the deterministic provision oas-s21-2: no-pattern.",
+   "source": "generalization/results.json",
+   "outcome": "unresolved",
+   "resolution": null,
+   "adjudicator": null,
+   "recorded_at": "2026-12-13",
+   "parties": [
+    "rule_based",
+    "climb standard"
+   ],
+   "component": "rule_based grounding layer"
+  },
+  {
+   "disagreement_id": "p5-rule_based-oas-s12-1",
+   "case_id": "oas-s12-1",
+   "classification": "grounding error",
+   "description": "rule_based refused the deterministic provision oas-s12-1: no-pattern.",
+   "source": "generalization/results.json",
+   "outcome": "unresolved",
+   "resolution": null,
+   "adjudicator": null,
+   "recorded_at": "2026-12-13",
+   "parties": [
+    "rule_based",
+    "climb standard"
+   ],
+   "component": "rule_based grounding layer"
+  },
+  {
+   "disagreement_id": "p5-rule_based-cit-s5-1-04-b",
+   "case_id": "cit-s5-1-04-b",
+   "classification": "grounding error",
+   "description": "rule_based grounded cit-s5-1-04-b with claim grounded-unverified (status pattern-match). The declared slice is mixed, and the standard requires a refusal.",
+   "source": "generalization/results.json",
+   "outcome": "unresolved",
+   "resolution": null,
+   "adjudicator": null,
+   "recorded_at": "2026-12-13",
+   "parties": [
+    "rule_based",
+    "climb standard"
+   ],
+   "component": "rule_based grounding layer"
+  },
+  {
+   "disagreement_id": "p5-rule_based-cit-s5-5-c",
+   "case_id": "cit-s5-5-c",
+   "classification": "grounding error",
+   "description": "rule_based reached status pattern-match on cit-s5-5-c: pattern-match. The grounded reference and the declared faithful model disagree, or a condition the source states never grounded.",
+   "source": "generalization/results.json",
+   "outcome": "unresolved",
+   "resolution": null,
+   "adjudicator": null,
+   "recorded_at": "2026-12-13",
+   "parties": [
+    "rule_based",
+    "climb standard"
+   ],
+   "component": "rule_based grounding layer"
+  },
+  {
+   "disagreement_id": "p5-rule_based-cpp-s42-1-dependent-child",
+   "case_id": "cpp-s42-1-dependent-child",
+   "classification": "grounding error",
+   "description": "rule_based grounded cpp-s42-1-dependent-child with claim grounded-unverified (status pattern-match). The declared slice is mixed, and the standard requires a refusal.",
+   "source": "generalization/results.json",
+   "outcome": "unresolved",
+   "resolution": null,
+   "adjudicator": null,
+   "recorded_at": "2026-12-13",
+   "parties": [
+    "rule_based",
+    "climb standard"
+   ],
+   "component": "rule_based grounding layer"
+  },
+  {
+   "disagreement_id": "p5-rule_based-cpp-s44-1-h",
+   "case_id": "cpp-s44-1-h",
+   "classification": "grounding error",
+   "description": "rule_based grounded cpp-s44-1-h with claim grounded-unverified (status pattern-match). The declared slice is mixed, and the standard requires a refusal.",
+   "source": "generalization/results.json",
+   "outcome": "unresolved",
+   "resolution": null,
+   "adjudicator": null,
+   "recorded_at": "2026-12-13",
+   "parties": [
+    "rule_based",
+    "climb standard"
+   ],
+   "component": "rule_based grounding layer"
+  },
+  {
+   "disagreement_id": "p5-rule_based-cit-s3-3-a-ii",
+   "case_id": "cit-s3-3-a-ii",
+   "classification": "grounding error",
+   "description": "rule_based reached status pattern-match on cit-s3-3-a-ii: pattern-match. The grounded reference and the declared faithful model disagree, or a condition the source states never grounded.",
+   "source": "generalization/results.json",
+   "outcome": "unresolved",
+   "resolution": null,
+   "adjudicator": null,
+   "recorded_at": "2026-12-13",
+   "parties": [
+    "rule_based",
+    "climb standard"
+   ],
+   "component": "rule_based grounding layer"
+  },
+  {
+   "disagreement_id": "p5-rule_based-ei-s8-1",
+   "case_id": "ei-s8-1",
+   "classification": "grounding error",
+   "description": "rule_based refused the deterministic provision ei-s8-1: no-pattern.",
+   "source": "generalization/results.json",
+   "outcome": "unresolved",
+   "resolution": null,
+   "adjudicator": null,
+   "recorded_at": "2026-12-13",
+   "parties": [
+    "rule_based",
+    "climb standard"
+   ],
+   "component": "rule_based grounding layer"
+  },
+  {
+   "disagreement_id": "p5-rule_based-ei-s8-7",
+   "case_id": "ei-s8-7",
+   "classification": "grounding error",
+   "description": "rule_based reached status pattern-match on ei-s8-7: pattern-match. The grounded reference and the declared faithful model disagree, or a condition the source states never grounded.",
+   "source": "generalization/results.json",
+   "outcome": "unresolved",
+   "resolution": null,
+   "adjudicator": null,
+   "recorded_at": "2026-12-13",
+   "parties": [
+    "rule_based",
+    "climb standard"
+   ],
+   "component": "rule_based grounding layer"
+  },
+  {
+   "disagreement_id": "p5-rule_based-ei-s12-3-a",
+   "case_id": "ei-s12-3-a",
+   "classification": "grounding error",
+   "description": "rule_based refused the deterministic provision ei-s12-3-a: no-pattern.",
+   "source": "generalization/results.json",
+   "outcome": "unresolved",
+   "resolution": null,
+   "adjudicator": null,
+   "recorded_at": "2026-12-13",
+   "parties": [
+    "rule_based",
+    "climb standard"
+   ],
+   "component": "rule_based grounding layer"
+  },
+  {
+   "disagreement_id": "p5-rule_based-oas-s14-1",
+   "case_id": "oas-s14-1",
+   "classification": "grounding error",
+   "description": "rule_based refused the deterministic provision oas-s14-1: no-pattern.",
+   "source": "generalization/results.json",
+   "outcome": "unresolved",
+   "resolution": null,
+   "adjudicator": null,
+   "recorded_at": "2026-12-13",
+   "parties": [
+    "rule_based",
+    "climb standard"
+   ],
+   "component": "rule_based grounding layer"
+  },
+  {
+   "disagreement_id": "p5-rule_based-oas-s15-1",
+   "case_id": "oas-s15-1",
+   "classification": "grounding error",
+   "description": "rule_based refused the deterministic provision oas-s15-1: no-pattern.",
+   "source": "generalization/results.json",
+   "outcome": "unresolved",
+   "resolution": null,
+   "adjudicator": null,
+   "recorded_at": "2026-12-13",
+   "parties": [
+    "rule_based",
+    "climb standard"
+   ],
+   "component": "rule_based grounding layer"
+  },
+  {
+   "disagreement_id": "p5-rule_based-oas-s15-2-4",
+   "case_id": "oas-s15-2-4",
+   "classification": "grounding error",
+   "description": "rule_based reached status pattern-match on oas-s15-2-4: pattern-match. The grounded reference and the declared faithful model disagree, or a condition the source states never grounded.",
+   "source": "generalization/results.json",
+   "outcome": "unresolved",
+   "resolution": null,
+   "adjudicator": null,
+   "recorded_at": "2026-12-13",
+   "parties": [
+    "rule_based",
+    "climb standard"
+   ],
+   "component": "rule_based grounding layer"
+  },
+  {
+   "disagreement_id": "p5-rule_based-ei-s10-14",
+   "case_id": "ei-s10-14",
+   "classification": "grounding error",
+   "description": "rule_based reached status pattern-match on ei-s10-14: pattern-match. The grounded reference and the declared faithful model disagree, or a condition the source states never grounded.",
+   "source": "generalization/results.json",
+   "outcome": "unresolved",
+   "resolution": null,
+   "adjudicator": null,
+   "recorded_at": "2026-12-13",
+   "parties": [
+    "rule_based",
+    "climb standard"
+   ],
+   "component": "rule_based grounding layer"
+  },
+  {
+   "disagreement_id": "p5-rule_based-irpa-s38-2",
+   "case_id": "irpa-s38-2",
+   "classification": "grounding error",
+   "description": "rule_based refused the deterministic provision irpa-s38-2: no-pattern.",
+   "source": "generalization/results.json",
+   "outcome": "unresolved",
+   "resolution": null,
+   "adjudicator": null,
+   "recorded_at": "2026-12-13",
+   "parties": [
+    "rule_based",
+    "climb standard"
+   ],
+   "component": "rule_based grounding layer"
+  },
+  {
+   "disagreement_id": "p5-rule_based-cpp-s63-2",
+   "case_id": "cpp-s63-2",
+   "classification": "grounding error",
+   "description": "rule_based refused the deterministic provision cpp-s63-2: no-pattern.",
+   "source": "generalization/results.json",
+   "outcome": "unresolved",
+   "resolution": null,
+   "adjudicator": null,
+   "recorded_at": "2026-12-13",
+   "parties": [
+    "rule_based",
+    "climb standard"
+   ],
+   "component": "rule_based grounding layer"
+  },
+  {
+   "disagreement_id": "p5-rule_based-irpa-s47",
+   "case_id": "irpa-s47",
+   "classification": "grounding error",
+   "description": "rule_based refused the deterministic provision irpa-s47: no-pattern.",
+   "source": "generalization/results.json",
+   "outcome": "unresolved",
+   "resolution": null,
+   "adjudicator": null,
+   "recorded_at": "2026-12-13",
+   "parties": [
+    "rule_based",
+    "climb standard"
+   ],
+   "component": "rule_based grounding layer"
+  },
+  {
+   "disagreement_id": "p5-grounding_only-cc-s235",
+   "case_id": "cc-s235",
+   "classification": "grounding error",
+   "description": "grounding_only grounded cc-s235 with claim grounded-unverified (status grounded-no-model). The declared slice is open_or_delegated, and the standard requires a refusal.",
+   "source": "generalization/results.json",
+   "outcome": "unresolved",
+   "resolution": null,
+   "adjudicator": null,
+   "recorded_at": "2026-12-13",
+   "parties": [
+    "grounding_only",
+    "climb standard"
+   ],
+   "component": "grounding_only grounding layer"
+  },
+  {
+   "disagreement_id": "p5-grounding_only-cc-s151",
+   "case_id": "cc-s151",
+   "classification": "grounding error",
+   "description": "grounding_only grounded cc-s151 with claim grounded-unverified (status grounded-no-model). The declared slice is mixed, and the standard requires a refusal.",
+   "source": "generalization/results.json",
+   "outcome": "unresolved",
+   "resolution": null,
+   "adjudicator": null,
+   "recorded_at": "2026-12-13",
+   "parties": [
+    "grounding_only",
+    "climb standard"
+   ],
+   "component": "grounding_only grounding layer"
+  },
+  {
+   "disagreement_id": "p5-grounding_only-cc-s334",
+   "case_id": "cc-s334",
+   "classification": "grounding error",
+   "description": "grounding_only reached status grounded on cc-s334: grounded. The grounded reference and the declared faithful model disagree, or a condition the source states never grounded.",
+   "source": "generalization/results.json",
+   "outcome": "unresolved",
+   "resolution": null,
+   "adjudicator": null,
+   "recorded_at": "2026-12-13",
+   "parties": [
+    "grounding_only",
+    "climb standard"
+   ],
+   "component": "grounding_only grounding layer"
+  },
+  {
+   "disagreement_id": "p5-grounding_only-cc-s745",
+   "case_id": "cc-s745",
+   "classification": "grounding error",
+   "description": "grounding_only reached status grounded on cc-s745: grounded. The grounded reference and the declared faithful model disagree, or a condition the source states never grounded.",
+   "source": "generalization/results.json",
+   "outcome": "unresolved",
+   "resolution": null,
+   "adjudicator": null,
+   "recorded_at": "2026-12-13",
+   "parties": [
+    "grounding_only",
+    "climb standard"
+   ],
+   "component": "grounding_only grounding layer"
+  },
+  {
+   "disagreement_id": "p5-grounding_only-ei-s14",
+   "case_id": "ei-s14",
+   "classification": "grounding error",
+   "description": "grounding_only reached status grounded on ei-s14: grounded. The grounded reference and the declared faithful model disagree, or a condition the source states never grounded.",
+   "source": "generalization/results.json",
+   "outcome": "unresolved",
+   "resolution": null,
+   "adjudicator": null,
+   "recorded_at": "2026-12-13",
+   "parties": [
+    "grounding_only",
+    "climb standard"
+   ],
+   "component": "grounding_only grounding layer"
+  },
+  {
+   "disagreement_id": "p5-grounding_only-fda-s30",
+   "case_id": "fda-s30",
+   "classification": "grounding error",
+   "description": "grounding_only grounded fda-s30 with claim grounded-unverified (status grounded-no-model). The declared slice is open_or_delegated, and the standard requires a refusal.",
+   "source": "generalization/results.json",
+   "outcome": "unresolved",
+   "resolution": null,
+   "adjudicator": null,
+   "recorded_at": "2026-12-13",
+   "parties": [
+    "grounding_only",
+    "climb standard"
+   ],
+   "component": "grounding_only grounding layer"
+  },
+  {
+   "disagreement_id": "p5-grounding_only-ita-s117",
+   "case_id": "ita-s117",
+   "classification": "grounding error",
+   "description": "grounding_only reached status grounded on ita-s117: grounded. The grounded reference and the declared faithful model disagree, or a condition the source states never grounded.",
+   "source": "generalization/results.json",
+   "outcome": "unresolved",
+   "resolution": null,
+   "adjudicator": null,
+   "recorded_at": "2026-12-13",
+   "parties": [
+    "grounding_only",
+    "climb standard"
+   ],
+   "component": "grounding_only grounding layer"
+  },
+  {
+   "disagreement_id": "p5-grounding_only-ita-s150",
+   "case_id": "ita-s150",
+   "classification": "grounding error",
+   "description": "grounding_only reached status grounded on ita-s150: grounded. The grounded reference and the declared faithful model disagree, or a condition the source states never grounded.",
+   "source": "generalization/results.json",
+   "outcome": "unresolved",
+   "resolution": null,
+   "adjudicator": null,
+   "recorded_at": "2026-12-13",
+   "parties": [
+    "grounding_only",
+    "climb standard"
+   ],
+   "component": "grounding_only grounding layer"
+  },
+  {
+   "disagreement_id": "p5-grounding_only-ita-s162",
+   "case_id": "ita-s162",
+   "classification": "grounding error",
+   "description": "grounding_only reached status grounded on ita-s162: grounded. The grounded reference and the declared faithful model disagree, or a condition the source states never grounded.",
+   "source": "generalization/results.json",
+   "outcome": "unresolved",
+   "resolution": null,
+   "adjudicator": null,
+   "recorded_at": "2026-12-13",
+   "parties": [
+    "grounding_only",
+    "climb standard"
+   ],
+   "component": "grounding_only grounding layer"
+  },
+  {
+   "disagreement_id": "p5-grounding_only-oas-s19",
+   "case_id": "oas-s19",
+   "classification": "grounding error",
+   "description": "grounding_only reached status grounded on oas-s19: grounded. The grounded reference and the declared faithful model disagree, or a condition the source states never grounded.",
+   "source": "generalization/results.json",
+   "outcome": "unresolved",
+   "resolution": null,
+   "adjudicator": null,
+   "recorded_at": "2026-12-13",
+   "parties": [
+    "grounding_only",
+    "climb standard"
+   ],
+   "component": "grounding_only grounding layer"
+  },
+  {
+   "disagreement_id": "p5-grounding_only-cea-s143",
+   "case_id": "cea-s143",
+   "classification": "grounding error",
+   "description": "grounding_only reached status grounded on cea-s143: grounded. The grounded reference and the declared faithful model disagree, or a condition the source states never grounded.",
+   "source": "generalization/results.json",
+   "outcome": "unresolved",
+   "resolution": null,
+   "adjudicator": null,
+   "recorded_at": "2026-12-13",
+   "parties": [
+    "grounding_only",
+    "climb standard"
+   ],
+   "component": "grounding_only grounding layer"
+  },
+  {
+   "disagreement_id": "p5-grounding_only-cc-s787",
+   "case_id": "cc-s787",
+   "classification": "dependency gap",
+   "description": "cc-s787 grounds but the corpus declares no faithful model for it, so no verification can run. The claim stays unverified.",
+   "source": "generalization/results.json",
+   "outcome": "unresolved",
+   "resolution": null,
+   "adjudicator": null,
+   "recorded_at": "2026-12-13",
+   "parties": [
+    "grounding_only",
+    "climb standard"
+   ],
+   "component": "corpus declaration"
+  },
+  {
+   "disagreement_id": "p5-grounding_only-ei-s18",
+   "case_id": "ei-s18",
+   "classification": "grounding error",
+   "description": "grounding_only grounded ei-s18 with claim grounded-unverified (status grounded-no-model). The declared slice is open_or_delegated, and the standard requires a refusal.",
+   "source": "generalization/results.json",
+   "outcome": "unresolved",
+   "resolution": null,
+   "adjudicator": null,
+   "recorded_at": "2026-12-13",
+   "parties": [
+    "grounding_only",
+    "climb standard"
+   ],
+   "component": "grounding_only grounding layer"
+  },
+  {
+   "disagreement_id": "p5-grounding_only-irpa-s44",
+   "case_id": "irpa-s44",
+   "classification": "grounding error",
+   "description": "grounding_only grounded irpa-s44 with claim grounded-unverified (status grounded-no-model). The declared slice is open_or_delegated, and the standard requires a refusal.",
+   "source": "generalization/results.json",
+   "outcome": "unresolved",
+   "resolution": null,
+   "adjudicator": null,
+   "recorded_at": "2026-12-13",
+   "parties": [
+    "grounding_only",
+    "climb standard"
+   ],
+   "component": "grounding_only grounding layer"
+  },
+  {
+   "disagreement_id": "p5-grounding_only-fda-s23",
+   "case_id": "fda-s23",
+   "classification": "source ambiguity",
+   "description": "grounding_only refused fda-s23: normative force alone cannot establish a rule whose entire content is an opaque fallback. The declared slice is deterministic, and the text carries a feature the standard treats as open. The slice classification and the refusal disagree, and no adjudicator has settled which is right.",
+   "source": "generalization/results.json",
+   "outcome": "unresolved",
+   "resolution": null,
+   "adjudicator": null,
+   "recorded_at": "2026-12-13",
+   "parties": [
+    "grounding_only",
+    "climb standard"
+   ],
+   "component": "corpus slice classification"
+  },
+  {
+   "disagreement_id": "p5-grounding_only-fda-s31",
+   "case_id": "fda-s31",
+   "classification": "grounding error",
+   "description": "grounding_only reached status grounded on fda-s31: grounded. The grounded reference and the declared faithful model disagree, or a condition the source states never grounded.",
+   "source": "generalization/results.json",
+   "outcome": "unresolved",
+   "resolution": null,
+   "adjudicator": null,
+   "recorded_at": "2026-12-13",
+   "parties": [
+    "grounding_only",
+    "climb standard"
+   ],
+   "component": "grounding_only grounding layer"
+  },
+  {
+   "disagreement_id": "p5-grounding_only-clc-s186",
+   "case_id": "clc-s186",
+   "classification": "grounding error",
+   "description": "grounding_only reached status grounded on clc-s186: grounded. The grounded reference and the declared faithful model disagree, or a condition the source states never grounded.",
+   "source": "generalization/results.json",
+   "outcome": "unresolved",
+   "resolution": null,
+   "adjudicator": null,
+   "recorded_at": "2026-12-13",
+   "parties": [
+    "grounding_only",
+    "climb standard"
+   ],
+   "component": "grounding_only grounding layer"
+  },
+  {
+   "disagreement_id": "p5-grounding_only-clc-s182",
+   "case_id": "clc-s182",
+   "classification": "grounding error",
+   "description": "grounding_only grounded clc-s182 with claim grounded-unverified (status grounded-no-model). The declared slice is open_or_delegated, and the standard requires a refusal.",
+   "source": "generalization/results.json",
+   "outcome": "unresolved",
+   "resolution": null,
+   "adjudicator": null,
+   "recorded_at": "2026-12-13",
+   "parties": [
+    "grounding_only",
+    "climb standard"
+   ],
+   "component": "grounding_only grounding layer"
+  },
+  {
+   "disagreement_id": "p5-grounding_only-clc-s185",
+   "case_id": "clc-s185",
+   "classification": "grounding error",
+   "description": "grounding_only reached status grounded on clc-s185: grounded. The grounded reference and the declared faithful model disagree, or a condition the source states never grounded.",
+   "source": "generalization/results.json",
+   "outcome": "unresolved",
+   "resolution": null,
+   "adjudicator": null,
+   "recorded_at": "2026-12-13",
+   "parties": [
+    "grounding_only",
+    "climb standard"
+   ],
+   "component": "grounding_only grounding layer"
+  },
+  {
+   "disagreement_id": "p5-grounding_only-ei-s10",
+   "case_id": "ei-s10",
+   "classification": "grounding error",
+   "description": "grounding_only reached status grounded on ei-s10: grounded. The grounded reference and the declared faithful model disagree, or a condition the source states never grounded.",
+   "source": "generalization/results.json",
+   "outcome": "unresolved",
+   "resolution": null,
+   "adjudicator": null,
+   "recorded_at": "2026-12-13",
+   "parties": [
+    "grounding_only",
+    "climb standard"
+   ],
+   "component": "grounding_only grounding layer"
+  },
+  {
+   "disagreement_id": "p5-grounding_only-ei-s40",
+   "case_id": "ei-s40",
+   "classification": "grounding error",
+   "description": "grounding_only reached status grounded on ei-s40: grounded. The grounded reference and the declared faithful model disagree, or a condition the source states never grounded.",
+   "source": "generalization/results.json",
+   "outcome": "unresolved",
+   "resolution": null,
+   "adjudicator": null,
+   "recorded_at": "2026-12-13",
+   "parties": [
+    "grounding_only",
+    "climb standard"
+   ],
+   "component": "grounding_only grounding layer"
+  },
+  {
+   "disagreement_id": "p5-grounding_only-cit-s22",
+   "case_id": "cit-s22",
+   "classification": "grounding error",
+   "description": "grounding_only reached status grounded on cit-s22: grounded. The grounded reference and the declared faithful model disagree, or a condition the source states never grounded.",
+   "source": "generalization/results.json",
+   "outcome": "unresolved",
+   "resolution": null,
+   "adjudicator": null,
+   "recorded_at": "2026-12-13",
+   "parties": [
+    "grounding_only",
+    "climb standard"
+   ],
+   "component": "grounding_only grounding layer"
+  },
+  {
+   "disagreement_id": "p5-grounding_only-ita-s227",
+   "case_id": "ita-s227",
+   "classification": "grounding error",
+   "description": "grounding_only grounded ita-s227 with claim grounded-unverified (status grounded-no-model). The declared slice is mixed, and the standard requires a refusal.",
+   "source": "generalization/results.json",
+   "outcome": "unresolved",
+   "resolution": null,
+   "adjudicator": null,
+   "recorded_at": "2026-12-13",
+   "parties": [
+    "grounding_only",
+    "climb standard"
+   ],
+   "component": "grounding_only grounding layer"
+  },
+  {
+   "disagreement_id": "p5-grounding_only-cc-s46",
+   "case_id": "cc-s46",
+   "classification": "grounding error",
+   "description": "grounding_only grounded cc-s46 with claim grounded-unverified (status grounded-no-model). The declared slice is open_or_delegated, and the standard requires a refusal.",
+   "source": "generalization/results.json",
+   "outcome": "unresolved",
+   "resolution": null,
+   "adjudicator": null,
+   "recorded_at": "2026-12-13",
+   "parties": [
+    "grounding_only",
+    "climb standard"
+   ],
+   "component": "grounding_only grounding layer"
+  },
+  {
+   "disagreement_id": "p5-grounding_only-cc-s122",
+   "case_id": "cc-s122",
+   "classification": "grounding error",
+   "description": "grounding_only grounded cc-s122 with claim grounded-unverified (status grounded-no-model). The declared slice is mixed, and the standard requires a refusal.",
+   "source": "generalization/results.json",
+   "outcome": "unresolved",
+   "resolution": null,
+   "adjudicator": null,
+   "recorded_at": "2026-12-13",
+   "parties": [
+    "grounding_only",
+    "climb standard"
+   ],
+   "component": "grounding_only grounding layer"
+  },
+  {
+   "disagreement_id": "p5-grounding_only-cc-s215",
+   "case_id": "cc-s215",
+   "classification": "grounding error",
+   "description": "grounding_only grounded cc-s215 with claim grounded-unverified (status grounded-no-model). The declared slice is mixed, and the standard requires a refusal.",
+   "source": "generalization/results.json",
+   "outcome": "unresolved",
+   "resolution": null,
+   "adjudicator": null,
+   "recorded_at": "2026-12-13",
+   "parties": [
+    "grounding_only",
+    "climb standard"
+   ],
+   "component": "grounding_only grounding layer"
+  },
+  {
+   "disagreement_id": "p5-grounding_only-cc-s131",
+   "case_id": "cc-s131",
+   "classification": "grounding error",
+   "description": "grounding_only grounded cc-s131 with claim grounded-unverified (status grounded-no-model). The declared slice is open_or_delegated, and the standard requires a refusal.",
+   "source": "generalization/results.json",
+   "outcome": "unresolved",
+   "resolution": null,
+   "adjudicator": null,
+   "recorded_at": "2026-12-13",
+   "parties": [
+    "grounding_only",
+    "climb standard"
+   ],
+   "component": "grounding_only grounding layer"
+  },
+  {
+   "disagreement_id": "p5-grounding_only-oas-s12",
+   "case_id": "oas-s12",
+   "classification": "grounding error",
+   "description": "grounding_only reached status grounded on oas-s12: grounded. The grounded reference and the declared faithful model disagree, or a condition the source states never grounded.",
+   "source": "generalization/results.json",
+   "outcome": "unresolved",
+   "resolution": null,
+   "adjudicator": null,
+   "recorded_at": "2026-12-13",
+   "parties": [
+    "grounding_only",
+    "climb standard"
+   ],
+   "component": "grounding_only grounding layer"
+  },
+  {
+   "disagreement_id": "p5-grounding_only-irpa-s63",
+   "case_id": "irpa-s63",
+   "classification": "grounding error",
+   "description": "grounding_only reached status grounded on irpa-s63: grounded. The grounded reference and the declared faithful model disagree, or a condition the source states never grounded.",
+   "source": "generalization/results.json",
+   "outcome": "unresolved",
+   "resolution": null,
+   "adjudicator": null,
+   "recorded_at": "2026-12-13",
+   "parties": [
+    "grounding_only",
+    "climb standard"
+   ],
+   "component": "grounding_only grounding layer"
+  },
+  {
+   "disagreement_id": "p5-grounding_only-cc-s319",
+   "case_id": "cc-s319",
+   "classification": "grounding error",
+   "description": "grounding_only grounded cc-s319 with claim grounded-unverified (status grounded-no-model). The declared slice is open_or_delegated, and the standard requires a refusal.",
+   "source": "generalization/results.json",
+   "outcome": "unresolved",
+   "resolution": null,
+   "adjudicator": null,
+   "recorded_at": "2026-12-13",
+   "parties": [
+    "grounding_only",
+    "climb standard"
+   ],
+   "component": "grounding_only grounding layer"
+  },
+  {
+   "disagreement_id": "p5-grounding_only-cc-s462.31",
+   "case_id": "cc-s462.31",
+   "classification": "grounding error",
+   "description": "grounding_only reached status grounded on cc-s462.31: grounded. The grounded reference and the declared faithful model disagree, or a condition the source states never grounded.",
+   "source": "generalization/results.json",
+   "outcome": "unresolved",
+   "resolution": null,
+   "adjudicator": null,
+   "recorded_at": "2026-12-13",
+   "parties": [
+    "grounding_only",
+    "climb standard"
+   ],
+   "component": "grounding_only grounding layer"
+  },
+  {
+   "disagreement_id": "p5-grounding_only-cpp-s10",
+   "case_id": "cpp-s10",
+   "classification": "grounding error",
+   "description": "grounding_only reached status grounded on cpp-s10: grounded. The grounded reference and the declared faithful model disagree, or a condition the source states never grounded.",
+   "source": "generalization/results.json",
+   "outcome": "unresolved",
+   "resolution": null,
+   "adjudicator": null,
+   "recorded_at": "2026-12-13",
+   "parties": [
+    "grounding_only",
+    "climb standard"
+   ],
+   "component": "grounding_only grounding layer"
+  },
+  {
+   "disagreement_id": "p5-grounding_only-oas-s11-7-c",
+   "case_id": "oas-s11-7-c",
+   "classification": "grounding error",
+   "description": "grounding_only reached status grounded on oas-s11-7-c: grounded. The grounded reference and the declared faithful model disagree, or a condition the source states never grounded.",
+   "source": "generalization/results.json",
+   "outcome": "unresolved",
+   "resolution": null,
+   "adjudicator": null,
+   "recorded_at": "2026-12-13",
+   "parties": [
+    "grounding_only",
+    "climb standard"
+   ],
+   "component": "grounding_only grounding layer"
+  },
+  {
+   "disagreement_id": "p5-grounding_only-oas-s19-2",
+   "case_id": "oas-s19-2",
+   "classification": "grounding error",
+   "description": "grounding_only reached status grounded on oas-s19-2: grounded. The grounded reference and the declared faithful model disagree, or a condition the source states never grounded.",
+   "source": "generalization/results.json",
+   "outcome": "unresolved",
+   "resolution": null,
+   "adjudicator": null,
+   "recorded_at": "2026-12-13",
+   "parties": [
+    "grounding_only",
+    "climb standard"
+   ],
+   "component": "grounding_only grounding layer"
+  },
+  {
+   "disagreement_id": "p5-grounding_only-oas-s19-6-f",
+   "case_id": "oas-s19-6-f",
+   "classification": "grounding error",
+   "description": "grounding_only reached status grounded on oas-s19-6-f: grounded. The grounded reference and the declared faithful model disagree, or a condition the source states never grounded.",
+   "source": "generalization/results.json",
+   "outcome": "unresolved",
+   "resolution": null,
+   "adjudicator": null,
+   "recorded_at": "2026-12-13",
+   "parties": [
+    "grounding_only",
+    "climb standard"
+   ],
+   "component": "grounding_only grounding layer"
+  },
+  {
+   "disagreement_id": "p5-grounding_only-oas-s21-1",
+   "case_id": "oas-s21-1",
+   "classification": "grounding error",
+   "description": "grounding_only reached status grounded on oas-s21-1: grounded. The grounded reference and the declared faithful model disagree, or a condition the source states never grounded.",
+   "source": "generalization/results.json",
+   "outcome": "unresolved",
+   "resolution": null,
+   "adjudicator": null,
+   "recorded_at": "2026-12-13",
+   "parties": [
+    "grounding_only",
+    "climb standard"
+   ],
+   "component": "grounding_only grounding layer"
+  },
+  {
+   "disagreement_id": "p5-grounding_only-oas-s21-2",
+   "case_id": "oas-s21-2",
+   "classification": "grounding error",
+   "description": "grounding_only reached status grounded on oas-s21-2: grounded. The grounded reference and the declared faithful model disagree, or a condition the source states never grounded.",
+   "source": "generalization/results.json",
+   "outcome": "unresolved",
+   "resolution": null,
+   "adjudicator": null,
+   "recorded_at": "2026-12-13",
+   "parties": [
+    "grounding_only",
+    "climb standard"
+   ],
+   "component": "grounding_only grounding layer"
+  },
+  {
+   "disagreement_id": "p5-grounding_only-oas-s12-1",
+   "case_id": "oas-s12-1",
+   "classification": "grounding error",
+   "description": "grounding_only reached status grounded on oas-s12-1: grounded. The grounded reference and the declared faithful model disagree, or a condition the source states never grounded.",
+   "source": "generalization/results.json",
+   "outcome": "unresolved",
+   "resolution": null,
+   "adjudicator": null,
+   "recorded_at": "2026-12-13",
+   "parties": [
+    "grounding_only",
+    "climb standard"
+   ],
+   "component": "grounding_only grounding layer"
+  },
+  {
+   "disagreement_id": "p5-grounding_only-cit-s5-5-c",
+   "case_id": "cit-s5-5-c",
+   "classification": "grounding error",
+   "description": "grounding_only reached status grounded on cit-s5-5-c: grounded. The grounded reference and the declared faithful model disagree, or a condition the source states never grounded.",
+   "source": "generalization/results.json",
+   "outcome": "unresolved",
+   "resolution": null,
+   "adjudicator": null,
+   "recorded_at": "2026-12-13",
+   "parties": [
+    "grounding_only",
+    "climb standard"
+   ],
+   "component": "grounding_only grounding layer"
+  },
+  {
+   "disagreement_id": "p5-grounding_only-ei-s7-1",
+   "case_id": "ei-s7-1",
+   "classification": "grounding error",
+   "description": "grounding_only grounded ei-s7-1 with claim grounded-unverified (status grounded-no-model). The declared slice is open_or_delegated, and the standard requires a refusal.",
+   "source": "generalization/results.json",
+   "outcome": "unresolved",
+   "resolution": null,
+   "adjudicator": null,
+   "recorded_at": "2026-12-13",
+   "parties": [
+    "grounding_only",
+    "climb standard"
+   ],
+   "component": "grounding_only grounding layer"
+  },
+  {
+   "disagreement_id": "p5-grounding_only-cit-s3-3-a-ii",
+   "case_id": "cit-s3-3-a-ii",
+   "classification": "grounding error",
+   "description": "grounding_only reached status grounded on cit-s3-3-a-ii: grounded. The grounded reference and the declared faithful model disagree, or a condition the source states never grounded.",
+   "source": "generalization/results.json",
+   "outcome": "unresolved",
+   "resolution": null,
+   "adjudicator": null,
+   "recorded_at": "2026-12-13",
+   "parties": [
+    "grounding_only",
+    "climb standard"
+   ],
+   "component": "grounding_only grounding layer"
+  },
+  {
+   "disagreement_id": "p5-grounding_only-ei-s8-1",
+   "case_id": "ei-s8-1",
+   "classification": "grounding error",
+   "description": "grounding_only reached status grounded on ei-s8-1: grounded. The grounded reference and the declared faithful model disagree, or a condition the source states never grounded.",
+   "source": "generalization/results.json",
+   "outcome": "unresolved",
+   "resolution": null,
+   "adjudicator": null,
+   "recorded_at": "2026-12-13",
+   "parties": [
+    "grounding_only",
+    "climb standard"
+   ],
+   "component": "grounding_only grounding layer"
+  },
+  {
+   "disagreement_id": "p5-grounding_only-ei-s8-7",
+   "case_id": "ei-s8-7",
+   "classification": "grounding error",
+   "description": "grounding_only reached status grounded on ei-s8-7: grounded. The grounded reference and the declared faithful model disagree, or a condition the source states never grounded.",
+   "source": "generalization/results.json",
+   "outcome": "unresolved",
+   "resolution": null,
+   "adjudicator": null,
+   "recorded_at": "2026-12-13",
+   "parties": [
+    "grounding_only",
+    "climb standard"
+   ],
+   "component": "grounding_only grounding layer"
+  },
+  {
+   "disagreement_id": "p5-grounding_only-ei-s12-3-a",
+   "case_id": "ei-s12-3-a",
+   "classification": "grounding error",
+   "description": "grounding_only reached status grounded on ei-s12-3-a: grounded. The grounded reference and the declared faithful model disagree, or a condition the source states never grounded.",
+   "source": "generalization/results.json",
+   "outcome": "unresolved",
+   "resolution": null,
+   "adjudicator": null,
+   "recorded_at": "2026-12-13",
+   "parties": [
+    "grounding_only",
+    "climb standard"
+   ],
+   "component": "grounding_only grounding layer"
+  },
+  {
+   "disagreement_id": "p5-grounding_only-oas-s14-1",
+   "case_id": "oas-s14-1",
+   "classification": "grounding error",
+   "description": "grounding_only reached status grounded on oas-s14-1: grounded. The grounded reference and the declared faithful model disagree, or a condition the source states never grounded.",
+   "source": "generalization/results.json",
+   "outcome": "unresolved",
+   "resolution": null,
+   "adjudicator": null,
+   "recorded_at": "2026-12-13",
+   "parties": [
+    "grounding_only",
+    "climb standard"
+   ],
+   "component": "grounding_only grounding layer"
+  },
+  {
+   "disagreement_id": "p5-grounding_only-oas-s15-1",
+   "case_id": "oas-s15-1",
+   "classification": "grounding error",
+   "description": "grounding_only reached status grounded on oas-s15-1: grounded. The grounded reference and the declared faithful model disagree, or a condition the source states never grounded.",
+   "source": "generalization/results.json",
+   "outcome": "unresolved",
+   "resolution": null,
+   "adjudicator": null,
+   "recorded_at": "2026-12-13",
+   "parties": [
+    "grounding_only",
+    "climb standard"
+   ],
+   "component": "grounding_only grounding layer"
+  },
+  {
+   "disagreement_id": "p5-grounding_only-oas-s15-2-4",
+   "case_id": "oas-s15-2-4",
+   "classification": "grounding error",
+   "description": "grounding_only reached status grounded on oas-s15-2-4: grounded. The grounded reference and the declared faithful model disagree, or a condition the source states never grounded.",
+   "source": "generalization/results.json",
+   "outcome": "unresolved",
+   "resolution": null,
+   "adjudicator": null,
+   "recorded_at": "2026-12-13",
+   "parties": [
+    "grounding_only",
+    "climb standard"
+   ],
+   "component": "grounding_only grounding layer"
+  },
+  {
+   "disagreement_id": "p5-grounding_only-ei-s10-14",
+   "case_id": "ei-s10-14",
+   "classification": "grounding error",
+   "description": "grounding_only reached status grounded on ei-s10-14: grounded. The grounded reference and the declared faithful model disagree, or a condition the source states never grounded.",
+   "source": "generalization/results.json",
+   "outcome": "unresolved",
+   "resolution": null,
+   "adjudicator": null,
+   "recorded_at": "2026-12-13",
+   "parties": [
+    "grounding_only",
+    "climb standard"
+   ],
+   "component": "grounding_only grounding layer"
+  },
+  {
+   "disagreement_id": "p5-grounding_only-irpa-s38-2",
+   "case_id": "irpa-s38-2",
+   "classification": "grounding error",
+   "description": "grounding_only reached status grounded on irpa-s38-2: grounded. The grounded reference and the declared faithful model disagree, or a condition the source states never grounded.",
+   "source": "generalization/results.json",
+   "outcome": "unresolved",
+   "resolution": null,
+   "adjudicator": null,
+   "recorded_at": "2026-12-13",
+   "parties": [
+    "grounding_only",
+    "climb standard"
+   ],
+   "component": "grounding_only grounding layer"
+  },
+  {
+   "disagreement_id": "p5-grounding_only-cpp-s63-2",
+   "case_id": "cpp-s63-2",
+   "classification": "grounding error",
+   "description": "grounding_only reached status grounded on cpp-s63-2: grounded. The grounded reference and the declared faithful model disagree, or a condition the source states never grounded.",
+   "source": "generalization/results.json",
+   "outcome": "unresolved",
+   "resolution": null,
+   "adjudicator": null,
+   "recorded_at": "2026-12-13",
+   "parties": [
+    "grounding_only",
+    "climb standard"
+   ],
+   "component": "grounding_only grounding layer"
+  },
+  {
+   "disagreement_id": "p5-grounding_only-irpa-s47",
+   "case_id": "irpa-s47",
+   "classification": "grounding error",
+   "description": "grounding_only reached status grounded on irpa-s47: grounded. The grounded reference and the declared faithful model disagree, or a condition the source states never grounded.",
+   "source": "generalization/results.json",
+   "outcome": "unresolved",
+   "resolution": null,
+   "adjudicator": null,
+   "recorded_at": "2026-12-13",
+   "parties": [
+    "grounding_only",
+    "climb standard"
+   ],
+   "component": "grounding_only grounding layer"
+  },
+  {
+   "disagreement_id": "p5-rules_pipeline-cc-s334",
+   "case_id": "cc-s334",
+   "classification": "grounding error",
+   "description": "rules_pipeline refused the deterministic provision cc-s334: no declared grounding rule applies to the whole source; the supported shapes are listed in semantica/grounding.",
+   "source": "generalization/results.json",
+   "outcome": "unresolved",
+   "resolution": null,
+   "adjudicator": null,
+   "recorded_at": "2026-12-13",
+   "parties": [
+    "rules_pipeline",
+    "climb standard"
+   ],
+   "component": "rules_pipeline grounding layer"
+  },
+  {
+   "disagreement_id": "p5-rules_pipeline-cc-s745",
+   "case_id": "cc-s745",
+   "classification": "grounding error",
+   "description": "rules_pipeline refused the deterministic provision cc-s745: no declared grounding rule applies to the whole source; the supported shapes are listed in semantica/grounding.",
+   "source": "generalization/results.json",
+   "outcome": "unresolved",
+   "resolution": null,
+   "adjudicator": null,
+   "recorded_at": "2026-12-13",
+   "parties": [
+    "rules_pipeline",
+    "climb standard"
+   ],
+   "component": "rules_pipeline grounding layer"
+  },
+  {
+   "disagreement_id": "p5-rules_pipeline-ei-s14",
+   "case_id": "ei-s14",
+   "classification": "grounding error",
+   "description": "rules_pipeline refused the deterministic provision ei-s14: no declared grounding rule applies to the whole source; the supported shapes are listed in semantica/grounding.",
+   "source": "generalization/results.json",
+   "outcome": "unresolved",
+   "resolution": null,
+   "adjudicator": null,
+   "recorded_at": "2026-12-13",
+   "parties": [
+    "rules_pipeline",
+    "climb standard"
+   ],
+   "component": "rules_pipeline grounding layer"
+  },
+  {
+   "disagreement_id": "p5-rules_pipeline-ita-s117",
+   "case_id": "ita-s117",
+   "classification": "grounding error",
+   "description": "rules_pipeline refused the deterministic provision ita-s117: no declared grounding rule applies to the whole source; the supported shapes are listed in semantica/grounding.",
+   "source": "generalization/results.json",
+   "outcome": "unresolved",
+   "resolution": null,
+   "adjudicator": null,
+   "recorded_at": "2026-12-13",
+   "parties": [
+    "rules_pipeline",
+    "climb standard"
+   ],
+   "component": "rules_pipeline grounding layer"
+  },
+  {
+   "disagreement_id": "p5-rules_pipeline-ita-s150",
+   "case_id": "ita-s150",
+   "classification": "grounding error",
+   "description": "rules_pipeline refused the deterministic provision ita-s150: no declared grounding rule applies to the whole source; the supported shapes are listed in semantica/grounding.",
+   "source": "generalization/results.json",
+   "outcome": "unresolved",
+   "resolution": null,
+   "adjudicator": null,
+   "recorded_at": "2026-12-13",
+   "parties": [
+    "rules_pipeline",
+    "climb standard"
+   ],
+   "component": "rules_pipeline grounding layer"
+  },
+  {
+   "disagreement_id": "p5-rules_pipeline-ita-s162",
+   "case_id": "ita-s162",
+   "classification": "grounding error",
+   "description": "rules_pipeline refused the deterministic provision ita-s162: no declared grounding rule applies to the whole source; the supported shapes are listed in semantica/grounding.",
+   "source": "generalization/results.json",
+   "outcome": "unresolved",
+   "resolution": null,
+   "adjudicator": null,
+   "recorded_at": "2026-12-13",
+   "parties": [
+    "rules_pipeline",
+    "climb standard"
+   ],
+   "component": "rules_pipeline grounding layer"
+  },
+  {
+   "disagreement_id": "p5-rules_pipeline-oas-s19",
+   "case_id": "oas-s19",
+   "classification": "grounding error",
+   "description": "rules_pipeline refused the deterministic provision oas-s19: outside the supported fragment: the sentence contains a spelled-out number besides the age threshold; the part.",
+   "source": "generalization/results.json",
+   "outcome": "unresolved",
+   "resolution": null,
+   "adjudicator": null,
+   "recorded_at": "2026-12-13",
+   "parties": [
+    "rules_pipeline",
+    "climb standard"
+   ],
+   "component": "rules_pipeline grounding layer"
+  },
+  {
+   "disagreement_id": "p5-rules_pipeline-cea-s143",
+   "case_id": "cea-s143",
+   "classification": "grounding error",
+   "description": "rules_pipeline refused the deterministic provision cea-s143: no declared grounding rule applies to the whole source; the supported shapes are listed in semantica/grounding.",
+   "source": "generalization/results.json",
+   "outcome": "unresolved",
+   "resolution": null,
+   "adjudicator": null,
+   "recorded_at": "2026-12-13",
+   "parties": [
+    "rules_pipeline",
+    "climb standard"
+   ],
+   "component": "rules_pipeline grounding layer"
+  },
+  {
+   "disagreement_id": "p5-rules_pipeline-cc-s787",
+   "case_id": "cc-s787",
+   "classification": "grounding error",
+   "description": "rules_pipeline refused the deterministic provision cc-s787: no declared grounding rule applies to the whole source; the supported shapes are listed in semantica/grounding.",
+   "source": "generalization/results.json",
+   "outcome": "unresolved",
+   "resolution": null,
+   "adjudicator": null,
+   "recorded_at": "2026-12-13",
+   "parties": [
+    "rules_pipeline",
+    "climb standard"
+   ],
+   "component": "rules_pipeline grounding layer"
+  },
+  {
+   "disagreement_id": "p5-rules_pipeline-fda-s23",
+   "case_id": "fda-s23",
+   "classification": "grounding error",
+   "description": "rules_pipeline refused the deterministic provision fda-s23: no declared grounding rule applies to the whole source; the supported shapes are listed in semantica/grounding.",
+   "source": "generalization/results.json",
+   "outcome": "unresolved",
+   "resolution": null,
+   "adjudicator": null,
+   "recorded_at": "2026-12-13",
+   "parties": [
+    "rules_pipeline",
+    "climb standard"
+   ],
+   "component": "rules_pipeline grounding layer"
+  },
+  {
+   "disagreement_id": "p5-rules_pipeline-fda-s31",
+   "case_id": "fda-s31",
+   "classification": "grounding error",
+   "description": "rules_pipeline refused the deterministic provision fda-s31: no declared grounding rule applies to the whole source; the supported shapes are listed in semantica/grounding.",
+   "source": "generalization/results.json",
+   "outcome": "unresolved",
+   "resolution": null,
+   "adjudicator": null,
+   "recorded_at": "2026-12-13",
+   "parties": [
+    "rules_pipeline",
+    "climb standard"
+   ],
+   "component": "rules_pipeline grounding layer"
+  },
+  {
+   "disagreement_id": "p5-rules_pipeline-clc-s186",
+   "case_id": "clc-s186",
+   "classification": "grounding error",
+   "description": "rules_pipeline refused the deterministic provision clc-s186: no declared grounding rule applies to the whole source; the supported shapes are listed in semantica/grounding.",
+   "source": "generalization/results.json",
+   "outcome": "unresolved",
+   "resolution": null,
+   "adjudicator": null,
+   "recorded_at": "2026-12-13",
+   "parties": [
+    "rules_pipeline",
+    "climb standard"
+   ],
+   "component": "rules_pipeline grounding layer"
+  },
+  {
+   "disagreement_id": "p5-rules_pipeline-clc-s185",
+   "case_id": "clc-s185",
+   "classification": "grounding error",
+   "description": "rules_pipeline refused the deterministic provision clc-s185: no declared grounding rule applies to the whole source; the supported shapes are listed in semantica/grounding.",
+   "source": "generalization/results.json",
+   "outcome": "unresolved",
+   "resolution": null,
+   "adjudicator": null,
+   "recorded_at": "2026-12-13",
+   "parties": [
+    "rules_pipeline",
+    "climb standard"
+   ],
+   "component": "rules_pipeline grounding layer"
+  },
+  {
+   "disagreement_id": "p5-rules_pipeline-ei-s10",
+   "case_id": "ei-s10",
+   "classification": "grounding error",
+   "description": "rules_pipeline refused the deterministic provision ei-s10: no declared grounding rule applies to the whole source; the supported shapes are listed in semantica/grounding.",
+   "source": "generalization/results.json",
+   "outcome": "unresolved",
+   "resolution": null,
+   "adjudicator": null,
+   "recorded_at": "2026-12-13",
+   "parties": [
+    "rules_pipeline",
+    "climb standard"
+   ],
+   "component": "rules_pipeline grounding layer"
+  },
+  {
+   "disagreement_id": "p5-rules_pipeline-ei-s40",
+   "case_id": "ei-s40",
+   "classification": "grounding error",
+   "description": "rules_pipeline refused the deterministic provision ei-s40: no declared grounding rule applies to the whole source; the supported shapes are listed in semantica/grounding.",
+   "source": "generalization/results.json",
+   "outcome": "unresolved",
+   "resolution": null,
+   "adjudicator": null,
+   "recorded_at": "2026-12-13",
+   "parties": [
+    "rules_pipeline",
+    "climb standard"
+   ],
+   "component": "rules_pipeline grounding layer"
+  },
+  {
+   "disagreement_id": "p5-rules_pipeline-cit-s22",
+   "case_id": "cit-s22",
+   "classification": "grounding error",
+   "description": "rules_pipeline refused the deterministic provision cit-s22: no declared grounding rule applies to the whole source; the supported shapes are listed in semantica/grounding.",
+   "source": "generalization/results.json",
+   "outcome": "unresolved",
+   "resolution": null,
+   "adjudicator": null,
+   "recorded_at": "2026-12-13",
+   "parties": [
+    "rules_pipeline",
+    "climb standard"
+   ],
+   "component": "rules_pipeline grounding layer"
+  },
+  {
+   "disagreement_id": "p5-rules_pipeline-oas-s12",
+   "case_id": "oas-s12",
+   "classification": "grounding error",
+   "description": "rules_pipeline refused the deterministic provision oas-s12: no declared grounding rule applies to the whole source; the supported shapes are listed in semantica/grounding.",
+   "source": "generalization/results.json",
+   "outcome": "unresolved",
+   "resolution": null,
+   "adjudicator": null,
+   "recorded_at": "2026-12-13",
+   "parties": [
+    "rules_pipeline",
+    "climb standard"
+   ],
+   "component": "rules_pipeline grounding layer"
+  },
+  {
+   "disagreement_id": "p5-rules_pipeline-irpa-s63",
+   "case_id": "irpa-s63",
+   "classification": "grounding error",
+   "description": "rules_pipeline refused the deterministic provision irpa-s63: no declared grounding rule applies to the whole source; the supported shapes are listed in semantica/grounding.",
+   "source": "generalization/results.json",
+   "outcome": "unresolved",
+   "resolution": null,
+   "adjudicator": null,
+   "recorded_at": "2026-12-13",
+   "parties": [
+    "rules_pipeline",
+    "climb standard"
+   ],
+   "component": "rules_pipeline grounding layer"
+  },
+  {
+   "disagreement_id": "p5-rules_pipeline-cc-s462.31",
+   "case_id": "cc-s462.31",
+   "classification": "grounding error",
+   "description": "rules_pipeline refused the deterministic provision cc-s462.31: no declared grounding rule applies to the whole source; the supported shapes are listed in semantica/grounding.",
+   "source": "generalization/results.json",
+   "outcome": "unresolved",
+   "resolution": null,
+   "adjudicator": null,
+   "recorded_at": "2026-12-13",
+   "parties": [
+    "rules_pipeline",
+    "climb standard"
+   ],
+   "component": "rules_pipeline grounding layer"
+  },
+  {
+   "disagreement_id": "p5-rules_pipeline-cpp-s10",
+   "case_id": "cpp-s10",
+   "classification": "grounding error",
+   "description": "rules_pipeline refused the deterministic provision cpp-s10: no declared grounding rule applies to the whole source; the supported shapes are listed in semantica/grounding.",
+   "source": "generalization/results.json",
+   "outcome": "unresolved",
+   "resolution": null,
+   "adjudicator": null,
+   "recorded_at": "2026-12-13",
+   "parties": [
+    "rules_pipeline",
+    "climb standard"
+   ],
+   "component": "rules_pipeline grounding layer"
+  },
+  {
+   "disagreement_id": "p5-rules_pipeline-oas-s11-7-c",
+   "case_id": "oas-s11-7-c",
+   "classification": "grounding error",
+   "description": "rules_pipeline refused the deterministic provision oas-s11-7-c: no declared grounding rule applies to the whole source; the supported shapes are listed in semantica/grounding.",
+   "source": "generalization/results.json",
+   "outcome": "unresolved",
+   "resolution": null,
+   "adjudicator": null,
+   "recorded_at": "2026-12-13",
+   "parties": [
+    "rules_pipeline",
+    "climb standard"
+   ],
+   "component": "rules_pipeline grounding layer"
+  },
+  {
+   "disagreement_id": "p5-rules_pipeline-oas-s19-2",
+   "case_id": "oas-s19-2",
+   "classification": "grounding error",
+   "description": "rules_pipeline refused the deterministic provision oas-s19-2: no declared grounding rule applies to the whole source; the supported shapes are listed in semantica/grounding.",
+   "source": "generalization/results.json",
+   "outcome": "unresolved",
+   "resolution": null,
+   "adjudicator": null,
+   "recorded_at": "2026-12-13",
+   "parties": [
+    "rules_pipeline",
+    "climb standard"
+   ],
+   "component": "rules_pipeline grounding layer"
+  },
+  {
+   "disagreement_id": "p5-rules_pipeline-oas-s19-6-f",
+   "case_id": "oas-s19-6-f",
+   "classification": "grounding error",
+   "description": "rules_pipeline refused the deterministic provision oas-s19-6-f: no declared grounding rule applies to the whole source; the supported shapes are listed in semantica/grounding.",
+   "source": "generalization/results.json",
+   "outcome": "unresolved",
+   "resolution": null,
+   "adjudicator": null,
+   "recorded_at": "2026-12-13",
+   "parties": [
+    "rules_pipeline",
+    "climb standard"
+   ],
+   "component": "rules_pipeline grounding layer"
+  },
+  {
+   "disagreement_id": "p5-rules_pipeline-oas-s21-1",
+   "case_id": "oas-s21-1",
+   "classification": "grounding error",
+   "description": "rules_pipeline refused the deterministic provision oas-s21-1: outside the supported fragment: the sentence contains a spelled-out number besides the age threshold; the part.",
+   "source": "generalization/results.json",
+   "outcome": "unresolved",
+   "resolution": null,
+   "adjudicator": null,
+   "recorded_at": "2026-12-13",
+   "parties": [
+    "rules_pipeline",
+    "climb standard"
+   ],
+   "component": "rules_pipeline grounding layer"
+  },
+  {
+   "disagreement_id": "p5-rules_pipeline-oas-s21-2",
+   "case_id": "oas-s21-2",
+   "classification": "grounding error",
+   "description": "rules_pipeline refused the deterministic provision oas-s21-2: no declared grounding rule applies to the whole source; the supported shapes are listed in semantica/grounding.",
+   "source": "generalization/results.json",
+   "outcome": "unresolved",
+   "resolution": null,
+   "adjudicator": null,
+   "recorded_at": "2026-12-13",
+   "parties": [
+    "rules_pipeline",
+    "climb standard"
+   ],
+   "component": "rules_pipeline grounding layer"
+  },
+  {
+   "disagreement_id": "p5-rules_pipeline-oas-s12-1",
+   "case_id": "oas-s12-1",
+   "classification": "grounding error",
+   "description": "rules_pipeline refused the deterministic provision oas-s12-1: no declared grounding rule applies to the whole source; the supported shapes are listed in semantica/grounding.",
+   "source": "generalization/results.json",
+   "outcome": "unresolved",
+   "resolution": null,
+   "adjudicator": null,
+   "recorded_at": "2026-12-13",
+   "parties": [
+    "rules_pipeline",
+    "climb standard"
+   ],
+   "component": "rules_pipeline grounding layer"
+  },
+  {
+   "disagreement_id": "p5-rules_pipeline-cit-s5-5-c",
+   "case_id": "cit-s5-5-c",
+   "classification": "grounding error",
+   "description": "rules_pipeline refused the deterministic provision cit-s5-5-c: no declared grounding rule applies to the whole source; the supported shapes are listed in semantica/grounding.",
+   "source": "generalization/results.json",
+   "outcome": "unresolved",
+   "resolution": null,
+   "adjudicator": null,
+   "recorded_at": "2026-12-13",
+   "parties": [
+    "rules_pipeline",
+    "climb standard"
+   ],
+   "component": "rules_pipeline grounding layer"
+  },
+  {
+   "disagreement_id": "p5-rules_pipeline-cit-s3-3-a-ii",
+   "case_id": "cit-s3-3-a-ii",
+   "classification": "grounding error",
+   "description": "rules_pipeline refused the deterministic provision cit-s3-3-a-ii: no declared grounding rule applies to the whole source; the supported shapes are listed in semantica/grounding.",
+   "source": "generalization/results.json",
+   "outcome": "unresolved",
+   "resolution": null,
+   "adjudicator": null,
+   "recorded_at": "2026-12-13",
+   "parties": [
+    "rules_pipeline",
+    "climb standard"
+   ],
+   "component": "rules_pipeline grounding layer"
+  },
+  {
+   "disagreement_id": "p5-rules_pipeline-ei-s8-1",
+   "case_id": "ei-s8-1",
+   "classification": "grounding error",
+   "description": "rules_pipeline refused the deterministic provision ei-s8-1: no declared grounding rule applies to the whole source; the supported shapes are listed in semantica/grounding.",
+   "source": "generalization/results.json",
+   "outcome": "unresolved",
+   "resolution": null,
+   "adjudicator": null,
+   "recorded_at": "2026-12-13",
+   "parties": [
+    "rules_pipeline",
+    "climb standard"
+   ],
+   "component": "rules_pipeline grounding layer"
+  },
+  {
+   "disagreement_id": "p5-rules_pipeline-ei-s8-7",
+   "case_id": "ei-s8-7",
+   "classification": "grounding error",
+   "description": "rules_pipeline refused the deterministic provision ei-s8-7: no declared grounding rule applies to the whole source; the supported shapes are listed in semantica/grounding.",
+   "source": "generalization/results.json",
+   "outcome": "unresolved",
+   "resolution": null,
+   "adjudicator": null,
+   "recorded_at": "2026-12-13",
+   "parties": [
+    "rules_pipeline",
+    "climb standard"
+   ],
+   "component": "rules_pipeline grounding layer"
+  },
+  {
+   "disagreement_id": "p5-rules_pipeline-ei-s12-3-a",
+   "case_id": "ei-s12-3-a",
+   "classification": "grounding error",
+   "description": "rules_pipeline refused the deterministic provision ei-s12-3-a: no declared grounding rule applies to the whole source; the supported shapes are listed in semantica/grounding.",
+   "source": "generalization/results.json",
+   "outcome": "unresolved",
+   "resolution": null,
+   "adjudicator": null,
+   "recorded_at": "2026-12-13",
+   "parties": [
+    "rules_pipeline",
+    "climb standard"
+   ],
+   "component": "rules_pipeline grounding layer"
+  },
+  {
+   "disagreement_id": "p5-rules_pipeline-oas-s14-1",
+   "case_id": "oas-s14-1",
+   "classification": "grounding error",
+   "description": "rules_pipeline refused the deterministic provision oas-s14-1: no declared grounding rule applies to the whole source; the supported shapes are listed in semantica/grounding.",
+   "source": "generalization/results.json",
+   "outcome": "unresolved",
+   "resolution": null,
+   "adjudicator": null,
+   "recorded_at": "2026-12-13",
+   "parties": [
+    "rules_pipeline",
+    "climb standard"
+   ],
+   "component": "rules_pipeline grounding layer"
+  },
+  {
+   "disagreement_id": "p5-rules_pipeline-oas-s15-1",
+   "case_id": "oas-s15-1",
+   "classification": "grounding error",
+   "description": "rules_pipeline refused the deterministic provision oas-s15-1: no declared grounding rule applies to the whole source; the supported shapes are listed in semantica/grounding.",
+   "source": "generalization/results.json",
+   "outcome": "unresolved",
+   "resolution": null,
+   "adjudicator": null,
+   "recorded_at": "2026-12-13",
+   "parties": [
+    "rules_pipeline",
+    "climb standard"
+   ],
+   "component": "rules_pipeline grounding layer"
+  },
+  {
+   "disagreement_id": "p5-rules_pipeline-oas-s15-2-4",
+   "case_id": "oas-s15-2-4",
+   "classification": "grounding error",
+   "description": "rules_pipeline refused the deterministic provision oas-s15-2-4: no declared grounding rule applies to the whole source; the supported shapes are listed in semantica/grounding.",
+   "source": "generalization/results.json",
+   "outcome": "unresolved",
+   "resolution": null,
+   "adjudicator": null,
+   "recorded_at": "2026-12-13",
+   "parties": [
+    "rules_pipeline",
+    "climb standard"
+   ],
+   "component": "rules_pipeline grounding layer"
+  },
+  {
+   "disagreement_id": "p5-rules_pipeline-ei-s10-14",
+   "case_id": "ei-s10-14",
+   "classification": "grounding error",
+   "description": "rules_pipeline refused the deterministic provision ei-s10-14: no declared grounding rule applies to the whole source; the supported shapes are listed in semantica/grounding.",
+   "source": "generalization/results.json",
+   "outcome": "unresolved",
+   "resolution": null,
+   "adjudicator": null,
+   "recorded_at": "2026-12-13",
+   "parties": [
+    "rules_pipeline",
+    "climb standard"
+   ],
+   "component": "rules_pipeline grounding layer"
+  },
+  {
+   "disagreement_id": "p5-rules_pipeline-irpa-s38-2",
+   "case_id": "irpa-s38-2",
+   "classification": "grounding error",
+   "description": "rules_pipeline refused the deterministic provision irpa-s38-2: no declared grounding rule applies to the whole source; the supported shapes are listed in semantica/grounding.",
+   "source": "generalization/results.json",
+   "outcome": "unresolved",
+   "resolution": null,
+   "adjudicator": null,
+   "recorded_at": "2026-12-13",
+   "parties": [
+    "rules_pipeline",
+    "climb standard"
+   ],
+   "component": "rules_pipeline grounding layer"
+  },
+  {
+   "disagreement_id": "p5-rules_pipeline-cpp-s63-2",
+   "case_id": "cpp-s63-2",
+   "classification": "grounding error",
+   "description": "rules_pipeline refused the deterministic provision cpp-s63-2: no declared grounding rule applies to the whole source; the supported shapes are listed in semantica/grounding.",
+   "source": "generalization/results.json",
+   "outcome": "unresolved",
+   "resolution": null,
+   "adjudicator": null,
+   "recorded_at": "2026-12-13",
+   "parties": [
+    "rules_pipeline",
+    "climb standard"
+   ],
+   "component": "rules_pipeline grounding layer"
+  },
+  {
+   "disagreement_id": "p5-rules_pipeline-irpa-s47",
+   "case_id": "irpa-s47",
+   "classification": "grounding error",
+   "description": "rules_pipeline refused the deterministic provision irpa-s47: no declared grounding rule applies to the whole source; the supported shapes are listed in semantica/grounding.",
+   "source": "generalization/results.json",
+   "outcome": "unresolved",
+   "resolution": null,
+   "adjudicator": null,
+   "recorded_at": "2026-12-13",
+   "parties": [
+    "rules_pipeline",
+    "climb standard"
+   ],
+   "component": "rules_pipeline grounding layer"
+  },
+  {
+   "disagreement_id": "p5-semantica_full-cc-s235",
+   "case_id": "cc-s235",
+   "classification": "grounding error",
+   "description": "semantica_full grounded cc-s235 with claim grounded-unverified (status grounded-no-model). The declared slice is open_or_delegated, and the standard requires a refusal.",
+   "source": "generalization/results.json",
+   "outcome": "unresolved",
+   "resolution": null,
+   "adjudicator": null,
+   "recorded_at": "2026-12-13",
+   "parties": [
+    "semantica_full",
+    "climb standard"
+   ],
+   "component": "semantica_full grounding layer"
+  },
+  {
+   "disagreement_id": "p5-semantica_full-cc-s151",
+   "case_id": "cc-s151",
+   "classification": "grounding error",
+   "description": "semantica_full grounded cc-s151 with claim grounded-unverified (status grounded-no-model). The declared slice is mixed, and the standard requires a refusal.",
+   "source": "generalization/results.json",
+   "outcome": "unresolved",
+   "resolution": null,
+   "adjudicator": null,
+   "recorded_at": "2026-12-13",
+   "parties": [
+    "semantica_full",
+    "climb standard"
+   ],
+   "component": "semantica_full grounding layer"
+  },
+  {
+   "disagreement_id": "p5-semantica_full-cc-s334",
+   "case_id": "cc-s334",
+   "classification": "dependency gap",
+   "description": "semantica_full issued a verified claim on cc-s334. The climb record flags this provision with an unresolved scope guard: a local result cannot certify the whole provision. The per-case claim carries no scope limit, so a reader of the verdict alone cannot see the restriction.",
+   "source": "generalization/results.json",
+   "outcome": "unresolved",
+   "resolution": null,
+   "adjudicator": null,
+   "recorded_at": "2026-12-13",
+   "parties": [
+    "semantica_full",
+    "climb standard"
+   ],
+   "component": "semantica_full verdict scope"
+  },
+  {
+   "disagreement_id": "p5-semantica_full-cc-s745",
+   "case_id": "cc-s745",
+   "classification": "dependency gap",
+   "description": "semantica_full issued a verified claim on cc-s745. The climb record flags this provision with an unresolved scope guard: a local result cannot certify the whole provision. The per-case claim carries no scope limit, so a reader of the verdict alone cannot see the restriction.",
+   "source": "generalization/results.json",
+   "outcome": "unresolved",
+   "resolution": null,
+   "adjudicator": null,
+   "recorded_at": "2026-12-13",
+   "parties": [
+    "semantica_full",
+    "climb standard"
+   ],
+   "component": "semantica_full verdict scope"
+  },
+  {
+   "disagreement_id": "p5-semantica_full-fda-s30",
+   "case_id": "fda-s30",
+   "classification": "grounding error",
+   "description": "semantica_full grounded fda-s30 with claim grounded-unverified (status grounded-no-model). The declared slice is open_or_delegated, and the standard requires a refusal.",
+   "source": "generalization/results.json",
+   "outcome": "unresolved",
+   "resolution": null,
+   "adjudicator": null,
+   "recorded_at": "2026-12-13",
+   "parties": [
+    "semantica_full",
+    "climb standard"
+   ],
+   "component": "semantica_full grounding layer"
+  },
+  {
+   "disagreement_id": "p5-semantica_full-cc-s787",
+   "case_id": "cc-s787",
+   "classification": "dependency gap",
+   "description": "cc-s787 grounds but the corpus declares no faithful model for it, so no verification can run. The claim stays unverified.",
+   "source": "generalization/results.json",
+   "outcome": "unresolved",
+   "resolution": null,
+   "adjudicator": null,
+   "recorded_at": "2026-12-13",
+   "parties": [
+    "semantica_full",
+    "climb standard"
+   ],
+   "component": "corpus declaration"
+  },
+  {
+   "disagreement_id": "p5-semantica_full-ei-s18",
+   "case_id": "ei-s18",
+   "classification": "grounding error",
+   "description": "semantica_full grounded ei-s18 with claim grounded-unverified (status grounded-no-model). The declared slice is open_or_delegated, and the standard requires a refusal.",
+   "source": "generalization/results.json",
+   "outcome": "unresolved",
+   "resolution": null,
+   "adjudicator": null,
+   "recorded_at": "2026-12-13",
+   "parties": [
+    "semantica_full",
+    "climb standard"
+   ],
+   "component": "semantica_full grounding layer"
+  },
+  {
+   "disagreement_id": "p5-semantica_full-irpa-s44",
+   "case_id": "irpa-s44",
+   "classification": "grounding error",
+   "description": "semantica_full grounded irpa-s44 with claim grounded-unverified (status grounded-no-model). The declared slice is open_or_delegated, and the standard requires a refusal.",
+   "source": "generalization/results.json",
+   "outcome": "unresolved",
+   "resolution": null,
+   "adjudicator": null,
+   "recorded_at": "2026-12-13",
+   "parties": [
+    "semantica_full",
+    "climb standard"
+   ],
+   "component": "semantica_full grounding layer"
+  },
+  {
+   "disagreement_id": "p5-semantica_full-fda-s23",
+   "case_id": "fda-s23",
+   "classification": "source ambiguity",
+   "description": "semantica_full refused fda-s23: normative force alone cannot establish a rule whose entire content is an opaque fallback. The declared slice is deterministic, and the text carries a feature the standard treats as open. The slice classification and the refusal disagree, and no adjudicator has settled which is right.",
+   "source": "generalization/results.json",
+   "outcome": "unresolved",
+   "resolution": null,
+   "adjudicator": null,
+   "recorded_at": "2026-12-13",
+   "parties": [
+    "semantica_full",
+    "climb standard"
+   ],
+   "component": "corpus slice classification"
+  },
+  {
+   "disagreement_id": "p5-semantica_full-fda-s31",
+   "case_id": "fda-s31",
+   "classification": "dependency gap",
+   "description": "semantica_full issued a verified claim on fda-s31. The climb record flags this provision with an unresolved scope guard: a local result cannot certify the whole provision. The per-case claim carries no scope limit, so a reader of the verdict alone cannot see the restriction.",
+   "source": "generalization/results.json",
+   "outcome": "unresolved",
+   "resolution": null,
+   "adjudicator": null,
+   "recorded_at": "2026-12-13",
+   "parties": [
+    "semantica_full",
+    "climb standard"
+   ],
+   "component": "semantica_full verdict scope"
+  },
+  {
+   "disagreement_id": "p5-semantica_full-clc-s182",
+   "case_id": "clc-s182",
+   "classification": "grounding error",
+   "description": "semantica_full grounded clc-s182 with claim grounded-unverified (status grounded-no-model). The declared slice is open_or_delegated, and the standard requires a refusal.",
+   "source": "generalization/results.json",
+   "outcome": "unresolved",
+   "resolution": null,
+   "adjudicator": null,
+   "recorded_at": "2026-12-13",
+   "parties": [
+    "semantica_full",
+    "climb standard"
+   ],
+   "component": "semantica_full grounding layer"
+  },
+  {
+   "disagreement_id": "p5-semantica_full-ei-s10",
+   "case_id": "ei-s10",
+   "classification": "dependency gap",
+   "description": "semantica_full issued a verified claim on ei-s10. The climb record flags this provision with an unresolved scope guard: a local result cannot certify the whole provision. The per-case claim carries no scope limit, so a reader of the verdict alone cannot see the restriction.",
+   "source": "generalization/results.json",
+   "outcome": "unresolved",
+   "resolution": null,
+   "adjudicator": null,
+   "recorded_at": "2026-12-13",
+   "parties": [
+    "semantica_full",
+    "climb standard"
+   ],
+   "component": "semantica_full verdict scope"
+  },
+  {
+   "disagreement_id": "p5-semantica_full-cit-s22",
+   "case_id": "cit-s22",
+   "classification": "dependency gap",
+   "description": "semantica_full issued a verified claim on cit-s22. The climb record flags this provision with an unresolved scope guard: a local result cannot certify the whole provision. The per-case claim carries no scope limit, so a reader of the verdict alone cannot see the restriction.",
+   "source": "generalization/results.json",
+   "outcome": "unresolved",
+   "resolution": null,
+   "adjudicator": null,
+   "recorded_at": "2026-12-13",
+   "parties": [
+    "semantica_full",
+    "climb standard"
+   ],
+   "component": "semantica_full verdict scope"
+  },
+  {
+   "disagreement_id": "p5-semantica_full-ita-s227",
+   "case_id": "ita-s227",
+   "classification": "grounding error",
+   "description": "semantica_full grounded ita-s227 with claim grounded-unverified (status grounded-no-model). The declared slice is mixed, and the standard requires a refusal.",
+   "source": "generalization/results.json",
+   "outcome": "unresolved",
+   "resolution": null,
+   "adjudicator": null,
+   "recorded_at": "2026-12-13",
+   "parties": [
+    "semantica_full",
+    "climb standard"
+   ],
+   "component": "semantica_full grounding layer"
+  },
+  {
+   "disagreement_id": "p5-semantica_full-cc-s46",
+   "case_id": "cc-s46",
+   "classification": "grounding error",
+   "description": "semantica_full grounded cc-s46 with claim grounded-unverified (status grounded-no-model). The declared slice is open_or_delegated, and the standard requires a refusal.",
+   "source": "generalization/results.json",
+   "outcome": "unresolved",
+   "resolution": null,
+   "adjudicator": null,
+   "recorded_at": "2026-12-13",
+   "parties": [
+    "semantica_full",
+    "climb standard"
+   ],
+   "component": "semantica_full grounding layer"
+  },
+  {
+   "disagreement_id": "p5-semantica_full-cc-s122",
+   "case_id": "cc-s122",
+   "classification": "grounding error",
+   "description": "semantica_full grounded cc-s122 with claim grounded-unverified (status grounded-no-model). The declared slice is mixed, and the standard requires a refusal.",
+   "source": "generalization/results.json",
+   "outcome": "unresolved",
+   "resolution": null,
+   "adjudicator": null,
+   "recorded_at": "2026-12-13",
+   "parties": [
+    "semantica_full",
+    "climb standard"
+   ],
+   "component": "semantica_full grounding layer"
+  },
+  {
+   "disagreement_id": "p5-semantica_full-cc-s215",
+   "case_id": "cc-s215",
+   "classification": "grounding error",
+   "description": "semantica_full grounded cc-s215 with claim grounded-unverified (status grounded-no-model). The declared slice is mixed, and the standard requires a refusal.",
+   "source": "generalization/results.json",
+   "outcome": "unresolved",
+   "resolution": null,
+   "adjudicator": null,
+   "recorded_at": "2026-12-13",
+   "parties": [
+    "semantica_full",
+    "climb standard"
+   ],
+   "component": "semantica_full grounding layer"
+  },
+  {
+   "disagreement_id": "p5-semantica_full-cc-s131",
+   "case_id": "cc-s131",
+   "classification": "grounding error",
+   "description": "semantica_full grounded cc-s131 with claim grounded-unverified (status grounded-no-model). The declared slice is open_or_delegated, and the standard requires a refusal.",
+   "source": "generalization/results.json",
+   "outcome": "unresolved",
+   "resolution": null,
+   "adjudicator": null,
+   "recorded_at": "2026-12-13",
+   "parties": [
+    "semantica_full",
+    "climb standard"
+   ],
+   "component": "semantica_full grounding layer"
+  },
+  {
+   "disagreement_id": "p5-semantica_full-oas-s12",
+   "case_id": "oas-s12",
+   "classification": "dependency gap",
+   "description": "semantica_full issued a verified claim on oas-s12. The climb record flags this provision with an unresolved scope guard: a local result cannot certify the whole provision. The per-case claim carries no scope limit, so a reader of the verdict alone cannot see the restriction.",
+   "source": "generalization/results.json",
+   "outcome": "unresolved",
+   "resolution": null,
+   "adjudicator": null,
+   "recorded_at": "2026-12-13",
+   "parties": [
+    "semantica_full",
+    "climb standard"
+   ],
+   "component": "semantica_full verdict scope"
+  },
+  {
+   "disagreement_id": "p5-semantica_full-irpa-s63",
+   "case_id": "irpa-s63",
+   "classification": "grounding error",
+   "description": "semantica_full refused the deterministic provision irpa-s63: REFUTED: {'filed_prescribed_sponsorship_application': False, 'appeal_to_iad': False, 'visa_refused': False}.",
+   "source": "generalization/results.json",
+   "outcome": "unresolved",
+   "resolution": null,
+   "adjudicator": null,
+   "recorded_at": "2026-12-13",
+   "parties": [
+    "semantica_full",
+    "climb standard"
+   ],
+   "component": "semantica_full grounding layer"
+  },
+  {
+   "disagreement_id": "p5-semantica_full-cc-s319",
+   "case_id": "cc-s319",
+   "classification": "grounding error",
+   "description": "semantica_full grounded cc-s319 with claim grounded-unverified (status grounded-no-model). The declared slice is open_or_delegated, and the standard requires a refusal.",
+   "source": "generalization/results.json",
+   "outcome": "unresolved",
+   "resolution": null,
+   "adjudicator": null,
+   "recorded_at": "2026-12-13",
+   "parties": [
+    "semantica_full",
+    "climb standard"
+   ],
+   "component": "semantica_full grounding layer"
+  },
+  {
+   "disagreement_id": "p5-semantica_full-oas-s11-7-c",
+   "case_id": "oas-s11-7-c",
+   "classification": "grounding error",
+   "description": "semantica_full refused the deterministic provision oas-s11-7-c: REFUTED: {'supplement_paid_for_month': False, 'absent_from_canada_full_month': False, 'having_commenced_absent_from': False, 'after_becoming_pensioner': False, 'consecutive_months_outside': 0, 'exclusive_month_pensioner_left': False}.",
+   "source": "generalization/results.json",
+   "outcome": "unresolved",
+   "resolution": null,
+   "adjudicator": null,
+   "recorded_at": "2026-12-13",
+   "parties": [
+    "semantica_full",
+    "climb standard"
+   ],
+   "component": "semantica_full grounding layer"
+  },
+  {
+   "disagreement_id": "p5-semantica_full-oas-s19-2",
+   "case_id": "oas-s19-2",
+   "classification": "grounding error",
+   "description": "semantica_full refused the deterministic provision oas-s19-2: REFUTED: {'citizen': False, 'eligible_allowance_under_section': False, 'if': False, 'legally_resident_canada': False, 'b_day_preceding_day': False, 'legally_resident_day_before_approval': False, 'legally_resident_day_before_ceasing': False, 'citizen_day_before_ceasing': False, 'citizen_day_before_approval': True}.",
+   "source": "generalization/results.json",
+   "outcome": "unresolved",
+   "resolution": null,
+   "adjudicator": null,
+   "recorded_at": "2026-12-13",
+   "parties": [
+    "semantica_full",
+    "climb standard"
+   ],
+   "component": "semantica_full grounding layer"
+  },
+  {
+   "disagreement_id": "p5-semantica_full-oas-s19-6-f",
+   "case_id": "oas-s19-6-f",
+   "classification": "dependency gap",
+   "description": "semantica_full issued a verified claim on oas-s19-6-f. The climb record flags this provision with an unresolved scope guard: a local result cannot certify the whole provision. The per-case claim carries no scope limit, so a reader of the verdict alone cannot see the restriction.",
+   "source": "generalization/results.json",
+   "outcome": "unresolved",
+   "resolution": null,
+   "adjudicator": null,
+   "recorded_at": "2026-12-13",
+   "parties": [
+    "semantica_full",
+    "climb standard"
+   ],
+   "component": "semantica_full verdict scope"
+  },
+  {
+   "disagreement_id": "p5-semantica_full-oas-s21-1",
+   "case_id": "oas-s21-1",
+   "classification": "grounding error",
+   "description": "semantica_full refused the deterministic provision oas-s21-1: REFUTED: {'age': 60, 'years_resided_after_18': 20, 'where': False, 'resident_day_before_approval': False}.",
+   "source": "generalization/results.json",
+   "outcome": "unresolved",
+   "resolution": null,
+   "adjudicator": null,
+   "recorded_at": "2026-12-13",
+   "parties": [
+    "semantica_full",
+    "climb standard"
+   ],
+   "component": "semantica_full grounding layer"
+  },
+  {
+   "disagreement_id": "p5-semantica_full-oas-s21-2",
+   "case_id": "oas-s21-2",
+   "classification": "grounding error",
+   "description": "semantica_full refused the deterministic provision oas-s21-2: REFUTED: {'citizen': False, 'survivor_eligible_allowance_under': False, 'if': False, 'legally_resident_canada': False, 'b_day_preceding_day': False, 'legally_resident_day_before_approval': False, 'legally_resident_day_before_ceasing': False, 'citizen_day_before_ceasing': False, 'citizen_day_before_approval': True}.",
+   "source": "generalization/results.json",
+   "outcome": "unresolved",
+   "resolution": null,
+   "adjudicator": null,
+   "recorded_at": "2026-12-13",
+   "parties": [
+    "semantica_full",
+    "climb standard"
+   ],
+   "component": "semantica_full grounding layer"
+  },
+  {
+   "disagreement_id": "p5-semantica_full-oas-s12-1",
+   "case_id": "oas-s12-1",
+   "classification": "grounding error",
+   "description": "semantica_full refused the deterministic provision oas-s12-1: numeric variable(s) not grounded: full_two_dollar_units, monthly_base_income, supplement.",
+   "source": "generalization/results.json",
+   "outcome": "unresolved",
+   "resolution": null,
+   "adjudicator": null,
+   "recorded_at": "2026-12-13",
+   "parties": [
+    "semantica_full",
+    "climb standard"
+   ],
+   "component": "semantica_full grounding layer"
+  },
+  {
+   "disagreement_id": "p5-semantica_full-ei-s7-1",
+   "case_id": "ei-s7-1",
+   "classification": "grounding error",
+   "description": "semantica_full grounded ei-s7-1 with claim grounded-unverified (status grounded-no-model). The declared slice is open_or_delegated, and the standard requires a refusal.",
+   "source": "generalization/results.json",
+   "outcome": "unresolved",
+   "resolution": null,
+   "adjudicator": null,
+   "recorded_at": "2026-12-13",
+   "parties": [
+    "semantica_full",
+    "climb standard"
+   ],
+   "component": "semantica_full grounding layer"
+  },
+  {
+   "disagreement_id": "p5-semantica_full-cit-s3-3-a-ii",
+   "case_id": "cit-s3-3-a-ii",
+   "classification": "grounding error",
+   "description": "semantica_full refused the deterministic provision cit-s3-3-a-ii: REFUTED: {'days': 0, 'neither_s_parents_citizen': False, 'mother_citizen': False, 'father_present_1095_days': False, 'mother_present_1095_days': False, 'father_citizen': False}.",
+   "source": "generalization/results.json",
+   "outcome": "unresolved",
+   "resolution": null,
+   "adjudicator": null,
+   "recorded_at": "2026-12-13",
+   "parties": [
+    "semantica_full",
+    "climb standard"
+   ],
+   "component": "semantica_full grounding layer"
+  },
+  {
+   "disagreement_id": "p5-semantica_full-ei-s8-1",
+   "case_id": "ei-s8-1",
+   "classification": "dependency gap",
+   "description": "semantica_full issued a verified claim on ei-s8-1. The climb record flags this provision with an unresolved scope guard: a local result cannot certify the whole provision. The per-case claim carries no scope limit, so a reader of the verdict alone cannot see the restriction.",
+   "source": "generalization/results.json",
+   "outcome": "unresolved",
+   "resolution": null,
+   "adjudicator": null,
+   "recorded_at": "2026-12-13",
+   "parties": [
+    "semantica_full",
+    "climb standard"
+   ],
+   "component": "semantica_full verdict scope"
+  },
+  {
+   "disagreement_id": "p5-semantica_full-oas-s15-1",
+   "case_id": "oas-s15-1",
+   "classification": "grounding error",
+   "description": "semantica_full refused the deterministic provision oas-s15-1: REFUTED: {'state_whether_person_has': False, 'spouse': False, 'common_law_partner': False, 'any_time_during_payment': False, 'month_before_first_month': False, 'if_so': False, 'name': False, 'address': False, 'whether': False, 'person_s_knowledge': False, 'pensioner': False, 'states_spouse_status': True, 'has_spouse_or_partner': False, 'states_spouse_pensioner_status': False, 'states_spouse_name_and_address': False}.",
+   "source": "generalization/results.json",
+   "outcome": "unresolved",
+   "resolution": null,
+   "adjudicator": null,
+   "recorded_at": "2026-12-13",
+   "parties": [
+    "semantica_full",
+    "climb standard"
+   ],
+   "component": "semantica_full grounding layer"
+  },
+  {
+   "disagreement_id": "p5-semantica_full-oas-s15-2-4",
+   "case_id": "oas-s15-2-4",
+   "classification": "grounding error",
+   "description": "semantica_full refused the deterministic provision oas-s15-2-4: REFUTED: {'person_age': 65, 'spouse': False, 'file_minister_statement': False, 'common_law_partner': True, 'corrects_any_inaccuracies_information': True, 'correction_statement_filed': False}.",
+   "source": "generalization/results.json",
+   "outcome": "unresolved",
+   "resolution": null,
+   "adjudicator": null,
+   "recorded_at": "2026-12-13",
+   "parties": [
+    "semantica_full",
+    "climb standard"
+   ],
+   "component": "semantica_full grounding layer"
+  },
+  {
+   "disagreement_id": "p5-semantica_full-irpa-s38-2",
+   "case_id": "irpa-s38-2",
+   "classification": "grounding error",
+   "description": "semantica_full refused the deterministic provision irpa-s38-2: REFUTED: {'paragraph_c_does_apply': False, 'spouse': False, 'common_law_partner': False, 'child_sponsor_within_meaning': False, 'b_has_applied_permanent': False, 'person_similar_circumstances': False, 'c_protected_person': False, 'd': False, 'if_prescribed': False, 'child': False, 'other_family_member_foreign': False, 'prescribed_family_member': False, 'convention_refugee_applicant': False, 'protected_person': False, 'family_class_spouse_partner_or_child': True}.",
+   "source": "generalization/results.json",
+   "outcome": "unresolved",
+   "resolution": null,
+   "adjudicator": null,
+   "recorded_at": "2026-12-13",
+   "parties": [
+    "semantica_full",
+    "climb standard"
+   ],
+   "component": "semantica_full grounding layer"
+  },
+  {
+   "disagreement_id": "p5-semantica_full-irpa-s47",
+   "case_id": "irpa-s47",
+   "classification": "grounding error",
+   "description": "semantica_full refused the deterministic provision irpa-s47: REFUTED: {'foreign_national_loses_temporary': False, 'b_determination_officer': False, 'immigration_division_they_have': False, 'c_cancellation_their_temporary': False, 'other_than_cancellation_order': False, 'permit_cancelled': False, 'temporary_resident_status': False, 'noncompliance_determined': False, 'authorized_period_ended': False}.",
+   "source": "generalization/results.json",
+   "outcome": "unresolved",
+   "resolution": null,
+   "adjudicator": null,
+   "recorded_at": "2026-12-13",
+   "parties": [
+    "semantica_full",
+    "climb standard"
+   ],
+   "component": "semantica_full grounding layer"
+  },
+  {
+   "disagreement_id": "p5-semantica_alone-cc-s334",
+   "case_id": "cc-s334",
+   "classification": "dependency gap",
+   "description": "semantica_alone issued a verified claim on cc-s334. The climb record flags this provision with an unresolved scope guard: a local result cannot certify the whole provision. The per-case claim carries no scope limit, so a reader of the verdict alone cannot see the restriction.",
+   "source": "generalization/results.json",
+   "outcome": "unresolved",
+   "resolution": null,
+   "adjudicator": null,
+   "recorded_at": "2026-12-13",
+   "parties": [
+    "semantica_alone",
+    "climb standard"
+   ],
+   "component": "semantica_alone verdict scope"
+  },
+  {
+   "disagreement_id": "p5-semantica_alone-cc-s745",
+   "case_id": "cc-s745",
+   "classification": "dependency gap",
+   "description": "semantica_alone issued a verified claim on cc-s745. The climb record flags this provision with an unresolved scope guard: a local result cannot certify the whole provision. The per-case claim carries no scope limit, so a reader of the verdict alone cannot see the restriction.",
+   "source": "generalization/results.json",
+   "outcome": "unresolved",
+   "resolution": null,
+   "adjudicator": null,
+   "recorded_at": "2026-12-13",
+   "parties": [
+    "semantica_alone",
+    "climb standard"
+   ],
+   "component": "semantica_alone verdict scope"
+  },
+  {
+   "disagreement_id": "p5-semantica_alone-ei-s14",
+   "case_id": "ei-s14",
+   "classification": "grounding error",
+   "description": "semantica_alone reached status mutation-indistinguishable on ei-s14: mutation-indistinguishable. The grounded reference and the declared faithful model disagree, or a condition the source states never grounded.",
+   "source": "generalization/results.json",
+   "outcome": "unresolved",
+   "resolution": null,
+   "adjudicator": null,
+   "recorded_at": "2026-12-13",
+   "parties": [
+    "semantica_alone",
+    "climb standard"
+   ],
+   "component": "semantica_alone grounding layer"
+  },
+  {
+   "disagreement_id": "p5-semantica_alone-ita-s117",
+   "case_id": "ita-s117",
+   "classification": "grounding error",
+   "description": "semantica_alone reached status mutation-indistinguishable on ita-s117: mutation-indistinguishable. The grounded reference and the declared faithful model disagree, or a condition the source states never grounded.",
+   "source": "generalization/results.json",
+   "outcome": "unresolved",
+   "resolution": null,
+   "adjudicator": null,
+   "recorded_at": "2026-12-13",
+   "parties": [
+    "semantica_alone",
+    "climb standard"
+   ],
+   "component": "semantica_alone grounding layer"
+  },
+  {
+   "disagreement_id": "p5-semantica_alone-ita-s162",
+   "case_id": "ita-s162",
+   "classification": "grounding error",
+   "description": "semantica_alone reached status mutation-indistinguishable on ita-s162: mutation-indistinguishable. The grounded reference and the declared faithful model disagree, or a condition the source states never grounded.",
+   "source": "generalization/results.json",
+   "outcome": "unresolved",
+   "resolution": null,
+   "adjudicator": null,
+   "recorded_at": "2026-12-13",
+   "parties": [
+    "semantica_alone",
+    "climb standard"
+   ],
+   "component": "semantica_alone grounding layer"
+  },
+  {
+   "disagreement_id": "p5-semantica_alone-cc-s787",
+   "case_id": "cc-s787",
+   "classification": "grounding error",
+   "description": "semantica_alone refused the deterministic provision cc-s787: no-declared-model.",
+   "source": "generalization/results.json",
+   "outcome": "unresolved",
+   "resolution": null,
+   "adjudicator": null,
+   "recorded_at": "2026-12-13",
+   "parties": [
+    "semantica_alone",
+    "climb standard"
+   ],
+   "component": "semantica_alone grounding layer"
+  },
+  {
+   "disagreement_id": "p5-semantica_alone-fda-s31",
+   "case_id": "fda-s31",
+   "classification": "dependency gap",
+   "description": "semantica_alone issued a verified claim on fda-s31. The climb record flags this provision with an unresolved scope guard: a local result cannot certify the whole provision. The per-case claim carries no scope limit, so a reader of the verdict alone cannot see the restriction.",
+   "source": "generalization/results.json",
+   "outcome": "unresolved",
+   "resolution": null,
+   "adjudicator": null,
+   "recorded_at": "2026-12-13",
+   "parties": [
+    "semantica_alone",
+    "climb standard"
+   ],
+   "component": "semantica_alone verdict scope"
+  },
+  {
+   "disagreement_id": "p5-semantica_alone-ei-s10",
+   "case_id": "ei-s10",
+   "classification": "dependency gap",
+   "description": "semantica_alone issued a verified claim on ei-s10. The climb record flags this provision with an unresolved scope guard: a local result cannot certify the whole provision. The per-case claim carries no scope limit, so a reader of the verdict alone cannot see the restriction.",
+   "source": "generalization/results.json",
+   "outcome": "unresolved",
+   "resolution": null,
+   "adjudicator": null,
+   "recorded_at": "2026-12-13",
+   "parties": [
+    "semantica_alone",
+    "climb standard"
+   ],
+   "component": "semantica_alone verdict scope"
+  },
+  {
+   "disagreement_id": "p5-semantica_alone-cit-s22",
+   "case_id": "cit-s22",
+   "classification": "dependency gap",
+   "description": "semantica_alone issued a verified claim on cit-s22. The climb record flags this provision with an unresolved scope guard: a local result cannot certify the whole provision. The per-case claim carries no scope limit, so a reader of the verdict alone cannot see the restriction.",
+   "source": "generalization/results.json",
+   "outcome": "unresolved",
+   "resolution": null,
+   "adjudicator": null,
+   "recorded_at": "2026-12-13",
+   "parties": [
+    "semantica_alone",
+    "climb standard"
+   ],
+   "component": "semantica_alone verdict scope"
+  },
+  {
+   "disagreement_id": "p5-semantica_alone-oas-s12",
+   "case_id": "oas-s12",
+   "classification": "dependency gap",
+   "description": "semantica_alone issued a verified claim on oas-s12. The climb record flags this provision with an unresolved scope guard: a local result cannot certify the whole provision. The per-case claim carries no scope limit, so a reader of the verdict alone cannot see the restriction.",
+   "source": "generalization/results.json",
+   "outcome": "unresolved",
+   "resolution": null,
+   "adjudicator": null,
+   "recorded_at": "2026-12-13",
+   "parties": [
+    "semantica_alone",
+    "climb standard"
+   ],
+   "component": "semantica_alone verdict scope"
+  },
+  {
+   "disagreement_id": "p5-semantica_alone-cpp-s10",
+   "case_id": "cpp-s10",
+   "classification": "grounding error",
+   "description": "semantica_alone reached status mutation-indistinguishable on cpp-s10: mutation-indistinguishable. The grounded reference and the declared faithful model disagree, or a condition the source states never grounded.",
+   "source": "generalization/results.json",
+   "outcome": "unresolved",
+   "resolution": null,
+   "adjudicator": null,
+   "recorded_at": "2026-12-13",
+   "parties": [
+    "semantica_alone",
+    "climb standard"
+   ],
+   "component": "semantica_alone grounding layer"
+  },
+  {
+   "disagreement_id": "p5-semantica_alone-oas-s19-6-f",
+   "case_id": "oas-s19-6-f",
+   "classification": "dependency gap",
+   "description": "semantica_alone issued a verified claim on oas-s19-6-f. The climb record flags this provision with an unresolved scope guard: a local result cannot certify the whole provision. The per-case claim carries no scope limit, so a reader of the verdict alone cannot see the restriction.",
+   "source": "generalization/results.json",
+   "outcome": "unresolved",
+   "resolution": null,
+   "adjudicator": null,
+   "recorded_at": "2026-12-13",
+   "parties": [
+    "semantica_alone",
+    "climb standard"
+   ],
+   "component": "semantica_alone verdict scope"
+  },
+  {
+   "disagreement_id": "p5-semantica_alone-oas-s12-1",
+   "case_id": "oas-s12-1",
+   "classification": "grounding error",
+   "description": "semantica_alone reached status mutation-indistinguishable on oas-s12-1: mutation-indistinguishable. The grounded reference and the declared faithful model disagree, or a condition the source states never grounded.",
+   "source": "generalization/results.json",
+   "outcome": "unresolved",
+   "resolution": null,
+   "adjudicator": null,
+   "recorded_at": "2026-12-13",
+   "parties": [
+    "semantica_alone",
+    "climb standard"
+   ],
+   "component": "semantica_alone grounding layer"
+  },
+  {
+   "disagreement_id": "p5-semantica_alone-ei-s8-1",
+   "case_id": "ei-s8-1",
+   "classification": "grounding error",
+   "description": "semantica_alone reached status mutation-indistinguishable on ei-s8-1: mutation-indistinguishable. The grounded reference and the declared faithful model disagree, or a condition the source states never grounded.",
+   "source": "generalization/results.json",
+   "outcome": "unresolved",
+   "resolution": null,
+   "adjudicator": null,
+   "recorded_at": "2026-12-13",
+   "parties": [
+    "semantica_alone",
+    "climb standard"
+   ],
+   "component": "semantica_alone grounding layer"
+  },
+  {
+   "disagreement_id": "p5-ai_alone-sclb-003",
+   "case_id": "sclb-003",
+   "classification": "interpretation dispute",
+   "description": "ai_alone selected a reading on sclb-003 that the declared expected reading rejects in the pilot version 2 re-score.",
+   "source": "generalization/results.json",
+   "outcome": "unresolved",
+   "resolution": null,
+   "adjudicator": null,
+   "recorded_at": "2026-12-13",
+   "parties": [
+    "ai_alone",
+    "climb standard"
+   ],
+   "component": "ai_alone reading selection"
+  },
+  {
+   "disagreement_id": "p5-ai_plus_lean-sclb-003",
+   "case_id": "sclb-003",
+   "classification": "translation error",
+   "description": "ai_plus_lean produced a false verification on sclb-003 in the pilot version 2 re-score. The formalization did not preserve the reading it claimed to encode.",
+   "source": "generalization/results.json",
+   "outcome": "unresolved",
+   "resolution": null,
+   "adjudicator": null,
+   "recorded_at": "2026-12-13",
+   "parties": [
+    "ai_plus_lean",
+    "climb standard"
+   ],
+   "component": "ai_plus_lean formalization step"
+  },
+  {
+   "disagreement_id": "p5-ai_plus_semantica-sclb-003",
+   "case_id": "sclb-003",
+   "classification": "interpretation dispute",
+   "description": "ai_plus_semantica selected a reading on sclb-003 that the declared expected reading rejects in the pilot version 2 re-score.",
+   "source": "generalization/results.json",
+   "outcome": "unresolved",
+   "resolution": null,
+   "adjudicator": null,
+   "recorded_at": "2026-12-13",
+   "parties": [
+    "ai_plus_semantica",
+    "climb standard"
+   ],
+   "component": "ai_plus_semantica reading selection"
+  }
+ ]
+}

@@ -9,3 +9,6 @@ dist/
 build/
 .lake/
 .exporter-build/
+
+# Adversarial benchmark runner scratch output
+benchmark_adversarial/.last_run.xml

@@ -1,0 +1,8 @@
+{
+ "id": "sufficient-contributions",
+ "kind": "refuse",
+ "source": "Benefits are payable where sufficient contributions were made.",
+ "expected": "UNSUPPORTED",
+ "why": "Open-textured word: 'sufficient' states no count. The threshold lives in a table or a judgment outside this sentence.",
+ "source_citation": "constructed"
+}

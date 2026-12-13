@@ -365,6 +365,8 @@ def parse_model_text(text: str) -> Expr:
     body = text.strip()
     if ":=" in body:  # Lean-style definition: take the body after :=
         body = body.split(":=", 1)[1].strip()
+        if re.search(r"[-/÷%]", re.sub(r"--[^\n]*", "", body)):
+            raise SIRerror("typed arithmetic requires the Lean bridge")
     # Strip Lean comments line by line: a -- comment on its own line
     # before the expression must not truncate the whole body.
     body = "\n".join(line.split("--")[0] for line in body.splitlines()).strip()

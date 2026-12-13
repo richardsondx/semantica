@@ -1,0 +1,13 @@
+{
+ "benchmark_id": "cpp-s44",
+ "act": "Canada Pension Plan",
+ "section": "44(1)(a)",
+ "symbol": "retirementPensionAge",
+ "source_uri": "https://laws-lois.justice.gc.ca/eng/acts/C-8/section-44.html",
+ "text_en": "Subject to this Part, (a) a retirement pension shall be paid to a contributor who has reached sixty years of age;",
+ "text_fr": null,
+ "validity_window": {
+  "read_date": "2026-12-11",
+  "note": "Text as published at source_uri on the read date, carried verbatim in benchmark100/provisions100.json entry cpp-s44. The 'Subject to this Part' priority wrapper is recorded here; the sections it points to are not in the statute file."
+ }
+}

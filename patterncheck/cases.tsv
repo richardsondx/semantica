@@ -1,0 +1,16 @@
+Moving deadline	filed <= served + grace	filed - served <= grace	filed - served < grace
+Shared budget	used + asked <= cap	asked <= cap - used	asked <= cap
+Matching funds	2 * grant <= own	grant <= own / 2	grant < own / 2
+Combined price	units * price <= budget	budget >= price * units	units + price <= budget
+Balance tolerance	max(a, b) - min(a, b) <= tol	(a <= b + tol) and (b <= a + tol)	a <= b + tol
+Overlapping windows	max(start, other) <= min(end, finish)	(start <= end) and (start <= finish) and (other <= end) and (other <= finish)	(start <= finish) and (other <= end)
+Graduated deduction	max(0, income - floor) * 2 <= limit	2 * income <= limit + 2 * floor	2 * income <= limit + floor
+Capped reimbursement	paid == min(cost, cap)	((cost <= cap) and (paid == cost)) or ((cost > cap) and (paid == cap))	paid == max(cost, cap)
+Greater benefit	award >= max(base, years * 2)	(award >= base) and (award >= years * 2)	(award >= base) or (award >= years * 2)
+Weighted quota	2 * yes + abstain >= 3 * no	yes + yes >= 3 * no - abstain	2 * yes >= 3 * no
+Quadratic reserve	reserve >= risk * risk	reserve + risk >= risk * (risk + 1)	reserve >= risk + risk
+Proportional split	a * total == b * share	b * share == total * a	a * share == b * total
+Alternating priority	((a > b) and (c <= d)) or ((a <= b) and (c > d))	not (((a > b) and (c > d)) or ((a <= b) and (c <= d)))	(a > b) or (c > d)
+Ordered milestones	(start < review) and (review < end)	(review >= start + 1) and (end >= review + 1)	(start <= review) and (review < end)
+Two best scores	a + b + c - min(a, min(b, c)) >= cutoff	(a + b >= cutoff) or (a + c >= cutoff) or (b + c >= cutoff)	a + b + c >= cutoff
+Carry forward	used <= base + max(0, prior - spent)	(used <= base) or (used + spent <= base + prior)	used <= base + prior - spent

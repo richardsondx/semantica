@@ -1,0 +1,229 @@
+{
+  "schema_version": "interpretation-bundle/1",
+  "interpretation_id": "cc-s320.14",
+  "source_document": "Criminal Code, s. 320.14(1)(b)",
+  "source_version": "text carried in benchmark100, entry cc-s320.14",
+  "jurisdiction": "Canada",
+  "effective_date": "",
+  "source_hash": "4fa2d47d10ab56b71e27d920cd3175db45e8518d8d37df492693f795ce5b4cc8",
+  "sections": [
+    {
+      "id": "cc-s320.14",
+      "text": "subject to subsection (5), has, within two hours after ceasing to operate a conveyance, a blood alcohol concentration that is equal to or exceeds 80 mg of alcohol in 100 mL of blood;",
+      "uri": "https://laws-lois.justice.gc.ca/eng/acts/C-46/section-320.14.html",
+      "role": "primary"
+    }
+  ],
+  "evidence_spans": [
+    {
+      "id": "span-cc-header",
+      "section_id": "cc-s320.14",
+      "start": 0,
+      "end": 25,
+      "text": "subject to subsection (5)",
+      "kind": "direct source evidence"
+    },
+    {
+      "id": "span-cc-window",
+      "section_id": "cc-s320.14",
+      "start": 32,
+      "end": 86,
+      "text": "within two hours after ceasing to operate a conveyance",
+      "kind": "direct source evidence"
+    },
+    {
+      "id": "span-cc-bac",
+      "section_id": "cc-s320.14",
+      "start": 88,
+      "end": 181,
+      "text": "a blood alcohol concentration that is equal to or exceeds 80 mg of alcohol in 100 mL of blood",
+      "kind": "direct source evidence"
+    }
+  ],
+  "clauses": [
+    {
+      "id": "clause-cc-header",
+      "section_id": "cc-s320.14",
+      "start": 0,
+      "end": 26,
+      "text": "subject to subsection (5),"
+    },
+    {
+      "id": "clause-cc-window",
+      "section_id": "cc-s320.14",
+      "start": 27,
+      "end": 87,
+      "text": "has, within two hours after ceasing to operate a conveyance,"
+    },
+    {
+      "id": "clause-cc-bac",
+      "section_id": "cc-s320.14",
+      "start": 88,
+      "end": 182,
+      "text": "a blood alcohol concentration that is equal to or exceeds 80 mg of alcohol in 100 mL of blood;"
+    }
+  ],
+  "dispositions": [
+    {
+      "clause_id": "clause-cc-header",
+      "disposition": "unresolved",
+      "detail": "The exception in subsection (5) is not carried in this repository, so the header clause stays unresolved.",
+      "span_ids": [],
+      "dependency_id": "dep-cc-subsection-5"
+    },
+    {
+      "clause_id": "clause-cc-window",
+      "disposition": "grounded",
+      "detail": "",
+      "span_ids": [
+        "span-cc-window"
+      ],
+      "dependency_id": ""
+    },
+    {
+      "clause_id": "clause-cc-bac",
+      "disposition": "grounded",
+      "detail": "",
+      "span_ids": [
+        "span-cc-bac"
+      ],
+      "dependency_id": ""
+    }
+  ],
+  "semantic_expression": {
+    "kind": "and",
+    "args": [
+      {
+        "kind": "compare",
+        "var": "hours_after_ceasing",
+        "op": "<=",
+        "value": 2
+      },
+      {
+        "kind": "compare",
+        "var": "blood_alcohol_concentration",
+        "op": ">=",
+        "value": 80
+      }
+    ]
+  },
+  "quantities": [
+    {
+      "name": "hours_after_ceasing",
+      "value": "2",
+      "unit": "hours",
+      "span_id": "span-cc-window"
+    },
+    {
+      "name": "blood_alcohol_concentration",
+      "value": "80",
+      "unit": "mg_per_100ml",
+      "span_id": "span-cc-bac"
+    }
+  ],
+  "units": {
+    "hours_after_ceasing": "hours",
+    "blood_alcohol_concentration": "mg_per_100ml"
+  },
+  "domain": {
+    "variables": {
+      "hours_after_ceasing": {
+        "type": "int",
+        "values": [
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      "blood_alcohol_concentration": {
+        "type": "int",
+        "values": [
+          0,
+          50,
+          79,
+          80,
+          81,
+          120
+        ]
+      }
+    }
+  },
+  "modality": "",
+  "premises": [
+    {
+      "id": "premise-cc-source",
+      "statement": "The paragraph text is the text carried in benchmark100 for s. 320.14(1)(b).",
+      "kind": "direct source evidence",
+      "justification": "benchmark100 entry cc-s320.14 carries the text and its source URL.",
+      "supports": []
+    },
+    {
+      "id": "premise-cc-model",
+      "statement": "The benchmark100 faithful model is the declared local model of the two numeric conditions.",
+      "kind": "explicitly declared interpretation",
+      "justification": "benchmark100 entry cc-s320.14 declares the faithful model.",
+      "supports": []
+    },
+    {
+      "id": "premise-cc-subsection-5",
+      "statement": "The text of subsection (5) is not carried in this repository, so the exception it states is not established here.",
+      "kind": "unresolved question",
+      "justification": "benchmark100 carries the paragraph text only; the existing integrity test uses a declared paraphrase, marked as a paraphrase.",
+      "supports": []
+    }
+  ],
+  "assumptions": [],
+  "grounding_rules": [],
+  "opaque_predicates": [],
+  "definitions": [],
+  "dependencies": [
+    {
+      "id": "dep-cc-subsection-5",
+      "from_id": "cc-s320.14",
+      "target": "subsection (5)",
+      "kind": "exception",
+      "reference_form": "subject to",
+      "status": "unresolved",
+      "version": "",
+      "effective_date": "",
+      "target_text": "",
+      "note": "The paragraph opens with a subject-to header naming subsection (5). The target text is not carried in this repository.",
+      "material": true
+    }
+  ],
+  "exceptions": [
+    "dep-cc-subsection-5"
+  ],
+  "cross_references": [],
+  "interpretive_canons": [],
+  "authority_graph": null,
+  "competing_interpretations": [],
+  "unresolved_dependencies": [
+    "dep-cc-subsection-5"
+  ],
+  "provenance": [
+    {
+      "node": "expr/0",
+      "spans": [
+        "span-cc-window"
+      ],
+      "rules": [],
+      "premises": [
+        "premise-cc-model"
+      ]
+    },
+    {
+      "node": "expr/1",
+      "spans": [
+        "span-cc-window"
+      ],
+      "rules": [],
+      "premises": [
+        "premise-cc-model"
+      ]
+    }
+  ],
+  "review_status": "declared",
+  "verification_scope": "whole-provision"
+}

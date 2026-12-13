@@ -1,0 +1,64 @@
+{
+ "rule_id": "en-durations-and-counts",
+ "premise": "Counts and durations ground in their named unit: days as days, months as months, spelled-out numbers at their word value, and comma-grouped numbers whole (1,095 is one thousand ninety-five, not 1). Words around a grounded count that state a window or a place are carried as a named opaque condition, never dropped.",
+ "positive": [
+  {
+   "source": "been physically present in Canada for at least 1,095 days during the five years immediately before the date of his or her application",
+   "model": "(days ≥ 1095 ∧ within_five_year_window)",
+   "via": "compositional"
+  },
+  {
+   "source": "A claim must be filed within 30 days.",
+   "model": "(days ≤ 30 ∧ claim_filed)",
+   "via": "compositional"
+  },
+  {
+   "source": "A person must wait at least forty days.",
+   "model": "(days ≥ 40 ∧ wait)",
+   "via": "compositional"
+  },
+  {
+   "source": "The period must be at least six months.",
+   "model": "(months ≥ 6 ∧ period)",
+   "via": "compositional"
+  }
+ ],
+ "negative_traps": [
+  {
+   "source": "a permanent resident complies with the residency obligation with respect to a five-year period if, on each of a total of at least 730 days in that five-year period, they are (i) physically present in Canada, (ii) outside Canada accompanying a Canadian citizen who is their spouse or common-law partner or, in the case of a child, their parent, (iii) outside Canada employed on a full-time basis by a Canadian business or in the federal public administration or the public service of a province, (iv) outside Canada accompanying a permanent resident who is their spouse or common-law partner or, in the case of a child, their parent and who is employed on a full-time basis by a Canadian business or in the federal public administration or the public service of a province, or (v) referred to in regulations providing for other means of compliance",
+   "why": "Delegated term: the list ends in means of compliance 'referred to in regulations', so the open term controls the outcome and the whole provision stays UNSUPPORTED.",
+   "via": "compositional"
+  },
+  {
+   "source": "Where a contributor dies within one year after his marriage, no survivor's pension is payable to his survivor if the Minister is not satisfied that the contributor was at the time of his marriage in such a condition of health as to justify him in having an expectation of surviving for at least one year thereafter.",
+   "why": "Open-textured term: the pension turns on whether the Minister is 'satisfied that', a judgment the text delegates.",
+   "via": "compositional"
+  }
+ ],
+ "mutations": [
+  {
+   "source": "been physically present in Canada for at least 1,095 days during the five years immediately before the date of his or her application",
+   "model": "days ≥ 1095",
+   "why": "Dropped window: the five-year window and the presence condition are part of the rule; a lifetime day count is a different rule.",
+   "via": "compositional"
+  },
+  {
+   "source": "been physically present in Canada for at least 1,095 days during the five years immediately before the date of his or her application",
+   "model": "(days ≥ 1096 ∧ within_five_year_window)",
+   "why": "Off-by-one boundary: 1,095 days exactly meets the text.",
+   "via": "compositional"
+  },
+  {
+   "source": "A claim must be filed within 30 days.",
+   "model": "(days ≤ 31 ∧ claim_filed)",
+   "why": "Raised deadline: day 31 is late under the text.",
+   "via": "compositional"
+  },
+  {
+   "source": "A person must wait at least forty days.",
+   "model": "(days ≥ 41 ∧ wait)",
+   "why": "Raised floor on a spelled-out number: 'forty' is 40.",
+   "via": "compositional"
+  }
+ ]
+}

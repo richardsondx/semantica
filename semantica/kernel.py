@@ -340,16 +340,41 @@ def check_ambiguity(interpretations: list, domain: Domain,
                 [f"competing interpretation uses undeclared variable(s): "
                  f"{sorted(extra)}"])
     modes = {_split_modal(i)[0] for i in interpretations}
-    if len(modes) > 1:
+    # Force below the root is compared the way check_equivalence
+    # compares it: strip each reading's root modal, then compare
+    # the modal subterms of what remains. Two readings that differ
+    # only in nested force are different readings. The root
+    # modal's content is not part of this comparison: the
+    # certificate path wraps every reading in the source's
+    # modality, and equivalent rewrites of the content (age >= 18
+    # against age > 17) are the same reading, decided by the
+    # evaluation below. (Prompt 1 campaign: this function
+    # previously looked at root modes only and stayed silent on a
+    # nested force difference, where check_equivalence returns
+    # REFUTED. A first fix compared canonical content at the root
+    # too and falsely flagged equivalent rewrites as ambiguous;
+    # the comparison now mirrors check_equivalence exactly.)
+    subterm_sets = [_modal_subterms(_split_modal(i)[1])
+                    for i in interpretations]
+    subterms_differ = any(s != subterm_sets[0] for s in subterm_sets[1:])
+    if len(modes) > 1 or subterms_differ:
         for world in domain.worlds():
             if all(a.evaluate(world) for a in assumptions):
+                if len(modes) > 1:
+                    reason = ("competing interpretations differ in "
+                              "deontic force: "
+                              f"{sorted(str(m) for m in modes)}; a reading that "
+                              "obliges and a reading that permits are not the same "
+                              "interpretation")
+                else:
+                    reason = ("competing interpretations differ in "
+                              "deontic force inside the claim: their "
+                              "modal subterms do not match in force "
+                              "and content; a reading that obliges and "
+                              "a reading that permits are not the same "
+                              "interpretation")
                 return KernelResult(
-                    "AMBIGUOUS",
-                    ["competing interpretations differ in deontic force: "
-                     f"{sorted(str(m) for m in modes)}; a reading that "
-                     "obliges and a reading that permits are not the same "
-                     "interpretation"],
-                    counterexample=dict(world))
+                    "AMBIGUOUS", [reason], counterexample=dict(world))
         return None
     for world in domain.worlds():
         if not all(a.evaluate(world) for a in assumptions):

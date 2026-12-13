@@ -1,0 +1,575 @@
+{
+ "assessed_commit": "f5065ddb8199f2e3713e6c7d0bbec742d58ad72e",
+ "entries": [
+  {
+   "exact_claim": "The Lean Nat subtraction false verification is resolved: the declaration elector defined by age - 18 >= 0 on Nat, which Lean proves true at age 17, receives REFUTED from both bridge entry points, with a counterexample at age 17.",
+   "formal_theorems": [],
+   "guarantee_id": "G1.1",
+   "independent_tests": [
+    "tests/test_nat_subtraction.py::test_nat_subtraction, parametrized over both bridge entry points",
+    "tests/test_nat_subtraction.py::test_replay_requires_original_module_and_independent_proof",
+    "tests/adversarial/test_lean_bridge.py::test_historical_nat_subtraction_refuted_on_both_paths",
+    "tests/adversarial/test_lean_bridge.py::test_replay_rejects_tampered_results"
+   ],
+   "known_counterexamples": [
+    "The historical defect itself: elector 17 true true is a Lean theorem by decide under truncated Nat subtraction. It is preserved as the release-blocking regression in tests/test_nat_subtraction.py and examples/lean-condition/Fault.lean."
+   ],
+   "last_verified_commit": "8e307d53eb84bcd5694b8bfb4437e9281671776f",
+   "scope": "tools/lean_bridge.py entry points check_lean_model and check_lean_model_elaborated, and the replay path for examples/lean-condition.",
+   "supporting_evidence": [
+    "Prompt 1 campaign, commit 8e307d5: both bridge entry points returned REFUTED for the Nat subtraction elector with counterexample age 17, citizen true, on_polling_day true; the stored Fault.json and Model.json replays pass.",
+    "The bridge corpus (tests/adversarial/test_lean_bridge.py, 20 cases) passed in full at 8e307d5, including replay rejection of verdict, counterexample, toolchain, module hash, and proof tampers.",
+    "docs/RESEARCH_REGISTER.md entry 1, claim 2, and the Prompt 1 entry."
+   ],
+   "trust_assumptions": [
+    "Lean 4.36.0 through elan evaluates the original declaration faithfully.",
+    "The caller supplies a trusted standalone module, as docs/VERIFICATION.md requires."
+   ],
+   "unresolved_dependencies": [],
+   "verification_status": "INDEPENDENTLY_TESTED"
+  },
+  {
+   "exact_claim": "No demonstrated false verification remains unresolved anywhere in Semantica.",
+   "formal_theorems": [],
+   "guarantee_id": "G1.2",
+   "independent_tests": [
+    "tests/test_nat_subtraction.py",
+    "tests/test_integrity.py",
+    "tests/test_criticism_battery.py",
+    "tests/test_judge_findings.py",
+    "tests/test_pass2_findings.py",
+    "tests/test_audit_fixes.py",
+    "tests/adversarial/ (1305 cases: arithmetic, logical structure, semantic structure, verification scope, certificate integrity, backend agreement, grounding regressions, Lean bridge, differential and metamorphic campaigns)",
+    "benchmark_adversarial/run.py --gate (fails on any corpus failure or any skip not caused by a missing optional dependency)"
+   ],
+   "known_counterexamples": [
+    "None currently unresolved. Every demonstrated false verification is recorded in docs/FALSE_VERIFICATION_REGISTER.md: twenty historical entries (FV-01 to FV-20) and six found by the Prompt 1 campaign (FV-21 to FV-26), each with its resolution and regression test.",
+    "FV-20 in the register is a suspected benchmark model error left unresolved by design. It concerns a benchmark case; no Semantica verdict rests on it.",
+    "FV-14 in the register is a world-count accounting inconsistency on one UNSUPPORTED path. It changes no verdict and stays open as a maintenance item."
+   ],
+   "last_verified_commit": "8e307d53eb84bcd5694b8bfb4437e9281671776f",
+   "scope": "All verification paths: the Python kernel, grounding, compositional grounding, the SMT backend, the Lean bridge, and certificate replay.",
+   "supporting_evidence": [
+    "Full suite at 8e307d5 with z3-solver, Hypothesis, and cvc5 installed: 1663 collected, 1663 passed, 0 skipped, 0 failed. The cvc5 proof-pin test ran and passed in this environment.",
+    "Adversarial corpus at 8e307d5 (benchmark_adversarial/results.json): 1305 cases, 1305 passed, 0 failed, 0 skipped. Classes: arithmetic 18, backend agreement 10, certificate integrity 13, differential and metamorphic 1200, grounding regressions 16, Lean bridge 20, logical structure 10, semantic structure 11, verification scope 7.",
+    "Differential campaign: seed 20261212, 400 generated pairs comparing the kernel and the SMT backend; seed 20261213, 200 metamorphic cases. First run found 91 failures of one class (register FV-26, SMT REFUTED without a witness); after the fix the campaign passed 1200 of 1200.",
+    "The campaign found and fixed the first documented kernel and SMT disagreements: register entries FV-21 to FV-26, including one false VERIFIED from the SMT backend on nested deontic force, issued at certificate level with a cvc5 proof pin before the fix.",
+    "Historical defects from two external audits and two judge passes are recorded in docs/criticisms/REGISTER.md and re-tested on this tree in docs/FALSE_VERIFICATION_REGISTER.md.",
+    "docs/RESEARCH_REGISTER.md, the Prompt 1 entry; docs/ADVERSARIAL_RESULTS.md."
+   ],
+   "trust_assumptions": [
+    "The adversarial tests in the suite cover the demonstrated defect classes: arithmetic semantics, grounding partial readings, certificate forgery, ambiguity round trips, backend disagreement, and benchmark accounting.",
+    "The differential campaign's independence is cross-backend and metamorphic: the kernel check and the campaign both read SIR semantics through Expr.evaluate, so the campaign does not independently establish SIR evaluation itself. That claim rests on the Lean kernel model (G2.4) and the hand-built corpus cases.",
+    "A defect class nobody has demonstrated yet can still exist. This entry records demonstrated defects only."
+   ],
+   "unresolved_dependencies": [],
+   "verification_status": "PARTIALLY_ESTABLISHED"
+  },
+  {
+   "exact_claim": "For a supported standalone Lean module, a positive bridge verdict carries a Lean-checked equivalence proof between the original declaration and its typed SIR form, plus a Lean proof that the typed form agrees with the grounded reference condition on every typed input. Each result carries a Lean certificate recording the proofs, and an independent verifier rechecks the certificate.",
+   "formal_theorems": [
+    "Per-declaration generated theorems (translationChecked, and conditionChecked for a positive verdict), checked by Lean at verification time and stored in the Lean certificate under lean_certificate. These are theorems about individual declarations. No theorem in the repository proves the transcription correct for all declarations.",
+    "Semantica.TEval_ofTerm and Semantica.evalP_ofExpr in lean/SemanticaKernel.lean: the typed evaluator agrees with the kernel model evaluator on every expression the model can state.",
+    "Semantica.CmpOp.applyN_eq_apply and Semantica.CmpOp.applyZ_eq_apply: the native Nat and Int comparisons agree with the rational comparison through the casts."
+   ],
+   "guarantee_id": "G2.1",
+   "independent_tests": [
+    "tests/test_nat_subtraction.py",
+    "tests/test_lean_bridge.py",
+    "tests/test_elaboration_bridge.py",
+    "tests/test_lean_kernel.py",
+    "tests/test_lean_certificate.py",
+    "tests/test_python_lean_differential.py"
+   ],
+   "known_counterexamples": [
+    "Division and modulo declarations receive UNSUPPORTED. They sit outside the supported scope, and the refusal is the recorded behaviour."
+   ],
+   "last_verified_commit": "c13eefbf169bae81528da12468fc43b37456a862",
+   "scope": "The strengthened path in tools/lean_bridge.py for trusted standalone Lean modules without sibling project imports.",
+   "supporting_evidence": [
+    "tests/test_nat_subtraction.py passed in full, including cases where finite agreement through age 150 and age 1000000 received UNSUPPORTED and the age < 150 case received REFUTED.",
+    "tests/test_lean_bridge.py and tests/test_elaboration_bridge.py passed in the full suite run.",
+    "Replay reconstructs both proof obligations from the original module without calling the exporter, and the tamper cases in test_replay_requires_original_module_and_independent_proof were rejected.",
+    "Prompt 2: the typed path issues lean-condition/2 evidence and a Lean certificate. tests/test_lean_certificate.py runs a 14-case tamper battery against the independent verifier: two genuine certificates accepted, twelve tampered certificates rejected.",
+    "examples/lean-condition Model.json and Fault.json were reissued through the typed path. Both replays pass. The independent verifier accepts both certificates.",
+    "docs/RESEARCH_REGISTER.md entry 4."
+   ],
+   "trust_assumptions": [
+    "The proof statement generation follows one written specification with two implementations, in semantica/sir_lean.py and in tools/verify_lean_certificate.py. The two must agree byte for byte. A wording error in the shared specification would pass both. docs/TRUST_BOUNDARY.md names it.",
+    "The transcription rules between SIR and the typed Lean language follow the same two-implementation discipline. docs/TRUST_BOUNDARY.md names it.",
+    "The grounding rules are shared by the bridge and the verifier. A grounding error is a shared premise of both.",
+    "Lean compilation of the supplied module is safe to run. Compilation can execute code, so modules must be trusted."
+   ],
+   "unresolved_dependencies": [
+    "A general theorem proving the transcription correct for all declarations does not exist. Each translation is checked individually instead.",
+    "Enum labels, dates, and string comparisons stay outside the typed path. Such declarations use the textual path or receive UNSUPPORTED."
+   ],
+   "verification_status": "INDEPENDENTLY_TESTED"
+  },
+  {
+   "exact_claim": "Lean modules that import sibling project files receive the same proof-carrying treatment as standalone modules.",
+   "formal_theorems": [],
+   "guarantee_id": "G2.2",
+   "independent_tests": [],
+   "known_counterexamples": [],
+   "last_verified_commit": "c13eefbf169bae81528da12468fc43b37456a862",
+   "scope": "Lean projects with sibling imports. One special case is supported: import LawLib, the package merged with PR #1. The claim covers every other sibling import.",
+   "supporting_evidence": [
+    "docs/VERIFICATION.md states the current implementation supports standalone files, without sibling project imports.",
+    "The strengthened bridge declines such modules. No positive verdict issues for them, so no false claim is made on this path.",
+    "Prompt 2 state: lean/LawLib/LawLib/ is present in this tree. The bridge detects import LawLib, builds the package once, and puts its compiled modules on the path. Modules importing LawLib receive the typed treatment. No other sibling import is supported."
+   ],
+   "trust_assumptions": [],
+   "unresolved_dependencies": [
+    "General sibling import support beyond the LawLib special case is unbuilt. A module importing any other sibling project file receives a conservative refusal."
+   ],
+   "verification_status": "UNESTABLISHED"
+  },
+  {
+   "exact_claim": "The standard CLI expression path preserves the meaning of its input.",
+   "formal_theorems": [],
+   "guarantee_id": "G2.3",
+   "independent_tests": [
+    "tests/test_cli.py",
+    "tests/test_kernel.py",
+    "tests/test_stage1.py"
+   ],
+   "known_counterexamples": [],
+   "last_verified_commit": "f5065ddb8199f2e3713e6c7d0bbec742d58ad72e",
+   "scope": "semantica check and related CLI commands, which parse Lean-style expressions with SIR semantics.",
+   "supporting_evidence": [
+    "tests/test_cli.py, tests/test_kernel.py and tests/test_lean_kernel.py passed in the full suite run.",
+    "docs/GUARANTEES.md properties 1 to 3 describe this path and state that they are argued from construction and guarded by tests."
+   ],
+   "trust_assumptions": [
+    "The input language is SIR with Lean-style syntax. docs/VERIFICATION.md states that the standard CLI is a separate expression checker and its Lean-style input has SIR semantics.",
+    "Equivalence on this path is decided by kernel enumeration over the declared domain."
+   ],
+   "unresolved_dependencies": [
+    "No Lean equivalence proof is produced on this path. A reader who treats CLI input as real Lean receives enumeration over a declared domain instead. The README and docs/VERIFICATION.md state the distinction."
+   ],
+   "verification_status": "PARTIALLY_ESTABLISHED"
+  },
+  {
+   "exact_claim": "The Lean model of the kernel decision procedure is sound: in lean/SemanticaKernel.lean, a verified verdict from checkEquiv implies agreement in content and deontic force on every admissible world, a refuted verdict carries a genuine distinguishing world, and an inconsistent verdict holds exactly when the assumptions admit no world.",
+   "formal_theorems": [
+    "Semantica.verified_sound in lean/SemanticaKernel.lean",
+    "Semantica.refuted_valid in lean/SemanticaKernel.lean",
+    "Semantica.inconsistent_iff in lean/SemanticaKernel.lean",
+    "Semantica.CmpOp.applyN_eq_apply in lean/SemanticaKernel.lean",
+    "Semantica.CmpOp.applyZ_eq_apply in lean/SemanticaKernel.lean",
+    "Semantica.TEval_ofTerm in lean/SemanticaKernel.lean",
+    "Semantica.evalP_ofExpr in lean/SemanticaKernel.lean"
+   ],
+   "guarantee_id": "G2.4a",
+   "independent_tests": [
+    "tests/test_lean_kernel.py::test_no_sorry_in_kernel_model",
+    "tests/test_lean_kernel.py::test_kernel_model_compiles_with_theorems",
+    "tests/test_lean_kernel.py::test_kernel_theorems_use_only_approved_axioms"
+   ],
+   "known_counterexamples": [],
+   "last_verified_commit": "c13eefbf169bae81528da12468fc43b37456a862",
+   "scope": "The modelled fragment: comparisons over exact rationals, generalized arithmetic terms built from variables, rational constants, add, sub, mul, min and max, boolean variables, and/or/not, the unless form, prioritized decision lists, and deontic modality with force compared at the top level and inside a claim (the skeleton check). The typed SIR in the same file is bound to the model by the embedding theorems. The Python code itself is outside this scope.",
+   "supporting_evidence": [
+    "lean/SemanticaKernel.lean, 732 lines, theorems verified_sound, refuted_valid and inconsistent_iff, proved with no sorry. Prompt 2 generalized the model from integers to exact rationals, added all six modality modes, and added the nested skeleton check to checkEquiv. verified_sound is unchanged in statement. refuted_valid gained the skeleton witness case.",
+    "tests/test_lean_kernel.py compiles the file with the real Lean toolchain and fails on any sorry or admit in the code. A further test checks #print axioms for all seven named theorems and finds only propext, Classical.choice and Quot.sound.",
+    "README.md states the same scope: the model is the design, proved; the Python code itself is not verified."
+   ],
+   "trust_assumptions": [
+    "The Lean 4.36.0 kernel checks the proofs. The file header states the fragment plainly."
+   ],
+   "unresolved_dependencies": [
+    "The correspondence between this model and the Python kernel is a separate claim, recorded as G2.4b."
+   ],
+   "verification_status": "PROVED"
+  },
+  {
+   "exact_claim": "The Python kernel in semantica/kernel.py implements the proved Lean model faithfully, so the model's soundness theorems describe the Python kernel's verdicts.",
+   "formal_theorems": [],
+   "guarantee_id": "G2.4b",
+   "independent_tests": [
+    "tests/test_kernel.py",
+    "tests/test_lean_kernel.py",
+    "tests/test_python_lean_differential.py",
+    "tools/smt_crosscheck.py, 96 pairs, 0 disagreements at f5065dd"
+   ],
+   "known_counterexamples": [
+    "The verdict differential campaign found 14 disagreements on its first run. Every one was a modal mode flipped inside a larger expression: the Python kernel refuted on nested force and the Lean model verified. The model gained the skeleton check. The campaign passes at the verified commit. The counterexamples were against the model, and the fix changed the model."
+   ],
+   "last_verified_commit": "c13eefbf169bae81528da12468fc43b37456a862",
+   "scope": "semantica/kernel.py and the SIR evaluator, across the full Python fragment. The Lean model now states the same fragment, exact rationals and nested deontic force included.",
+   "supporting_evidence": [
+    "The model file header states that the Python kernel and the model are kept in correspondence by the shared tests.",
+    "The SMT cross-check compared the Python kernel against an independent SMT encoding on 96 pairs at f5065dd with 0 disagreements.",
+    "Prompt 2 differential campaigns, tests/test_python_lean_differential.py: 240 generated expressions evaluated by Python and by the typed Lean evaluator on 8 worlds each, 1920 checks, seed 20261213, all agree; 160 reference and candidate pairs decided by the Python kernel and by the Lean model over the same 48 worlds, seed 20261214, all agree, plus one deterministic inconsistency check.",
+    "The embedding theorems TEval_ofTerm and evalP_ofExpr bind the typed language to the proved model. The bridge's typed proofs run against that language."
+   ],
+   "trust_assumptions": [
+    "The two implementations were written to mirror each other. Mirroring is a discipline, and this entry records that no machine-checked link joins them."
+   ],
+   "unresolved_dependencies": [
+    "A machine-checked correspondence between the Python code and the Lean model does not exist. Differential and cross-backend testing carry this claim today."
+   ],
+   "verification_status": "PARTIALLY_ESTABLISHED"
+  },
+  {
+   "exact_claim": "Every certificate exposes its assumptions, evidence spans, grounding rules, declared domain and result, and verification re-derives the result from those declared inputs alone.",
+   "formal_theorems": [],
+   "guarantee_id": "G3.1",
+   "independent_tests": [
+    "tests/test_stage1.py",
+    "tests/test_criticism_battery.py",
+    "tests/test_bommarito_traps.py",
+    "tests/test_interpretation_bundles.py"
+   ],
+   "known_counterexamples": [],
+   "last_verified_commit": "93b59705028bbda018031bf619cc3779f478fdda",
+   "scope": "Certificates issued and verified by semantica/certificate.py for the kernel path.",
+   "supporting_evidence": [
+    "docs/SCOPE.md lists the bound fields: source SHA-256, evidence span offsets, grounding rule names, integrity hash over the certificate core.",
+    "tests/test_stage1.py, tests/test_kernel.py and the certificate cases in tests/test_criticism_battery.py passed in the full suite run.",
+    "Kernel independence is regression tested: created_by is excluded from the integrity hash, and two authors produce byte-identical certificate IDs (docs/GUARANTEES.md property 5).",
+    "Prompt 3 adds a second exposure surface with the same discipline: an interpretation bundle (semantica/bundle.py, schema interpretation-bundle/1) carries its source sections, evidence spans, premises with kinds, expression, domain and claimed scope in one file, and validate_bundle re-checks every span against the carried section text and rejects a premise with no kind. tests/test_interpretation_bundles.py covers the validator rejections."
+   ],
+   "trust_assumptions": [
+    "The grounding rules named in a certificate are trusted premises. docs/SCOPE.md states that a certificate does not establish that the reference interpretation is the true meaning of the source."
+   ],
+   "unresolved_dependencies": [
+    "Certificates carry no validity window. Amendment versioning is unmodelled, per docs/GUARANTEES.md invariant 13."
+   ],
+   "verification_status": "INDEPENDENTLY_TESTED"
+  },
+  {
+   "exact_claim": "An interpretation with unresolved statutory dependencies cannot be certified as a whole provision. Local results stay local.",
+   "formal_theorems": [],
+   "guarantee_id": "G3.2",
+   "independent_tests": [
+    "tests/test_integrity.py",
+    "tests/test_priority_definitions.py",
+    "tests/test_interpretation_bundles.py",
+    "tests/test_dependency_target_text.py",
+    "tests/test_climb_scope.py"
+   ],
+   "known_counterexamples": [],
+   "last_verified_commit": "37a71993282974987a42e3ec7733392a0b182b1a",
+   "scope": "semantica/priority.py scope guard and check_linked_exception, applied in compositional grounding and the benchmark100 climb; and the interpretation bundle dependency engine in semantica/dependencies.py with the completeness scoping in semantica/completeness.py.",
+   "supporting_evidence": [
+    "The climb reproduction at f5065dd: 53 of 80 local models pass, 20 of the 53 trigger the unresolved scope guard, and benchmark100/CLIMB.md states those local results cannot certify the whole provision.",
+    "tests/test_integrity.py::test_unresolved_exception_cannot_certify_local_rule passed in the z3 environment.",
+    "tests/test_integrity.py::test_opaque_fallback_is_not_semantic_evidence passed: an entirely opaque obligation is refused as substantive evidence.",
+    "Prompt 3 builds the versioned dependency graph the earlier entry recorded as missing: semantica/dependencies.py computes an effective status per declared dependency (resolved, unresolved, circular, conflicting), reports cycles and conflicting priority claims as findings, and lists the material dependencies that block the whole-provision scope.",
+    "semantica/completeness.py states INSUFFICIENT for a claimed scope the evidence falls short of and states the strongest supported scope beside it. tests/test_interpretation_bundles.py covers cycle detection, conflicting priority, nested references, and the Criminal Code s. 320.14(1)(b) bundle: claimed whole-provision, supported local-condition, result INSUFFICIENT, with the subsection (5) exception named as an omitted exception guard.",
+    "The bundle-level replay of the s. 320.14 exception runs through the existing check_linked_exception with a reviewer-declared paraphrase in tests/test_interpretation_bundles.py: the bare local model is REFUTED and the guarded model is VERIFIED, while the bundle's own dependency stays unresolved because the target text is absent from the repository.",
+    "Prompt 7 finding M1 is fixed at cfe8ab0: a dependency counts as resolved only when its target text carries the target under the standard in semantica.dependencies.target_text_defect (at least two words and eight non-whitespace characters, no placeholder, and equality with the target section's text where the bundle carries that section). The audit repro (audit/attacks4.py T1a to T1c: a space, a newline, one character) now leaves the s.320.14 bundle INSUFFICIENT at local-condition scope, and tests/test_dependency_target_text.py pins the standard.",
+    "Prompt 7 finding M2 is fixed at e874887: benchmark100/run_climb.py stamps every grounded record with a scope, local-condition with the unresolved dependency named on the record where the scope guard fires, whole-provision where it does not. The generalization study reran on the fixed pipeline: dependency honesty for semantica_full reads 8 of 8, against 0 of 8 in the Prompt 5 run, with every other measure reproduced exactly and no verdict changed. tests/test_climb_scope.py pins the record shape."
+   ],
+   "trust_assumptions": [
+    "The guard flags a conservative list of dependency markers. docs/VERIFICATION.md states it cannot detect all cross-references.",
+    "The bundle dependency graph runs over the dependencies the bundle author declares. A cross-reference the author never declares is invisible to the graph; the coverage check enforces dispositions for declared clauses and cannot audit an undeclared clause list."
+   ],
+   "unresolved_dependencies": [
+    "The certificate path still relies on the priority.py marker guard. Certificates carry no dependency graph.",
+    "The Criminal Code section 320.14 regression uses a paraphrased exception premise. A reviewer must still establish the target text, date and fidelity of each fact.",
+    "Prompt 7 findings M1 and M2, the basis of the audit's downgrade of this entry, are fixed at cfe8ab0 and e874887 and recorded in the resolution addendum in docs/FALSIFICATION_AUDIT.md. This entry is restored to INDEPENDENTLY_TESTED on that evidence. The kernel-only arm of the generalization study still carries no scope on its records: it reads no source text, so the climb scope discipline cannot attach to it."
+   ],
+   "verification_status": "INDEPENDENTLY_TESTED"
+  },
+  {
+   "exact_claim": "Authority and time are exposed in every interpretation that depends on them.",
+   "formal_theorems": [],
+   "guarantee_id": "G3.3",
+   "independent_tests": [
+    "tests/test_rizzo_1998.py",
+    "tests/test_bell_expressvu_2002.py",
+    "tests/test_context_canons.py",
+    "tests/test_interpretation_bundles.py"
+   ],
+   "known_counterexamples": [],
+   "last_verified_commit": "93b59705028bbda018031bf619cc3779f478fdda",
+   "scope": "Statutory context bundles, authority chains, validity windows and amendment history.",
+   "supporting_evidence": [
+    "The Rizzo and Bell ExpressVu extensions carry sibling sections with pinned hashes and an authority chain with a query date, and verification re-validates the hashes and replays the resolution. tests/test_rizzo_1998.py and tests/test_bell_expressvu_2002.py passed in the full suite run.",
+    "docs/GUARANTEES.md records the limits in its own text: time is partially enforced through check_equivalence_at, certificates carry no validity window, and amendment versioning is unmodelled.",
+    "Prompt 3 bundles carry an effective date and the declared authority graph, and the completeness checks flag an authority node or a dependency whose effective date falls after the bundle date. tests/test_interpretation_bundles.py covers the late-authority case on the Rizzo bundle.",
+    "The challenge interface reassesses a bundle at its declared date after a premise removal or a reading replacement, so the authority window is exercised by tests/test_interpretation_bundles.py on the Rizzo and Bell ExpressVu bundles."
+   ],
+   "trust_assumptions": [
+    "Authority is modelled only inside a declared bundle or graph, per docs/GUARANTEES.md invariant 11."
+   ],
+   "unresolved_dependencies": [
+    "Outside a declared bundle or graph, authority is unmodelled.",
+    "Certificates carry no validity window. The bundle effective date covers the interpretation; no certificate gains a window from it.",
+    "Constitutional invalidation and canon priority rest on the lean/LawLib modules in this tree."
+   ],
+   "verification_status": "PARTIALLY_ESTABLISHED"
+  },
+  {
+   "exact_claim": "Verification outcomes distinguish successful verification, refutation, ambiguity, inconsistency, insufficient evidence and unsupported input.",
+   "formal_theorems": [],
+   "guarantee_id": "G4.1",
+   "independent_tests": [
+    "tests/test_kernel.py",
+    "tests/test_milestone3.py",
+    "tests/test_milestone4.py",
+    "tests/test_hardest_case.py"
+   ],
+   "known_counterexamples": [],
+   "last_verified_commit": "f5065ddb8199f2e3713e6c7d0bbec742d58ad72e",
+   "scope": "The kernel verdict vocabulary and every path that returns a verdict.",
+   "supporting_evidence": [
+    "The verdict strings VERIFIED, REFUTED, AMBIGUOUS, INCONSISTENT, INSUFFICIENT and UNSUPPORTED all appear in semantica/ and are exercised across the suite.",
+    "Ambiguity soundness and non-vacuity are regression tested: competing interpretations produce AMBIGUOUS with a witness, and an empty admissible domain produces INCONSISTENT (docs/GUARANTEES.md properties 4 and 6)."
+   ],
+   "trust_assumptions": [],
+   "unresolved_dependencies": [],
+   "verification_status": "INDEPENDENTLY_TESTED"
+  },
+  {
+   "exact_claim": "Benchmarks count what they execute: every certificate attack is attempted and counted, a failed stage fails the run, and report drift is detected.",
+   "formal_theorems": [],
+   "guarantee_id": "G4.2",
+   "independent_tests": [
+    "tests/test_integrity.py::test_attack_metrics_and_exit_code",
+    "tests/test_sclb_discipline.py",
+    "tests/test_sclb_validator.py"
+   ],
+   "known_counterexamples": [
+    "The historical defect: the invalid-certificate counter was once initialised to zero and never incremented. f5065dd replaced it with executed attack accounting, and the injection test guards it."
+   ],
+   "last_verified_commit": "32641ae2fc7773ebd4c382f4d1ef06dee3d501ab",
+   "scope": "benchmark_sclb/run_sclb.py, benchmark100 runners, and the CI drift checks.",
+   "supporting_evidence": [
+    "SCLB reproduction at f5065dd: 15 attacks executed, 0 accepted, refusal accuracy 7 of 7, exit code 0, RESULTS.md regenerated byte-identical.",
+    "tests/test_integrity.py::test_attack_metrics_and_exit_code passed: a verifier forced to accept invalid certificates reports 15 accepted of 15 and the run fails.",
+    "CI runs the attack count and report drift check on every commit (.github/workflows/ci.yml).",
+    "docs/RESEARCH_REGISTER.md entry 1, claims 4 and 5.",
+    "Prompt 4 (2026-12-13): the scoring harness in benchmark_sclb/scoring.py counts only cases the review store derives as reviewed, and reports every metric with its numerator and denominator. Run on the recorded store at 32641ae it reported 0 reviewed cases and every metric not measurable, with zero denominators. The completion queue in benchmark_sclb/completion_queue.py derives each of the 100 topic states from repository facts; tests/test_ground_truth.py pins the counts (15 drafted, 2 source gathered, 83 unpopulated)."
+   ],
+   "trust_assumptions": [
+    "The failure-injection test double in tests/test_integrity.py represents a real verifier failure faithfully."
+   ],
+   "unresolved_dependencies": [
+    "The climb report generator prints counterexample dictionaries in varying key order, so CLIMB.md bytes can drift while results stay identical. Recorded in docs/RESEARCH_REGISTER.md entry 1, item 4."
+   ],
+   "verification_status": "INDEPENDENTLY_TESTED"
+  },
+  {
+   "exact_claim": "Benchmarks distinguish abstention and implementation failure as outcomes in their own right, separate from refutation and unsupported input.",
+   "formal_theorems": [],
+   "guarantee_id": "G4.3",
+   "independent_tests": [
+    "tests/test_sclb_arm_harness.py",
+    "tests/test_integrity.py::test_pilot_distinguishes_certificates_and_kernel_verdicts"
+   ],
+   "known_counterexamples": [],
+   "last_verified_commit": "32641ae2fc7773ebd4c382f4d1ef06dee3d501ab",
+   "scope": "Kernel verdicts, benchmark scoring, and the LLM arm harness in benchmark_sclb/.",
+   "supporting_evidence": [
+    "Abstention is distinguished in the arm scoring: the archived pilot rescore treats a stated abstention as an abstention, and benchmark_sclb/pilot_metrics.py separates abstention, refutation and certificate possession. tests/test_integrity.py::test_pilot_distinguishes_certificates_and_kernel_verdicts passed.",
+    "The kernel has no abstention verdict and no implementation failure verdict. A proof failure or a solver timeout on the Lean path yields UNSUPPORTED, per docs/VERIFICATION.md.",
+    "Prompt 4 (2026-12-13): benchmark_sclb/scoring.py scores abstention as its own outcome pair: false refusal counts a system abstention (UNSUPPORTED or INSUFFICIENT) against a VERIFIED reference, and the unsupported-claim rate counts a system VERIFIED against an abstention reference. tests/test_ground_truth.py exercises both metrics on recorded test reviews."
+   ],
+   "trust_assumptions": [],
+   "unresolved_dependencies": [
+    "A distinct implementation failure outcome in the kernel verdict set is unbuilt. Timeout and proof failure are currently folded into UNSUPPORTED."
+   ],
+   "verification_status": "PARTIALLY_ESTABLISHED"
+  },
+  {
+   "exact_claim": "Every reported benchmark number is labelled with the corpus it came from, and development corpus results are presented as development results.",
+   "formal_theorems": [],
+   "guarantee_id": "G5.1",
+   "independent_tests": [
+    "tests/test_readme_sync.py, which passes in the dependency-complete environment and binds the README counts to collection"
+   ],
+   "known_counterexamples": [],
+   "last_verified_commit": "1b106cb",
+   "scope": "README.md, docs/VERIFICATION.md, benchmark100 reports and benchmark_sclb reports.",
+   "supporting_evidence": [
+    "README.md states that the climb numbers measure development coverage with no estimate for unseen legislation, and that phrase maps were developed on this corpus.",
+    "The transfer reproduction matched the published numbers exactly: synthetic 16 of 16 accepted and 64 of 64 faulty refuted; development 2 of 78 accepted and 6 of 232 faulty refuted. docs/RESEARCH_REGISTER.md entry 1, claim 6.",
+    "Prompt 5 (2026-12-13): the generalization study in generalization/ labels every reported number with its split, its denominator, and its evidence class (declared references). The dev-only runner refuses cases outside the frozen dev partition, and the results report states the evidence class on its face. docs/GENERALIZATION.md."
+   ],
+   "trust_assumptions": [],
+   "unresolved_dependencies": [],
+   "verification_status": "INDEPENDENTLY_TESTED"
+  },
+  {
+   "exact_claim": "A blind evaluation can be administered from frozen, hash-pinned external bundles without developer access to the answers.",
+   "formal_theorems": [],
+   "guarantee_id": "G5.2",
+   "independent_tests": [
+    "tests/test_sclb_validator.py",
+    "tests/test_integrity.py::test_partial_or_unpinned_blind_split_rejected"
+   ],
+   "known_counterexamples": [],
+   "last_verified_commit": "1b106cb",
+   "scope": "benchmark_sclb/blind.py, benchmark_sclb/validate_bundle.py and the frozen manifest in benchmark_sclb/manifest.json.",
+   "supporting_evidence": [
+    "The manifest holds 100 cases: 2 control, 18 dev, 20 val, 60 holdout. The blind runner enforces complete split membership, frozen manifest integrity, source hashes, historical dates and reviewer declarations.",
+    "tests/test_integrity.py::test_partial_or_unpinned_blind_split_rejected and tests/test_sclb_validator.py passed, including outright refusal of a holdout bundle through the development validator.",
+    "Prompt 4 (2026-12-13): the administration machinery around the blind runner now exists and is tested. semantica/review.py holds reviewer records, blind assignments and independent formalizations, and derives the reviewed state; benchmark_sclb/corpus.py records the split selection, verifies all 60 holdout pins and the freeze hashes, and holds the append-only access log. The review store refuses holdout assignments and formalizations, so the holdout stays sealed from development.",
+    "Prompt 5 (2026-12-13): generalization/splits.py freezes further split manifests over benchmark100 (73 dev, 27 validation, 39 holdout) with a freeze hash verified by --check and by tests/test_generalization.py. The arm runners ran the dev partition only; the validation and holdout partitions were not run or tuned on."
+   ],
+   "trust_assumptions": [
+    "Bundle metadata is attested. A hash checks integrity. It does not establish the independence or competence of a reviewer, per docs/VERIFICATION.md."
+   ],
+   "unresolved_dependencies": [
+    "No external custodian has prepared a real bundle, and no reviewer has been recruited. The recorded review store (benchmark_sclb/review_records.json) holds no reviewers, assignments or formalizations. The two public probes in benchmark_sclb/probes/ informed development and are disclosed as regression material."
+   ],
+   "verification_status": "PARTIALLY_ESTABLISHED"
+  },
+  {
+   "exact_claim": "Semantica has measured accuracy on genuinely unseen legislation, from the SCLB validation and holdout splits or an equivalent blind corpus.",
+   "formal_theorems": [],
+   "guarantee_id": "G5.3",
+   "independent_tests": [],
+   "known_counterexamples": [],
+   "last_verified_commit": "1b106cb",
+   "scope": "SCLB-100 validation split (20 cases) and holdout split (60 cases).",
+   "supporting_evidence": [
+    "benchmark_sclb/RESULTS.md at f5065dd: val evaluated 0 of 20, holdout evaluated 0 of 60. Reproduced by running benchmark_sclb/run_sclb.py on the assessing machine.",
+    "The repository contains the preregistered manifest and frozen case identities. It does not contain completed historical source bundles, independently reviewed readings or expected evidence for those splits.",
+    "Prompt 4 (2026-12-13) re-verified the counts on the assessing machine: benchmark_sclb/run_sclb.py reported val evaluated 0 of 20 and holdout evaluated 0 of 60, and the Prompt 4 scoring harness reported 0 reviewed cases with every metric not measurable.",
+    "Prompt 5 (2026-12-13) re-verified the counts on the assessing machine: benchmark_sclb/corpus.py reported the freeze intact with no problems, and benchmark_sclb/scoring.py reported 0 reviewed cases with every metric not measurable, each denominator 0. The Prompt 5 comparative study measured against declared references only and ran neither the validation nor the holdout split."
+   ],
+   "trust_assumptions": [],
+   "unresolved_dependencies": [
+    "Independent reviewers must prepare the bundles. Building them inside the development team and scoring against them would break the independence the claim needs.",
+    "Prompt 4 of the programme built the review machinery, the completion queue, the freeze record and the scoring harness. The gap stays because no reviewer has been recruited and no review has taken place. Prompt 5 has not run."
+   ],
+   "verification_status": "UNESTABLISHED"
+  },
+  {
+   "exact_claim": "For every worked interpretation bundle, the effect of removing, weakening, strengthening or replacing each declared premise is computed on a copy and recorded, and the premises are ranked by the effect of their removal under a stated tie rule.",
+   "formal_theorems": [],
+   "guarantee_id": "G6.1",
+   "independent_tests": [
+    "tests/test_sensitivity.py"
+   ],
+   "known_counterexamples": [],
+   "last_verified_commit": "b2e4393b339c39f33a9727611539c6b7ed427b8c",
+   "scope": "semantica/sensitivity.py premise operations over the five worked bundles in semantica/bundle_fixtures.py, reassessed through semantica/completeness.py and semantica/challenge.py.",
+   "supporting_evidence": [
+    "Prompt 6 (2026-12-13): tests/test_sensitivity.py pins the rankings on the worked bundles. Removing premise-rizzo-scc flips the Rizzo governing reading from SCC-contextual to ONCA-narrow (effect level 3) and ranks first; removing premise-bell-scc flips Bell ExpressVu from SCC-scheme-licensed to BCCA-broad-lawful. Removing any other single premise in the five bundles changes no conclusion.",
+    "Replacement is defined only where a bundle declares an alternative premise. tests/test_sensitivity.py records replacement as applicable for the two Supreme Court premises and not applicable, with the reason, for the elector bundle's premises.",
+    "A test weakens a user-supplied assumption to an unresolved question on a copy and records that the canon it alone supported leaves the copy. A test hashes each worked bundle before and after a full analysis and records no mutation."
+   ],
+   "trust_assumptions": [
+    "A premise is material exactly as the bundle declares it: its kind, its statement and the items listed in its supports field.",
+    "Weakening and strengthening use the evidence-kind ladder declared in semantica/sensitivity.py. The ladder orders the seven premise kinds of semantica/bundle.py; it is a stated convention, not a legal rule."
+   ],
+   "unresolved_dependencies": [
+    "Premise operations test one premise at a time. Joint necessity, redundant premises and minimal sufficient premise sets are unbuilt, and docs/INTERPRETATION_SENSITIVITY.md says so."
+   ],
+   "verification_status": "INDEPENDENTLY_TESTED"
+  },
+  {
+   "exact_claim": "For every pair of expressions the sensitivity engine tests (a bundle baseline and its declared variants), a separating world inside the declared domain is reported with the first such world and the smallest such world under a stated ordering, or the pair is reported as agreeing on every world of the declared domain.",
+   "formal_theorems": [],
+   "guarantee_id": "G6.2",
+   "independent_tests": [
+    "tests/test_sensitivity.py"
+   ],
+   "known_counterexamples": [],
+   "last_verified_commit": "b2e4393b339c39f33a9727611539c6b7ed427b8c",
+   "scope": "semantica/sensitivity.py find_witness and witness_search over the declared domains of the five worked bundles and their variants.",
+   "supporting_evidence": [
+    "Prompt 6 (2026-12-13): on the Rizzo bundle the baseline and the SCC-contextual variant separate at 20 searched worlds; the smallest separating world is direct_agent=employee, termination_cause=bankruptcy_order. On the s.320.14 bundle the baseline and the speculative guard variant separate only at worlds where the three guard facts hold, over an extended domain of 192 worlds.",
+    "tests/test_sensitivity.py pins a force-only pair (obligation against permission over the same content) as separated with kind deontic force, and an equivalent pair (age >= 18 against age > 17) as not separated over its full domain."
+   ],
+   "trust_assumptions": [
+    "The declared domain of a bundle is the search space. Agreement and separation are decided inside it; the certificate states this scope and claims nothing outside it.",
+    "Deontic force is compared structurally, mirroring the kernel: two expressions that differ only in force evaluate identically, and the witness for such a pair is the first world of the domain with the kind stated as deontic force."
+   ],
+   "unresolved_dependencies": [
+    "The witness search enumerates the declared finite domain. A claim of agreement over an unbounded domain would need the symbolic machinery of the kernel's large-domain path, which the sensitivity engine does not invoke."
+   ],
+   "verification_status": "INDEPENDENTLY_TESTED"
+  },
+  {
+   "exact_claim": "For a bundle that declares interpretive canons and carries a declared statutory context, the effect of the declared canon set, of each canon applied alone, and of each canon removed is computed through the canon machinery, and two canons selecting different readings are reported as a conflict with both outcomes.",
+   "formal_theorems": [],
+   "guarantee_id": "G6.3",
+   "independent_tests": [
+    "tests/test_sensitivity.py"
+   ],
+   "known_counterexamples": [],
+   "last_verified_commit": "b2e4393b339c39f33a9727611539c6b7ed427b8c",
+   "scope": "semantica/sensitivity.py canon_sensitivity over the Rizzo and Bell ExpressVu bundles, run through semantica/canons.py apply_canons in the declared priority order.",
+   "supporting_evidence": [
+    "Prompt 6 (2026-12-13): on Rizzo, Canon-Remedial-Liberal applied alone selects SCC-contextual, and removing it leaves the declared set selecting nothing. On Bell ExpressVu, Canon-Statutory-Scheme applied alone selects SCC-scheme-licensed and rejects BCCA-broad-lawful. tests/test_sensitivity.py pins both sweeps.",
+    "No canon conflict occurs on the worked material: each bundle declares one canon, and the selecting canons agree with the governing reading. The conflict rule is implemented and stated in the certificate format; it has no worked instance."
+   ],
+   "trust_assumptions": [
+    "The canon machinery quantifies over the scope predicates of a declared StatutoryContext. The repository carries such a context for the Rizzo and Bell ExpressVu bundles only, so the sweep is scoped to bundles with a declared context."
+   ],
+   "unresolved_dependencies": [
+    "Bundles without a declared statutory context report canon sensitivity as not applicable. Building contexts for further bundles is case work no prompt has done.",
+    "Alternative canon priority orders are untested; the sweep runs the declared priority order of semantica/canons.py."
+   ],
+   "verification_status": "INDEPENDENTLY_TESTED"
+  },
+  {
+   "exact_claim": "For a bundle that declares an authority graph, the effect of removing each precedent and of replacing the governing precedent with each declared alternative is computed, and a graph whose nodes adopt different readings is reported as a disagreement finding with both outcomes and the resolution at the bundle date.",
+   "formal_theorems": [],
+   "guarantee_id": "G6.4",
+   "independent_tests": [
+    "tests/test_sensitivity.py"
+   ],
+   "known_counterexamples": [],
+   "last_verified_commit": "b2e4393b339c39f33a9727611539c6b7ed427b8c",
+   "scope": "semantica/sensitivity.py precedent_sensitivity over the Rizzo and Bell ExpressVu bundles, reassessed through semantica/completeness.py and semantica/authority.py.",
+   "supporting_evidence": [
+    "Prompt 6 (2026-12-13): on Rizzo, removing the onca-1995 node changes nothing, removing the rizzo-scc-1998 node flips the governing reading to ONCA-narrow, and replacing the governing node with onca-1995 leaves ONCA-narrow governing. Bell ExpressVu shows the same shape with bcca-2000 and scc-2002. tests/test_sensitivity.py pins both.",
+    "Both worked graphs carry a precedent disagreement finding naming both readings and the resolution at the bundle date."
+   ],
+   "trust_assumptions": [
+    "The authority graph is declared data. Resolution by tier and date follows semantica/authority.py; the sensitivity engine reports the resolution and its fragility, and never substitutes its own."
+   ],
+   "unresolved_dependencies": [
+    "The engine recomputes the conclusion of the bundle under analysis only. Recomputing every conclusion in other bundles that cite the same precedent is unbuilt."
+   ],
+   "verification_status": "INDEPENDENTLY_TESTED"
+  },
+  {
+   "exact_claim": "For a bundle whose authority graph or dependencies declare effective dates, the conclusion is reassessed at each declared date and every date where the conclusion changes is reported as a change point.",
+   "formal_theorems": [],
+   "guarantee_id": "G6.5",
+   "independent_tests": [
+    "tests/test_sensitivity.py"
+   ],
+   "known_counterexamples": [],
+   "last_verified_commit": "b2e4393b339c39f33a9727611539c6b7ed427b8c",
+   "scope": "semantica/sensitivity.py temporal_sensitivity over the worked bundles. Two bundles declare dates: Rizzo (1995-01-01, 1998-01-22) and Bell ExpressVu (2000-09-01, 2002-04-26).",
+   "supporting_evidence": [
+    "Prompt 6 (2026-12-13): the Rizzo conclusion changes at 1998-01-22, the Supreme Court node's first active date, from no governing reading to SCC-contextual. The Bell ExpressVu conclusion changes at 2002-04-26 in the same shape. tests/test_sensitivity.py pins both change points and records the three dateless bundles as not applicable, with the reason stated."
+   ],
+   "trust_assumptions": [
+    "Dates are taken from the bundle's own declarations: its effective date, its authority nodes' first and last active dates, and its dependencies' effective dates. No date is supplied from outside the bundle."
+   ],
+   "unresolved_dependencies": [
+    "No worked bundle declares an amendment, a dependency version or a dependency effective date, so sensitivity to amendments and versions has no worked instance.",
+    "Certificates carry no validity window (register entry G3.3); temporal sensitivity is a bundle-level analysis and gives certificates no window."
+   ],
+   "verification_status": "PARTIALLY_ESTABLISHED"
+  }
+ ],
+ "notes": [
+  "PROVED is reserved for claims established by a machine-checked theorem that states exactly the claim. One entry holds PROVED in this version: G2.4a, the soundness of the Lean model of the kernel decision procedure, inside its stated fragment, which now covers exact rationals and nested deontic force. Every other entry is INDEPENDENTLY_TESTED, PARTIALLY_ESTABLISHED or UNESTABLISHED.",
+  "Every entry was assessed against commit f5065dd during the Master Prompt opening entry in docs/RESEARCH_REGISTER.md.",
+  "The LawLib package layout at lean/LawLib/LawLib/ is present in this tree. PR #1 merged into main at 0b70dd0. The bridge supports import LawLib as a special case. G2.2 records the remaining general gap.",
+  "G2 entries were re-assessed during Prompt 2, entry 4 in docs/RESEARCH_REGISTER.md. Their last_verified_commit names the Prompt 2 verification commit.",
+  "G6 entries were added during Prompt 6, entry 8 in docs/RESEARCH_REGISTER.md. Their last_verified_commit names the Prompt 6 verification commit."
+ ],
+ "register": "semantica-guarantees",
+ "statuses": [
+  "PROVED",
+  "INDEPENDENTLY_TESTED",
+  "PARTIALLY_ESTABLISHED",
+  "ASSUMED",
+  "REFUTED",
+  "UNESTABLISHED"
+ ],
+ "version": 1
+}

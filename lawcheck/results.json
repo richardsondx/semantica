@@ -1,0 +1,3184 @@
+{
+  "3": {
+    "n": 10,
+    "strict": {
+      "status": "MATCH",
+      "errors": 0,
+      "outputs": [
+        {
+          "facts": {
+            "age": 16,
+            "citizen": false,
+            "on_polling_day": true
+          },
+          "expected": false,
+          "observed": false
+        },
+        {
+          "facts": {
+            "age": 16,
+            "citizen": true,
+            "on_polling_day": true
+          },
+          "expected": false,
+          "observed": false
+        },
+        {
+          "facts": {
+            "age": 17,
+            "citizen": false,
+            "on_polling_day": true
+          },
+          "expected": false,
+          "observed": false
+        },
+        {
+          "facts": {
+            "age": 17,
+            "citizen": true,
+            "on_polling_day": true
+          },
+          "expected": false,
+          "observed": false
+        },
+        {
+          "facts": {
+            "age": 18,
+            "citizen": false,
+            "on_polling_day": true
+          },
+          "expected": false,
+          "observed": false
+        },
+        {
+          "facts": {
+            "age": 18,
+            "citizen": true,
+            "on_polling_day": true
+          },
+          "expected": true,
+          "observed": true
+        },
+        {
+          "facts": {
+            "age": 19,
+            "citizen": false,
+            "on_polling_day": true
+          },
+          "expected": false,
+          "observed": false
+        },
+        {
+          "facts": {
+            "age": 19,
+            "citizen": true,
+            "on_polling_day": true
+          },
+          "expected": true,
+          "observed": true
+        },
+        {
+          "facts": {
+            "age": 20,
+            "citizen": false,
+            "on_polling_day": true
+          },
+          "expected": false,
+          "observed": false
+        },
+        {
+          "facts": {
+            "age": 20,
+            "citizen": true,
+            "on_polling_day": true
+          },
+          "expected": true,
+          "observed": true
+        }
+      ],
+      "expression": "(age ≥ 18 ∧ citizen ∧ on_polling_day)"
+    },
+    "flexible": {
+      "status": "MATCH",
+      "errors": 0,
+      "outputs": [
+        {
+          "facts": {
+            "age": 16,
+            "citizen": false,
+            "on_polling_day": true
+          },
+          "expected": false,
+          "observed": false
+        },
+        {
+          "facts": {
+            "age": 16,
+            "citizen": true,
+            "on_polling_day": true
+          },
+          "expected": false,
+          "observed": false
+        },
+        {
+          "facts": {
+            "age": 17,
+            "citizen": false,
+            "on_polling_day": true
+          },
+          "expected": false,
+          "observed": false
+        },
+        {
+          "facts": {
+            "age": 17,
+            "citizen": true,
+            "on_polling_day": true
+          },
+          "expected": false,
+          "observed": false
+        },
+        {
+          "facts": {
+            "age": 18,
+            "citizen": false,
+            "on_polling_day": true
+          },
+          "expected": false,
+          "observed": false
+        },
+        {
+          "facts": {
+            "age": 18,
+            "citizen": true,
+            "on_polling_day": true
+          },
+          "expected": true,
+          "observed": true
+        },
+        {
+          "facts": {
+            "age": 19,
+            "citizen": false,
+            "on_polling_day": true
+          },
+          "expected": false,
+          "observed": false
+        },
+        {
+          "facts": {
+            "age": 19,
+            "citizen": true,
+            "on_polling_day": true
+          },
+          "expected": true,
+          "observed": true
+        },
+        {
+          "facts": {
+            "age": 20,
+            "citizen": false,
+            "on_polling_day": true
+          },
+          "expected": false,
+          "observed": false
+        },
+        {
+          "facts": {
+            "age": 20,
+            "citizen": true,
+            "on_polling_day": true
+          },
+          "expected": true,
+          "observed": true
+        }
+      ],
+      "expression": "(citizen ∧ (on_polling_day ∧ age ≥ 18))"
+    },
+    "schedule": {
+      "status": "REFUSED"
+    }
+  },
+  "184": {
+    "n": 133,
+    "strict": {
+      "status": "REFUSED",
+      "reason": "no declared grounding rule applies to the whole source; the supported shapes are listed in semantica/grounding.py (G1a, G1b, G1c, G2, G3, G4). Nothing was read partially."
+    },
+    "flexible": {
+      "status": "INCOMPLETE",
+      "expression": "(((((under_division ∧ respect_every_year_employment) ∧ every_employee_entitled) ∧ (years ≥ 1 ∧ granted_vacation_vacation_pay)) ∧ b_least_three_weeks) ∧ c_least_four_weeks)"
+    },
+    "schedule": {
+      "status": "MATCH",
+      "errors": 0,
+      "outputs": [
+        {
+          "facts": {
+            "months": 12
+          },
+          "expected": 2,
+          "observed": 2
+        },
+        {
+          "facts": {
+            "months": 13
+          },
+          "expected": 2,
+          "observed": 2
+        },
+        {
+          "facts": {
+            "months": 14
+          },
+          "expected": 2,
+          "observed": 2
+        },
+        {
+          "facts": {
+            "months": 15
+          },
+          "expected": 2,
+          "observed": 2
+        },
+        {
+          "facts": {
+            "months": 16
+          },
+          "expected": 2,
+          "observed": 2
+        },
+        {
+          "facts": {
+            "months": 17
+          },
+          "expected": 2,
+          "observed": 2
+        },
+        {
+          "facts": {
+            "months": 18
+          },
+          "expected": 2,
+          "observed": 2
+        },
+        {
+          "facts": {
+            "months": 19
+          },
+          "expected": 2,
+          "observed": 2
+        },
+        {
+          "facts": {
+            "months": 20
+          },
+          "expected": 2,
+          "observed": 2
+        },
+        {
+          "facts": {
+            "months": 21
+          },
+          "expected": 2,
+          "observed": 2
+        },
+        {
+          "facts": {
+            "months": 22
+          },
+          "expected": 2,
+          "observed": 2
+        },
+        {
+          "facts": {
+            "months": 23
+          },
+          "expected": 2,
+          "observed": 2
+        },
+        {
+          "facts": {
+            "months": 24
+          },
+          "expected": 2,
+          "observed": 2
+        },
+        {
+          "facts": {
+            "months": 25
+          },
+          "expected": 2,
+          "observed": 2
+        },
+        {
+          "facts": {
+            "months": 26
+          },
+          "expected": 2,
+          "observed": 2
+        },
+        {
+          "facts": {
+            "months": 27
+          },
+          "expected": 2,
+          "observed": 2
+        },
+        {
+          "facts": {
+            "months": 28
+          },
+          "expected": 2,
+          "observed": 2
+        },
+        {
+          "facts": {
+            "months": 29
+          },
+          "expected": 2,
+          "observed": 2
+        },
+        {
+          "facts": {
+            "months": 30
+          },
+          "expected": 2,
+          "observed": 2
+        },
+        {
+          "facts": {
+            "months": 31
+          },
+          "expected": 2,
+          "observed": 2
+        },
+        {
+          "facts": {
+            "months": 32
+          },
+          "expected": 2,
+          "observed": 2
+        },
+        {
+          "facts": {
+            "months": 33
+          },
+          "expected": 2,
+          "observed": 2
+        },
+        {
+          "facts": {
+            "months": 34
+          },
+          "expected": 2,
+          "observed": 2
+        },
+        {
+          "facts": {
+            "months": 35
+          },
+          "expected": 2,
+          "observed": 2
+        },
+        {
+          "facts": {
+            "months": 36
+          },
+          "expected": 2,
+          "observed": 2
+        },
+        {
+          "facts": {
+            "months": 37
+          },
+          "expected": 2,
+          "observed": 2
+        },
+        {
+          "facts": {
+            "months": 38
+          },
+          "expected": 2,
+          "observed": 2
+        },
+        {
+          "facts": {
+            "months": 39
+          },
+          "expected": 2,
+          "observed": 2
+        },
+        {
+          "facts": {
+            "months": 40
+          },
+          "expected": 2,
+          "observed": 2
+        },
+        {
+          "facts": {
+            "months": 41
+          },
+          "expected": 2,
+          "observed": 2
+        },
+        {
+          "facts": {
+            "months": 42
+          },
+          "expected": 2,
+          "observed": 2
+        },
+        {
+          "facts": {
+            "months": 43
+          },
+          "expected": 2,
+          "observed": 2
+        },
+        {
+          "facts": {
+            "months": 44
+          },
+          "expected": 2,
+          "observed": 2
+        },
+        {
+          "facts": {
+            "months": 45
+          },
+          "expected": 2,
+          "observed": 2
+        },
+        {
+          "facts": {
+            "months": 46
+          },
+          "expected": 2,
+          "observed": 2
+        },
+        {
+          "facts": {
+            "months": 47
+          },
+          "expected": 2,
+          "observed": 2
+        },
+        {
+          "facts": {
+            "months": 48
+          },
+          "expected": 2,
+          "observed": 2
+        },
+        {
+          "facts": {
+            "months": 49
+          },
+          "expected": 2,
+          "observed": 2
+        },
+        {
+          "facts": {
+            "months": 50
+          },
+          "expected": 2,
+          "observed": 2
+        },
+        {
+          "facts": {
+            "months": 51
+          },
+          "expected": 2,
+          "observed": 2
+        },
+        {
+          "facts": {
+            "months": 52
+          },
+          "expected": 2,
+          "observed": 2
+        },
+        {
+          "facts": {
+            "months": 53
+          },
+          "expected": 2,
+          "observed": 2
+        },
+        {
+          "facts": {
+            "months": 54
+          },
+          "expected": 2,
+          "observed": 2
+        },
+        {
+          "facts": {
+            "months": 55
+          },
+          "expected": 2,
+          "observed": 2
+        },
+        {
+          "facts": {
+            "months": 56
+          },
+          "expected": 2,
+          "observed": 2
+        },
+        {
+          "facts": {
+            "months": 57
+          },
+          "expected": 2,
+          "observed": 2
+        },
+        {
+          "facts": {
+            "months": 58
+          },
+          "expected": 2,
+          "observed": 2
+        },
+        {
+          "facts": {
+            "months": 59
+          },
+          "expected": 2,
+          "observed": 2
+        },
+        {
+          "facts": {
+            "months": 60
+          },
+          "expected": 3,
+          "observed": 3
+        },
+        {
+          "facts": {
+            "months": 61
+          },
+          "expected": 3,
+          "observed": 3
+        },
+        {
+          "facts": {
+            "months": 62
+          },
+          "expected": 3,
+          "observed": 3
+        },
+        {
+          "facts": {
+            "months": 63
+          },
+          "expected": 3,
+          "observed": 3
+        },
+        {
+          "facts": {
+            "months": 64
+          },
+          "expected": 3,
+          "observed": 3
+        },
+        {
+          "facts": {
+            "months": 65
+          },
+          "expected": 3,
+          "observed": 3
+        },
+        {
+          "facts": {
+            "months": 66
+          },
+          "expected": 3,
+          "observed": 3
+        },
+        {
+          "facts": {
+            "months": 67
+          },
+          "expected": 3,
+          "observed": 3
+        },
+        {
+          "facts": {
+            "months": 68
+          },
+          "expected": 3,
+          "observed": 3
+        },
+        {
+          "facts": {
+            "months": 69
+          },
+          "expected": 3,
+          "observed": 3
+        },
+        {
+          "facts": {
+            "months": 70
+          },
+          "expected": 3,
+          "observed": 3
+        },
+        {
+          "facts": {
+            "months": 71
+          },
+          "expected": 3,
+          "observed": 3
+        },
+        {
+          "facts": {
+            "months": 72
+          },
+          "expected": 3,
+          "observed": 3
+        },
+        {
+          "facts": {
+            "months": 73
+          },
+          "expected": 3,
+          "observed": 3
+        },
+        {
+          "facts": {
+            "months": 74
+          },
+          "expected": 3,
+          "observed": 3
+        },
+        {
+          "facts": {
+            "months": 75
+          },
+          "expected": 3,
+          "observed": 3
+        },
+        {
+          "facts": {
+            "months": 76
+          },
+          "expected": 3,
+          "observed": 3
+        },
+        {
+          "facts": {
+            "months": 77
+          },
+          "expected": 3,
+          "observed": 3
+        },
+        {
+          "facts": {
+            "months": 78
+          },
+          "expected": 3,
+          "observed": 3
+        },
+        {
+          "facts": {
+            "months": 79
+          },
+          "expected": 3,
+          "observed": 3
+        },
+        {
+          "facts": {
+            "months": 80
+          },
+          "expected": 3,
+          "observed": 3
+        },
+        {
+          "facts": {
+            "months": 81
+          },
+          "expected": 3,
+          "observed": 3
+        },
+        {
+          "facts": {
+            "months": 82
+          },
+          "expected": 3,
+          "observed": 3
+        },
+        {
+          "facts": {
+            "months": 83
+          },
+          "expected": 3,
+          "observed": 3
+        },
+        {
+          "facts": {
+            "months": 84
+          },
+          "expected": 3,
+          "observed": 3
+        },
+        {
+          "facts": {
+            "months": 85
+          },
+          "expected": 3,
+          "observed": 3
+        },
+        {
+          "facts": {
+            "months": 86
+          },
+          "expected": 3,
+          "observed": 3
+        },
+        {
+          "facts": {
+            "months": 87
+          },
+          "expected": 3,
+          "observed": 3
+        },
+        {
+          "facts": {
+            "months": 88
+          },
+          "expected": 3,
+          "observed": 3
+        },
+        {
+          "facts": {
+            "months": 89
+          },
+          "expected": 3,
+          "observed": 3
+        },
+        {
+          "facts": {
+            "months": 90
+          },
+          "expected": 3,
+          "observed": 3
+        },
+        {
+          "facts": {
+            "months": 91
+          },
+          "expected": 3,
+          "observed": 3
+        },
+        {
+          "facts": {
+            "months": 92
+          },
+          "expected": 3,
+          "observed": 3
+        },
+        {
+          "facts": {
+            "months": 93
+          },
+          "expected": 3,
+          "observed": 3
+        },
+        {
+          "facts": {
+            "months": 94
+          },
+          "expected": 3,
+          "observed": 3
+        },
+        {
+          "facts": {
+            "months": 95
+          },
+          "expected": 3,
+          "observed": 3
+        },
+        {
+          "facts": {
+            "months": 96
+          },
+          "expected": 3,
+          "observed": 3
+        },
+        {
+          "facts": {
+            "months": 97
+          },
+          "expected": 3,
+          "observed": 3
+        },
+        {
+          "facts": {
+            "months": 98
+          },
+          "expected": 3,
+          "observed": 3
+        },
+        {
+          "facts": {
+            "months": 99
+          },
+          "expected": 3,
+          "observed": 3
+        },
+        {
+          "facts": {
+            "months": 100
+          },
+          "expected": 3,
+          "observed": 3
+        },
+        {
+          "facts": {
+            "months": 101
+          },
+          "expected": 3,
+          "observed": 3
+        },
+        {
+          "facts": {
+            "months": 102
+          },
+          "expected": 3,
+          "observed": 3
+        },
+        {
+          "facts": {
+            "months": 103
+          },
+          "expected": 3,
+          "observed": 3
+        },
+        {
+          "facts": {
+            "months": 104
+          },
+          "expected": 3,
+          "observed": 3
+        },
+        {
+          "facts": {
+            "months": 105
+          },
+          "expected": 3,
+          "observed": 3
+        },
+        {
+          "facts": {
+            "months": 106
+          },
+          "expected": 3,
+          "observed": 3
+        },
+        {
+          "facts": {
+            "months": 107
+          },
+          "expected": 3,
+          "observed": 3
+        },
+        {
+          "facts": {
+            "months": 108
+          },
+          "expected": 3,
+          "observed": 3
+        },
+        {
+          "facts": {
+            "months": 109
+          },
+          "expected": 3,
+          "observed": 3
+        },
+        {
+          "facts": {
+            "months": 110
+          },
+          "expected": 3,
+          "observed": 3
+        },
+        {
+          "facts": {
+            "months": 111
+          },
+          "expected": 3,
+          "observed": 3
+        },
+        {
+          "facts": {
+            "months": 112
+          },
+          "expected": 3,
+          "observed": 3
+        },
+        {
+          "facts": {
+            "months": 113
+          },
+          "expected": 3,
+          "observed": 3
+        },
+        {
+          "facts": {
+            "months": 114
+          },
+          "expected": 3,
+          "observed": 3
+        },
+        {
+          "facts": {
+            "months": 115
+          },
+          "expected": 3,
+          "observed": 3
+        },
+        {
+          "facts": {
+            "months": 116
+          },
+          "expected": 3,
+          "observed": 3
+        },
+        {
+          "facts": {
+            "months": 117
+          },
+          "expected": 3,
+          "observed": 3
+        },
+        {
+          "facts": {
+            "months": 118
+          },
+          "expected": 3,
+          "observed": 3
+        },
+        {
+          "facts": {
+            "months": 119
+          },
+          "expected": 3,
+          "observed": 3
+        },
+        {
+          "facts": {
+            "months": 120
+          },
+          "expected": 4,
+          "observed": 4
+        },
+        {
+          "facts": {
+            "months": 121
+          },
+          "expected": 4,
+          "observed": 4
+        },
+        {
+          "facts": {
+            "months": 122
+          },
+          "expected": 4,
+          "observed": 4
+        },
+        {
+          "facts": {
+            "months": 123
+          },
+          "expected": 4,
+          "observed": 4
+        },
+        {
+          "facts": {
+            "months": 124
+          },
+          "expected": 4,
+          "observed": 4
+        },
+        {
+          "facts": {
+            "months": 125
+          },
+          "expected": 4,
+          "observed": 4
+        },
+        {
+          "facts": {
+            "months": 126
+          },
+          "expected": 4,
+          "observed": 4
+        },
+        {
+          "facts": {
+            "months": 127
+          },
+          "expected": 4,
+          "observed": 4
+        },
+        {
+          "facts": {
+            "months": 128
+          },
+          "expected": 4,
+          "observed": 4
+        },
+        {
+          "facts": {
+            "months": 129
+          },
+          "expected": 4,
+          "observed": 4
+        },
+        {
+          "facts": {
+            "months": 130
+          },
+          "expected": 4,
+          "observed": 4
+        },
+        {
+          "facts": {
+            "months": 131
+          },
+          "expected": 4,
+          "observed": 4
+        },
+        {
+          "facts": {
+            "months": 132
+          },
+          "expected": 4,
+          "observed": 4
+        },
+        {
+          "facts": {
+            "months": 133
+          },
+          "expected": 4,
+          "observed": 4
+        },
+        {
+          "facts": {
+            "months": 134
+          },
+          "expected": 4,
+          "observed": 4
+        },
+        {
+          "facts": {
+            "months": 135
+          },
+          "expected": 4,
+          "observed": 4
+        },
+        {
+          "facts": {
+            "months": 136
+          },
+          "expected": 4,
+          "observed": 4
+        },
+        {
+          "facts": {
+            "months": 137
+          },
+          "expected": 4,
+          "observed": 4
+        },
+        {
+          "facts": {
+            "months": 138
+          },
+          "expected": 4,
+          "observed": 4
+        },
+        {
+          "facts": {
+            "months": 139
+          },
+          "expected": 4,
+          "observed": 4
+        },
+        {
+          "facts": {
+            "months": 140
+          },
+          "expected": 4,
+          "observed": 4
+        },
+        {
+          "facts": {
+            "months": 141
+          },
+          "expected": 4,
+          "observed": 4
+        },
+        {
+          "facts": {
+            "months": 142
+          },
+          "expected": 4,
+          "observed": 4
+        },
+        {
+          "facts": {
+            "months": 143
+          },
+          "expected": 4,
+          "observed": 4
+        },
+        {
+          "facts": {
+            "months": 144
+          },
+          "expected": 4,
+          "observed": 4
+        }
+      ],
+      "unit": "minimum weeks",
+      "tiers": [
+        [
+          12,
+          2
+        ],
+        [
+          60,
+          3
+        ],
+        [
+          120,
+          4
+        ]
+      ]
+    }
+  },
+  "184.01": {
+    "n": 133,
+    "strict": {
+      "status": "REFUSED",
+      "reason": "no declared grounding rule applies to the whole source; the supported shapes are listed in semantica/grounding.py (G1a, G1b, G1c, G2, G3, G4). Nothing was read partially."
+    },
+    "flexible": {
+      "status": "INCOMPLETE",
+      "expression": "((((employee_entitled_vacation_pay ∧ b_their_wages_during) ∧ if_they_have_completed) ∧ c_their_wages_during) ∧ if_they_have_completed)"
+    },
+    "schedule": {
+      "status": "MATCH",
+      "errors": 0,
+      "outputs": [
+        {
+          "facts": {
+            "months": 12
+          },
+          "expected": 4,
+          "observed": 4
+        },
+        {
+          "facts": {
+            "months": 13
+          },
+          "expected": 4,
+          "observed": 4
+        },
+        {
+          "facts": {
+            "months": 14
+          },
+          "expected": 4,
+          "observed": 4
+        },
+        {
+          "facts": {
+            "months": 15
+          },
+          "expected": 4,
+          "observed": 4
+        },
+        {
+          "facts": {
+            "months": 16
+          },
+          "expected": 4,
+          "observed": 4
+        },
+        {
+          "facts": {
+            "months": 17
+          },
+          "expected": 4,
+          "observed": 4
+        },
+        {
+          "facts": {
+            "months": 18
+          },
+          "expected": 4,
+          "observed": 4
+        },
+        {
+          "facts": {
+            "months": 19
+          },
+          "expected": 4,
+          "observed": 4
+        },
+        {
+          "facts": {
+            "months": 20
+          },
+          "expected": 4,
+          "observed": 4
+        },
+        {
+          "facts": {
+            "months": 21
+          },
+          "expected": 4,
+          "observed": 4
+        },
+        {
+          "facts": {
+            "months": 22
+          },
+          "expected": 4,
+          "observed": 4
+        },
+        {
+          "facts": {
+            "months": 23
+          },
+          "expected": 4,
+          "observed": 4
+        },
+        {
+          "facts": {
+            "months": 24
+          },
+          "expected": 4,
+          "observed": 4
+        },
+        {
+          "facts": {
+            "months": 25
+          },
+          "expected": 4,
+          "observed": 4
+        },
+        {
+          "facts": {
+            "months": 26
+          },
+          "expected": 4,
+          "observed": 4
+        },
+        {
+          "facts": {
+            "months": 27
+          },
+          "expected": 4,
+          "observed": 4
+        },
+        {
+          "facts": {
+            "months": 28
+          },
+          "expected": 4,
+          "observed": 4
+        },
+        {
+          "facts": {
+            "months": 29
+          },
+          "expected": 4,
+          "observed": 4
+        },
+        {
+          "facts": {
+            "months": 30
+          },
+          "expected": 4,
+          "observed": 4
+        },
+        {
+          "facts": {
+            "months": 31
+          },
+          "expected": 4,
+          "observed": 4
+        },
+        {
+          "facts": {
+            "months": 32
+          },
+          "expected": 4,
+          "observed": 4
+        },
+        {
+          "facts": {
+            "months": 33
+          },
+          "expected": 4,
+          "observed": 4
+        },
+        {
+          "facts": {
+            "months": 34
+          },
+          "expected": 4,
+          "observed": 4
+        },
+        {
+          "facts": {
+            "months": 35
+          },
+          "expected": 4,
+          "observed": 4
+        },
+        {
+          "facts": {
+            "months": 36
+          },
+          "expected": 4,
+          "observed": 4
+        },
+        {
+          "facts": {
+            "months": 37
+          },
+          "expected": 4,
+          "observed": 4
+        },
+        {
+          "facts": {
+            "months": 38
+          },
+          "expected": 4,
+          "observed": 4
+        },
+        {
+          "facts": {
+            "months": 39
+          },
+          "expected": 4,
+          "observed": 4
+        },
+        {
+          "facts": {
+            "months": 40
+          },
+          "expected": 4,
+          "observed": 4
+        },
+        {
+          "facts": {
+            "months": 41
+          },
+          "expected": 4,
+          "observed": 4
+        },
+        {
+          "facts": {
+            "months": 42
+          },
+          "expected": 4,
+          "observed": 4
+        },
+        {
+          "facts": {
+            "months": 43
+          },
+          "expected": 4,
+          "observed": 4
+        },
+        {
+          "facts": {
+            "months": 44
+          },
+          "expected": 4,
+          "observed": 4
+        },
+        {
+          "facts": {
+            "months": 45
+          },
+          "expected": 4,
+          "observed": 4
+        },
+        {
+          "facts": {
+            "months": 46
+          },
+          "expected": 4,
+          "observed": 4
+        },
+        {
+          "facts": {
+            "months": 47
+          },
+          "expected": 4,
+          "observed": 4
+        },
+        {
+          "facts": {
+            "months": 48
+          },
+          "expected": 4,
+          "observed": 4
+        },
+        {
+          "facts": {
+            "months": 49
+          },
+          "expected": 4,
+          "observed": 4
+        },
+        {
+          "facts": {
+            "months": 50
+          },
+          "expected": 4,
+          "observed": 4
+        },
+        {
+          "facts": {
+            "months": 51
+          },
+          "expected": 4,
+          "observed": 4
+        },
+        {
+          "facts": {
+            "months": 52
+          },
+          "expected": 4,
+          "observed": 4
+        },
+        {
+          "facts": {
+            "months": 53
+          },
+          "expected": 4,
+          "observed": 4
+        },
+        {
+          "facts": {
+            "months": 54
+          },
+          "expected": 4,
+          "observed": 4
+        },
+        {
+          "facts": {
+            "months": 55
+          },
+          "expected": 4,
+          "observed": 4
+        },
+        {
+          "facts": {
+            "months": 56
+          },
+          "expected": 4,
+          "observed": 4
+        },
+        {
+          "facts": {
+            "months": 57
+          },
+          "expected": 4,
+          "observed": 4
+        },
+        {
+          "facts": {
+            "months": 58
+          },
+          "expected": 4,
+          "observed": 4
+        },
+        {
+          "facts": {
+            "months": 59
+          },
+          "expected": 4,
+          "observed": 4
+        },
+        {
+          "facts": {
+            "months": 60
+          },
+          "expected": 6,
+          "observed": 6
+        },
+        {
+          "facts": {
+            "months": 61
+          },
+          "expected": 6,
+          "observed": 6
+        },
+        {
+          "facts": {
+            "months": 62
+          },
+          "expected": 6,
+          "observed": 6
+        },
+        {
+          "facts": {
+            "months": 63
+          },
+          "expected": 6,
+          "observed": 6
+        },
+        {
+          "facts": {
+            "months": 64
+          },
+          "expected": 6,
+          "observed": 6
+        },
+        {
+          "facts": {
+            "months": 65
+          },
+          "expected": 6,
+          "observed": 6
+        },
+        {
+          "facts": {
+            "months": 66
+          },
+          "expected": 6,
+          "observed": 6
+        },
+        {
+          "facts": {
+            "months": 67
+          },
+          "expected": 6,
+          "observed": 6
+        },
+        {
+          "facts": {
+            "months": 68
+          },
+          "expected": 6,
+          "observed": 6
+        },
+        {
+          "facts": {
+            "months": 69
+          },
+          "expected": 6,
+          "observed": 6
+        },
+        {
+          "facts": {
+            "months": 70
+          },
+          "expected": 6,
+          "observed": 6
+        },
+        {
+          "facts": {
+            "months": 71
+          },
+          "expected": 6,
+          "observed": 6
+        },
+        {
+          "facts": {
+            "months": 72
+          },
+          "expected": 6,
+          "observed": 6
+        },
+        {
+          "facts": {
+            "months": 73
+          },
+          "expected": 6,
+          "observed": 6
+        },
+        {
+          "facts": {
+            "months": 74
+          },
+          "expected": 6,
+          "observed": 6
+        },
+        {
+          "facts": {
+            "months": 75
+          },
+          "expected": 6,
+          "observed": 6
+        },
+        {
+          "facts": {
+            "months": 76
+          },
+          "expected": 6,
+          "observed": 6
+        },
+        {
+          "facts": {
+            "months": 77
+          },
+          "expected": 6,
+          "observed": 6
+        },
+        {
+          "facts": {
+            "months": 78
+          },
+          "expected": 6,
+          "observed": 6
+        },
+        {
+          "facts": {
+            "months": 79
+          },
+          "expected": 6,
+          "observed": 6
+        },
+        {
+          "facts": {
+            "months": 80
+          },
+          "expected": 6,
+          "observed": 6
+        },
+        {
+          "facts": {
+            "months": 81
+          },
+          "expected": 6,
+          "observed": 6
+        },
+        {
+          "facts": {
+            "months": 82
+          },
+          "expected": 6,
+          "observed": 6
+        },
+        {
+          "facts": {
+            "months": 83
+          },
+          "expected": 6,
+          "observed": 6
+        },
+        {
+          "facts": {
+            "months": 84
+          },
+          "expected": 6,
+          "observed": 6
+        },
+        {
+          "facts": {
+            "months": 85
+          },
+          "expected": 6,
+          "observed": 6
+        },
+        {
+          "facts": {
+            "months": 86
+          },
+          "expected": 6,
+          "observed": 6
+        },
+        {
+          "facts": {
+            "months": 87
+          },
+          "expected": 6,
+          "observed": 6
+        },
+        {
+          "facts": {
+            "months": 88
+          },
+          "expected": 6,
+          "observed": 6
+        },
+        {
+          "facts": {
+            "months": 89
+          },
+          "expected": 6,
+          "observed": 6
+        },
+        {
+          "facts": {
+            "months": 90
+          },
+          "expected": 6,
+          "observed": 6
+        },
+        {
+          "facts": {
+            "months": 91
+          },
+          "expected": 6,
+          "observed": 6
+        },
+        {
+          "facts": {
+            "months": 92
+          },
+          "expected": 6,
+          "observed": 6
+        },
+        {
+          "facts": {
+            "months": 93
+          },
+          "expected": 6,
+          "observed": 6
+        },
+        {
+          "facts": {
+            "months": 94
+          },
+          "expected": 6,
+          "observed": 6
+        },
+        {
+          "facts": {
+            "months": 95
+          },
+          "expected": 6,
+          "observed": 6
+        },
+        {
+          "facts": {
+            "months": 96
+          },
+          "expected": 6,
+          "observed": 6
+        },
+        {
+          "facts": {
+            "months": 97
+          },
+          "expected": 6,
+          "observed": 6
+        },
+        {
+          "facts": {
+            "months": 98
+          },
+          "expected": 6,
+          "observed": 6
+        },
+        {
+          "facts": {
+            "months": 99
+          },
+          "expected": 6,
+          "observed": 6
+        },
+        {
+          "facts": {
+            "months": 100
+          },
+          "expected": 6,
+          "observed": 6
+        },
+        {
+          "facts": {
+            "months": 101
+          },
+          "expected": 6,
+          "observed": 6
+        },
+        {
+          "facts": {
+            "months": 102
+          },
+          "expected": 6,
+          "observed": 6
+        },
+        {
+          "facts": {
+            "months": 103
+          },
+          "expected": 6,
+          "observed": 6
+        },
+        {
+          "facts": {
+            "months": 104
+          },
+          "expected": 6,
+          "observed": 6
+        },
+        {
+          "facts": {
+            "months": 105
+          },
+          "expected": 6,
+          "observed": 6
+        },
+        {
+          "facts": {
+            "months": 106
+          },
+          "expected": 6,
+          "observed": 6
+        },
+        {
+          "facts": {
+            "months": 107
+          },
+          "expected": 6,
+          "observed": 6
+        },
+        {
+          "facts": {
+            "months": 108
+          },
+          "expected": 6,
+          "observed": 6
+        },
+        {
+          "facts": {
+            "months": 109
+          },
+          "expected": 6,
+          "observed": 6
+        },
+        {
+          "facts": {
+            "months": 110
+          },
+          "expected": 6,
+          "observed": 6
+        },
+        {
+          "facts": {
+            "months": 111
+          },
+          "expected": 6,
+          "observed": 6
+        },
+        {
+          "facts": {
+            "months": 112
+          },
+          "expected": 6,
+          "observed": 6
+        },
+        {
+          "facts": {
+            "months": 113
+          },
+          "expected": 6,
+          "observed": 6
+        },
+        {
+          "facts": {
+            "months": 114
+          },
+          "expected": 6,
+          "observed": 6
+        },
+        {
+          "facts": {
+            "months": 115
+          },
+          "expected": 6,
+          "observed": 6
+        },
+        {
+          "facts": {
+            "months": 116
+          },
+          "expected": 6,
+          "observed": 6
+        },
+        {
+          "facts": {
+            "months": 117
+          },
+          "expected": 6,
+          "observed": 6
+        },
+        {
+          "facts": {
+            "months": 118
+          },
+          "expected": 6,
+          "observed": 6
+        },
+        {
+          "facts": {
+            "months": 119
+          },
+          "expected": 6,
+          "observed": 6
+        },
+        {
+          "facts": {
+            "months": 120
+          },
+          "expected": 8,
+          "observed": 8
+        },
+        {
+          "facts": {
+            "months": 121
+          },
+          "expected": 8,
+          "observed": 8
+        },
+        {
+          "facts": {
+            "months": 122
+          },
+          "expected": 8,
+          "observed": 8
+        },
+        {
+          "facts": {
+            "months": 123
+          },
+          "expected": 8,
+          "observed": 8
+        },
+        {
+          "facts": {
+            "months": 124
+          },
+          "expected": 8,
+          "observed": 8
+        },
+        {
+          "facts": {
+            "months": 125
+          },
+          "expected": 8,
+          "observed": 8
+        },
+        {
+          "facts": {
+            "months": 126
+          },
+          "expected": 8,
+          "observed": 8
+        },
+        {
+          "facts": {
+            "months": 127
+          },
+          "expected": 8,
+          "observed": 8
+        },
+        {
+          "facts": {
+            "months": 128
+          },
+          "expected": 8,
+          "observed": 8
+        },
+        {
+          "facts": {
+            "months": 129
+          },
+          "expected": 8,
+          "observed": 8
+        },
+        {
+          "facts": {
+            "months": 130
+          },
+          "expected": 8,
+          "observed": 8
+        },
+        {
+          "facts": {
+            "months": 131
+          },
+          "expected": 8,
+          "observed": 8
+        },
+        {
+          "facts": {
+            "months": 132
+          },
+          "expected": 8,
+          "observed": 8
+        },
+        {
+          "facts": {
+            "months": 133
+          },
+          "expected": 8,
+          "observed": 8
+        },
+        {
+          "facts": {
+            "months": 134
+          },
+          "expected": 8,
+          "observed": 8
+        },
+        {
+          "facts": {
+            "months": 135
+          },
+          "expected": 8,
+          "observed": 8
+        },
+        {
+          "facts": {
+            "months": 136
+          },
+          "expected": 8,
+          "observed": 8
+        },
+        {
+          "facts": {
+            "months": 137
+          },
+          "expected": 8,
+          "observed": 8
+        },
+        {
+          "facts": {
+            "months": 138
+          },
+          "expected": 8,
+          "observed": 8
+        },
+        {
+          "facts": {
+            "months": 139
+          },
+          "expected": 8,
+          "observed": 8
+        },
+        {
+          "facts": {
+            "months": 140
+          },
+          "expected": 8,
+          "observed": 8
+        },
+        {
+          "facts": {
+            "months": 141
+          },
+          "expected": 8,
+          "observed": 8
+        },
+        {
+          "facts": {
+            "months": 142
+          },
+          "expected": 8,
+          "observed": 8
+        },
+        {
+          "facts": {
+            "months": 143
+          },
+          "expected": 8,
+          "observed": 8
+        },
+        {
+          "facts": {
+            "months": 144
+          },
+          "expected": 8,
+          "observed": 8
+        }
+      ],
+      "unit": "percent",
+      "tiers": [
+        [
+          0,
+          4
+        ],
+        [
+          60,
+          6
+        ],
+        [
+          120,
+          8
+        ]
+      ]
+    }
+  },
+  "230(1.1)": {
+    "n": 142,
+    "strict": {
+      "status": "REFUSED",
+      "reason": "no declared grounding rule applies to the whole source; the supported shapes are listed in semantica/grounding.py (G1a, G1b, G1c, G2, G3, G4). Nothing was read partially."
+    },
+    "flexible": {
+      "status": "INCOMPLETE",
+      "expression": "(((((((((((((two_weeks ∧ months_of_continuous_employment ≥ 3) ∧ b_three_weeks) ∧ if_employee_has_completed) ∧ c_four_weeks) ∧ if_employee_has_completed) ∧ d_five_weeks) ∧ if_employee_has_completed) ∧ e_six_weeks) ∧ if_employee_has_completed) ∧ f_seven_weeks) ∧ if_employee_has_completed) ∧ g_eight_weeks) ∧ if_employee_has_completed)"
+    },
+    "schedule": {
+      "status": "MATCH",
+      "errors": 0,
+      "outputs": [
+        {
+          "facts": {
+            "months": 3
+          },
+          "expected": 2,
+          "observed": 2
+        },
+        {
+          "facts": {
+            "months": 4
+          },
+          "expected": 2,
+          "observed": 2
+        },
+        {
+          "facts": {
+            "months": 5
+          },
+          "expected": 2,
+          "observed": 2
+        },
+        {
+          "facts": {
+            "months": 6
+          },
+          "expected": 2,
+          "observed": 2
+        },
+        {
+          "facts": {
+            "months": 7
+          },
+          "expected": 2,
+          "observed": 2
+        },
+        {
+          "facts": {
+            "months": 8
+          },
+          "expected": 2,
+          "observed": 2
+        },
+        {
+          "facts": {
+            "months": 9
+          },
+          "expected": 2,
+          "observed": 2
+        },
+        {
+          "facts": {
+            "months": 10
+          },
+          "expected": 2,
+          "observed": 2
+        },
+        {
+          "facts": {
+            "months": 11
+          },
+          "expected": 2,
+          "observed": 2
+        },
+        {
+          "facts": {
+            "months": 12
+          },
+          "expected": 2,
+          "observed": 2
+        },
+        {
+          "facts": {
+            "months": 13
+          },
+          "expected": 2,
+          "observed": 2
+        },
+        {
+          "facts": {
+            "months": 14
+          },
+          "expected": 2,
+          "observed": 2
+        },
+        {
+          "facts": {
+            "months": 15
+          },
+          "expected": 2,
+          "observed": 2
+        },
+        {
+          "facts": {
+            "months": 16
+          },
+          "expected": 2,
+          "observed": 2
+        },
+        {
+          "facts": {
+            "months": 17
+          },
+          "expected": 2,
+          "observed": 2
+        },
+        {
+          "facts": {
+            "months": 18
+          },
+          "expected": 2,
+          "observed": 2
+        },
+        {
+          "facts": {
+            "months": 19
+          },
+          "expected": 2,
+          "observed": 2
+        },
+        {
+          "facts": {
+            "months": 20
+          },
+          "expected": 2,
+          "observed": 2
+        },
+        {
+          "facts": {
+            "months": 21
+          },
+          "expected": 2,
+          "observed": 2
+        },
+        {
+          "facts": {
+            "months": 22
+          },
+          "expected": 2,
+          "observed": 2
+        },
+        {
+          "facts": {
+            "months": 23
+          },
+          "expected": 2,
+          "observed": 2
+        },
+        {
+          "facts": {
+            "months": 24
+          },
+          "expected": 2,
+          "observed": 2
+        },
+        {
+          "facts": {
+            "months": 25
+          },
+          "expected": 2,
+          "observed": 2
+        },
+        {
+          "facts": {
+            "months": 26
+          },
+          "expected": 2,
+          "observed": 2
+        },
+        {
+          "facts": {
+            "months": 27
+          },
+          "expected": 2,
+          "observed": 2
+        },
+        {
+          "facts": {
+            "months": 28
+          },
+          "expected": 2,
+          "observed": 2
+        },
+        {
+          "facts": {
+            "months": 29
+          },
+          "expected": 2,
+          "observed": 2
+        },
+        {
+          "facts": {
+            "months": 30
+          },
+          "expected": 2,
+          "observed": 2
+        },
+        {
+          "facts": {
+            "months": 31
+          },
+          "expected": 2,
+          "observed": 2
+        },
+        {
+          "facts": {
+            "months": 32
+          },
+          "expected": 2,
+          "observed": 2
+        },
+        {
+          "facts": {
+            "months": 33
+          },
+          "expected": 2,
+          "observed": 2
+        },
+        {
+          "facts": {
+            "months": 34
+          },
+          "expected": 2,
+          "observed": 2
+        },
+        {
+          "facts": {
+            "months": 35
+          },
+          "expected": 2,
+          "observed": 2
+        },
+        {
+          "facts": {
+            "months": 36
+          },
+          "expected": 3,
+          "observed": 3
+        },
+        {
+          "facts": {
+            "months": 37
+          },
+          "expected": 3,
+          "observed": 3
+        },
+        {
+          "facts": {
+            "months": 38
+          },
+          "expected": 3,
+          "observed": 3
+        },
+        {
+          "facts": {
+            "months": 39
+          },
+          "expected": 3,
+          "observed": 3
+        },
+        {
+          "facts": {
+            "months": 40
+          },
+          "expected": 3,
+          "observed": 3
+        },
+        {
+          "facts": {
+            "months": 41
+          },
+          "expected": 3,
+          "observed": 3
+        },
+        {
+          "facts": {
+            "months": 42
+          },
+          "expected": 3,
+          "observed": 3
+        },
+        {
+          "facts": {
+            "months": 43
+          },
+          "expected": 3,
+          "observed": 3
+        },
+        {
+          "facts": {
+            "months": 44
+          },
+          "expected": 3,
+          "observed": 3
+        },
+        {
+          "facts": {
+            "months": 45
+          },
+          "expected": 3,
+          "observed": 3
+        },
+        {
+          "facts": {
+            "months": 46
+          },
+          "expected": 3,
+          "observed": 3
+        },
+        {
+          "facts": {
+            "months": 47
+          },
+          "expected": 3,
+          "observed": 3
+        },
+        {
+          "facts": {
+            "months": 48
+          },
+          "expected": 4,
+          "observed": 4
+        },
+        {
+          "facts": {
+            "months": 49
+          },
+          "expected": 4,
+          "observed": 4
+        },
+        {
+          "facts": {
+            "months": 50
+          },
+          "expected": 4,
+          "observed": 4
+        },
+        {
+          "facts": {
+            "months": 51
+          },
+          "expected": 4,
+          "observed": 4
+        },
+        {
+          "facts": {
+            "months": 52
+          },
+          "expected": 4,
+          "observed": 4
+        },
+        {
+          "facts": {
+            "months": 53
+          },
+          "expected": 4,
+          "observed": 4
+        },
+        {
+          "facts": {
+            "months": 54
+          },
+          "expected": 4,
+          "observed": 4
+        },
+        {
+          "facts": {
+            "months": 55
+          },
+          "expected": 4,
+          "observed": 4
+        },
+        {
+          "facts": {
+            "months": 56
+          },
+          "expected": 4,
+          "observed": 4
+        },
+        {
+          "facts": {
+            "months": 57
+          },
+          "expected": 4,
+          "observed": 4
+        },
+        {
+          "facts": {
+            "months": 58
+          },
+          "expected": 4,
+          "observed": 4
+        },
+        {
+          "facts": {
+            "months": 59
+          },
+          "expected": 4,
+          "observed": 4
+        },
+        {
+          "facts": {
+            "months": 60
+          },
+          "expected": 5,
+          "observed": 5
+        },
+        {
+          "facts": {
+            "months": 61
+          },
+          "expected": 5,
+          "observed": 5
+        },
+        {
+          "facts": {
+            "months": 62
+          },
+          "expected": 5,
+          "observed": 5
+        },
+        {
+          "facts": {
+            "months": 63
+          },
+          "expected": 5,
+          "observed": 5
+        },
+        {
+          "facts": {
+            "months": 64
+          },
+          "expected": 5,
+          "observed": 5
+        },
+        {
+          "facts": {
+            "months": 65
+          },
+          "expected": 5,
+          "observed": 5
+        },
+        {
+          "facts": {
+            "months": 66
+          },
+          "expected": 5,
+          "observed": 5
+        },
+        {
+          "facts": {
+            "months": 67
+          },
+          "expected": 5,
+          "observed": 5
+        },
+        {
+          "facts": {
+            "months": 68
+          },
+          "expected": 5,
+          "observed": 5
+        },
+        {
+          "facts": {
+            "months": 69
+          },
+          "expected": 5,
+          "observed": 5
+        },
+        {
+          "facts": {
+            "months": 70
+          },
+          "expected": 5,
+          "observed": 5
+        },
+        {
+          "facts": {
+            "months": 71
+          },
+          "expected": 5,
+          "observed": 5
+        },
+        {
+          "facts": {
+            "months": 72
+          },
+          "expected": 6,
+          "observed": 6
+        },
+        {
+          "facts": {
+            "months": 73
+          },
+          "expected": 6,
+          "observed": 6
+        },
+        {
+          "facts": {
+            "months": 74
+          },
+          "expected": 6,
+          "observed": 6
+        },
+        {
+          "facts": {
+            "months": 75
+          },
+          "expected": 6,
+          "observed": 6
+        },
+        {
+          "facts": {
+            "months": 76
+          },
+          "expected": 6,
+          "observed": 6
+        },
+        {
+          "facts": {
+            "months": 77
+          },
+          "expected": 6,
+          "observed": 6
+        },
+        {
+          "facts": {
+            "months": 78
+          },
+          "expected": 6,
+          "observed": 6
+        },
+        {
+          "facts": {
+            "months": 79
+          },
+          "expected": 6,
+          "observed": 6
+        },
+        {
+          "facts": {
+            "months": 80
+          },
+          "expected": 6,
+          "observed": 6
+        },
+        {
+          "facts": {
+            "months": 81
+          },
+          "expected": 6,
+          "observed": 6
+        },
+        {
+          "facts": {
+            "months": 82
+          },
+          "expected": 6,
+          "observed": 6
+        },
+        {
+          "facts": {
+            "months": 83
+          },
+          "expected": 6,
+          "observed": 6
+        },
+        {
+          "facts": {
+            "months": 84
+          },
+          "expected": 7,
+          "observed": 7
+        },
+        {
+          "facts": {
+            "months": 85
+          },
+          "expected": 7,
+          "observed": 7
+        },
+        {
+          "facts": {
+            "months": 86
+          },
+          "expected": 7,
+          "observed": 7
+        },
+        {
+          "facts": {
+            "months": 87
+          },
+          "expected": 7,
+          "observed": 7
+        },
+        {
+          "facts": {
+            "months": 88
+          },
+          "expected": 7,
+          "observed": 7
+        },
+        {
+          "facts": {
+            "months": 89
+          },
+          "expected": 7,
+          "observed": 7
+        },
+        {
+          "facts": {
+            "months": 90
+          },
+          "expected": 7,
+          "observed": 7
+        },
+        {
+          "facts": {
+            "months": 91
+          },
+          "expected": 7,
+          "observed": 7
+        },
+        {
+          "facts": {
+            "months": 92
+          },
+          "expected": 7,
+          "observed": 7
+        },
+        {
+          "facts": {
+            "months": 93
+          },
+          "expected": 7,
+          "observed": 7
+        },
+        {
+          "facts": {
+            "months": 94
+          },
+          "expected": 7,
+          "observed": 7
+        },
+        {
+          "facts": {
+            "months": 95
+          },
+          "expected": 7,
+          "observed": 7
+        },
+        {
+          "facts": {
+            "months": 96
+          },
+          "expected": 8,
+          "observed": 8
+        },
+        {
+          "facts": {
+            "months": 97
+          },
+          "expected": 8,
+          "observed": 8
+        },
+        {
+          "facts": {
+            "months": 98
+          },
+          "expected": 8,
+          "observed": 8
+        },
+        {
+          "facts": {
+            "months": 99
+          },
+          "expected": 8,
+          "observed": 8
+        },
+        {
+          "facts": {
+            "months": 100
+          },
+          "expected": 8,
+          "observed": 8
+        },
+        {
+          "facts": {
+            "months": 101
+          },
+          "expected": 8,
+          "observed": 8
+        },
+        {
+          "facts": {
+            "months": 102
+          },
+          "expected": 8,
+          "observed": 8
+        },
+        {
+          "facts": {
+            "months": 103
+          },
+          "expected": 8,
+          "observed": 8
+        },
+        {
+          "facts": {
+            "months": 104
+          },
+          "expected": 8,
+          "observed": 8
+        },
+        {
+          "facts": {
+            "months": 105
+          },
+          "expected": 8,
+          "observed": 8
+        },
+        {
+          "facts": {
+            "months": 106
+          },
+          "expected": 8,
+          "observed": 8
+        },
+        {
+          "facts": {
+            "months": 107
+          },
+          "expected": 8,
+          "observed": 8
+        },
+        {
+          "facts": {
+            "months": 108
+          },
+          "expected": 8,
+          "observed": 8
+        },
+        {
+          "facts": {
+            "months": 109
+          },
+          "expected": 8,
+          "observed": 8
+        },
+        {
+          "facts": {
+            "months": 110
+          },
+          "expected": 8,
+          "observed": 8
+        },
+        {
+          "facts": {
+            "months": 111
+          },
+          "expected": 8,
+          "observed": 8
+        },
+        {
+          "facts": {
+            "months": 112
+          },
+          "expected": 8,
+          "observed": 8
+        },
+        {
+          "facts": {
+            "months": 113
+          },
+          "expected": 8,
+          "observed": 8
+        },
+        {
+          "facts": {
+            "months": 114
+          },
+          "expected": 8,
+          "observed": 8
+        },
+        {
+          "facts": {
+            "months": 115
+          },
+          "expected": 8,
+          "observed": 8
+        },
+        {
+          "facts": {
+            "months": 116
+          },
+          "expected": 8,
+          "observed": 8
+        },
+        {
+          "facts": {
+            "months": 117
+          },
+          "expected": 8,
+          "observed": 8
+        },
+        {
+          "facts": {
+            "months": 118
+          },
+          "expected": 8,
+          "observed": 8
+        },
+        {
+          "facts": {
+            "months": 119
+          },
+          "expected": 8,
+          "observed": 8
+        },
+        {
+          "facts": {
+            "months": 120
+          },
+          "expected": 8,
+          "observed": 8
+        },
+        {
+          "facts": {
+            "months": 121
+          },
+          "expected": 8,
+          "observed": 8
+        },
+        {
+          "facts": {
+            "months": 122
+          },
+          "expected": 8,
+          "observed": 8
+        },
+        {
+          "facts": {
+            "months": 123
+          },
+          "expected": 8,
+          "observed": 8
+        },
+        {
+          "facts": {
+            "months": 124
+          },
+          "expected": 8,
+          "observed": 8
+        },
+        {
+          "facts": {
+            "months": 125
+          },
+          "expected": 8,
+          "observed": 8
+        },
+        {
+          "facts": {
+            "months": 126
+          },
+          "expected": 8,
+          "observed": 8
+        },
+        {
+          "facts": {
+            "months": 127
+          },
+          "expected": 8,
+          "observed": 8
+        },
+        {
+          "facts": {
+            "months": 128
+          },
+          "expected": 8,
+          "observed": 8
+        },
+        {
+          "facts": {
+            "months": 129
+          },
+          "expected": 8,
+          "observed": 8
+        },
+        {
+          "facts": {
+            "months": 130
+          },
+          "expected": 8,
+          "observed": 8
+        },
+        {
+          "facts": {
+            "months": 131
+          },
+          "expected": 8,
+          "observed": 8
+        },
+        {
+          "facts": {
+            "months": 132
+          },
+          "expected": 8,
+          "observed": 8
+        },
+        {
+          "facts": {
+            "months": 133
+          },
+          "expected": 8,
+          "observed": 8
+        },
+        {
+          "facts": {
+            "months": 134
+          },
+          "expected": 8,
+          "observed": 8
+        },
+        {
+          "facts": {
+            "months": 135
+          },
+          "expected": 8,
+          "observed": 8
+        },
+        {
+          "facts": {
+            "months": 136
+          },
+          "expected": 8,
+          "observed": 8
+        },
+        {
+          "facts": {
+            "months": 137
+          },
+          "expected": 8,
+          "observed": 8
+        },
+        {
+          "facts": {
+            "months": 138
+          },
+          "expected": 8,
+          "observed": 8
+        },
+        {
+          "facts": {
+            "months": 139
+          },
+          "expected": 8,
+          "observed": 8
+        },
+        {
+          "facts": {
+            "months": 140
+          },
+          "expected": 8,
+          "observed": 8
+        },
+        {
+          "facts": {
+            "months": 141
+          },
+          "expected": 8,
+          "observed": 8
+        },
+        {
+          "facts": {
+            "months": 142
+          },
+          "expected": 8,
+          "observed": 8
+        },
+        {
+          "facts": {
+            "months": 143
+          },
+          "expected": 8,
+          "observed": 8
+        },
+        {
+          "facts": {
+            "months": 144
+          },
+          "expected": 8,
+          "observed": 8
+        }
+      ],
+      "unit": "weeks",
+      "tiers": [
+        [
+          3,
+          2
+        ],
+        [
+          36,
+          3
+        ],
+        [
+          48,
+          4
+        ],
+        [
+          60,
+          5
+        ],
+        [
+          72,
+          6
+        ],
+        [
+          84,
+          7
+        ],
+        [
+          96,
+          8
+        ]
+      ]
+    }
+  },
+  "235(1)": {
+    "n": 266,
+    "strict": {
+      "status": "REFUSED",
+      "reason": "no declared grounding rule applies to the whole source; the supported shapes are listed in semantica/grounding.py (G1a, G1b, G1c, G2, G3, G4). Nothing was read partially."
+    },
+    "flexible": {
+      "status": "REFUSED",
+      "reason": "open-textured term 'just cause': the provision turns on judgment or delegated authority and must stay UNSUPPORTED"
+    },
+    "schedule": {
+      "status": "REFUSED"
+    }
+  }
+}

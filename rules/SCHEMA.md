@@ -1,5 +1,34 @@
 # Rule pack schema
 
+Two pack formats live in this folder. The JSON packs under
+`en/` and `fr/` are the running format: `semantica/rulepacks.py`
+loads, validates, and runs them, and `tests/test_rule_packs.py`
+runs them in CI. The YAML format below is the original example
+format (`example-age-threshold.yaml`); a YAML pack states the
+same four parts in the same spirit.
+
+## JSON packs (the running format)
+
+Every file in `rules/en/` or `rules/fr/` with a .json extension
+is a rule pack. Each pack declares:
+
+- `rule_id`: the pack's name. It does not change once merged.
+- `premise`: one or two plain sentences stating the interpretive
+  step a reader must accept for the pack to be sound.
+- `positive`: entries of {source, model, via}. The named
+  pipeline (`strict` or `compositional`) must ground the source
+  to a reference equivalent to `model`.
+- `negative_traps`: entries of {source, why, via}. The named
+  pipeline must return UNSUPPORTED on the source.
+- `mutations`: entries of {source, model, why, via}, where
+  `source` is one of the pack's positive sources. The kernel
+  must REFUTE `model` against the grounded reference.
+
+A pack with an empty list in any part fails validation. A pack
+never widens a rule to make a failing example pass.
+
+## YAML packs (the example format)
+
 Every file in rules/ with a .yaml extension is a rule pack.
 The test harness loads all of them. A pack that misses a
 required field fails the harness before any example runs.

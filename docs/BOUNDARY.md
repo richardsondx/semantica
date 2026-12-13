@@ -47,3 +47,16 @@ Change 64 to 65 and compilation of this assertion should fail. The final two `#p
 - A single outer mode per reading is allowed. Nested modalities and modal assumptions are refused. An exception suspends a condition. Use a priority branch to reverse the answer.
 - The result is universal over this grammar. The implementation materializes a Cartesian product, which can consume exponential time and memory. The proof provides no performance bound suitable for deployment.
 - The separate Python checker and its parser are outside this theorem. The numerical stress tests and the synthetic benchmark remain empirical evidence. This theorem does not retroactively certify their translations or verdicts.
+
+## Merge note, 2026-12-13
+
+This file was written when the kernel model used integer values.
+The kernel model now uses exact rational values. It also
+compares nested deontic force, and the outer force of a reading.
+The boundary theorems state their integer scope directly: each
+one quantifies over worlds whose values are integers. Inside
+the eligible fragment the nested force condition adds nothing,
+because eligible readings carry no nested modal tags. The
+guarantee above stands as written: exactness holds for
+threshold expressions over integer worlds, and everything
+outside that fragment is refused.

@@ -1,0 +1,176 @@
+{
+  "baseline": {
+    "claimed_scope": "local-condition",
+    "disagreements": [],
+    "expression": "penalty = min((1000 * days_of_default), 5000)",
+    "expression_reading": null,
+    "governing_reading": null,
+    "scope_result": "SUPPORTED",
+    "supported_scope": "local-condition"
+  },
+  "bundle_hash": "de5079bccc9f783d96e0905a5edb2f6220d11c36e61a1c34740439e115ef3094",
+  "canon_sensitivity": {
+    "applicable": false,
+    "conflicts": [],
+    "declared_canons": [],
+    "reason": "the bundle declares no interpretive canons"
+  },
+  "certificate_id": "8e56c3b1286fd05ee1ed1df93ee977045928d3c9434be16077ea264085d34116",
+  "certificate_version": "sensitivity-certificate/1",
+  "conflicts": [],
+  "evidence_gaps": [
+    {
+      "detail": "the dependency on subsection 150(3) is unresolved; its target text is not established in the bundle",
+      "item": "dep-ita-150-3",
+      "kind": "unresolved dependency"
+    },
+    {
+      "detail": "the clause carries the disposition unresolved",
+      "item": "clause-ita-duty",
+      "kind": "open clause"
+    }
+  ],
+  "interpretation_id": "ita-s162",
+  "precedent_sensitivity": {
+    "applicable": false,
+    "conflicts": [],
+    "reason": "the bundle declares no authority graph"
+  },
+  "premise_ranking": [
+    {
+      "premise": "premise-ita-cents",
+      "removal_effect": "no change to the conclusion",
+      "removal_effect_level": 0
+    },
+    {
+      "premise": "premise-ita-model",
+      "removal_effect": "no change to the conclusion",
+      "removal_effect_level": 0
+    }
+  ],
+  "premise_sensitivity": [
+    {
+      "kind": "explicitly declared interpretation",
+      "operations": [
+        {
+          "after": {
+            "governing_reading": null,
+            "scope_result": "SUPPORTED",
+            "supported_scope": "local-condition"
+          },
+          "applicable": true,
+          "effect": "no change to the conclusion",
+          "effect_level": 0,
+          "operation": "remove",
+          "removed_items": []
+        },
+        {
+          "after": {
+            "governing_reading": null,
+            "scope_result": "SUPPORTED",
+            "supported_scope": "local-condition"
+          },
+          "applicable": true,
+          "effect": "no change to the conclusion",
+          "effect_level": 0,
+          "new_kind": "inferred consequence",
+          "operation": "weaken",
+          "removed_items": []
+        },
+        {
+          "after": {
+            "governing_reading": null,
+            "scope_result": "SUPPORTED",
+            "supported_scope": "local-condition"
+          },
+          "applicable": true,
+          "effect": "no change to the conclusion",
+          "effect_level": 0,
+          "new_kind": "trusted external fact",
+          "operation": "strengthen"
+        },
+        {
+          "after": {
+            "governing_reading": null,
+            "scope_result": "SUPPORTED",
+            "supported_scope": "local-condition"
+          },
+          "applicable": false,
+          "effect": "not applicable",
+          "effect_level": 0,
+          "operation": "replace",
+          "reason": "the bundle declares no alternative premise for this premise: it supports no authority node with a rival declared reading"
+        }
+      ],
+      "premise": "premise-ita-model"
+    },
+    {
+      "kind": "explicitly declared interpretation",
+      "operations": [
+        {
+          "after": {
+            "governing_reading": null,
+            "scope_result": "SUPPORTED",
+            "supported_scope": "local-condition"
+          },
+          "applicable": true,
+          "effect": "no change to the conclusion",
+          "effect_level": 0,
+          "operation": "remove",
+          "removed_items": []
+        },
+        {
+          "after": {
+            "governing_reading": null,
+            "scope_result": "SUPPORTED",
+            "supported_scope": "local-condition"
+          },
+          "applicable": true,
+          "effect": "no change to the conclusion",
+          "effect_level": 0,
+          "new_kind": "inferred consequence",
+          "operation": "weaken",
+          "removed_items": []
+        },
+        {
+          "after": {
+            "governing_reading": null,
+            "scope_result": "SUPPORTED",
+            "supported_scope": "local-condition"
+          },
+          "applicable": true,
+          "effect": "no change to the conclusion",
+          "effect_level": 0,
+          "new_kind": "trusted external fact",
+          "operation": "strengthen"
+        },
+        {
+          "after": {
+            "governing_reading": null,
+            "scope_result": "SUPPORTED",
+            "supported_scope": "local-condition"
+          },
+          "applicable": false,
+          "effect": "not applicable",
+          "effect_level": 0,
+          "operation": "replace",
+          "reason": "the bundle declares no alternative premise for this premise: it supports no authority node with a rival declared reading"
+        }
+      ],
+      "premise": "premise-ita-cents"
+    }
+  ],
+  "stability_classification": "robust",
+  "temporal_sensitivity": {
+    "applicable": false,
+    "change_points": [],
+    "points": [],
+    "reason": "the bundle, its authority graph and its dependencies declare no effective dates, versions or amendments; no temporal data is invented"
+  },
+  "unresolved_dependencies": [
+    "dep-ita-150-3"
+  ],
+  "variants": [],
+  "verification_scope": "Sensitivity is computed over the bundle's declared domain, declared readings, declared premises, declared canons, declared authority graph and declared dates. A result states what happens under those declared changes only. It claims nothing about readings, premises or dates the bundle and the repository do not declare.",
+  "witnesses": []
+}

@@ -1,0 +1,163 @@
+{
+  "baseline": {
+    "claimed_scope": "whole-provision",
+    "disagreements": [],
+    "expression": "(age \u2265 18 \u2227 citizen \u2227 on_polling_day)",
+    "expression_reading": null,
+    "governing_reading": null,
+    "scope_result": "SUPPORTED",
+    "supported_scope": "whole-provision"
+  },
+  "bundle_hash": "4340f36534e27b775a11f81e227128c8595ba65f552190ce02c515d3a33818de",
+  "canon_sensitivity": {
+    "applicable": false,
+    "conflicts": [],
+    "declared_canons": [],
+    "reason": "the bundle declares no interpretive canons"
+  },
+  "certificate_id": "e18e0f9f0d5f50de6172eff38bced9cbf20cc044a3a2fbcc4bc0192ad978d10f",
+  "certificate_version": "sensitivity-certificate/1",
+  "conflicts": [],
+  "evidence_gaps": [],
+  "interpretation_id": "cea-s3-elector",
+  "precedent_sensitivity": {
+    "applicable": false,
+    "conflicts": [],
+    "reason": "the bundle declares no authority graph"
+  },
+  "premise_ranking": [
+    {
+      "premise": "premise-elector-lean",
+      "removal_effect": "no change to the conclusion",
+      "removal_effect_level": 0
+    },
+    {
+      "premise": "premise-elector-source",
+      "removal_effect": "no change to the conclusion",
+      "removal_effect_level": 0
+    }
+  ],
+  "premise_sensitivity": [
+    {
+      "kind": "direct source evidence",
+      "operations": [
+        {
+          "after": {
+            "governing_reading": null,
+            "scope_result": "SUPPORTED",
+            "supported_scope": "whole-provision"
+          },
+          "applicable": true,
+          "effect": "no change to the conclusion",
+          "effect_level": 0,
+          "operation": "remove",
+          "removed_items": []
+        },
+        {
+          "after": {
+            "governing_reading": null,
+            "scope_result": "SUPPORTED",
+            "supported_scope": "whole-provision"
+          },
+          "applicable": true,
+          "effect": "no change to the conclusion",
+          "effect_level": 0,
+          "new_kind": "judicially established premise",
+          "operation": "weaken",
+          "removed_items": []
+        },
+        {
+          "after": {
+            "governing_reading": null,
+            "scope_result": "SUPPORTED",
+            "supported_scope": "whole-provision"
+          },
+          "applicable": false,
+          "effect": "not applicable",
+          "effect_level": 0,
+          "operation": "strengthen",
+          "reason": "the premise already stands at the strongest kind on the ladder, direct source evidence"
+        },
+        {
+          "after": {
+            "governing_reading": null,
+            "scope_result": "SUPPORTED",
+            "supported_scope": "whole-provision"
+          },
+          "applicable": false,
+          "effect": "not applicable",
+          "effect_level": 0,
+          "operation": "replace",
+          "reason": "the bundle declares no alternative premise for this premise: it supports no authority node with a rival declared reading"
+        }
+      ],
+      "premise": "premise-elector-source"
+    },
+    {
+      "kind": "explicitly declared interpretation",
+      "operations": [
+        {
+          "after": {
+            "governing_reading": null,
+            "scope_result": "SUPPORTED",
+            "supported_scope": "whole-provision"
+          },
+          "applicable": true,
+          "effect": "no change to the conclusion",
+          "effect_level": 0,
+          "operation": "remove",
+          "removed_items": []
+        },
+        {
+          "after": {
+            "governing_reading": null,
+            "scope_result": "SUPPORTED",
+            "supported_scope": "whole-provision"
+          },
+          "applicable": true,
+          "effect": "no change to the conclusion",
+          "effect_level": 0,
+          "new_kind": "inferred consequence",
+          "operation": "weaken",
+          "removed_items": []
+        },
+        {
+          "after": {
+            "governing_reading": null,
+            "scope_result": "SUPPORTED",
+            "supported_scope": "whole-provision"
+          },
+          "applicable": true,
+          "effect": "no change to the conclusion",
+          "effect_level": 0,
+          "new_kind": "trusted external fact",
+          "operation": "strengthen"
+        },
+        {
+          "after": {
+            "governing_reading": null,
+            "scope_result": "SUPPORTED",
+            "supported_scope": "whole-provision"
+          },
+          "applicable": false,
+          "effect": "not applicable",
+          "effect_level": 0,
+          "operation": "replace",
+          "reason": "the bundle declares no alternative premise for this premise: it supports no authority node with a rival declared reading"
+        }
+      ],
+      "premise": "premise-elector-lean"
+    }
+  ],
+  "stability_classification": "robust",
+  "temporal_sensitivity": {
+    "applicable": false,
+    "change_points": [],
+    "points": [],
+    "reason": "the bundle, its authority graph and its dependencies declare no effective dates, versions or amendments; no temporal data is invented"
+  },
+  "unresolved_dependencies": [],
+  "variants": [],
+  "verification_scope": "Sensitivity is computed over the bundle's declared domain, declared readings, declared premises, declared canons, declared authority graph and declared dates. A result states what happens under those declared changes only. It claims nothing about readings, premises or dates the bundle and the repository do not declare.",
+  "witnesses": []
+}

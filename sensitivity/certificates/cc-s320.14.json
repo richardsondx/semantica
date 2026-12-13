@@ -1,0 +1,273 @@
+{
+  "baseline": {
+    "claimed_scope": "whole-provision",
+    "disagreements": [],
+    "expression": "(hours_after_ceasing \u2264 2 \u2227 blood_alcohol_concentration \u2265 80)",
+    "expression_reading": null,
+    "governing_reading": null,
+    "scope_result": "INSUFFICIENT",
+    "supported_scope": "local-condition"
+  },
+  "bundle_hash": "3d77e5f2600c3bb48304d9bc96baf798592c1ae3a704ee7f36dfd0293b8c6200",
+  "canon_sensitivity": {
+    "applicable": false,
+    "conflicts": [],
+    "declared_canons": [],
+    "reason": "the bundle declares no interpretive canons"
+  },
+  "certificate_id": "0e4079454b5baab8d63b142cb0108dda41fe7e74d44a784d8f221f22aa635192",
+  "certificate_version": "sensitivity-certificate/1",
+  "conflicts": [],
+  "evidence_gaps": [
+    {
+      "detail": "the dependency on subsection (5) is unresolved; its target text is not established in the bundle",
+      "item": "dep-cc-subsection-5",
+      "kind": "unresolved dependency"
+    },
+    {
+      "detail": "the clause carries the disposition unresolved",
+      "item": "clause-cc-header",
+      "kind": "open clause"
+    },
+    {
+      "detail": "the premise is declared as an unresolved question",
+      "item": "premise-cc-subsection-5",
+      "kind": "unresolved premise"
+    }
+  ],
+  "interpretation_id": "cc-s320.14",
+  "precedent_sensitivity": {
+    "applicable": false,
+    "conflicts": [],
+    "reason": "the bundle declares no authority graph"
+  },
+  "premise_ranking": [
+    {
+      "premise": "premise-cc-model",
+      "removal_effect": "no change to the conclusion",
+      "removal_effect_level": 0
+    },
+    {
+      "premise": "premise-cc-source",
+      "removal_effect": "no change to the conclusion",
+      "removal_effect_level": 0
+    },
+    {
+      "premise": "premise-cc-subsection-5",
+      "removal_effect": "no change to the conclusion",
+      "removal_effect_level": 0
+    }
+  ],
+  "premise_sensitivity": [
+    {
+      "kind": "direct source evidence",
+      "operations": [
+        {
+          "after": {
+            "governing_reading": null,
+            "scope_result": "INSUFFICIENT",
+            "supported_scope": "local-condition"
+          },
+          "applicable": true,
+          "effect": "no change to the conclusion",
+          "effect_level": 0,
+          "operation": "remove",
+          "removed_items": []
+        },
+        {
+          "after": {
+            "governing_reading": null,
+            "scope_result": "INSUFFICIENT",
+            "supported_scope": "local-condition"
+          },
+          "applicable": true,
+          "effect": "no change to the conclusion",
+          "effect_level": 0,
+          "new_kind": "judicially established premise",
+          "operation": "weaken",
+          "removed_items": []
+        },
+        {
+          "after": {
+            "governing_reading": null,
+            "scope_result": "INSUFFICIENT",
+            "supported_scope": "local-condition"
+          },
+          "applicable": false,
+          "effect": "not applicable",
+          "effect_level": 0,
+          "operation": "strengthen",
+          "reason": "the premise already stands at the strongest kind on the ladder, direct source evidence"
+        },
+        {
+          "after": {
+            "governing_reading": null,
+            "scope_result": "INSUFFICIENT",
+            "supported_scope": "local-condition"
+          },
+          "applicable": false,
+          "effect": "not applicable",
+          "effect_level": 0,
+          "operation": "replace",
+          "reason": "the bundle declares no alternative premise for this premise: it supports no authority node with a rival declared reading"
+        }
+      ],
+      "premise": "premise-cc-source"
+    },
+    {
+      "kind": "explicitly declared interpretation",
+      "operations": [
+        {
+          "after": {
+            "governing_reading": null,
+            "scope_result": "INSUFFICIENT",
+            "supported_scope": "local-condition"
+          },
+          "applicable": true,
+          "effect": "no change to the conclusion",
+          "effect_level": 0,
+          "operation": "remove",
+          "removed_items": []
+        },
+        {
+          "after": {
+            "governing_reading": null,
+            "scope_result": "INSUFFICIENT",
+            "supported_scope": "local-condition"
+          },
+          "applicable": true,
+          "effect": "no change to the conclusion",
+          "effect_level": 0,
+          "new_kind": "inferred consequence",
+          "operation": "weaken",
+          "removed_items": []
+        },
+        {
+          "after": {
+            "governing_reading": null,
+            "scope_result": "INSUFFICIENT",
+            "supported_scope": "local-condition"
+          },
+          "applicable": true,
+          "effect": "no change to the conclusion",
+          "effect_level": 0,
+          "new_kind": "trusted external fact",
+          "operation": "strengthen"
+        },
+        {
+          "after": {
+            "governing_reading": null,
+            "scope_result": "INSUFFICIENT",
+            "supported_scope": "local-condition"
+          },
+          "applicable": false,
+          "effect": "not applicable",
+          "effect_level": 0,
+          "operation": "replace",
+          "reason": "the bundle declares no alternative premise for this premise: it supports no authority node with a rival declared reading"
+        }
+      ],
+      "premise": "premise-cc-model"
+    },
+    {
+      "kind": "unresolved question",
+      "operations": [
+        {
+          "after": {
+            "governing_reading": null,
+            "scope_result": "INSUFFICIENT",
+            "supported_scope": "local-condition"
+          },
+          "applicable": true,
+          "effect": "no change to the conclusion",
+          "effect_level": 0,
+          "operation": "remove",
+          "removed_items": []
+        },
+        {
+          "after": {
+            "governing_reading": null,
+            "scope_result": "INSUFFICIENT",
+            "supported_scope": "local-condition"
+          },
+          "applicable": false,
+          "effect": "not applicable",
+          "effect_level": 0,
+          "operation": "weaken",
+          "reason": "the premise already stands at the weakest kind on the ladder, an unresolved question"
+        },
+        {
+          "after": {
+            "governing_reading": null,
+            "scope_result": "INSUFFICIENT",
+            "supported_scope": "local-condition"
+          },
+          "applicable": true,
+          "effect": "no change to the conclusion",
+          "effect_level": 0,
+          "new_kind": "user-supplied assumption",
+          "operation": "strengthen"
+        },
+        {
+          "after": {
+            "governing_reading": null,
+            "scope_result": "INSUFFICIENT",
+            "supported_scope": "local-condition"
+          },
+          "applicable": false,
+          "effect": "not applicable",
+          "effect_level": 0,
+          "operation": "replace",
+          "reason": "the bundle declares no alternative premise for this premise: it supports no authority node with a rival declared reading"
+        }
+      ],
+      "premise": "premise-cc-subsection-5"
+    }
+  ],
+  "stability_classification": "underdetermined",
+  "temporal_sensitivity": {
+    "applicable": false,
+    "change_points": [],
+    "points": [],
+    "reason": "the bundle, its authority graph and its dependencies declare no effective dates, versions or amendments; no temporal data is invented"
+  },
+  "unresolved_dependencies": [
+    "dep-cc-subsection-5"
+  ],
+  "variants": [
+    {
+      "basis": "tests/test_integrity.py declares a paraphrase guard for subsection (5), and the test marks it as a declared paraphrase. The subsection (5) text is not carried in this repository, so the guard is a paraphrase and the variant is speculative.",
+      "dimension": "exception priority",
+      "evidence_label": "speculative",
+      "expression": "((hours_after_ceasing \u2264 2 \u2227 blood_alcohol_concentration \u2265 80) \u2227 \u00ac(((post_consumption \u2227 unexpected_sampling) \u2227 consistent_evidence)))",
+      "id": "variant-cc-subsection-5-guard",
+      "name": "subsection (5) guard applied, declared paraphrase"
+    }
+  ],
+  "verification_scope": "Sensitivity is computed over the bundle's declared domain, declared readings, declared premises, declared canons, declared authority graph and declared dates. A result states what happens under those declared changes only. It claims nothing about readings, premises or dates the bundle and the repository do not declare.",
+  "witnesses": [
+    {
+      "a": "baseline",
+      "b": "variant-cc-subsection-5-guard",
+      "first_world": {
+        "blood_alcohol_concentration": 80,
+        "consistent_evidence": true,
+        "hours_after_ceasing": 0,
+        "post_consumption": true,
+        "unexpected_sampling": true
+      },
+      "kind": "evaluation",
+      "note": "",
+      "scope": "The search enumerated every world in the declared domain (192 worlds); the result decides separation inside the declared domain only.",
+      "separated": true,
+      "smallest_world": {
+        "blood_alcohol_concentration": 80,
+        "consistent_evidence": true,
+        "hours_after_ceasing": 0,
+        "post_consumption": true,
+        "unexpected_sampling": true
+      },
+      "worlds_searched": 192
+    }
+  ]
+}

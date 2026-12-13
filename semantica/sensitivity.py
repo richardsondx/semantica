@@ -384,10 +384,10 @@ def find_witness(expr_a: Expr, expr_b: Expr,
     reported as the witness with the kind stated."""
     names = list(domain.variables.keys())
     total = domain.size()
-    scope = (f"the search enumerated every world in the "
+    scope = (f"The search enumerated every world in the "
              f"declared domain ({total} worlds); the result "
              "decides separation inside the declared domain "
-             "only")
+             "only.")
     if _force_differs(expr_a, expr_b):
         first = next(domain.worlds(), None)
         return {"separated": True, "kind": "deontic force",

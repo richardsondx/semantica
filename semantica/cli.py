@@ -7,6 +7,24 @@ Designed for AI agents first: every command is non-interactive, supports
   1  REFUTED, or certificate verification failed
   2  usage error, UNSUPPORTED, or INSUFFICIENT
   3  AMBIGUOUS or INCONSISTENT
+
+Project workflow commands (Phase 4) operate on a Semantica project
+(a directory with semantica.toml and semantic/bindings.json; see
+semantica.project):
+
+  semantica init [DIR]        write semantica.toml + semantic/ skeleton
+  semantica doctor [DIR]      toolchain, Lake config, protocol versions;
+                              exit 0 healthy, 2 when a mismatch is found
+  semantica discover [DIR]    bindings and workspace declarations
+  semantica check --changed [--project DIR]
+                              verify only bindings whose freshness
+                              inputs changed (hash comparison against
+                              the stored envelopes, not git diff);
+                              exit 0 all verified/fresh, 1 any REFUTED,
+                              2 any INSUFFICIENT/UNSUPPORTED/operational
+  semantica report [DIR]      JSON report: state and the 13 dimensions
+                              per binding; exit 0 unless a binding is
+                              REFUTED (1)
 """
 from __future__ import annotations
 
@@ -60,7 +78,76 @@ def _report(cert: dict, as_json: bool) -> int:
     return EXIT[state]
 
 
+def _project_exit(outcomes) -> int:
+    states = [o.get("state") for o in outcomes]
+    if any(s == "REFUTED" for s in states):
+        return 1
+    if any(s in ("INSUFFICIENT", "UNSUPPORTED", None) for s in states):
+        return 2
+    return 0
+
+
+def cmd_check_changed(args) -> int:
+    from .project import check_changed
+    payload = check_changed(Path(getattr(args, "project", None) or "."))
+    if getattr(args, "json", False):
+        print(json.dumps(payload, indent=2, ensure_ascii=False))
+    else:
+        for o in payload["bindings"]:
+            print(f"{o['semantic_id']}: {o['state']} ({o['action']})")
+            for r in o.get("reasons", []):
+                print(f"  - {r}")
+    return _project_exit(payload["bindings"])
+
+
+def cmd_doctor(args) -> int:
+    from .project import doctor
+    payload = doctor(Path(args.directory))
+    if args.json:
+        print(json.dumps(payload, indent=2, ensure_ascii=False))
+    else:
+        print(f"Project: {payload['project_root']}")
+        print(f"Toolchain: {payload['toolchain']} "
+              f"(tested: {payload['toolchain_tested']})")
+        print(f"Lake config: {payload['lakefile']}")
+        print(f"SDK protocol: {payload['sdk_protocol_version']}")
+        print(f"Bindings found: {payload['bindings_found']}")
+        for p in payload["problems"]:
+            print(f"Problem: {p}")
+        print("Healthy" if payload["healthy"] else "Not healthy")
+    return 0 if payload["healthy"] else 2
+
+
+def cmd_discover(args) -> int:
+    from .project import discover
+    payload = discover(Path(args.directory))
+    if args.json:
+        print(json.dumps(payload, indent=2, ensure_ascii=False))
+    else:
+        print("Bindings:")
+        for b in payload["bindings"]:
+            print(f"  {b['semantic_id']}: {b['declaration']} "
+                  f"(route {b['route']})")
+        print("Declarations:")
+        for d in payload["declarations"]:
+            print(f"  {d['name']} ({d['file']})")
+    return 0
+
+
+def cmd_report(args) -> int:
+    from .project import report
+    payload = report(Path(args.directory))
+    print(json.dumps(payload, indent=2, ensure_ascii=False))
+    return _project_exit(payload["bindings"]) if payload["bindings"] else 0
+
+
 def cmd_check(args) -> int:
+    if getattr(args, "changed", False):
+        return cmd_check_changed(args)
+    if not args.source or not args.model:
+        print("check needs SOURCE and MODEL, or --changed for the "
+              "project workflow")
+        return 2
     source_text = Path(args.source).read_text(encoding="utf-8")
     try:
         interpretation = interpret_source(source_text)
@@ -275,6 +362,16 @@ def cmd_demo(args) -> int:
 def cmd_init(args) -> int:
     d = Path(args.directory)
     d.mkdir(parents=True, exist_ok=True)
+    from .project import init_project
+    project = init_project(d, project_id=getattr(args, "project_id", None)
+                           or d.resolve().name or "my-project")
+    if getattr(args, "json", False):
+        print(json.dumps(project, indent=2, ensure_ascii=False))
+    else:
+        for rel in project["created"]:
+            print(f"created: {d / rel}")
+        for rel in project["skipped"]:
+            print(f"exists, skipped: {d / rel}")
     files = {
         "source.txt": _DEMO_SOURCE + "\n",
         "model.lean": _DEMO_CORRECT + "\n",
@@ -285,13 +382,16 @@ def cmd_init(args) -> int:
             "    semantica verify certificate.json\n"
             "    semantica explain certificate.json\n"),
     }
+    quiet = getattr(args, "json", False)
     for name, content in files.items():
         p = d / name
         if p.exists() and not args.force:
-            print(f"exists, skipped: {p}")
+            if not quiet:
+                print(f"exists, skipped: {p}")
             continue
         p.write_text(content, encoding="utf-8")
-        print(f"created: {p}")
+        if not quiet:
+            print(f"created: {p}")
     return 0
 
 
@@ -309,7 +409,27 @@ def main(argv=None) -> int:
     p = sub.add_parser("init", help="initialize a Semantica project")
     p.add_argument("directory", nargs="?", default=".")
     p.add_argument("--force", action="store_true")
+    p.add_argument("--project-id", help="project id for semantica.toml")
+    p.add_argument("--json", action="store_true")
     p.set_defaults(fn=cmd_init)
+
+    p = sub.add_parser("doctor", help="check a project's toolchain, Lake "
+                       "config and protocol versions")
+    p.add_argument("directory", nargs="?", default=".")
+    p.add_argument("--json", action="store_true")
+    p.set_defaults(fn=cmd_doctor)
+
+    p = sub.add_parser("discover", help="list a project's bindings and "
+                       "workspace declarations")
+    p.add_argument("directory", nargs="?", default=".")
+    p.add_argument("--json", action="store_true")
+    p.set_defaults(fn=cmd_discover)
+
+    p = sub.add_parser("report", help="JSON report: state and the 13 "
+                       "dimensions per binding")
+    p.add_argument("directory", nargs="?", default=".")
+    p.add_argument("--json", action="store_true")
+    p.set_defaults(fn=cmd_report)
 
     p = sub.add_parser("interpret", help="propose a reference semantic representation for a source")
     p.add_argument("source")
@@ -318,8 +438,13 @@ def main(argv=None) -> int:
     p.set_defaults(fn=cmd_interpret)
 
     p = sub.add_parser("check", help="check a formalization against a source")
-    p.add_argument("source")
-    p.add_argument("model")
+    p.add_argument("source", nargs="?")
+    p.add_argument("model", nargs="?")
+    p.add_argument("--changed", action="store_true",
+                   help="project workflow: verify only bindings whose "
+                        "freshness inputs changed (hash comparison)")
+    p.add_argument("--project", help="project directory for --changed "
+                   "(default: current directory)")
     p.add_argument("--output", help="certificate path (default certificate.json)")
     p.add_argument("--assume", action="append",
                    help="declared assumption expression, repeatable")

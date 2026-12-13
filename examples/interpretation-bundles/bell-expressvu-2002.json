@@ -1,0 +1,301 @@
+{
+  "schema_version": "interpretation-bundle/1",
+  "interpretation_id": "bell-expressvu-2002",
+  "source_document": "Radiocommunication Act, s. 9(1)(c)",
+  "source_version": "phrase as reported in 2002 SCC 42",
+  "jurisdiction": "Canada",
+  "effective_date": "2002-04-26",
+  "source_hash": "5d512fc735cf4b75c43f654c16026a72a53b2b1a07d1da6543e70599b1bd7f68",
+  "sections": [
+    {
+      "id": "radiocommunication-act-s9-1-c",
+      "text": "authorization from a lawful distributor",
+      "uri": "https://laws-lois.justice.gc.ca/eng/acts/R-2/",
+      "role": "primary"
+    },
+    {
+      "id": "radiocommunication-act-s2",
+      "text": "Under the Radiocommunication Act, a lawful distributor is a person who has the lawful right in Canada to distribute an encoded signal.",
+      "uri": "https://laws-lois.justice.gc.ca/eng/acts/R-2/",
+      "role": "scheme"
+    },
+    {
+      "id": "broadcasting-act-scheme",
+      "text": "Under the Broadcasting Act, the Canadian broadcasting system shall be effectively owned and controlled by Canadians, and is regulated and supervised by the CRTC.",
+      "uri": "https://laws-lois.justice.gc.ca/eng/acts/B-9.01/",
+      "role": "scheme"
+    }
+  ],
+  "evidence_spans": [
+    {
+      "id": "span-bell-phrase",
+      "section_id": "radiocommunication-act-s9-1-c",
+      "start": 0,
+      "end": 39,
+      "text": "authorization from a lawful distributor",
+      "kind": "direct source evidence"
+    },
+    {
+      "id": "span-bell-s2",
+      "section_id": "radiocommunication-act-s2",
+      "start": 0,
+      "end": 134,
+      "text": "Under the Radiocommunication Act, a lawful distributor is a person who has the lawful right in Canada to distribute an encoded signal.",
+      "kind": "direct source evidence"
+    },
+    {
+      "id": "span-bell-scheme",
+      "section_id": "broadcasting-act-scheme",
+      "start": 0,
+      "end": 161,
+      "text": "Under the Broadcasting Act, the Canadian broadcasting system shall be effectively owned and controlled by Canadians, and is regulated and supervised by the CRTC.",
+      "kind": "direct source evidence"
+    }
+  ],
+  "clauses": [
+    {
+      "id": "clause-bell-phrase",
+      "section_id": "radiocommunication-act-s9-1-c",
+      "start": 0,
+      "end": 39,
+      "text": "authorization from a lawful distributor"
+    },
+    {
+      "id": "clause-bell-s2",
+      "section_id": "radiocommunication-act-s2",
+      "start": 0,
+      "end": 134,
+      "text": "Under the Radiocommunication Act, a lawful distributor is a person who has the lawful right in Canada to distribute an encoded signal."
+    },
+    {
+      "id": "clause-bell-scheme",
+      "section_id": "broadcasting-act-scheme",
+      "start": 0,
+      "end": 161,
+      "text": "Under the Broadcasting Act, the Canadian broadcasting system shall be effectively owned and controlled by Canadians, and is regulated and supervised by the CRTC."
+    }
+  ],
+  "dispositions": [
+    {
+      "clause_id": "clause-bell-phrase",
+      "disposition": "grounded",
+      "detail": "",
+      "span_ids": [
+        "span-bell-phrase"
+      ],
+      "dependency_id": ""
+    },
+    {
+      "clause_id": "clause-bell-s2",
+      "disposition": "grounded",
+      "detail": "",
+      "span_ids": [
+        "span-bell-s2"
+      ],
+      "dependency_id": ""
+    },
+    {
+      "clause_id": "clause-bell-scheme",
+      "disposition": "grounded",
+      "detail": "",
+      "span_ids": [
+        "span-bell-scheme"
+      ],
+      "dependency_id": ""
+    }
+  ],
+  "semantic_expression": {
+    "kind": "or",
+    "args": [
+      {
+        "kind": "compare",
+        "var": "distributor_license",
+        "op": "==",
+        "value": "canadian_crtc_licensed"
+      },
+      {
+        "kind": "compare",
+        "var": "distributor_license",
+        "op": "==",
+        "value": "foreign_us_licensed"
+      }
+    ]
+  },
+  "quantities": [],
+  "units": {},
+  "domain": {
+    "variables": {
+      "distributor_license": {
+        "type": "enum",
+        "values": [
+          "canadian_crtc_licensed",
+          "foreign_us_licensed",
+          "unlicensed_pirate"
+        ]
+      },
+      "signal_origin": {
+        "type": "enum",
+        "values": [
+          "domestic_signal",
+          "foreign_dth_signal"
+        ]
+      }
+    }
+  },
+  "modality": "",
+  "premises": [
+    {
+      "id": "premise-bell-literal",
+      "statement": "The readings registry declares BCCA-broad-lawful as the literal reading of the phrase.",
+      "kind": "explicitly declared interpretation",
+      "justification": "rules/readings/bell-expressvu.json declares the readings and names the literal one.",
+      "supports": []
+    },
+    {
+      "id": "premise-bell-bcca",
+      "statement": "The British Columbia Court of Appeal adopted the BCCA-broad-lawful reading in 2000.",
+      "kind": "judicially established premise",
+      "justification": "The declared authority graph carries the 2000 Court of Appeal node.",
+      "supports": [
+        "bcca-2000"
+      ]
+    },
+    {
+      "id": "premise-bell-scc",
+      "statement": "The Supreme Court of Canada adopted the SCC-scheme-licensed reading in Bell ExpressVu Limited Partnership v. Rex, 2002 SCC 42.",
+      "kind": "judicially established premise",
+      "justification": "The judgment date is April 26, 2002, the reported decision date.",
+      "supports": [
+        "scc-2002"
+      ]
+    },
+    {
+      "id": "premise-bell-scheme",
+      "statement": "The Broadcasting Act scheme states that the Canadian broadcasting system is owned and controlled by Canadians.",
+      "kind": "direct source evidence",
+      "justification": "The scheme text is carried as a sibling section of this bundle.",
+      "supports": [
+        "canon-statutory-scheme"
+      ]
+    }
+  ],
+  "assumptions": [],
+  "grounding_rules": [],
+  "opaque_predicates": [],
+  "definitions": [],
+  "dependencies": [
+    {
+      "id": "dep-bell-definition",
+      "from_id": "radiocommunication-act-s9-1-c",
+      "target": "radiocommunication-act-s2",
+      "kind": "definition",
+      "reference_form": "defined term",
+      "status": "resolved",
+      "version": "",
+      "effective_date": "",
+      "target_text": "Under the Radiocommunication Act, a lawful distributor is a person who has the lawful right in Canada to distribute an encoded signal.",
+      "note": "The s. 2 definition of a lawful distributor is carried as a sibling section of this bundle.",
+      "material": true
+    }
+  ],
+  "exceptions": [],
+  "cross_references": [
+    "dep-bell-definition"
+  ],
+  "interpretive_canons": [
+    {
+      "id": "canon-statutory-scheme",
+      "name": "Canon-Statutory-Scheme"
+    }
+  ],
+  "authority_graph": {
+    "nodes": [
+      {
+        "id": "bcca-2000",
+        "citation": "Bell ExpressVu Limited Partnership v. Rex (2000), B.C.C.A.",
+        "tier": "AppellateCourt",
+        "provision": "authorization from a lawful distributor",
+        "reading": "BCCA-broad-lawful",
+        "effective_from": "2000-09-01",
+        "superseded_on": null,
+        "overrules": [],
+        "invalidates": []
+      },
+      {
+        "id": "scc-2002",
+        "citation": "Bell ExpressVu Limited Partnership v. Rex, 2002 SCC 42",
+        "tier": "SupremeCourt",
+        "provision": "authorization from a lawful distributor",
+        "reading": "SCC-scheme-licensed",
+        "effective_from": "2002-04-26",
+        "superseded_on": null,
+        "overrules": [
+          "bcca-2000"
+        ],
+        "invalidates": []
+      }
+    ]
+  },
+  "competing_interpretations": [
+    {
+      "id": "reading-bcca-broad",
+      "name": "BCCA-broad-lawful",
+      "expression": {
+        "kind": "or",
+        "args": [
+          {
+            "kind": "compare",
+            "var": "distributor_license",
+            "op": "==",
+            "value": "canadian_crtc_licensed"
+          },
+          {
+            "kind": "compare",
+            "var": "distributor_license",
+            "op": "==",
+            "value": "foreign_us_licensed"
+          }
+        ]
+      },
+      "origin_kind": "judicially established premise",
+      "note": "The literal reading, adopted by the British Columbia Court of Appeal in 2000."
+    },
+    {
+      "id": "reading-scc-scheme",
+      "name": "SCC-scheme-licensed",
+      "expression": {
+        "kind": "compare",
+        "var": "distributor_license",
+        "op": "==",
+        "value": "canadian_crtc_licensed"
+      },
+      "origin_kind": "judicially established premise",
+      "note": "The scheme reading, adopted by the Supreme Court of Canada in 2002."
+    }
+  ],
+  "unresolved_dependencies": [],
+  "provenance": [
+    {
+      "node": "expr/0",
+      "spans": [
+        "span-bell-phrase"
+      ],
+      "rules": [],
+      "premises": [
+        "premise-bell-literal"
+      ]
+    },
+    {
+      "node": "expr/1",
+      "spans": [
+        "span-bell-phrase"
+      ],
+      "rules": [],
+      "premises": [
+        "premise-bell-literal"
+      ]
+    }
+  ],
+  "review_status": "declared",
+  "verification_scope": "whole-provision"
+}

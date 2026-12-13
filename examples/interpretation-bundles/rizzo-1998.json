@@ -1,0 +1,284 @@
+{
+  "schema_version": "interpretation-bundle/1",
+  "interpretation_id": "rizzo-1998",
+  "source_document": "Ontario Employment Standards Act, provision carried in Rizzo",
+  "source_version": "phrase as reported in [1998] 1 S.C.R. 27",
+  "jurisdiction": "Ontario, Canada",
+  "effective_date": "1998-01-22",
+  "source_hash": "b30c2c624ea2166fca96aae1841b40f0f1a09fddf5584356dd99ae766abbdacb",
+  "sections": [
+    {
+      "id": "esa-s40",
+      "text": "terminated by an employer",
+      "uri": "https://www.ontario.ca/laws/statute/90e14",
+      "role": "primary"
+    },
+    {
+      "id": "esa-exclusions",
+      "text": "The exclusion categories enumerated in the Act and its regulations: an employee who quits, an employee guilty of wilful misconduct, and frustration of contract.",
+      "uri": "https://www.ontario.ca/laws/statute/90e14",
+      "role": "exclusions"
+    },
+    {
+      "id": "interpretation-act-s10",
+      "text": "Every Act shall be deemed remedial, and shall receive such fair, large and liberal construction and interpretation as will best ensure the attainment of the object of the Act according to its true intent, meaning and spirit.",
+      "uri": "https://www.ontario.ca/laws/statute/90i11",
+      "role": "remedial_directive"
+    }
+  ],
+  "evidence_spans": [
+    {
+      "id": "span-rizzo-phrase",
+      "section_id": "esa-s40",
+      "start": 0,
+      "end": 25,
+      "text": "terminated by an employer",
+      "kind": "direct source evidence"
+    },
+    {
+      "id": "span-rizzo-exclusions",
+      "section_id": "esa-exclusions",
+      "start": 0,
+      "end": 160,
+      "text": "The exclusion categories enumerated in the Act and its regulations: an employee who quits, an employee guilty of wilful misconduct, and frustration of contract.",
+      "kind": "direct source evidence"
+    },
+    {
+      "id": "span-rizzo-ia10",
+      "section_id": "interpretation-act-s10",
+      "start": 0,
+      "end": 224,
+      "text": "Every Act shall be deemed remedial, and shall receive such fair, large and liberal construction and interpretation as will best ensure the attainment of the object of the Act according to its true intent, meaning and spirit.",
+      "kind": "direct source evidence"
+    }
+  ],
+  "clauses": [
+    {
+      "id": "clause-rizzo-phrase",
+      "section_id": "esa-s40",
+      "start": 0,
+      "end": 25,
+      "text": "terminated by an employer"
+    },
+    {
+      "id": "clause-rizzo-exclusions",
+      "section_id": "esa-exclusions",
+      "start": 0,
+      "end": 160,
+      "text": "The exclusion categories enumerated in the Act and its regulations: an employee who quits, an employee guilty of wilful misconduct, and frustration of contract."
+    },
+    {
+      "id": "clause-rizzo-ia10",
+      "section_id": "interpretation-act-s10",
+      "start": 0,
+      "end": 224,
+      "text": "Every Act shall be deemed remedial, and shall receive such fair, large and liberal construction and interpretation as will best ensure the attainment of the object of the Act according to its true intent, meaning and spirit."
+    }
+  ],
+  "dispositions": [
+    {
+      "clause_id": "clause-rizzo-phrase",
+      "disposition": "grounded",
+      "detail": "",
+      "span_ids": [
+        "span-rizzo-phrase"
+      ],
+      "dependency_id": ""
+    },
+    {
+      "clause_id": "clause-rizzo-exclusions",
+      "disposition": "grounded",
+      "detail": "",
+      "span_ids": [
+        "span-rizzo-exclusions"
+      ],
+      "dependency_id": ""
+    },
+    {
+      "clause_id": "clause-rizzo-ia10",
+      "disposition": "grounded",
+      "detail": "",
+      "span_ids": [
+        "span-rizzo-ia10"
+      ],
+      "dependency_id": ""
+    }
+  ],
+  "semantic_expression": {
+    "kind": "compare",
+    "var": "direct_agent",
+    "op": "==",
+    "value": "employer"
+  },
+  "quantities": [],
+  "units": {},
+  "domain": {
+    "variables": {
+      "direct_agent": {
+        "type": "enum",
+        "values": [
+          "employer",
+          "trustee_or_court",
+          "employee",
+          "operation_of_law"
+        ]
+      },
+      "termination_cause": {
+        "type": "enum",
+        "values": [
+          "employer_voluntary",
+          "bankruptcy_order",
+          "employee_quit",
+          "willful_misconduct",
+          "frustration"
+        ]
+      }
+    }
+  },
+  "modality": "",
+  "premises": [
+    {
+      "id": "premise-rizzo-literal",
+      "statement": "The readings registry declares ONCA-narrow as the literal reading of the phrase.",
+      "kind": "explicitly declared interpretation",
+      "justification": "rules/readings/rizzo-termination.json declares the readings and names the literal one.",
+      "supports": []
+    },
+    {
+      "id": "premise-rizzo-onca",
+      "statement": "The Ontario Court of Appeal adopted the ONCA-narrow reading in 1995.",
+      "kind": "judicially established premise",
+      "justification": "The declared authority graph carries the 1995 Court of Appeal node.",
+      "supports": [
+        "onca-1995"
+      ]
+    },
+    {
+      "id": "premise-rizzo-scc",
+      "statement": "The Supreme Court of Canada adopted the SCC-contextual reading in Rizzo & Rizzo Shoes Ltd. (Re), [1998] 1 S.C.R. 27.",
+      "kind": "judicially established premise",
+      "justification": "The judgment date is January 22, 1998, the reported decision date.",
+      "supports": [
+        "rizzo-scc-1998"
+      ]
+    },
+    {
+      "id": "premise-rizzo-ia10",
+      "statement": "Interpretation Act s. 10 directs a fair, large and liberal construction of every Act.",
+      "kind": "direct source evidence",
+      "justification": "The section text is carried as a sibling section of this bundle.",
+      "supports": [
+        "canon-remedial-liberal"
+      ]
+    }
+  ],
+  "assumptions": [],
+  "grounding_rules": [],
+  "opaque_predicates": [],
+  "definitions": [],
+  "dependencies": [
+    {
+      "id": "dep-rizzo-exclusions",
+      "from_id": "esa-s40",
+      "target": "esa-exclusions",
+      "kind": "exception",
+      "reference_form": "plain",
+      "status": "resolved",
+      "version": "",
+      "effective_date": "",
+      "target_text": "The exclusion categories enumerated in the Act and its regulations: an employee who quits, an employee guilty of wilful misconduct, and frustration of contract.",
+      "note": "The exclusion categories are carried as a sibling section of this bundle.",
+      "material": true
+    }
+  ],
+  "exceptions": [
+    "dep-rizzo-exclusions"
+  ],
+  "cross_references": [],
+  "interpretive_canons": [
+    {
+      "id": "canon-remedial-liberal",
+      "name": "Canon-Remedial-Liberal"
+    }
+  ],
+  "authority_graph": {
+    "nodes": [
+      {
+        "id": "onca-1995",
+        "citation": "Rizzo & Rizzo Shoes Ltd. (Re) (1995), Ont. C.A.",
+        "tier": "AppellateCourt",
+        "provision": "terminated by an employer",
+        "reading": "ONCA-narrow",
+        "effective_from": "1995-01-01",
+        "superseded_on": null,
+        "overrules": [],
+        "invalidates": []
+      },
+      {
+        "id": "rizzo-scc-1998",
+        "citation": "[1998] 1 S.C.R. 27",
+        "tier": "SupremeCourt",
+        "provision": "terminated by an employer",
+        "reading": "SCC-contextual",
+        "effective_from": "1998-01-22",
+        "superseded_on": null,
+        "overrules": [
+          "onca-1995"
+        ],
+        "invalidates": []
+      }
+    ]
+  },
+  "competing_interpretations": [
+    {
+      "id": "reading-onca-narrow",
+      "name": "ONCA-narrow",
+      "expression": {
+        "kind": "compare",
+        "var": "direct_agent",
+        "op": "==",
+        "value": "employer"
+      },
+      "origin_kind": "judicially established premise",
+      "note": "The literal reading, adopted by the Ontario Court of Appeal in 1995."
+    },
+    {
+      "id": "reading-scc-contextual",
+      "name": "SCC-contextual",
+      "expression": {
+        "kind": "or",
+        "args": [
+          {
+            "kind": "compare",
+            "var": "termination_cause",
+            "op": "==",
+            "value": "employer_voluntary"
+          },
+          {
+            "kind": "compare",
+            "var": "termination_cause",
+            "op": "==",
+            "value": "bankruptcy_order"
+          }
+        ]
+      },
+      "origin_kind": "judicially established premise",
+      "note": "The contextual reading, adopted by the Supreme Court of Canada in 1998."
+    }
+  ],
+  "unresolved_dependencies": [],
+  "provenance": [
+    {
+      "node": "expr",
+      "spans": [
+        "span-rizzo-phrase"
+      ],
+      "rules": [],
+      "premises": [
+        "premise-rizzo-literal"
+      ]
+    }
+  ],
+  "review_status": "declared",
+  "verification_scope": "whole-provision"
+}

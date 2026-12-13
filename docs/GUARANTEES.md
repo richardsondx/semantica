@@ -18,9 +18,9 @@ docs/RESEARCH_REGISTER.md holds the evidence entries behind it.
   PARTIALLY_ESTABLISHED (G2.4b).
 - G3. Every interpretation exposes its assumptions, supporting
   evidence, trusted rules, scope and unresolved dependencies.
-  Status: INDEPENDENTLY_TESTED for certificate contents (G3.1).
-  PARTIALLY_ESTABLISHED for dependency resolution (G3.2) and for
-  authority and time (G3.3).
+  Status: INDEPENDENTLY_TESTED for certificate contents (G3.1)
+  and for dependency resolution (G3.2). PARTIALLY_ESTABLISHED
+  for authority and time (G3.3).
 - G4. Every benchmark distinguishes successful verification,
   refutation, ambiguity, inconsistency, insufficient evidence,
   unsupported input, abstention and implementation failure.

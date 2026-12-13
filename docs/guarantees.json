@@ -246,10 +246,12 @@
    "independent_tests": [
     "tests/test_integrity.py",
     "tests/test_priority_definitions.py",
-    "tests/test_interpretation_bundles.py"
+    "tests/test_interpretation_bundles.py",
+    "tests/test_dependency_target_text.py",
+    "tests/test_climb_scope.py"
    ],
    "known_counterexamples": [],
-   "last_verified_commit": "eaa5f7a9cd44078f51c8f138796309a80a4eb5e3",
+   "last_verified_commit": "37a71993282974987a42e3ec7733392a0b182b1a",
    "scope": "semantica/priority.py scope guard and check_linked_exception, applied in compositional grounding and the benchmark100 climb; and the interpretation bundle dependency engine in semantica/dependencies.py with the completeness scoping in semantica/completeness.py.",
    "supporting_evidence": [
     "The climb reproduction at f5065dd: 53 of 80 local models pass, 20 of the 53 trigger the unresolved scope guard, and benchmark100/CLIMB.md states those local results cannot certify the whole provision.",
@@ -257,7 +259,9 @@
     "tests/test_integrity.py::test_opaque_fallback_is_not_semantic_evidence passed: an entirely opaque obligation is refused as substantive evidence.",
     "Prompt 3 builds the versioned dependency graph the earlier entry recorded as missing: semantica/dependencies.py computes an effective status per declared dependency (resolved, unresolved, circular, conflicting), reports cycles and conflicting priority claims as findings, and lists the material dependencies that block the whole-provision scope.",
     "semantica/completeness.py states INSUFFICIENT for a claimed scope the evidence falls short of and states the strongest supported scope beside it. tests/test_interpretation_bundles.py covers cycle detection, conflicting priority, nested references, and the Criminal Code s. 320.14(1)(b) bundle: claimed whole-provision, supported local-condition, result INSUFFICIENT, with the subsection (5) exception named as an omitted exception guard.",
-    "The bundle-level replay of the s. 320.14 exception runs through the existing check_linked_exception with a reviewer-declared paraphrase in tests/test_interpretation_bundles.py: the bare local model is REFUTED and the guarded model is VERIFIED, while the bundle's own dependency stays unresolved because the target text is absent from the repository."
+    "The bundle-level replay of the s. 320.14 exception runs through the existing check_linked_exception with a reviewer-declared paraphrase in tests/test_interpretation_bundles.py: the bare local model is REFUTED and the guarded model is VERIFIED, while the bundle's own dependency stays unresolved because the target text is absent from the repository.",
+    "Prompt 7 finding M1 is fixed at cfe8ab0: a dependency counts as resolved only when its target text carries the target under the standard in semantica.dependencies.target_text_defect (at least two words and eight non-whitespace characters, no placeholder, and equality with the target section's text where the bundle carries that section). The audit repro (audit/attacks4.py T1a to T1c: a space, a newline, one character) now leaves the s.320.14 bundle INSUFFICIENT at local-condition scope, and tests/test_dependency_target_text.py pins the standard.",
+    "Prompt 7 finding M2 is fixed at e874887: benchmark100/run_climb.py stamps every grounded record with a scope, local-condition with the unresolved dependency named on the record where the scope guard fires, whole-provision where it does not. The generalization study reran on the fixed pipeline: dependency honesty for semantica_full reads 8 of 8, against 0 of 8 in the Prompt 5 run, with every other measure reproduced exactly and no verdict changed. tests/test_climb_scope.py pins the record shape."
    ],
    "trust_assumptions": [
     "The guard flags a conservative list of dependency markers. docs/VERIFICATION.md states it cannot detect all cross-references.",
@@ -266,9 +270,9 @@
    "unresolved_dependencies": [
     "The certificate path still relies on the priority.py marker guard. Certificates carry no dependency graph.",
     "The Criminal Code section 320.14 regression uses a paraphrased exception premise. A reviewer must still establish the target text, date and fidelity of each fact.",
-    "Prompt 7 falsification audit (docs/FALSIFICATION_AUDIT.md, findings M1 and M2): the bundle dependency engine counts a dependency as resolved when its target text field holds any non-empty string, so a whitespace target text upgrades the s. 320.14 bundle from INSUFFICIENT to SUPPORTED at whole-provision scope; and on the benchmark100 climb, per-case verified claims on unresolved-dependency provisions carry no scope limit. G3.2 is downgraded to PARTIALLY_ESTABLISHED on this evidence."
+    "Prompt 7 findings M1 and M2, the basis of the audit's downgrade of this entry, are fixed at cfe8ab0 and e874887 and recorded in the resolution addendum in docs/FALSIFICATION_AUDIT.md. This entry is restored to INDEPENDENTLY_TESTED on that evidence. The kernel-only arm of the generalization study still carries no scope on its records: it reads no source text, so the climb scope discipline cannot attach to it."
    ],
-   "verification_status": "PARTIALLY_ESTABLISHED"
+   "verification_status": "INDEPENDENTLY_TESTED"
   },
   {
    "exact_claim": "Authority and time are exposed in every interpretation that depends on them.",

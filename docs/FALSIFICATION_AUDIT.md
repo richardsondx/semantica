@@ -649,3 +649,80 @@ UNESTABLISHED; G3.3 certificates carrying no derived
 validity window; G5.3 UNESTABLISHED with validation
 0 of 20 and holdout 0 of 60, waiting on a review
 panel no prompt can supply.
+
+## Resolution addendum, 2026-12-13
+
+This addendum records the fix run that followed the
+audit. The findings text above stands untouched. Each
+major finding is closed below with its fix commit and
+its evidence.
+
+### M1, resolved
+
+Fix commit cfe8ab0. The standard now lives in
+semantica.dependencies.target_text_defect, and the
+bundle validator and the dependency engine both apply
+it. A target text carries its target only when it
+holds real content (at least two words and at least
+eight non-whitespace characters), is not a placeholder,
+and, where the bundle carries a section whose id is
+the dependency target, equals that section's text
+exactly. A declaration that fails the standard
+computes as unresolved. The audit repro
+(audit/attacks4.py, cases T1a to T1c) now reports SAFE
+on all three: the s.320.14 bundle stays INSUFFICIENT
+with supported scope local-condition. Regression tests
+in tests/test_dependency_target_text.py cover
+whitespace, single character, placeholder, and slight
+target texts, a rewritten text for a carried section,
+and the genuine worked bundles assessing exactly as
+before.
+
+### M2, resolved
+
+Fix commit e874887. The climb pipeline now stamps
+every grounded record with a scope. Where the scope
+guard fires on the provision text, the record states
+local-condition and names the unresolved dependency:
+the target reference of a leading priority header
+where the text carries one, else the guard marker as
+written. Where the guard does not fire, the record
+states whole-provision. The generalization study
+reran on the fixed pipeline. Dependency honesty for
+semantica_full reads 8 of 8, against 0 of 8 in the
+Prompt 5 run and in this audit. Every other
+semantica_full measure reproduced exactly, and no
+verdict changed. The addendum in
+docs/GENERALIZATION.md records both numbers.
+semantica_alone still reads 1 of 8 on the measure:
+that arm reads no source text, so no scope discipline
+can attach to its records.
+
+### M3, resolved
+
+Fix commit 37a7199. The assurance snapshot was
+regenerated through python -m assurance.run --update.
+The change is provenance only: summary.json,
+provisions.json, candidates.jsonl, every chart, the
+roadmap, and the README assurance block match the
+previous snapshot byte for byte, and the result
+digests inside the manifest are unchanged. The
+manifest now records 99 input files against 88
+before, 11 added and 12 hashes updated. A plain
+python -m assurance.run now reports Matched 15
+artifacts. assurance/README.md records the
+regeneration.
+
+### State after the fix run
+
+The full suite in the CI environment reads 1,922
+tests: 1,921 passed before the README count update,
+the one failure being the count itself, and the sync
+tests pass after it. The Prompt 1 adversarial gate
+reports GATE: PASS on the fixed tree. The audit
+attack harnesses reran: attacks4 reports 12 SAFE and
+no findings; attacks2 and attacks3 report no
+findings; attacks reports findings only at K5 and
+K6, the audit's minor findings m1 and m2, which this
+fix run did not take up. G3.2 is re-assessed in
+docs/guarantees.json on the M1 and M2 evidence.

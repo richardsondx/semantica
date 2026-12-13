@@ -520,6 +520,53 @@ def cmd_bundle_compare(args) -> int:
     return 0 if not report["disagreements"] else 1
 
 
+def cmd_bundle_sensitivity(args) -> int:
+    from .sensitivity import (analyze_bundle,
+                              load_declared_variants)
+    bundle, problems = _load_bundle(args.bundle)
+    if bundle is None:
+        for p in problems:
+            print(f"INVALID: {p}")
+        return 2
+    try:
+        declared = load_declared_variants()
+    except Exception:
+        declared = []
+    cert = analyze_bundle(bundle, declared)
+    if args.json:
+        print(json.dumps(cert, indent=2, ensure_ascii=False,
+                         default=str))
+        return 0
+    print(f"Sensitivity of {cert['interpretation_id']}")
+    print(f"Stability classification: "
+          f"{cert['stability_classification']}")
+    controlling = [r for r in cert["premise_ranking"]
+                   if r["removal_effect_level"] > 0]
+    if controlling:
+        for row in controlling:
+            print(f"Controlling premise: {row['premise']} — "
+                  f"removing it: {row['removal_effect']}")
+    else:
+        print("Controlling premises: none; removing any "
+              "single premise leaves the conclusion "
+              "unchanged.")
+    for w in cert["witnesses"]:
+        if w["separated"]:
+            print(f"Witness {w['a']} against {w['b']}: "
+                  f"separated ({w['kind']}); smallest "
+                  f"separating world "
+                  f"{json.dumps(w['smallest_world'], sort_keys=True, default=str)}")
+        else:
+            print(f"Witness {w['a']} against {w['b']}: "
+                  "no separating world in the declared "
+                  "domain")
+    for conflict in cert["conflicts"]:
+        print(f"Conflict ({conflict['kind']}): "
+              f"{conflict['consequence']}")
+    print(f"Certificate id: {cert['certificate_id']}")
+    return 0
+
+
 _DEMO_SOURCE = "A person must be at least 18 years old."
 _DEMO_FAULTY = "def eligible (age : Nat) : Prop :=\n  must(age > 18)"
 _DEMO_CORRECT = "def eligible (age : Nat) : Prop :=\n  must(age ≥ 18)"
@@ -641,7 +688,8 @@ def main(argv=None) -> int:
         "bundle",
         help="work with an evidence-carrying interpretation "
              "bundle: validate, explain, evidence, "
-             "dependencies, completeness, challenge, compare")
+             "dependencies, completeness, challenge, compare, "
+             "sensitivity")
     bsub = p.add_subparsers(dest="bundle_command", required=True)
 
     bp = bsub.add_parser("validate", help="check a bundle against the schema")
@@ -685,6 +733,11 @@ def main(argv=None) -> int:
     bp.add_argument("bundle_b")
     bp.add_argument("--json", action="store_true")
     bp.set_defaults(fn=cmd_bundle_compare)
+
+    bp = bsub.add_parser("sensitivity", help="the sensitivity certificate for a bundle: variants, witnesses, premise ranking, conflicts")
+    bp.add_argument("bundle")
+    bp.add_argument("--json", action="store_true")
+    bp.set_defaults(fn=cmd_bundle_sensitivity)
 
     args = ap.parse_args(argv)
     return args.fn(args)

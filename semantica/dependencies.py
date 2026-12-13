@@ -8,8 +8,14 @@ module builds the graph from that data and computes the
 effective status of every dependency:
 
 - resolved: the bundle carries the target text verbatim.
+  A target text carries its target only under the standard
+  in target_text_defect below: real content, and, where the
+  bundle itself carries the target section, equality with
+  that section's text.
 - unresolved: the target is named but its text is not
-  carried, so nothing about it is established.
+  carried, so nothing about it is established. A dependency
+  declared resolved whose target text fails the standard
+  computes as unresolved here.
 - circular: the dependency sits on a cycle. A cycle is a
   finding. The engine reports it and never picks a winner.
 - conflicting: two priority claims govern each other. A
@@ -31,6 +37,58 @@ provision result.
 from __future__ import annotations
 
 PRIORITY_FORMS = ("subject to", "notwithstanding", "despite")
+
+# The target text standard. A dependency counts as resolved
+# only when its target text carries the target. Carrying
+# means all of these:
+#
+# - the text holds real content: at least MIN_TARGET_WORDS
+#   words and at least MIN_TARGET_CHARS non-whitespace
+#   characters, so a space, a newline, or a single character
+#   never carries a target;
+# - the text is not a placeholder: a stripped text on
+#   PLACEHOLDER_TARGET_TEXTS names no target;
+# - where the bundle carries a section whose id is the
+#   dependency's target, the text equals that section's text
+#   exactly, the same verbatim check the validator applies
+#   to clause and span texts against their sections.
+MIN_TARGET_WORDS = 2
+MIN_TARGET_CHARS = 8
+PLACEHOLDER_TARGET_TEXTS = frozenset({
+    "tbd", "todo", "to do", "n/a", "na", "none", "nil",
+    "placeholder", "xxx", "see above", "see text",
+    "as above", "see below",
+})
+
+
+def target_text_defect(bundle, dep):
+    """Why dep's target text fails to carry its target,
+    stated in one clause, or None when the text carries it
+    under the standard above."""
+    text = dep.target_text or ""
+    stripped = text.strip()
+    if not stripped:
+        return "carries no target text"
+    if stripped.casefold().strip(".") in \
+            PLACEHOLDER_TARGET_TEXTS:
+        return "carries a placeholder in place of the " \
+               "target text"
+    words = stripped.split()
+    non_space = sum(1 for ch in text if not ch.isspace())
+    if len(words) < MIN_TARGET_WORDS or \
+            non_space < MIN_TARGET_CHARS:
+        return "carries target text too slight to be the " \
+               "target: a resolved dependency must carry " \
+               f"at least {MIN_TARGET_WORDS} words and " \
+               f"{MIN_TARGET_CHARS} non-whitespace characters"
+    for section in getattr(bundle, "sections", []):
+        if section.id == dep.target:
+            if text != section.text:
+                return "carries target text that differs " \
+                       "from the text of the target section " \
+                       "the bundle itself carries"
+            break
+    return None
 
 
 def _governs_pairs(bundle) -> list:
@@ -145,7 +203,8 @@ def analyze_dependencies(bundle) -> dict:
         elif tuple(sorted((dep.from_id, dep.target))) \
                 in conflicted:
             status = "conflicting"
-        elif dep.status == "resolved" and dep.target_text:
+        elif dep.status == "resolved" and \
+                target_text_defect(bundle, dep) is None:
             status = "resolved"
         else:
             status = "unresolved"

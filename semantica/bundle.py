@@ -30,6 +30,7 @@ from fractions import Fraction
 
 from .authority import AuthorityGraph
 from .definitions import DefinitionBinding
+from .dependencies import target_text_defect
 from .kernel import sha256_text, validate_spans
 from .sir import Domain, Expr
 
@@ -252,9 +253,13 @@ class Dependency:
     """One declared dependency of the interpretation on
     something outside the primary text. status is the bundle
     author's declaration: "resolved" only when target_text
-    carries the target verbatim. The dependency analysis
-    recomputes the effective status and can downgrade a
-    declaration to circular or conflicting."""
+    carries the target under the standard in
+    semantica.dependencies.target_text_defect (real content,
+    no placeholder, and equality with the target section's
+    text where the bundle carries that section). The
+    dependency analysis recomputes the effective status and
+    can downgrade a declaration to circular, conflicting,
+    or unresolved."""
     id: str
     from_id: str
     target: str
@@ -629,10 +634,12 @@ def validate_bundle(bundle: InterpretationBundle) -> list:
             problems.append(
                 f"dependency {dep.id} carries unknown status "
                 f"{dep.status!r}")
-        if dep.status == "resolved" and not dep.target_text:
-            problems.append(
-                f"dependency {dep.id} declares resolved but "
-                "carries no target text")
+        if dep.status == "resolved":
+            defect = target_text_defect(bundle, dep)
+            if defect is not None:
+                problems.append(
+                    f"dependency {dep.id} declares resolved "
+                    f"but {defect}")
     for name, ids in (("exceptions", d["exceptions"]),
                       ("cross_references",
                        d["cross_references"]),

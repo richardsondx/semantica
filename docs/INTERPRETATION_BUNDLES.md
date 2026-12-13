@@ -89,6 +89,17 @@ dependency:
 - circular: the dependency sits on a cycle;
 - conflicting: two priority claims govern each other.
 
+A declared status of resolved counts only when the target
+text carries the target, under one standard. The text
+must hold real content: at least two words and at least
+eight non-whitespace characters. The text must not be a
+placeholder. Where the bundle itself carries a section
+whose id is the dependency's target, the text must equal
+that section's text exactly, the same verbatim check the
+validator applies to clause and span texts. A declaration
+whose target text fails the standard computes as
+unresolved, and the validator names the failure.
+
 A cycle and a conflict are findings. The engine reports
 them and selects no winner. The priority forms derive a
 governs relation: a subject-to header makes the target

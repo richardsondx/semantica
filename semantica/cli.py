@@ -237,6 +237,289 @@ def cmd_challenge(args) -> int:
     return 2
 
 
+def _load_bundle(path: str):
+    """Load a bundle file. Returns (bundle, problems); the
+    bundle is None when the file cannot be read or parsed."""
+    from .bundle import (InterpretationBundle,
+                         validate_bundle_data)
+    try:
+        data = json.loads(Path(path).read_text(encoding="utf-8"))
+    except Exception as e:
+        return None, [f"cannot read bundle: {e}"]
+    problems = validate_bundle_data(data)
+    if problems:
+        return None, problems
+    try:
+        return InterpretationBundle.from_json(data), []
+    except Exception as e:
+        return None, [f"cannot build bundle: {e}"]
+
+
+def _bundle_scope_exit(assessment) -> int:
+    return 0 if assessment["scope_result"] == "SUPPORTED" else 2
+
+
+def cmd_bundle_validate(args) -> int:
+    from .bundle import validate_bundle
+    bundle, problems = _load_bundle(args.bundle)
+    if bundle is None:
+        for p in problems:
+            print(f"INVALID: {p}")
+        return 1
+    problems = validate_bundle(bundle)
+    if args.json:
+        print(json.dumps({"valid": not problems,
+                          "problems": problems}, indent=2))
+    elif problems:
+        print("BUNDLE INVALID")
+        for p in problems:
+            print(f"  - {p}")
+    else:
+        print(f"BUNDLE VALID — {bundle.interpretation_id} "
+              f"({bundle.schema_version})")
+    return 0 if not problems else 1
+
+
+def cmd_bundle_explain(args) -> int:
+    from .completeness import assess_bundle
+    bundle, problems = _load_bundle(args.bundle)
+    if bundle is None:
+        for p in problems:
+            print(f"INVALID: {p}")
+        return 2
+    a = assess_bundle(bundle)
+    if args.json:
+        print(json.dumps(a, indent=2, ensure_ascii=False,
+                         default=str))
+        return _bundle_scope_exit(a)
+    print(f"Interpretation: {bundle.interpretation_id}")
+    print(f"Source: {bundle.source_document} "
+          f"({bundle.source_version})")
+    print(f"Jurisdiction: {bundle.jurisdiction}   "
+          f"Date: {bundle.effective_date or 'not stated'}")
+    print(f"Claim: the expression {bundle.semantic_expression} "
+          f"over the declared domain")
+    if bundle.modality:
+        print(f"Modality: {bundle.modality}")
+    print(f"Claimed scope: {a['claimed_scope']}   "
+          f"Supported scope: {a['supported_scope']}   "
+          f"Result for the claimed scope: {a['scope_result']}")
+    print("Premises:")
+    for p in bundle.premises:
+        print(f"  - [{p.kind}] {p.id}: {p.statement}")
+    print("Dependencies:")
+    for dep_id, s in a["dependencies"]["statuses"].items():
+        print(f"  - {dep_id}: {s['kind']} on {s['target']} "
+              f"via {s['reference_form']} — "
+              f"{s['effective_status']}")
+    for f in a["dependencies"]["findings"]:
+        print(f"  - finding: {f['kind']} over "
+              f"{', '.join(f['items'])}: {f['consequence']}")
+    print("Competing readings:")
+    for r in bundle.competing_interpretations:
+        print(f"  - {r.name} [{r.origin_kind}] {r.expression}")
+    c = a["conclusion"]
+    print(f"Governing reading at the bundle date: "
+          f"{c['governing_reading']}")
+    print(f"The bundle expression is the reading: "
+          f"{c['expression_reading']}")
+    for d in c["disagreements"]:
+        print(f"  - disagrees with {d['reading']} "
+              f"(counterexample: {d['counterexample']})")
+    print("What would cause this interpretation to fail:")
+    blockers = a["depends_on"]["unresolved_dependencies"]
+    if blockers:
+        for dep_id in blockers:
+            print(f"  - dependency {dep_id} stays unresolved")
+    for f in a["completeness"]["findings"]:
+        print(f"  - {f['check']}: {f['consequence']}")
+    if not blockers and not a["completeness"]["findings"]:
+        print("  - nothing in the declared evidence; the "
+              "claim rests on the premises above")
+    print(f"Result depends on premises: "
+          f"{', '.join(a['depends_on']['premises']) or 'none'}")
+    return _bundle_scope_exit(a)
+
+
+def cmd_bundle_evidence(args) -> int:
+    from .provenance import evidence_report
+    bundle, problems = _load_bundle(args.bundle)
+    if bundle is None:
+        for p in problems:
+            print(f"INVALID: {p}")
+        return 2
+    report = evidence_report(bundle)
+    if args.json:
+        print(json.dumps(report, indent=2, ensure_ascii=False))
+        return 0 if not report["problems"] else 2
+    print(f"Evidence for {bundle.interpretation_id}")
+    print("Provenance:")
+    for link in report["provenance"]["links"]:
+        origins = (link["spans"] + link["rules"]
+                   + link["premises"])
+        print(f"  - {link['node']} ({link['expression']}): "
+              f"{', '.join(origins)}")
+    print("Clause coverage:")
+    for c in report["coverage"]["clauses"]:
+        print(f"  - {c['clause_id']}: "
+              f"{c['disposition'] or 'NO DISPOSITION'} — "
+              f"{c['text']!r}")
+    for p in report["problems"]:
+        print(f"  - problem: {p}")
+    print(f"Coverage complete: "
+          f"{report['coverage']['complete']}")
+    return 0 if not report["problems"] else 2
+
+
+def cmd_bundle_dependencies(args) -> int:
+    from .dependencies import analyze_dependencies
+    bundle, problems = _load_bundle(args.bundle)
+    if bundle is None:
+        for p in problems:
+            print(f"INVALID: {p}")
+        return 2
+    report = analyze_dependencies(bundle)
+    if args.json:
+        print(json.dumps(report, indent=2, ensure_ascii=False))
+        return 0
+    print(f"Dependencies of {bundle.interpretation_id}")
+    for dep_id, s in report["statuses"].items():
+        print(f"  - {dep_id}: {s['kind']} on {s['target']} "
+              f"via {s['reference_form']} — declared "
+              f"{s['declared_status']}, effective "
+              f"{s['effective_status']}")
+    for g in report["graph"]["governs"]:
+        print(f"  - governs: {g['governor']} governs "
+              f"{g['governed']} (via {g['via']})")
+    for f in report["findings"]:
+        print(f"  - finding: {f['kind']} over "
+              f"{', '.join(f['items'])}: {f['consequence']}")
+    if report["whole_provision_blockers"]:
+        print("Whole-provision scope blocked by: "
+              + ", ".join(report["whole_provision_blockers"]))
+    else:
+        print("No dependency blocks the whole-provision "
+              "scope.")
+    return 0
+
+
+def cmd_bundle_completeness(args) -> int:
+    from .completeness import assess_bundle
+    bundle, problems = _load_bundle(args.bundle)
+    if bundle is None:
+        for p in problems:
+            print(f"INVALID: {p}")
+        return 2
+    a = assess_bundle(bundle)
+    if args.json:
+        print(json.dumps(a["completeness"], indent=2,
+                         ensure_ascii=False))
+        return _bundle_scope_exit(a)
+    print(f"Completeness of {bundle.interpretation_id}")
+    if not a["completeness"]["findings"]:
+        print("  - no findings")
+    for f in a["completeness"]["findings"]:
+        print(f"  - {f['check']} [{f['item']}]: "
+              f"{f['consequence']} (blocks {f['blocks']})")
+    print(f"Claimed scope: {a['claimed_scope']}   "
+          f"Supported scope: {a['supported_scope']}   "
+          f"Result: {a['scope_result']}")
+    return _bundle_scope_exit(a)
+
+
+def _challenge_summary(result) -> None:
+    for label in ("before", "after"):
+        a = result[label]
+        c = a["conclusion"]
+        premises = ", ".join(a["depends_on"]["premises"]) \
+            or "none"
+        blockers = ", ".join(
+            a["depends_on"]["unresolved_dependencies"]) \
+            or "none"
+        print(f"{label}: governing reading "
+              f"{c['governing_reading']}, expression reading "
+              f"{c['expression_reading']}, supported scope "
+              f"{a['supported_scope']}, result for the "
+              f"claimed scope {a['scope_result']}")
+        print(f"{label} depends on premises: {premises}; "
+              f"unresolved dependencies: {blockers}")
+
+
+def cmd_bundle_challenge(args) -> int:
+    from .challenge import remove_premise, replace_reading
+    bundle, problems = _load_bundle(args.bundle)
+    if bundle is None:
+        for p in problems:
+            print(f"INVALID: {p}")
+        return 2
+    try:
+        if args.remove_premise:
+            result = remove_premise(bundle, args.remove_premise)
+        elif args.replace_reading:
+            other, problems = _load_bundle(args.replace_reading)
+            if other is None:
+                for p in problems:
+                    print(f"INVALID: {p}")
+                return 2
+            result = replace_reading(bundle, other)
+        else:
+            print("bundle challenge needs --remove-premise ID "
+                  "or --replace-reading BUNDLE")
+            return 2
+    except (KeyError, ValueError) as e:
+        print(f"CHALLENGE INVALID — {e}")
+        return 2
+    payload = {k: v for k, v in result.items() if k != "bundle"}
+    if args.json:
+        print(json.dumps(payload, indent=2, ensure_ascii=False,
+                         default=str))
+    else:
+        print(f"Challenge: {result['operation']} on "
+              f"{bundle.interpretation_id}")
+        if result["operation"] == "remove-premise":
+            removed = ", ".join(result["removed_items"]) \
+                or "none"
+            print(f"Removed premise: {result['premise']}")
+            print(f"Items that left with it: {removed}")
+        else:
+            print(f"Reading adopted: {result['reading']}")
+        _challenge_summary(result)
+        print("The original bundle is unchanged.")
+    return _bundle_scope_exit(result["after"])
+
+
+def cmd_bundle_compare(args) -> int:
+    from .challenge import compare_bundles
+    a, problems = _load_bundle(args.bundle_a)
+    if a is None:
+        for p in problems:
+            print(f"INVALID: {p}")
+        return 2
+    b, problems = _load_bundle(args.bundle_b)
+    if b is None:
+        for p in problems:
+            print(f"INVALID: {p}")
+        return 2
+    report = compare_bundles(a, b)
+    if args.json:
+        print(json.dumps(report, indent=2, ensure_ascii=False))
+    else:
+        for side in ("a", "b"):
+            c = report[side]
+            print(f"{c['interpretation_id']}: "
+                  f"{c['expression']} — claimed "
+                  f"{c['claimed_scope']}, supported "
+                  f"{c['supported_scope']}, governing "
+                  f"{c['governing_reading']}")
+        print("Agreements:")
+        for item in report["agreements"]:
+            print(f"  - {item}")
+        print("Disagreements:")
+        for item in report["disagreements"]:
+            print(f"  - {item}")
+    return 0 if not report["disagreements"] else 1
+
+
 _DEMO_SOURCE = "A person must be at least 18 years old."
 _DEMO_FAULTY = "def eligible (age : Nat) : Prop :=\n  must(age > 18)"
 _DEMO_CORRECT = "def eligible (age : Nat) : Prop :=\n  must(age ≥ 18)"
@@ -353,6 +636,55 @@ def main(argv=None) -> int:
     p.add_argument("--counterexample", help='world as JSON, e.g. \'{"age": 18}\'')
     p.add_argument("--model", help="competing formalization file")
     p.set_defaults(fn=cmd_challenge)
+
+    p = sub.add_parser(
+        "bundle",
+        help="work with an evidence-carrying interpretation "
+             "bundle: validate, explain, evidence, "
+             "dependencies, completeness, challenge, compare")
+    bsub = p.add_subparsers(dest="bundle_command", required=True)
+
+    bp = bsub.add_parser("validate", help="check a bundle against the schema")
+    bp.add_argument("bundle")
+    bp.add_argument("--json", action="store_true")
+    bp.set_defaults(fn=cmd_bundle_validate)
+
+    bp = bsub.add_parser("explain", help="a human-readable account of the bundle")
+    bp.add_argument("bundle")
+    bp.add_argument("--json", action="store_true")
+    bp.set_defaults(fn=cmd_bundle_explain)
+
+    bp = bsub.add_parser("evidence", help="the provenance graph and clause coverage")
+    bp.add_argument("bundle")
+    bp.add_argument("--json", action="store_true")
+    bp.set_defaults(fn=cmd_bundle_evidence)
+
+    bp = bsub.add_parser("dependencies", help="the dependency graph with resolution status")
+    bp.add_argument("bundle")
+    bp.add_argument("--json", action="store_true")
+    bp.set_defaults(fn=cmd_bundle_dependencies)
+
+    bp = bsub.add_parser("completeness", help="the evidence completeness checks")
+    bp.add_argument("bundle")
+    bp.add_argument("--json", action="store_true")
+    bp.set_defaults(fn=cmd_bundle_completeness)
+
+    bp = bsub.add_parser("challenge", help="reassess a copy of the bundle without a premise or under a competing reading")
+    bp.add_argument("bundle")
+    bp.add_argument("--remove-premise",
+                    help="id of the premise to remove")
+    bp.add_argument("--replace-reading",
+                    help="bundle file naming a competing "
+                         "reading or carrying a replacement "
+                         "expression over the same source")
+    bp.add_argument("--json", action="store_true")
+    bp.set_defaults(fn=cmd_bundle_challenge)
+
+    bp = bsub.add_parser("compare", help="two bundles side by side")
+    bp.add_argument("bundle_a")
+    bp.add_argument("bundle_b")
+    bp.add_argument("--json", action="store_true")
+    bp.set_defaults(fn=cmd_bundle_compare)
 
     args = ap.parse_args(argv)
     return args.fn(args)

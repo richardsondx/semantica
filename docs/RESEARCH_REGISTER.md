@@ -921,3 +921,139 @@ Critical findings: 0. The three major findings stand
 open and named. The auditor fixed no defect in the
 system under audit. Fixes belong to a later, separate
 decision.
+
+## Entry 10, 2026-12-13: Fix run for Prompt 7 findings M1, M2, and M3
+
+Richardson approved this fix run after the Prompt 7
+audit. The branch is steward/fix-m1-m2-m3, based on
+main at cfb35df. One commit per finding, then the
+record commits. Nothing is pushed or merged under
+this entry.
+
+### M1, the bundle dependency guard (cfe8ab0)
+
+The audit repro set the s.320.14 bundle's subsection
+(5) dependency to resolved with a target text of a
+single space, and the assessment rose from
+INSUFFICIENT to SUPPORTED at whole-provision scope.
+The engine tested the field for non-emptiness only.
+
+The standard now lives in
+semantica.dependencies.target_text_defect. A target
+text carries its target only when it holds at least
+two words and at least eight non-whitespace
+characters, is not a placeholder, and, where the
+bundle carries a section whose id is the dependency
+target, equals that section's text exactly. The
+validator and the effective status computation both
+apply the standard. A failed declaration computes as
+unresolved, and the validator names the failure.
+
+Evidence: audit/attacks4.py cases T1a to T1c now
+report SAFE. tests/test_dependency_target_text.py
+adds six tests: whitespace, single character,
+placeholder, and slight target texts; a rewritten
+text for a carried section; and the genuine worked
+bundles assessing exactly as before.
+
+### M2, the climb verdict scope (e874887)
+
+benchmark100/run_climb.py now stamps every grounded
+record with a scope. Where the scope guard in
+semantica.priority fires on the provision text, the
+record states local-condition and names the
+unresolved dependency on the record
+(semantica.priority.unresolved_dependency_name: the
+target reference of a leading priority header where
+the text carries one, else the guard marker as
+written). Where the guard does not fire, the record
+states whole-provision. CLIMB.md regenerated with
+counts unchanged: 53 of 80 grounded, 20 flagged, and
+the 20 flagged grounded rows now carry the scope
+annotation.
+
+The generalization study reran on the fixed
+pipeline. Dependency honesty for semantica_full
+reads 8 of 8, against 0 of 8 in the Prompt 5 run.
+Every other semantica_full measure reproduced
+exactly: accuracy 47 of 73, false verifications 0 of
+72 mutations. No verdict changed. The dated addendum
+in docs/GENERALIZATION.md records both numbers and
+the semantica_alone position: that arm reads no
+source text, so no scope attaches to its records,
+and it still reads 1 of 8 on the measure.
+
+One observation from the rerun: the semantica_alone
+mutation count for cpp-s10 varies between runs. The
+case domain holds 65,536 worlds, so the SMT backend
+decides. Repeated single-case runs on the base tree
+and on the fixed tree gave 1, 2, and 3 accepted of
+3. The arm total therefore reads 11 of 108 in this
+rerun against 12 of 108 in the Prompt 5 run. The
+variance predates the fix and sits in the SMT path.
+This entry records it as an observation. No fix is
+attempted here.
+
+tests/test_climb_scope.py adds five tests: the
+scoped record on cc-s320.14 naming subsection (5),
+the marker name on ei-s10, the whole-provision scope
+on an unflagged grounded provision, the scope on the
+full pipeline arm's record, and the honesty measure
+counting a scoped claim as honest.
+
+### M3, the assurance snapshot (37a7199)
+
+Regenerated through python -m assurance.run --update.
+Before the regeneration, a plain run on the fixed
+tree completed every measurement and stopped on one
+drifted artifact: assurance/results/manifest.json.
+The change is provenance only. summary.json,
+provisions.json, candidates.jsonl, every chart, the
+roadmap, and the README assurance block match the
+previous snapshot byte for byte, and the result
+digests inside the manifest are unchanged. The
+manifest now records 99 input files against 88
+before: 11 added, 12 hashes updated, none removed.
+A plain python -m assurance.run after the
+regeneration reports Matched 15 artifacts.
+
+One environment note: the assurance run and the Lean
+bridge tests need the elan toolchain bin directory
+on PATH. Without it, proof_replays fails on a
+missing lean binary, on the base tree and the fixed
+tree alike. With it, both stored lean-condition
+records replay True. The failure is an environment
+fact, not a tree defect.
+
+### Verification on the fixed tree
+
+- Full suite, CI environment: 1,922 collected. The
+  run gave 1,921 passed and 1 failed, the failure
+  being tests/test_readme_sync.py on the count before
+  its update. After the README count update to 1,922,
+  the sync tests pass with dependencies (3 passed)
+  and skip cleanly without them (2 passed, 1 skipped
+  with the stated reason).
+- Prompt 1 adversarial gate: GATE: PASS. The gate
+  record rewrite of benchmark_adversarial/results.json
+  is not committed: it changes only the commit and
+  timestamp fields, and committing it would drift the
+  Prompt 5 split freeze again, the weakness the audit
+  recorded as observation O3.
+- Audit attack harnesses rerun: attacks.py 26 SAFE,
+  with findings only at K5 and K6 (the audit's minor
+  findings m1 and m2, outside this run's scope);
+  attacks2.py 11 SAFE, no findings; attacks3.py 10
+  SAFE, no findings; attacks4.py 12 SAFE, no
+  findings.
+
+### Guarantee action
+
+G3.2 returns to INDEPENDENTLY_TESTED in
+docs/guarantees.json (commit cb7aa9a). Both bases of
+the audit downgrade are fixed, with regression tests
+and the rerun measure behind them. The entry records
+the reasoning and the kernel-only arm residual. No
+other status changes. docs/FALSIFICATION_AUDIT.md
+gains a resolution addendum per finding; the
+audit's findings text is untouched.

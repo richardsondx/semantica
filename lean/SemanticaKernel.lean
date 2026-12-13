@@ -6,23 +6,27 @@ core soundness theorems proved inside Lean's own kernel.
 
 Scope, stated plainly: this models the decision procedure of the
 Python kernel (semantica/kernel.py) over the SIR fragment:
-comparisons of integer variables against constants, generalized
+comparisons of rational variables against constants, generalized
 comparisons between two arithmetic terms (`cmpT`, built from
-variables, integer constants, and add/sub/mul/min/max), boolean
+variables, rational constants, and add/sub/mul/min/max), boolean
 variables, constants, and/or/not, the `unless` suspension form,
 prioritized decision lists (modelled as right-nested `branch`
 chains, which is exactly the Python flat list in nesting order),
-and deontic modality (obligation, permission, prohibition, or a
-bare claim). The procedure is decided by exhaustive enumeration
-over an explicit list of worlds under explicit assumptions.
+and deontic modality (obligation, permission, prohibition, power,
+immunity, exemption, or a bare claim). The procedure is decided
+by exhaustive enumeration over an explicit list of worlds under
+explicit assumptions.
 
-One named difference from the Python semantics: Python terms are
-exact rationals (fractional constants, percentages, and division
-by a constant folded into multiplication by its reciprocal),
-while this mirror is the integer fragment only. `Term.const`
-takes an `Int`, and `Term` has no division constructor, so a
-Python term whose value can be non-integral has no counterpart
-here. On terms whose values stay integral the two agree.
+Python terms are exact rationals: fractional constants,
+percentages, and division by a constant folded into
+multiplication by its reciprocal. `Term.const` takes a `Rat`, so
+every such term has a counterpart here, and the integer fragment
+is the special case where every constant and every world value
+is an integer. `Term` has no division constructor, and no Python
+term needs one, because the folding happens before this model.
+String-valued comparisons stay outside this model: `cmp` and
+`cmpT` compare rationals, and enum labels and dates have no
+counterpart here.
 
 It does not model the Python code itself, the grounding layer, or
 certificates. What it proves is that the *decision procedure's
@@ -32,8 +36,15 @@ counterexample (a distinguishing world, or an admissible world
 where the two claims carry different deontic force), and an
 INCONSISTENT verdict means the assumptions admit no world.
 
+The second half of this file defines the typed translation
+language (TTerm, SIRP, TEval, evalP). The Lean bridge proves each
+translation against evalP. The embedding theorems (TEval_ofTerm
+and evalP_ofExpr) bind the typed language to this kernel model
+on the shared fragment, so the two semantics cannot drift apart.
+
 The Python kernel and this model are kept in correspondence by
-the shared test vectors in tests/test_lean_kernel.py.
+the shared test vectors in tests/test_lean_kernel.py and by the
+differential campaign in tests/test_python_lean_differential.py.
 -/
 
 namespace Semantica
@@ -43,7 +54,7 @@ inductive CmpOp where
   | ge | gt | le | lt | eq | ne
 deriving DecidableEq, Repr
 
-def CmpOp.apply : CmpOp → Int → Int → Bool
+def CmpOp.apply : CmpOp → Rat → Rat → Bool
   | .ge, a, b => a >= b
   | .gt, a, b => a > b
   | .le, a, b => a <= b
@@ -57,6 +68,9 @@ inductive Mode where
   | obligation
   | permission
   | prohibition
+  | power
+  | immunity
+  | exemption
 deriving DecidableEq, Repr
 
 /-- Arithmetic terms, mirroring the Python SIR term grammar
@@ -66,7 +80,7 @@ add/sub/mul/min/max over terms. Python terms range over exact
 rationals; see the header comment for the named difference. -/
 inductive Term where
   | var (name : String)
-  | const (n : Int)
+  | const (q : Rat)
   | add (a b : Term)
   | sub (a b : Term)
   | mul (a b : Term)
@@ -80,7 +94,7 @@ expression: the first guard that holds decides. `cmpT` is the
 generalized comparison of two arithmetic terms; the older `cmp`
 is a variable against a constant. -/
 inductive Expr where
-  | cmp (var : String) (op : CmpOp) (value : Int)
+  | cmp (var : String) (op : CmpOp) (value : Rat)
   | cmpT (lhs rhs : Term) (op : CmpOp)
   | var (name : String)
   | const (b : Bool)
@@ -95,7 +109,7 @@ deriving DecidableEq, Repr
 /-- A world assigns integers to comparison variables and booleans
 to boolean variables. -/
 structure World where
-  ints : String → Int
+  vals : String → Rat
   bools : String → Bool
 
 instance : Inhabited World := ⟨⟨fun _ => 0, fun _ => false⟩⟩
@@ -104,8 +118,8 @@ instance : Inhabited World := ⟨⟨fun _ => 0, fun _ => false⟩⟩
 assignment, constants are themselves, and the operators are the
 integer operations. On integer-valued terms this agrees with the
 Python kernel's exact rational `eval_term`. -/
-def Term.eval : Term → World → Int
-  | .var name, w => w.ints name
+def Term.eval : Term → World → Rat
+  | .var name, w => w.vals name
   | .const n, _ => n
   | .add a b, w => Term.eval a w + Term.eval b w
   | .sub a b, w => Term.eval a w - Term.eval b w
@@ -114,7 +128,7 @@ def Term.eval : Term → World → Int
   | .max a b, w => if Term.eval a w ≤ Term.eval b w then Term.eval b w else Term.eval a w
 
 def eval : Expr → World → Bool
-  | .cmp v op n, w => op.apply (w.ints v) n
+  | .cmp v op n, w => op.apply (w.vals v) n
   | .cmpT lhs rhs op, w => op.apply (Term.eval lhs w) (Term.eval rhs w)
   | .var name, w => w.bools name
   | .const b, _ => b
@@ -339,5 +353,269 @@ theorem inconsistent_iff (ref cand : Expr) (worlds : List World)
       intro w hw hcontra
       simp [hall w hw] at hcontra
     simp [hempty]
+
+/-
+Prototype: typed SIR layer on top of the (Rat-generalized) kernel model.
+-/
+
+/-- Value types of the typed translation language. -/
+inductive Ty where
+  | nat | int | rat | bool
+deriving DecidableEq, Repr
+
+/-- The Lean type of values at each SIR type. -/
+@[reducible]
+def Ty.Val : Ty → Type
+  | .nat => Nat
+  | .int => Int
+  | .rat => Rat
+  | .bool => Bool
+
+/-- Typed arithmetic and value terms. The index is the value type,
+so a Nat term cannot be added to a Rat term without an explicit
+coercion constructor, and no division or modulo constructor
+exists: those operations are unrepresentable in this language. -/
+inductive TTerm : Ty → Type where
+  | varN (name : String) : TTerm .nat
+  | varZ (name : String) : TTerm .int
+  | varQ (name : String) : TTerm .rat
+  | varB (name : String) : TTerm .bool
+  | constN (n : Nat) : TTerm .nat
+  | constZ (n : Int) : TTerm .int
+  | constQ (q : Rat) : TTerm .rat
+  | constB (b : Bool) : TTerm .bool
+  | addN (a b : TTerm .nat) : TTerm .nat
+  | subN (a b : TTerm .nat) : TTerm .nat
+  | mulN (a b : TTerm .nat) : TTerm .nat
+  | minN (a b : TTerm .nat) : TTerm .nat
+  | maxN (a b : TTerm .nat) : TTerm .nat
+  | addZ (a b : TTerm .int) : TTerm .int
+  | subZ (a b : TTerm .int) : TTerm .int
+  | mulZ (a b : TTerm .int) : TTerm .int
+  | minZ (a b : TTerm .int) : TTerm .int
+  | maxZ (a b : TTerm .int) : TTerm .int
+  | negZ (a : TTerm .int) : TTerm .int
+  | addQ (a b : TTerm .rat) : TTerm .rat
+  | subQ (a b : TTerm .rat) : TTerm .rat
+  | mulQ (a b : TTerm .rat) : TTerm .rat
+  | minQ (a b : TTerm .rat) : TTerm .rat
+  | maxQ (a b : TTerm .rat) : TTerm .rat
+  | negQ (a : TTerm .rat) : TTerm .rat
+  | coeNZ (a : TTerm .nat) : TTerm .int
+  | coeNQ (a : TTerm .nat) : TTerm .rat
+  | coeZQ (a : TTerm .int) : TTerm .rat
+  | notB (a : TTerm .bool) : TTerm .bool
+  | andB (a b : TTerm .bool) : TTerm .bool
+  | orB (a b : TTerm .bool) : TTerm .bool
+
+/-- A typed world: one assignment function per value type.
+A name has one declared type in any well-formed use, so it is
+read from exactly one assignment; the other assignments give
+it their zero value. -/
+structure TWorld where
+  nats : String → Nat
+  ints : String → Int
+  rats : String → Rat
+  bools : String → Bool
+
+/-- The executable semantics of typed terms. Nat subtraction is
+Lean's own Nat subtraction, which saturates at zero: the typed
+language cannot state the signed reading of a Nat subtraction
+without an explicit coercion, and a coercion states it openly. -/
+def TEval : {t : Ty} → TTerm t → TWorld → Ty.Val t
+  | _, .varN n, w => w.nats n
+  | _, .varZ n, w => w.ints n
+  | _, .varQ n, w => w.rats n
+  | _, .varB n, w => w.bools n
+  | _, .constN n, _ => n
+  | _, .constZ n, _ => n
+  | _, .constQ q, _ => q
+  | _, .constB b, _ => b
+  | _, .addN a b, w => TEval a w + TEval b w
+  | _, .subN a b, w => TEval a w - TEval b w
+  | _, .mulN a b, w => TEval a w * TEval b w
+  | _, .minN a b, w => min (TEval a w) (TEval b w)
+  | _, .maxN a b, w => max (TEval a w) (TEval b w)
+  | _, .addZ a b, w => TEval a w + TEval b w
+  | _, .subZ a b, w => TEval a w - TEval b w
+  | _, .mulZ a b, w => TEval a w * TEval b w
+  | _, .minZ a b, w => min (TEval a w) (TEval b w)
+  | _, .maxZ a b, w => max (TEval a w) (TEval b w)
+  | _, .negZ a, w => - TEval a w
+  | _, .addQ a b, w => TEval a w + TEval b w
+  | _, .subQ a b, w => TEval a w - TEval b w
+  | _, .mulQ a b, w => TEval a w * TEval b w
+  | _, .minQ a b, w => min (TEval a w) (TEval b w)
+  | _, .maxQ a b, w => max (TEval a w) (TEval b w)
+  | _, .negQ a, w => - TEval a w
+  | _, .coeNZ a, w => (TEval a w : Int)
+  | _, .coeNQ a, w => (TEval a w : Rat)
+  | _, .coeZQ a, w => (TEval a w : Rat)
+  | _, .notB a, w => !(TEval a w)
+  | _, .andB a b, w => TEval a w && TEval b w
+  | _, .orB a b, w => TEval a w || TEval b w
+
+/-- Comparison at the Nat type itself. -/
+def CmpOp.applyN : CmpOp → Nat → Nat → Bool
+  | .lt, a, b => a < b
+  | .le, a, b => a ≤ b
+  | .eq, a, b => a == b
+  | .ne, a, b => !(a == b)
+  | .gt, a, b => a > b
+  | .ge, a, b => a ≥ b
+
+/-- Comparison at the Int type itself. -/
+def CmpOp.applyZ : CmpOp → Int → Int → Bool
+  | .lt, a, b => a < b
+  | .le, a, b => a ≤ b
+  | .eq, a, b => a == b
+  | .ne, a, b => !(a == b)
+  | .gt, a, b => a > b
+  | .ge, a, b => a ≥ b
+
+/-- The Nat comparison and the rational comparison agree on
+natural numbers, through the Nat to Rat cast. -/
+theorem CmpOp.applyN_eq_apply (op : CmpOp) (a b : Nat) :
+    op.applyN a b = op.apply (a : Rat) (b : Rat) := by
+  cases op with
+  | eq =>
+      simp only [CmpOp.apply, CmpOp.applyN]
+      rw [Bool.eq_iff_iff, beq_iff_eq, beq_iff_eq, Rat.natCast_inj]
+  | ne =>
+      simp only [CmpOp.apply, CmpOp.applyN]
+      cases h1 : (a == b) <;> cases h2 : ((a : Rat) == (b : Rat)) <;>
+        simp_all [beq_iff_eq, Rat.natCast_inj]
+  | _ =>
+      simp [CmpOp.apply, CmpOp.applyN,
+        Rat.natCast_le_natCast, Rat.natCast_lt_natCast]
+
+/-- The Int comparison and the rational comparison agree on
+integers, through the Int to Rat cast. -/
+theorem CmpOp.applyZ_eq_apply (op : CmpOp) (a b : Int) :
+    op.applyZ a b = op.apply (a : Rat) (b : Rat) := by
+  cases op with
+  | eq =>
+      simp only [CmpOp.apply, CmpOp.applyZ]
+      rw [Bool.eq_iff_iff, beq_iff_eq, beq_iff_eq, Rat.intCast_inj]
+  | ne =>
+      simp only [CmpOp.apply, CmpOp.applyZ]
+      cases h1 : (a == b) <;> cases h2 : ((a : Rat) == (b : Rat)) <;>
+        simp_all [beq_iff_eq, Rat.intCast_inj]
+  | _ =>
+      simp [CmpOp.apply, CmpOp.applyZ,
+        Rat.intCast_le_intCast, Rat.intCast_lt_intCast]
+
+/-- Typed SIR propositions: the translation target language. -/
+inductive SIRP where
+  | cmpN (op : CmpOp) (a b : TTerm .nat) : SIRP
+  | cmpZ (op : CmpOp) (a b : TTerm .int) : SIRP
+  | cmpQ (op : CmpOp) (a b : TTerm .rat) : SIRP
+  | eqB (a b : TTerm .bool) : SIRP
+  | neB (a b : TTerm .bool) : SIRP
+  | bvar (name : String) : SIRP
+  | const (b : Bool) : SIRP
+  | and (a b : SIRP) : SIRP
+  | or (a b : SIRP) : SIRP
+  | not (a : SIRP) : SIRP
+  | imp (a b : SIRP) : SIRP
+  | iff (a b : SIRP) : SIRP
+  | ite (c a b : SIRP) : SIRP
+  | boundedForall (name : String) (bound : Nat) (body : SIRP) : SIRP
+  | branch (guard outcome rest : SIRP) : SIRP
+  | unless (base exception : SIRP) : SIRP
+  | modal (mode : Mode) (inner : SIRP) : SIRP
+
+def TWorld.setN (w : TWorld) (name : String) (v : Nat) : TWorld :=
+  { w with nats := fun s => if s = name then v else w.nats s }
+
+def evalP : SIRP → TWorld → Bool
+  | .cmpN op a b, w => op.applyN (TEval a w) (TEval b w)
+  | .cmpZ op a b, w => op.applyZ (TEval a w) (TEval b w)
+  | .cmpQ op a b, w => op.apply (TEval a w) (TEval b w)
+  | .eqB a b, w => TEval a w == TEval b w
+  | .neB a b, w => !(TEval a w == TEval b w)
+  | .bvar n, w => w.bools n
+  | .const b, _ => b
+  | .and a b, w => evalP a w && evalP b w
+  | .or a b, w => evalP a w || evalP b w
+  | .not a, w => !(evalP a w)
+  | .imp a b, w => !(evalP a w) || evalP b w
+  | .iff a b, w => evalP a w == evalP b w
+  | .ite c a b, w => if evalP c w then evalP a w else evalP b w
+  | .boundedForall n bound body, w =>
+      (List.range bound).all (fun v => evalP body (w.setN n v))
+  | .branch g o rest, w => if evalP g w then evalP o w else evalP rest w
+  | .unless base exception, w =>
+      if evalP exception w then true else evalP base w
+  | .modal _ inner, w => evalP inner w
+
+
+/-- The typed term that reads the same value as a kernel term.
+Kernel terms are rational terms, so the translation lands in
+the rational fragment of the typed language. -/
+def ofTerm : Term → TTerm .rat
+  | .var v => .varQ v
+  | .const q => .constQ q
+  | .add a b => .addQ (ofTerm a) (ofTerm b)
+  | .sub a b => .subQ (ofTerm a) (ofTerm b)
+  | .mul a b => .mulQ (ofTerm a) (ofTerm b)
+  | .min a b => .minQ (ofTerm a) (ofTerm b)
+  | .max a b => .maxQ (ofTerm a) (ofTerm b)
+
+/-- The typed proposition that reads the same value as a kernel
+expression. -/
+def ofExpr : Expr → SIRP
+  | .cmp v op n => .cmpQ op (.varQ v) (.constQ n)
+  | .cmpT a b op => .cmpQ op (ofTerm a) (ofTerm b)
+  | .var v => .bvar v
+  | .const b => .const b
+  | .and a b => .and (ofExpr a) (ofExpr b)
+  | .or a b => .or (ofExpr a) (ofExpr b)
+  | .not a => .not (ofExpr a)
+  | .unless a b => .unless (ofExpr a) (ofExpr b)
+  | .branch g o r => .branch (ofExpr g) (ofExpr o) (ofExpr r)
+  | .modal m e => .modal m (ofExpr e)
+
+/-- The typed world that agrees with a kernel world on every
+variable the kernel can read. Kernel expressions read rational
+and boolean variables only, so the Nat and Int assignments are
+the zero assignments. -/
+def tWorldOf (w : World) : TWorld where
+  nats := fun _ => 0
+  ints := fun _ => 0
+  rats := w.vals
+  bools := w.bools
+
+/-- The typed evaluator computes the kernel term value of the
+translated term, in the corresponding world. -/
+theorem TEval_ofTerm (t : Term) (w : World) :
+    TEval (ofTerm t) (tWorldOf w) = Term.eval t w := by
+  induction t with
+  | var v => rfl
+  | const q => rfl
+  | add a b ih1 ih2 => simp [ofTerm, TEval, Term.eval, ih1, ih2]
+  | sub a b ih1 ih2 => simp [ofTerm, TEval, Term.eval, ih1, ih2]
+  | mul a b ih1 ih2 => simp [ofTerm, TEval, Term.eval, ih1, ih2]
+  | min a b ih1 ih2 => simp only [ofTerm, TEval, Term.eval, ih1, ih2]; rfl
+  | max a b ih1 ih2 => simp only [ofTerm, TEval, Term.eval, ih1, ih2]; rfl
+
+/-- The typed evaluator computes the kernel value of the
+translated expression, in the corresponding world. This binds
+the typed language to the kernel model that carries the
+soundness theorems: on the shared fragment the two evaluators
+cannot drift apart. -/
+theorem evalP_ofExpr (e : Expr) (w : World) :
+    evalP (ofExpr e) (tWorldOf w) = eval e w := by
+  induction e with
+  | cmp v op n => rfl
+  | cmpT a b op => simp [ofExpr, evalP, TEval_ofTerm, eval]
+  | var v => rfl
+  | const b => rfl
+  | and a b ih1 ih2 => simp [ofExpr, evalP, eval, ih1, ih2]
+  | or a b ih1 ih2 => simp [ofExpr, evalP, eval, ih1, ih2]
+  | not a ih => simp [ofExpr, evalP, eval, ih]
+  | «unless» a b ih1 ih2 => simp [ofExpr, evalP, eval, ih1, ih2]
+  | branch g o r ih1 ih2 ih3 => simp [ofExpr, evalP, eval, ih1, ih2, ih3]
+  | modal m e ih => simp [ofExpr, evalP, eval, ih]
 
 end Semantica

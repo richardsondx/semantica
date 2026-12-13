@@ -101,14 +101,15 @@ def test_missing_lakefile_is_operational_error(tmp_path):
 
 
 def test_unverified_toolchain_fails_explicitly(tmp_path):
-    # A v4.23.0 consumer has no tested matrix row yet (the exporter
-    # is v4.36.0 and v4.23.0 lacks a compatible Rat for it here):
-    # the bridge must say unsupported, never guess or substitute.
+    # A v4.32.0 consumer has no tested matrix row: the bridge must
+    # say unsupported, never guess or substitute. (v4.23.0 gained a
+    # tested row with the QRat exporter port; see
+    # tests/test_workspace_bridge_423.py.)
     (tmp_path / "lakefile.lean").write_text(
         "import Lake\nopen Lake DSL\npackage p where\n")
     (tmp_path / "lean-toolchain").write_text(
-        "leanprover/lean4:v4.23.0\n")
+        "leanprover/lean4:v4.32.0\n")
     result = resolve_declaration(tmp_path, "P", "P.x")
     assert result.status == "unsupported"
-    assert "v4.23.0" in result.reason
+    assert "v4.32.0" in result.reason
     assert "v4.36.0" in result.reason

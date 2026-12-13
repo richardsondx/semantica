@@ -109,8 +109,8 @@ def _elan_bin(name: str) -> str | None:
 
 def _exporter_env(toolchain: str) -> dict:
     env = dict(os.environ)
-    # The exporter binary is built against its own pinned toolchain
-    # (v4.36.0); that sysroot is the exporter's, not the consumer's.
+    # The exporter binary is built against the consumer's toolchain
+    # (see _ensure_exporter); its sysroot is that toolchain's.
     version = toolchain.split(":")[-1]
     sysroot = Path.home() / ".elan" / "toolchains" / \
         f"leanprover--lean4---{version}"
@@ -121,17 +121,52 @@ def _exporter_env(toolchain: str) -> dict:
     return env
 
 
+def _exporter_pinned_toolchain() -> str | None:
+    pin = _EXPORT_DIR / "lean-toolchain"
+    return pin.read_text(encoding="utf-8").strip() if pin.exists() \
+        else None
+
+
 def _ensure_exporter(toolchain: str) -> str | None:
-    if _EXPORT_BIN.exists():
-        return str(_EXPORT_BIN)
+    """Return an exporter binary built with the CONSUMER's toolchain.
+
+    Olean files are toolchain-specific: a v4.36.0 exporter cannot
+    read a v4.23.0 consumer's modules. When the consumer toolchain
+    matches the exporter's pinned toolchain, the in-tree build is
+    used. Otherwise a per-toolchain variant is built from the same
+    exporter source in ``.exporter-build/<version>/`` with its
+    lean-toolchain set to the consumer's toolchain. The exporter
+    source is toolchain-portable (it carries its own exact rational
+    type, QRat, instead of Lean's core Rat, which v4.23.0 lacks).
+    """
     lake = _elan_bin("lake")
     if lake is None:
         return None
+    if toolchain == _exporter_pinned_toolchain():
+        if _EXPORT_BIN.exists():
+            return str(_EXPORT_BIN)
+        run = subprocess.run([lake, "build", "semantica_export"],
+                             cwd=_EXPORT_DIR, capture_output=True,
+                             text=True, timeout=900,
+                             env=_exporter_env(toolchain))
+        return str(_EXPORT_BIN) if run.returncode == 0 and \
+            _EXPORT_BIN.exists() else None
+    version = toolchain.split(":")[-1]
+    variant = _REPO_ROOT / ".exporter-build" / version
+    variant_bin = variant / ".lake" / "build" / "bin" / "semantica_export"
+    if variant_bin.exists():
+        return str(variant_bin)
+    import shutil as _shutil
+    variant.mkdir(parents=True, exist_ok=True)
+    for name in ("Main.lean", "lakefile.lean", "lake-manifest.json"):
+        _shutil.copy2(_EXPORT_DIR / name, variant / name)
+    (variant / "lean-toolchain").write_text(toolchain + "\n",
+                                            encoding="utf-8")
     run = subprocess.run([lake, "build", "semantica_export"],
-                         cwd=_EXPORT_DIR, capture_output=True, text=True,
+                         cwd=variant, capture_output=True, text=True,
                          timeout=900, env=_exporter_env(toolchain))
-    return str(_EXPORT_BIN) if run.returncode == 0 and \
-        _EXPORT_BIN.exists() else None
+    return str(variant_bin) if run.returncode == 0 and \
+        variant_bin.exists() else None
 
 
 def _workspace_revision(root: Path) -> str | None:

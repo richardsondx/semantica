@@ -8,3 +8,4 @@ semantica-demo/
 dist/
 build/
 .lake/
+.exporter-build/

@@ -1,1 +1,35 @@
-{"note":"Only rows marked tested are claimed compatible. Every other toolchain fails explicitly in the workspace bridge. See docs/TOOLCHAIN_COMPATIBILITY.md.","schema":"semantica-toolchains/1","toolchains":[{"evidence":"Root Lake package builds on v4.36.0 (BUILD_NOTES.md); lean/export pins v4.36.0; the workspace-bridge fixture consumer project under tests/fixtures/consumer_project pins v4.36.0 and is checked end to end in tests/test_workspace_bridge.py.","role":"semantica-root-package-and-exporter","status":"tested","toolchain":"leanprover/lean4:v4.36.0","version":"v4.36.0"},{"evidence":"Fixture consumer project (two modules, one importing the other, custom namespace, no Mathlib) builds with its own Lake environment and its declaration is exported through the exporter's --module mode.","role":"consumer-project","status":"tested","toolchain":"leanprover/lean4:v4.36.0","version":"v4.36.0"},{"evidence":"No verified route yet. Named limit: the exporter binary is built against v4.36.0 and uses Rat; the v4.23.0 toolchain installed in this environment lacks a compatible Rat for the exporter build, so a v4.23.0 consumer cannot be checked by the v4.36.0 exporter and no version-specific exporter build exists yet. Lean Canadian Law pins v4.23.0, so this is the top remaining toolchain gap. The workspace bridge returns an explicit unsupported result for v4.23.0 consumers instead of guessing.","role":"consumer-project","status":"not_yet_verified","toolchain":"leanprover/lean4:v4.23.0","version":"v4.23.0"}],"unsupported_policy":"A consumer toolchain with no tested row in this matrix makes the workspace bridge return status 'unsupported' naming the toolchain and the tested set. It never falls back to a different toolchain silently and never issues a semantic verdict."}
+{
+ "note": "Only rows marked tested are claimed compatible. Every other toolchain fails explicitly in the workspace bridge. See docs/TOOLCHAIN_COMPATIBILITY.md.",
+ "schema": "semantica-toolchains/1",
+ "toolchains": [
+  {
+   "evidence": "Root Lake package builds on v4.36.0 (BUILD_NOTES.md); lean/export pins v4.36.0; the workspace-bridge fixture consumer project under tests/fixtures/consumer_project pins v4.36.0 and is checked end to end in tests/test_workspace_bridge.py.",
+   "role": "semantica-root-package-and-exporter",
+   "status": "tested",
+   "toolchain": "leanprover/lean4:v4.36.0",
+   "version": "v4.36.0"
+  },
+  {
+   "evidence": "Fixture consumer project (two modules, one importing the other, custom namespace, no Mathlib) builds with its own Lake environment and its declaration is exported through the exporter's --module mode.",
+   "role": "consumer-project",
+   "status": "tested",
+   "toolchain": "leanprover/lean4:v4.36.0",
+   "version": "v4.36.0"
+  },
+  {
+   "evidence": "Tested for the Nat/Int/Bool fragment: the exporter source now carries its own exact rational type (QRat in lean/export/Main.lean) instead of Lean core Rat, which v4.23.0 does not provide for this use (Route A: the unported exporter fails under v4.23.0 with 25 errors, all Rat-caused; Route B: the ported exporter builds under both v4.23.0 and v4.36.0). The bridge builds a per-toolchain exporter variant because oleans are toolchain-specific. End to end: tests/fixtures/consumer_project_423 (same two-module shape as the v4.36.0 fixture, pinned v4.23.0) verifies VERIFIED, age > 18 REFUTED with counterexample age 18, unbounded quantifier explicitly UNSUPPORTED (tests/test_workspace_bridge_423.py). Named limit: a v4.23.0 consumer cannot write core-Rat literals at all (probe: 'def probeRat : Rat := 1' fails on v4.23.0 with 'failed to synthesize OfNat Rat 1'; the same file is accepted on v4.36.0), so Rat-typed consumer declarations fail at the consumer's own build on v4.23.0 and never reach a verdict. Domain rationals on v4.23.0 use consumer-owned types (e.g. CaLaw Amount), which are outside the tested fragment unless an adapter covers them.",
+   "role": "consumer-project",
+   "status": "tested",
+   "toolchain": "leanprover/lean4:v4.23.0",
+   "version": "v4.23.0"
+  },
+  {
+   "evidence": "The ported exporter (QRat) builds under v4.23.0: 'lake build semantica_export' succeeds (4 jobs) with the export directory's lean-toolchain set to v4.23.0; the same source builds under its pinned v4.36.0 (5 jobs). See TC423_REPORT.md.",
+   "role": "exporter",
+   "status": "tested",
+   "toolchain": "leanprover/lean4:v4.23.0",
+   "version": "v4.23.0"
+  }
+ ],
+ "unsupported_policy": "A consumer toolchain with no tested row in this matrix makes the workspace bridge return status 'unsupported' naming the toolchain and the tested set. It never falls back to a different toolchain silently and never issues a semantic verdict."
+}

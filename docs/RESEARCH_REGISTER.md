@@ -658,3 +658,152 @@ validation 0 of 20, holdout 0 of 60, and register entry
 G5.3 stays UNESTABLISHED. A scope field on per-case
 verdicts is also open: no prompt has built one, and the
 dependency scope finding above is its evidence.
+
+## Entry 8, 2026-12-13: Prompt 6, interpretation sensitivity analysis
+
+Scope: branch steward/prompt6-sensitivity, built on main at
+3738f40. The work ran on a Linux machine with Python 3.12,
+Lean 4.36.0 through elan, and a virtualenv carrying z3,
+cvc5 and Hypothesis where stated.
+
+### What was built
+
+- semantica/sensitivity.py: the sensitivity engine.
+  Variants are generated from declared data only: a
+  competing reading a precedent adopts (dimension
+  precedent selection), a declared competing reading on
+  another ground (grounding choice), a reading a declared
+  canon selects when applied alone (canon selection), and
+  the exception guard declared in
+  sensitivity/declared_variants.json (exception
+  priority). Each variant records its dimension, its
+  basis and its evidence label. A variant resting on a
+  user-supplied assumption, an unresolved question or a
+  declared paraphrase is labelled speculative.
+- Disagreement witnesses: for the baseline against each
+  variant and for each pair of variants, the engine
+  enumerates every world in the declared domain and
+  reports the first separating world and the smallest
+  separating world under a stated ordering. A pair that
+  differs only in deontic force separates structurally,
+  mirroring the kernel. A pair that does not separate is
+  reported as agreeing on every world of the declared
+  domain. The certificate states this scope and claims
+  nothing outside it.
+- Premise sensitivity: each premise is removed, weakened,
+  strengthened and replaced, one at a time, on copies,
+  through semantica/challenge.py where it fits. Weakening
+  and strengthening move the premise kind one step along
+  a declared ladder of the seven premise kinds. A
+  premise weakened to an unresolved question drops the
+  items it alone supports. Replacement applies only
+  where the bundle declares an alternative premise, and
+  records not applicable with the reason elsewhere.
+  Premises are ranked by the effect of their removal,
+  ties broken by premise id.
+- Canon sensitivity: the declared canon set, each canon
+  alone, and the declared set with each canon removed,
+  run through semantica/canons.py over the declared
+  readings, for the two bundles that carry a declared
+  statutory context. Two canons selecting different
+  readings would be recorded as a canon conflict with
+  both outcomes.
+- Precedent sensitivity: each authority node removed on
+  a copy, the governing node replaced by each declared
+  alternative, and a disagreement finding wherever nodes
+  adopt different readings, with both outcomes and the
+  resolution at the bundle date.
+- Temporal sensitivity: reassessment at each date the
+  bundle, its authority graph and its dependencies
+  declare, with change points recorded. A bundle that
+  declares no dates records not applicable.
+- Sensitivity certificates (sensitivity-certificate/1):
+  one per worked bundle, in sensitivity/certificates/,
+  deterministic down to the byte. The report over the
+  worked material is sensitivity/RESULTS.md.
+  docs/SENSITIVITY_CERTIFICATES.md is the reading guide.
+  The CLI gains bundle sensitivity, with --json for the
+  full certificate.
+
+### Results on the worked bundles
+
+- rizzo-1998: contradicted. Removing premise-rizzo-scc
+  flips the governing reading from SCC-contextual to
+  ONCA-narrow (effect level 3); it ranks first of four
+  premises, and no other single premise removal moves
+  the conclusion. The baseline and the SCC-contextual
+  variant separate; the smallest separating world is
+  direct_agent=employee, termination_cause=
+  bankruptcy_order, over 20 searched worlds.
+  Canon-Remedial-Liberal applied alone selects
+  SCC-contextual; removing it leaves the declared set
+  selecting nothing. Temporal change point: 1998-01-22,
+  from no governing reading to SCC-contextual. The graph
+  carries a precedent disagreement finding with both
+  readings and the resolution at the bundle date.
+- bell-expressvu-2002: contradicted, the same shape.
+  premise-bell-scc controls. Canon-Statutory-Scheme
+  applied alone selects SCC-scheme-licensed and rejects
+  BCCA-broad-lawful. Temporal change point: 2002-04-26.
+- cea-s3-elector: robust. No variants, no controlling
+  premise, no declared dates or canons.
+- ita-s162: robust at its claimed local-condition scope.
+  The unresolved subsection 150(3) dependency and the
+  unresolved duty clause stand as evidence gaps.
+- cc-s320.14: underdetermined. The claimed
+  whole-provision scope is INSUFFICIENT on the baseline
+  evidence. The one variant is the declared paraphrase
+  guard for subsection (5), labelled speculative; it
+  separates from the baseline exactly at the worlds
+  where the three guard facts hold, over an extended
+  domain of 192 worlds.
+
+### Verification
+
+Full suite in the CI environment (z3 and Hypothesis
+installed, elan on PATH): 1,910 passed, 1 failed, at
+commit e9e6d3c. The one failure is
+tests/test_generalization.py::test_split_manifest_freeze_intact.
+It is pre-existing on main at 3738f40 and is not a
+Prompt 6 regression: the same test fails on a pristine
+checkout of 3738f40. Its cause is in Prompt 5's own
+record: the Prompt 5 split manifest froze the file hash
+of benchmark_adversarial/results.json, and the final
+Prompt 5 commit (3738f40, the gate record) rewrote that
+file, so the frozen hash no longer matches. Prompt 6
+does not re-freeze a Prompt 5 artifact and does not
+weaken the check; the failure and its cause are recorded
+here for the programme to settle. The 35 new tests in
+tests/test_sensitivity.py all pass. In a pytest-only
+environment the new tests pass and test_readme_sync
+skips with its stated reason. The Prompt 1 adversarial
+gate reported GATE: PASS on this tree. One process
+note: a first full-suite run was lost to a runtime
+restart with no recorded output; the run above was
+repeated from scratch with output written to a file, and
+its result is the one recorded.
+
+### What remains open
+
+- Register entries G6.1 to G6.5 are new in this prompt.
+  No G6 entry existed before; the baseline was the
+  design text in docs/INTERPRETATION_SENSITIVITY.md,
+  which stated that the engine did not exist. Canon,
+  precedent, premise and witness sensitivity are
+  INDEPENDENTLY_TESTED inside their declared scopes.
+  Temporal sensitivity is PARTIALLY_ESTABLISHED: two
+  worked bundles carry declared dates, and no worked
+  bundle declares an amendment or a versioned
+  dependency.
+- The canon conflict rule has no worked instance: each
+  worked bundle declares one canon, and the selecting
+  canons agree with the governing readings.
+- The definition, modality and quantifier scope
+  dimensions produced no variants, because no worked
+  bundle declares an alternative on them.
+- Premise operations test one premise at a time. Joint
+  necessity and minimal sufficient premise sets stay
+  unbuilt.
+- Accuracy on unseen legislation (G5.3) is untouched by
+  this prompt and stays UNESTABLISHED. Nothing in the
+  sensitivity results is a ground-truth claim.

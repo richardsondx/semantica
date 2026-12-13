@@ -1,0 +1,32 @@
+66	Does a violent act trigger the security exclusion?	violent_act ∧ national_security_link	violent_act	violent_act=1,national_security_link=0	0	1
+67	Does a listed review ground justify overturning the decision?	listed_ground	listed_ground ∧ decision_unreasonable	listed_ground=1,decision_unreasonable=0	1	0
+68	Can the tribunal reimburse this expense?	income_loss ∨ legal_fees	income_loss	income_loss=0,legal_fees=1	1	0
+69	Does the replacement worker restriction cover this assignment?	strike_work ∧ new_hire	strike_work ∧ (new_hire ∨ reassigned_manager)	strike_work=1,new_hire=0,reassigned_manager=1	0	1
+70	May this tribunal decide a constitutional question?	can_decide_law ∧ express_constitutional_grant	can_decide_law ∧ ¬ express_exclusion	can_decide_law=1,express_constitutional_grant=0,express_exclusion=0	0	1
+71	Can the appeal consider the hardship described?	domestic_hardship ∨ (destination_known ∧ foreign_hardship)	domestic_hardship	domestic_hardship=0,destination_known=1,foreign_hardship=1	1	0
+72	Does a pending appeal survive the transition?	filed_before_change	filed_before_change ∧ hearing_started_before_change	filed_before_change=1,hearing_started_before_change=0	1	0
+73	Would this applicant place excessive demand on services?	estimated_cost_above_limit ∧ support_plan_inadequate	estimated_cost_above_limit	estimated_cost_above_limit=1,support_plan_inadequate=0	0	1
+74	Does the person's role count as complicity?	member ∧ aware_of_conduct	member ∧ aware_of_conduct ∧ voluntary_contribution	member=1,aware_of_conduct=1,voluntary_contribution=0	1	0
+75	Does a past offence still trigger the exclusion?	serious_offence_abroad ∧ ¬ sentence_completed	serious_offence_abroad	serious_offence_abroad=1,sentence_completed=1	0	1
+77	Does assisting a crossing fall within the smuggling category?	assisted_crossing	assisted_crossing ∧ material_benefit	assisted_crossing=1,material_benefit=0	1	0
+78	Does the prohibition cover emergency assistance?	facilitated_entry ∧ ¬ humanitarian_rescue	facilitated_entry	facilitated_entry=1,humanitarian_rescue=1	0	1
+79	Is the proposed exemption compatible with the national interest?	security_clearance	security_clearance ∧ broader_public_interest_satisfied	security_clearance=1,broader_public_interest_satisfied=0	1	0
+80	Does the threat qualify as persecution based on group membership?	targeted_for_membership ∧ group_qualifies ∧ harm_sufficiently_severe	targeted_for_membership ∧ group_qualifies	targeted_for_membership=1,group_qualifies=1,harm_sufficiently_severe=0	0	1
+81	Does this research copy count as fair dealing?	research_purpose ∧ single_copy	research_purpose ∧ overall_dealing_fair	research_purpose=1,single_copy=1,overall_dealing_fair=0	1	0
+82	Does moving an image onto another surface count as reproduction?	image_transferred ∧ original_remains	image_transferred	image_transferred=1,original_remains=0	0	1
+83	Is this digital delivery a communication?	streamed ∨ permanent_download	streamed	streamed=0,permanent_download=1	1	0
+84	Does a series of transmissions reach the public?	open_to_subscribers ∧ simultaneous_reception	open_to_subscribers ∧ (simultaneous_reception ∨ repeated_individual_streams)	open_to_subscribers=1,simultaneous_reception=0,repeated_individual_streams=1	0	1
+85	Has the work been communicated online?	available_online	available_online ∧ accessed_by_listener	available_online=1,accessed_by_listener=0	1	0
+86	Does the tariff bind this user?	covered_use ∧ opted_in	covered_use	covered_use=1,opted_in=0	0	1
+87	Should a temporary production copy attract a separate fee?	production_copy ∧ distinct_economic_value	production_copy	production_copy=1,distinct_economic_value=0	0	1
+88	Does the engineered material fall in the claimed category?	engineered_cell ∨ engineered_whole_organism	engineered_cell	engineered_cell=0,engineered_whole_organism=1	1	0
+89	Does retaining the patented feature count as use?	retained_feature ∧ activated_feature	retained_feature ∧ (activated_feature ∨ held_in_reserve)	retained_feature=1,activated_feature=0,held_in_reserve=1	0	1
+90	Does the invention satisfy the proposed utility threshold?	one_demonstrated_use	one_demonstrated_use ∧ evidence_adequate_for_broader_claim	one_demonstrated_use=1,evidence_adequate_for_broader_claim=0	1	0
+92	Is this repair cost excluded from insurance coverage?	redo_defective_work	redo_defective_work ∨ repair_resulting_damage	redo_defective_work=0,repair_resulting_damage=1	0	1
+93	Does the exclusion clause cover this bidding dispute?	bid_dispute	bid_dispute ∧ winner_eligible	bid_dispute=1,winner_eligible=0	1	0
+94	Does a duty of honest performance apply here?	express_honesty_term	express_honesty_term ∨ implied_duty_justified	express_honesty_term=0,implied_duty_justified=1	0	1
+95	Does this conduct breach the honesty requirement?	false_statement ∨ (created_false_impression ∧ silence_materially_misleading)	false_statement	false_statement=0,created_false_impression=1,silence_materially_misleading=1	1	0
+96	Is the allocation decision within the discretion granted?	allocation_authorized ∧ consistent_with_contract_purpose	allocation_authorized	allocation_authorized=1,consistent_with_contract_purpose=0	0	1
+98	Is the causal link established under this test?	harm_depends_on_conduct ∨ material_contribution	harm_depends_on_conduct	harm_depends_on_conduct=0,material_contribution=1	1	0
+99	Can the exceptional causation test be invoked?	proof_impossible ∧ risk_created ∧ multiple_possible_causes	proof_impossible ∧ risk_created	proof_impossible=1,risk_created=1,multiple_possible_causes=0	0	1
+100	Does the duty of care extend to this use of an audit?	relied_on_audit	relied_on_audit ∧ reliance_within_undertaking	relied_on_audit=1,reliance_within_undertaking=0	1	0

@@ -1,0 +1,32 @@
+{
+  "3": {
+    "url": "https://raw.githubusercontent.com/justicecanada/laws-lois-xml/37bd482b1bbcff2da542853f6b14c7cf5b6f836f/eng/acts/E-2.01.xml",
+    "sha256": "4dfc0f1cbe0a06a0f4cbbe5c86da733e73a4c4c054dca309635fc59601c73846",
+    "current": "2026-09-21",
+    "text": "Every person who is a Canadian citizen and who on polling day is 18 years of age or older is qualified as an elector."
+  },
+  "184": {
+    "url": "https://raw.githubusercontent.com/justicecanada/laws-lois-xml/37bd482b1bbcff2da542853f6b14c7cf5b6f836f/eng/acts/L-2.xml",
+    "sha256": "91159c8df7dadc1815582a3349893dbc4c01a5c56aaf665c67a331d6379ad73e",
+    "current": "2026-10-29",
+    "text": "Except as otherwise provided by or under this Division, in respect of every year of employment by an employer, every employee is entitled to and shall be granted a vacation with vacation pay of (a)at least two weeks if they have completed at least one year of employment; (b)at least three weeks if they have completed at least five consecutive years of employment with the same employer; and (c)at least four weeks if they have completed at least 10 consecutive years of employment with the same employer."
+  },
+  "184.01": {
+    "url": "https://raw.githubusercontent.com/justicecanada/laws-lois-xml/37bd482b1bbcff2da542853f6b14c7cf5b6f836f/eng/acts/L-2.xml",
+    "sha256": "91159c8df7dadc1815582a3349893dbc4c01a5c56aaf665c67a331d6379ad73e",
+    "current": "2026-10-29",
+    "text": "An employee is entitled to vacation pay equal to: (a)4% of their wages during the year of employment in respect of which they are entitled to the vacation; (b)6% of their wages during the year of employment in respect of which they are entitled to the vacation, if they have completed at least five consecutive years of employment with the same employer; and (c)8% of their wages during the year of employment in respect of which they are entitled to the vacation, if they have completed at least 10 consecutive years of employment with the same employer."
+  },
+  "230(1.1)": {
+    "url": "https://raw.githubusercontent.com/justicecanada/laws-lois-xml/37bd482b1bbcff2da542853f6b14c7cf5b6f836f/eng/acts/L-2.xml",
+    "sha256": "91159c8df7dadc1815582a3349893dbc4c01a5c56aaf665c67a331d6379ad73e",
+    "current": "2026-10-29",
+    "text": "The applicable number of weeks for the purposes of subsections (1) and (2) is (a)two weeks, if the employee has completed at least three consecutive months of continuous employment with the employer; (b)three weeks, if the employee has completed at least three consecutive years of continuous employment with the employer; (c)four weeks, if the employee has completed at least four consecutive years of continuous employment with the employer; (d)five weeks, if the employee has completed at least five consecutive years of continuous employment with the employer; (e)six weeks, if the employee has completed at least six consecutive years of continuous employment with the employer; (f)seven weeks, if the employee has completed at least seven consecutive years of continuous employment with the employer; and (g)eight weeks, if the employee has completed at least eight consecutive years of continuous employment with the employer."
+  },
+  "235(1)": {
+    "url": "https://raw.githubusercontent.com/justicecanada/laws-lois-xml/37bd482b1bbcff2da542853f6b14c7cf5b6f836f/eng/acts/L-2.xml",
+    "sha256": "91159c8df7dadc1815582a3349893dbc4c01a5c56aaf665c67a331d6379ad73e",
+    "current": "2026-10-29",
+    "text": "An employer who terminates the employment of an employee who has completed twelve consecutive months of continuous employment by the employer shall, except where the termination is by way of dismissal for just cause, pay to the employee the greater of (a)two days wages at the employee’s regular rate of wages for his regular hours of work in respect of each completed year of employment that is within the term of the employee’s continuous employment by the employer, and (b)five days wages at the employee’s regular rate of wages for his regular hours of work."
+  }
+}

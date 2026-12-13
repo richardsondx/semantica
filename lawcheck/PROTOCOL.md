@@ -1,0 +1,11 @@
+# Canadian statute diagnostic v1
+
+Use the five specified operative texts in inputs.json from Justice Canada's XML repository. Compare current strict grounding and compositional expressions with the independently published administrative guidance linked below. The authors chose the examples and manually transcribed guidance into reference.py. Selection followed inspection of the sources and the existing parser output. This is an open development diagnostic.
+
+Count a provision as matching only if the checker can answer every listed question and all answers match the guidance. Count unsupported grammar as refusal. Count opaque predicates or missing outputs as incomplete. Record a divergent answer as an error. Do not infer an answer from a captured numeral. Each provision counts once, irrespective of grid size. New code for schedules must be reported in a separate column.
+
+- [Elections Canada](https://www.elections.ca/content.aspx?dir=faq&document=faqvoting&lang=e&section=vot) supplies the age and citizenship requirements. Hold registration and all other requirements satisfied. Compare ages 16–20, citizen and noncitizen, on election day.
+- [Labour Program vacation guidance](https://www.canada.ca/en/services/jobs/workplace/federal-labour-standards/vacations-holidays.html) supplies minimum weeks and the corresponding percentages of wages. Assume an eligible employee with consecutive service for the same employer, anniversary years, no overriding provision. Test completed months 12–144.
+- [Labour Program termination guidance](https://www.canada.ca/en/services/jobs/workplace/federal-labour-standards/termination.html) supplies the individual notice schedule and statutory severance formula. Assume continuous service with the same employer, ordinary covered employment and employer termination. Test written notice alone without just cause at months 3–144. Test severance in days of wages at months 12–144 with just cause both present and absent as a stipulated fact. Zero denotes no statutory severance under this test. Do not adjudicate just cause or any other remedy.
+
+All intervals include their endpoints. The cited summaries are separate from the legislative XML. They are not judicial determinations. Section 3 and a fragment of subsection 230(1.1) are known project examples. No random sampling, blind validation or national accuracy inference.

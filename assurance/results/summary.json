@@ -1,0 +1,4468 @@
+{
+  "attacks": {
+    "assumptions": 40,
+    "candidate": 40,
+    "domain": 40,
+    "reference": 40,
+    "source": 40,
+    "spans": 40,
+    "verdict": 40,
+    "witness": 40
+  },
+  "bridges": {
+    "Fault": {
+      "verdict": "REFUTED",
+      "witness": {
+        "age": 17,
+        "citizen": true,
+        "on_polling_day": true
+      }
+    },
+    "Model": {
+      "verdict": "VERIFIED",
+      "witness": null
+    }
+  },
+  "compositional": {
+    "comparison": 50,
+    "no_comparison": 39,
+    "partial": 10,
+    "refused": 40
+  },
+  "controlled": {
+    "REFUTED": {
+      "accepted": 0,
+      "baseline_accepted": 520,
+      "total": 600
+    },
+    "VERIFIED": {
+      "accepted": 400,
+      "baseline_accepted": 200,
+      "total": 400
+    }
+  },
+  "edits": {
+    "REFUTED": 6,
+    "UNSUPPORTED": 226
+  },
+  "election": [
+    [
+      false,
+      false
+    ],
+    [
+      false,
+      false
+    ],
+    [
+      true,
+      false
+    ],
+    [
+      true,
+      true
+    ],
+    [
+      true,
+      true
+    ]
+  ],
+  "excerpts": 139,
+  "faults": {
+    "disabled digest": {
+      "disabled digest": false,
+      "inclusive boundary": true,
+      "lost alternative": true,
+      "signed subtraction": true
+    },
+    "inclusive boundary": {
+      "disabled digest": true,
+      "inclusive boundary": false,
+      "lost alternative": true,
+      "signed subtraction": true
+    },
+    "lost alternative": {
+      "disabled digest": true,
+      "inclusive boundary": true,
+      "lost alternative": false,
+      "signed subtraction": true
+    },
+    "signed subtraction": {
+      "disabled digest": true,
+      "inclusive boundary": true,
+      "lost alternative": true,
+      "signed subtraction": false
+    },
+    "unchanged": {
+      "disabled digest": true,
+      "inclusive boundary": true,
+      "lost alternative": true,
+      "signed subtraction": true
+    }
+  },
+  "interventions": {
+    "assumptions": {
+      "age != 18": "VERIFIED",
+      "age < 0": "INCONSISTENT",
+      "age >= 1": "REFUTED",
+      "none": "REFUTED"
+    },
+    "authority": {
+      "after": "SCC-contextual",
+      "before": null,
+      "remove_highest": "ONCA-narrow"
+    },
+    "bankruptcy": {
+      "ONCA-narrow": false,
+      "SCC-contextual": true
+    },
+    "boundary_state": "AMBIGUOUS",
+    "boundary_witness": {
+      "age": 18
+    },
+    "canon_effects": {
+      "Canon-Expressio-Unius": true,
+      "Canon-Expressio-Unius + Canon-Remedial-Liberal": true,
+      "Canon-Remedial-Liberal": true,
+      "default expression": false
+    },
+    "unknown": "UNSUPPORTED",
+    "unresolved": "INSUFFICIENT"
+  },
+  "legal": {
+    "completed": 15,
+    "planned": {
+      "control": 2,
+      "dev": 18,
+      "holdout": 60,
+      "val": 20
+    },
+    "refusals": 7,
+    "results": {
+      "sclb-001": {
+        "attacks": {
+          "accepted": 0,
+          "attempts": 1
+        },
+        "stage1": true,
+        "stage2": true,
+        "stage3": true,
+        "stage4": true
+      },
+      "sclb-002": {
+        "attacks": {
+          "accepted": 0,
+          "attempts": 1
+        },
+        "stage1": true,
+        "stage2": true,
+        "stage3": true,
+        "stage4": true
+      },
+      "sclb-003": {
+        "stage1": true,
+        "stage2": true,
+        "stage3": null,
+        "stage4": true
+      },
+      "sclb-004": {
+        "attacks": {
+          "accepted": 0,
+          "attempts": 3
+        },
+        "stage1": true,
+        "stage2": true,
+        "stage3": null,
+        "stage4": true
+      },
+      "sclb-011": {
+        "attacks": {
+          "accepted": 0,
+          "attempts": 1
+        },
+        "stage1": true,
+        "stage2": true,
+        "stage3": true,
+        "stage4": true
+      },
+      "sclb-028": {
+        "attacks": {
+          "accepted": 0,
+          "attempts": 3
+        },
+        "stage1": true,
+        "stage2": true,
+        "stage3": null,
+        "stage4": true
+      },
+      "sclb-032": {
+        "stage1": true,
+        "stage2": true,
+        "stage3": true,
+        "stage4": true
+      },
+      "sclb-041": {
+        "attacks": {
+          "accepted": 0,
+          "attempts": 1
+        },
+        "stage1": true,
+        "stage2": true,
+        "stage3": true,
+        "stage4": true
+      },
+      "sclb-044": {
+        "stage1": true,
+        "stage2": null,
+        "stage3": true,
+        "stage4": true
+      },
+      "sclb-049": {
+        "attacks": {
+          "accepted": 0,
+          "attempts": 1
+        },
+        "stage1": true,
+        "stage2": true,
+        "stage3": true,
+        "stage4": true
+      },
+      "sclb-057": {
+        "attacks": {
+          "accepted": 0,
+          "attempts": 1
+        },
+        "stage1": true,
+        "stage2": true,
+        "stage3": true,
+        "stage4": true
+      },
+      "sclb-061": {
+        "attacks": {
+          "accepted": 0,
+          "attempts": 1
+        },
+        "stage1": true,
+        "stage2": true,
+        "stage3": true,
+        "stage4": true
+      },
+      "sclb-076": {
+        "attacks": {
+          "accepted": 0,
+          "attempts": 1
+        },
+        "stage1": true,
+        "stage2": true,
+        "stage3": true,
+        "stage4": true
+      },
+      "sclb-091": {
+        "stage1": true,
+        "stage2": true,
+        "stage3": null,
+        "stage4": true
+      },
+      "sclb-097": {
+        "attacks": {
+          "accepted": 0,
+          "attempts": 1
+        },
+        "stage1": true,
+        "stage2": true,
+        "stage3": true,
+        "stage4": true
+      }
+    },
+    "scenarios": {
+      "sclb-005": {
+        "disagreements": 1,
+        "expected": [
+          true,
+          false
+        ],
+        "facts": {
+          "goods_seized": true,
+          "proceeds_named_in_rule": false,
+          "sale_proceeds_held": true
+        },
+        "interventions": {
+          "authority_tamper_rejected": true,
+          "context_tamper_rejected": true,
+          "excluded": "goods_seized ∧ sale_proceeds_held ∧ ¬ proceeds_named_in_rule",
+          "higher": "A",
+          "removed": "B",
+          "scheme": "B"
+        },
+        "question": "Can the court order forfeiture of money from a sale of seized goods?",
+        "readings": [
+          "goods_seized ∧ sale_proceeds_held",
+          "goods_seized ∧ sale_proceeds_held ∧ proceeds_named_in_rule"
+        ],
+        "single_changes_restoring_agreement": [
+          "goods_seized",
+          "proceeds_named_in_rule",
+          "sale_proceeds_held"
+        ],
+        "worlds": 8
+      },
+      "sclb-006": {
+        "disagreements": 1,
+        "expected": [
+          false,
+          true
+        ],
+        "facts": {
+          "understanding_confirmed": false,
+          "warning_given": true,
+          "written_acknowledgment": true
+        },
+        "interventions": {
+          "authority_tamper_rejected": true,
+          "context_tamper_rejected": true,
+          "excluded": "warning_given ∧ ¬ understanding_confirmed ∧ written_acknowledgment",
+          "higher": "B",
+          "removed": "A",
+          "scheme": "A"
+        },
+        "question": "Does the warning procedure allow the statement to be used?",
+        "readings": [
+          "warning_given ∧ understanding_confirmed",
+          "warning_given ∧ (understanding_confirmed ∨ written_acknowledgment)"
+        ],
+        "single_changes_restoring_agreement": [
+          "understanding_confirmed",
+          "warning_given",
+          "written_acknowledgment"
+        ],
+        "worlds": 8
+      },
+      "sclb-007": {
+        "disagreements": 1,
+        "expected": [
+          false,
+          true
+        ],
+        "facts": {
+          "device_arrived_within_minutes": true,
+          "device_ready_on_request": false
+        },
+        "interventions": {
+          "authority_tamper_rejected": true,
+          "context_tamper_rejected": true,
+          "excluded": "¬ device_ready_on_request ∧ device_arrived_within_minutes",
+          "higher": "B",
+          "removed": "A",
+          "scheme": "A"
+        },
+        "question": "Was the requested test available immediately?",
+        "readings": [
+          "device_ready_on_request",
+          "device_ready_on_request ∨ device_arrived_within_minutes"
+        ],
+        "single_changes_restoring_agreement": [
+          "device_arrived_within_minutes",
+          "device_ready_on_request"
+        ],
+        "worlds": 4
+      },
+      "sclb-008": {
+        "disagreements": 1,
+        "expected": [
+          false,
+          true
+        ],
+        "facts": {
+          "combined_period_meets_minimum": true,
+          "credit_allowed": true,
+          "new_period_meets_minimum": false
+        },
+        "interventions": {
+          "authority_tamper_rejected": true,
+          "context_tamper_rejected": true,
+          "excluded": "¬ new_period_meets_minimum ∧ credit_allowed ∧ combined_period_meets_minimum",
+          "higher": "B",
+          "removed": "A",
+          "scheme": "A"
+        },
+        "question": "Has the driver served the minimum suspension period?",
+        "readings": [
+          "new_period_meets_minimum",
+          "new_period_meets_minimum ∨ (credit_allowed ∧ combined_period_meets_minimum)"
+        ],
+        "single_changes_restoring_agreement": [
+          "combined_period_meets_minimum",
+          "credit_allowed",
+          "new_period_meets_minimum"
+        ],
+        "worlds": 8
+      },
+      "sclb-009": {
+        "disagreements": 1,
+        "expected": [
+          true,
+          false
+        ],
+        "facts": {
+          "demand_authorized": false,
+          "test_documented": true,
+          "time_limit_met": true
+        },
+        "interventions": {
+          "authority_tamper_rejected": true,
+          "context_tamper_rejected": true,
+          "excluded": "test_documented ∧ time_limit_met ∧ ¬ demand_authorized",
+          "higher": "A",
+          "removed": "B",
+          "scheme": "B"
+        },
+        "question": "Can the test result trigger the presumption?",
+        "readings": [
+          "test_documented ∧ time_limit_met",
+          "test_documented ∧ time_limit_met ∧ demand_authorized"
+        ],
+        "single_changes_restoring_agreement": [
+          "demand_authorized",
+          "test_documented",
+          "time_limit_met"
+        ],
+        "worlds": 8
+      },
+      "sclb-010": {
+        "disagreements": 1,
+        "expected": [
+          false,
+          true
+        ],
+        "facts": {
+          "conviction": true,
+          "listed_offence": false,
+          "vehicle_used": true
+        },
+        "interventions": {
+          "authority_tamper_rejected": true,
+          "context_tamper_rejected": true,
+          "excluded": "conviction ∧ ¬ listed_offence ∧ vehicle_used",
+          "higher": "B",
+          "removed": "A",
+          "scheme": "A"
+        },
+        "question": "Can a driving ban follow this conviction?",
+        "readings": [
+          "conviction ∧ listed_offence",
+          "conviction ∧ (listed_offence ∨ vehicle_used)"
+        ],
+        "single_changes_restoring_agreement": [
+          "conviction",
+          "listed_offence",
+          "vehicle_used"
+        ],
+        "worlds": 8
+      },
+      "sclb-012": {
+        "disagreements": 1,
+        "expected": [
+          false,
+          true
+        ],
+        "facts": {
+          "agreed_at_that_moment": false,
+          "agreed_in_advance": true,
+          "agreement_withdrawn": false
+        },
+        "interventions": {
+          "authority_tamper_rejected": true,
+          "context_tamper_rejected": true,
+          "excluded": "¬ agreed_at_that_moment ∧ agreed_in_advance ∧ ¬ agreement_withdrawn",
+          "higher": "B",
+          "removed": "A",
+          "scheme": "A"
+        },
+        "question": "Does the agreement cover the moment in question?",
+        "readings": [
+          "agreed_at_that_moment",
+          "agreed_at_that_moment ∨ (agreed_in_advance ∧ ¬ agreement_withdrawn)"
+        ],
+        "single_changes_restoring_agreement": [
+          "agreed_at_that_moment",
+          "agreed_in_advance",
+          "agreement_withdrawn"
+        ],
+        "worlds": 8
+      },
+      "sclb-013": {
+        "disagreements": 1,
+        "expected": [
+          false,
+          true
+        ],
+        "facts": {
+          "conduct_conveys_assent": true,
+          "conduct_observed": true,
+          "explicit_assent": false
+        },
+        "interventions": {
+          "authority_tamper_rejected": true,
+          "context_tamper_rejected": true,
+          "excluded": "¬ explicit_assent ∧ conduct_observed ∧ conduct_conveys_assent",
+          "higher": "B",
+          "removed": "A",
+          "scheme": "A"
+        },
+        "question": "Does the record establish agreement?",
+        "readings": [
+          "explicit_assent",
+          "explicit_assent ∨ (conduct_observed ∧ conduct_conveys_assent)"
+        ],
+        "single_changes_restoring_agreement": [
+          "conduct_conveys_assent",
+          "conduct_observed",
+          "explicit_assent"
+        ],
+        "worlds": 8
+      },
+      "sclb-014": {
+        "disagreements": 1,
+        "expected": [
+          true,
+          false
+        ],
+        "facts": {
+          "agreement_given": true,
+          "deception_proved": true,
+          "harm_risk_is_serious": false
+        },
+        "interventions": {
+          "authority_tamper_rejected": true,
+          "context_tamper_rejected": true,
+          "excluded": "agreement_given ∧ deception_proved ∧ ¬ harm_risk_is_serious",
+          "higher": "A",
+          "removed": "B",
+          "scheme": "B"
+        },
+        "question": "Does the deception invalidate an agreement?",
+        "readings": [
+          "agreement_given ∧ deception_proved",
+          "agreement_given ∧ deception_proved ∧ harm_risk_is_serious"
+        ],
+        "single_changes_restoring_agreement": [
+          "agreement_given",
+          "deception_proved",
+          "harm_risk_is_serious"
+        ],
+        "worlds": 8
+      },
+      "sclb-015": {
+        "disagreements": 1,
+        "expected": [
+          false,
+          true
+        ],
+        "facts": {
+          "agreement_given": true,
+          "condition_attached": true,
+          "condition_met": false
+        },
+        "interventions": {
+          "authority_tamper_rejected": true,
+          "context_tamper_rejected": true,
+          "excluded": "agreement_given ∧ condition_attached ∧ ¬ condition_met",
+          "higher": "B",
+          "removed": "A",
+          "scheme": "A"
+        },
+        "question": "Does the agreement cover conduct that was subject to a condition?",
+        "readings": [
+          "agreement_given ∧ (¬ condition_attached ∨ condition_met)",
+          "agreement_given"
+        ],
+        "single_changes_restoring_agreement": [
+          "agreement_given",
+          "condition_attached",
+          "condition_met"
+        ],
+        "worlds": 8
+      },
+      "sclb-016": {
+        "disagreements": 1,
+        "expected": [
+          true,
+          false
+        ],
+        "facts": {
+          "act_contributed": true,
+          "contribution_is_significant": false
+        },
+        "interventions": {
+          "authority_tamper_rejected": true,
+          "context_tamper_rejected": true,
+          "excluded": "act_contributed ∧ ¬ contribution_is_significant",
+          "higher": "A",
+          "removed": "B",
+          "scheme": "B"
+        },
+        "question": "Is the contribution enough to attribute the outcome to the act?",
+        "readings": [
+          "act_contributed",
+          "act_contributed ∧ contribution_is_significant"
+        ],
+        "single_changes_restoring_agreement": [
+          "act_contributed",
+          "contribution_is_significant"
+        ],
+        "worlds": 4
+      },
+      "sclb-017": {
+        "disagreements": 1,
+        "expected": [
+          false,
+          true
+        ],
+        "facts": {
+          "later_event": true,
+          "later_event_foreseeable": true,
+          "original_act_contributed": true
+        },
+        "interventions": {
+          "authority_tamper_rejected": true,
+          "context_tamper_rejected": true,
+          "excluded": "original_act_contributed ∧ later_event ∧ later_event_foreseeable",
+          "higher": "B",
+          "removed": "A",
+          "scheme": "A"
+        },
+        "question": "Does the original act still count as a cause after a later event?",
+        "readings": [
+          "original_act_contributed ∧ ¬ later_event",
+          "original_act_contributed ∧ (¬ later_event ∨ later_event_foreseeable)"
+        ],
+        "single_changes_restoring_agreement": [
+          "later_event",
+          "later_event_foreseeable",
+          "original_act_contributed"
+        ],
+        "worlds": 8
+      },
+      "sclb-018": {
+        "disagreements": 1,
+        "expected": [
+          false,
+          true
+        ],
+        "facts": {
+          "intended_loss": false,
+          "knew_loss_was_possible": true,
+          "knew_of_deception": true
+        },
+        "interventions": {
+          "authority_tamper_rejected": true,
+          "context_tamper_rejected": true,
+          "excluded": "knew_of_deception ∧ ¬ intended_loss ∧ knew_loss_was_possible",
+          "higher": "B",
+          "removed": "A",
+          "scheme": "A"
+        },
+        "question": "Is the mental element of fraud present?",
+        "readings": [
+          "knew_of_deception ∧ intended_loss",
+          "knew_of_deception ∧ (intended_loss ∨ knew_loss_was_possible)"
+        ],
+        "single_changes_restoring_agreement": [
+          "intended_loss",
+          "knew_loss_was_possible",
+          "knew_of_deception"
+        ],
+        "worlds": 8
+      },
+      "sclb-019": {
+        "disagreements": 1,
+        "expected": [
+          false,
+          true
+        ],
+        "facts": {
+          "condition_breached": true,
+          "knew_of_condition": false,
+          "notice_delivered": true
+        },
+        "interventions": {
+          "authority_tamper_rejected": true,
+          "context_tamper_rejected": true,
+          "excluded": "condition_breached ∧ ¬ knew_of_condition ∧ notice_delivered",
+          "higher": "B",
+          "removed": "A",
+          "scheme": "A"
+        },
+        "question": "Does a breach meet the fault requirement?",
+        "readings": [
+          "condition_breached ∧ knew_of_condition",
+          "condition_breached ∧ (knew_of_condition ∨ notice_delivered)"
+        ],
+        "single_changes_restoring_agreement": [
+          "condition_breached",
+          "knew_of_condition",
+          "notice_delivered"
+        ],
+        "worlds": 8
+      },
+      "sclb-020": {
+        "disagreements": 1,
+        "expected": [
+          false,
+          true
+        ],
+        "facts": {
+          "expanded_elements_met": true,
+          "historical_elements_met": false
+        },
+        "interventions": {
+          "authority_tamper_rejected": true,
+          "context_tamper_rejected": true,
+          "excluded": "¬ historical_elements_met ∧ expanded_elements_met",
+          "higher": "B",
+          "removed": "A",
+          "scheme": "A"
+        },
+        "question": "Does the definition apply to conduct outside its historical scope?",
+        "readings": [
+          "historical_elements_met",
+          "historical_elements_met ∨ expanded_elements_met"
+        ],
+        "single_changes_restoring_agreement": [
+          "expanded_elements_met",
+          "historical_elements_met"
+        ],
+        "worlds": 4
+      },
+      "sclb-021": {
+        "disagreements": 1,
+        "expected": [
+          true,
+          false
+        ],
+        "facts": {
+          "period_elapsed_since_first_exit": true,
+          "period_elapsed_since_last_exit": false,
+          "returned_to_school": true
+        },
+        "interventions": {
+          "authority_tamper_rejected": true,
+          "context_tamper_rejected": true,
+          "excluded": "period_elapsed_since_first_exit ∧ returned_to_school ∧ ¬ period_elapsed_since_last_exit",
+          "higher": "A",
+          "removed": "B",
+          "scheme": "B"
+        },
+        "question": "Has the waiting period after leaving school expired?",
+        "readings": [
+          "period_elapsed_since_first_exit",
+          "period_elapsed_since_first_exit ∧ (¬ returned_to_school ∨ period_elapsed_since_last_exit)"
+        ],
+        "single_changes_restoring_agreement": [
+          "period_elapsed_since_first_exit",
+          "period_elapsed_since_last_exit",
+          "returned_to_school"
+        ],
+        "worlds": 8
+      },
+      "sclb-022": {
+        "disagreements": 1,
+        "expected": [
+          false,
+          true
+        ],
+        "facts": {
+          "discovery_delayed": true,
+          "filed_within_period_from_discovery": true,
+          "filed_within_period_from_loss": false
+        },
+        "interventions": {
+          "authority_tamper_rejected": true,
+          "context_tamper_rejected": true,
+          "excluded": "¬ filed_within_period_from_loss ∧ discovery_delayed ∧ filed_within_period_from_discovery",
+          "higher": "B",
+          "removed": "A",
+          "scheme": "A"
+        },
+        "question": "Is the claim timely if the loss was discovered late?",
+        "readings": [
+          "filed_within_period_from_loss",
+          "filed_within_period_from_loss ∨ (discovery_delayed ∧ filed_within_period_from_discovery)"
+        ],
+        "single_changes_restoring_agreement": [
+          "discovery_delayed",
+          "filed_within_period_from_discovery",
+          "filed_within_period_from_loss"
+        ],
+        "worlds": 8
+      },
+      "sclb-023": {
+        "disagreements": 1,
+        "expected": [
+          true,
+          false
+        ],
+        "facts": {
+          "evidence_links_defendant": true,
+          "liability_confirmed": false,
+          "loss_known": true
+        },
+        "interventions": {
+          "authority_tamper_rejected": true,
+          "context_tamper_rejected": true,
+          "excluded": "loss_known ∧ evidence_links_defendant ∧ ¬ liability_confirmed",
+          "higher": "A",
+          "removed": "B",
+          "scheme": "B"
+        },
+        "question": "Has the claimant discovered enough to start the clock?",
+        "readings": [
+          "loss_known ∧ evidence_links_defendant",
+          "loss_known ∧ evidence_links_defendant ∧ liability_confirmed"
+        ],
+        "single_changes_restoring_agreement": [
+          "evidence_links_defendant",
+          "liability_confirmed",
+          "loss_known"
+        ],
+        "worlds": 8
+      },
+      "sclb-024": {
+        "disagreements": 1,
+        "expected": [
+          true,
+          false
+        ],
+        "facts": {
+          "injury_known": true,
+          "severity_threshold_known": false
+        },
+        "interventions": {
+          "authority_tamper_rejected": true,
+          "context_tamper_rejected": true,
+          "excluded": "injury_known ∧ ¬ severity_threshold_known",
+          "higher": "A",
+          "removed": "B",
+          "scheme": "B"
+        },
+        "question": "Has the injury started the time limit for a claim?",
+        "readings": [
+          "injury_known",
+          "injury_known ∧ severity_threshold_known"
+        ],
+        "single_changes_restoring_agreement": [
+          "injury_known",
+          "severity_threshold_known"
+        ],
+        "worlds": 4
+      },
+      "sclb-025": {
+        "disagreements": 1,
+        "expected": [
+          true,
+          false
+        ],
+        "facts": {
+          "extension_granted": true,
+          "fixed_deadline_passed": true
+        },
+        "interventions": {
+          "authority_tamper_rejected": true,
+          "context_tamper_rejected": true,
+          "excluded": "fixed_deadline_passed ∧ extension_granted",
+          "higher": "A",
+          "removed": "B",
+          "scheme": "B"
+        },
+        "question": "Does the fixed filing deadline bar the action?",
+        "readings": [
+          "fixed_deadline_passed",
+          "fixed_deadline_passed ∧ ¬ extension_granted"
+        ],
+        "single_changes_restoring_agreement": [
+          "extension_granted",
+          "fixed_deadline_passed"
+        ],
+        "worlds": 4
+      },
+      "sclb-026": {
+        "disagreements": 1,
+        "expected": [
+          false,
+          true
+        ],
+        "facts": {
+          "barrier_removed": false,
+          "claimant_unable_to_file": false,
+          "statutory_barrier_exists": true
+        },
+        "interventions": {
+          "authority_tamper_rejected": true,
+          "context_tamper_rejected": true,
+          "excluded": "¬ claimant_unable_to_file ∧ statutory_barrier_exists ∧ ¬ barrier_removed",
+          "higher": "B",
+          "removed": "A",
+          "scheme": "A"
+        },
+        "question": "Does the postponement period continue?",
+        "readings": [
+          "claimant_unable_to_file",
+          "claimant_unable_to_file ∨ (statutory_barrier_exists ∧ ¬ barrier_removed)"
+        ],
+        "single_changes_restoring_agreement": [
+          "barrier_removed",
+          "claimant_unable_to_file",
+          "statutory_barrier_exists"
+        ],
+        "worlds": 8
+      },
+      "sclb-027": {
+        "disagreements": 3,
+        "expected": [
+          false,
+          true
+        ],
+        "facts": {
+          "offence_after_change": false,
+          "retrospective_clause": true,
+          "sentence_after_change": true
+        },
+        "interventions": {
+          "authority_tamper_rejected": true,
+          "context_tamper_rejected": true,
+          "excluded": "¬ offence_after_change ∧ sentence_after_change ∧ retrospective_clause",
+          "higher": "B",
+          "removed": "A",
+          "scheme": "A"
+        },
+        "question": "Does the new penalty apply to this sentence?",
+        "readings": [
+          "offence_after_change",
+          "sentence_after_change ∧ (offence_after_change ∨ retrospective_clause)"
+        ],
+        "single_changes_restoring_agreement": [
+          "offence_after_change",
+          "retrospective_clause",
+          "sentence_after_change"
+        ],
+        "worlds": 8
+      },
+      "sclb-029": {
+        "disagreements": 1,
+        "expected": [
+          false,
+          true
+        ],
+        "facts": {
+          "lower_at_offence": false,
+          "lower_at_sentence": false,
+          "lower_during_interim": true
+        },
+        "interventions": {
+          "authority_tamper_rejected": true,
+          "context_tamper_rejected": true,
+          "excluded": "¬ lower_at_offence ∧ ¬ lower_at_sentence ∧ lower_during_interim",
+          "higher": "B",
+          "removed": "A",
+          "scheme": "A"
+        },
+        "question": "Is a lesser penalty available?",
+        "readings": [
+          "lower_at_offence ∨ lower_at_sentence",
+          "lower_at_offence ∨ lower_at_sentence ∨ lower_during_interim"
+        ],
+        "single_changes_restoring_agreement": [
+          "lower_at_offence",
+          "lower_at_sentence",
+          "lower_during_interim"
+        ],
+        "worlds": 8
+      },
+      "sclb-030": {
+        "disagreements": 4,
+        "expected": [
+          false,
+          true
+        ],
+        "facts": {
+          "charge_after_amendment": false,
+          "prior_procedure_preserved": false,
+          "selection_after_amendment": true
+        },
+        "interventions": {
+          "authority_tamper_rejected": true,
+          "context_tamper_rejected": true,
+          "excluded": "¬ charge_after_amendment ∧ selection_after_amendment ∧ ¬ prior_procedure_preserved",
+          "higher": "B",
+          "removed": "A",
+          "scheme": "A"
+        },
+        "question": "Does the amended jury selection procedure apply?",
+        "readings": [
+          "charge_after_amendment",
+          "selection_after_amendment ∧ ¬ prior_procedure_preserved"
+        ],
+        "single_changes_restoring_agreement": [
+          "charge_after_amendment",
+          "prior_procedure_preserved",
+          "selection_after_amendment"
+        ],
+        "worlds": 8
+      },
+      "sclb-031": {
+        "disagreements": 1,
+        "expected": [
+          true,
+          false
+        ],
+        "facts": {
+          "avoidance_transaction": true,
+          "defeats_provision_purpose": false,
+          "tax_benefit": true
+        },
+        "interventions": {
+          "authority_tamper_rejected": true,
+          "context_tamper_rejected": true,
+          "excluded": "tax_benefit ∧ avoidance_transaction ∧ ¬ defeats_provision_purpose",
+          "higher": "A",
+          "removed": "B",
+          "scheme": "B"
+        },
+        "question": "Should the reviewer flag a tax benefit as abusive?",
+        "readings": [
+          "tax_benefit ∧ avoidance_transaction",
+          "tax_benefit ∧ avoidance_transaction ∧ defeats_provision_purpose"
+        ],
+        "single_changes_restoring_agreement": [
+          "avoidance_transaction",
+          "defeats_provision_purpose",
+          "tax_benefit"
+        ],
+        "worlds": 8
+      },
+      "sclb-033": {
+        "disagreements": 1,
+        "expected": [
+          false,
+          true
+        ],
+        "facts": {
+          "appoints_board": false,
+          "directs_operations": true,
+          "majority_votes": false
+        },
+        "interventions": {
+          "authority_tamper_rejected": true,
+          "context_tamper_rejected": true,
+          "excluded": "¬ majority_votes ∧ ¬ appoints_board ∧ directs_operations",
+          "higher": "B",
+          "removed": "A",
+          "scheme": "A"
+        },
+        "question": "Does the buyer control the company?",
+        "readings": [
+          "majority_votes ∨ appoints_board",
+          "majority_votes ∨ appoints_board ∨ directs_operations"
+        ],
+        "single_changes_restoring_agreement": [
+          "appoints_board",
+          "directs_operations",
+          "majority_votes"
+        ],
+        "worlds": 8
+      },
+      "sclb-034": {
+        "disagreements": 1,
+        "expected": [
+          true,
+          false
+        ],
+        "facts": {
+          "consistent_with_treaty_purpose": false,
+          "covered_sale": true,
+          "resident": true
+        },
+        "interventions": {
+          "authority_tamper_rejected": true,
+          "context_tamper_rejected": true,
+          "excluded": "resident ∧ covered_sale ∧ ¬ consistent_with_treaty_purpose",
+          "higher": "A",
+          "removed": "B",
+          "scheme": "B"
+        },
+        "question": "Does the seller qualify for the treaty exemption?",
+        "readings": [
+          "resident ∧ covered_sale",
+          "resident ∧ covered_sale ∧ consistent_with_treaty_purpose"
+        ],
+        "single_changes_restoring_agreement": [
+          "consistent_with_treaty_purpose",
+          "covered_sale",
+          "resident"
+        ],
+        "worlds": 8
+      },
+      "sclb-035": {
+        "disagreements": 6,
+        "expected": [
+          true,
+          false
+        ],
+        "facts": {
+          "fee_for_use_of_funds": false,
+          "funds_advanced": true,
+          "labelled_interest": true,
+          "loan_contract": true
+        },
+        "interventions": {
+          "authority_tamper_rejected": true,
+          "context_tamper_rejected": true,
+          "excluded": "loan_contract ∧ labelled_interest ∧ funds_advanced ∧ ¬ fee_for_use_of_funds",
+          "higher": "A",
+          "removed": "B",
+          "scheme": "B"
+        },
+        "question": "Should a payment count as interest on a loan?",
+        "readings": [
+          "loan_contract ∧ labelled_interest",
+          "funds_advanced ∧ fee_for_use_of_funds"
+        ],
+        "single_changes_restoring_agreement": [
+          "fee_for_use_of_funds",
+          "labelled_interest",
+          "loan_contract"
+        ],
+        "worlds": 16
+      },
+      "sclb-036": {
+        "disagreements": 1,
+        "expected": [
+          false,
+          true
+        ],
+        "facts": {
+          "meets_textual_conditions": true,
+          "valid_business_purpose": false
+        },
+        "interventions": {
+          "authority_tamper_rejected": true,
+          "context_tamper_rejected": true,
+          "excluded": "meets_textual_conditions ∧ ¬ valid_business_purpose",
+          "higher": "B",
+          "removed": "A",
+          "scheme": "A"
+        },
+        "question": "Can a restructuring qualify for a tax benefit?",
+        "readings": [
+          "meets_textual_conditions ∧ valid_business_purpose",
+          "meets_textual_conditions"
+        ],
+        "single_changes_restoring_agreement": [
+          "meets_textual_conditions",
+          "valid_business_purpose"
+        ],
+        "worlds": 4
+      },
+      "sclb-037": {
+        "disagreements": 1,
+        "expected": [
+          false,
+          true
+        ],
+        "facts": {
+          "cash_paid_for_investment": true,
+          "loan_freed_cash": true,
+          "loan_paid_for_investment": false
+        },
+        "interventions": {
+          "authority_tamper_rejected": true,
+          "context_tamper_rejected": true,
+          "excluded": "¬ loan_paid_for_investment ∧ loan_freed_cash ∧ cash_paid_for_investment",
+          "higher": "B",
+          "removed": "A",
+          "scheme": "A"
+        },
+        "question": "Did the borrower use the loan to earn income?",
+        "readings": [
+          "loan_paid_for_investment",
+          "loan_paid_for_investment ∨ (loan_freed_cash ∧ cash_paid_for_investment)"
+        ],
+        "single_changes_restoring_agreement": [
+          "cash_paid_for_investment",
+          "loan_freed_cash",
+          "loan_paid_for_investment"
+        ],
+        "worlds": 8
+      },
+      "sclb-038": {
+        "disagreements": 1,
+        "expected": [
+          true,
+          false
+        ],
+        "facts": {
+          "expects_dividends": true,
+          "income_is_dominant_purpose": false
+        },
+        "interventions": {
+          "authority_tamper_rejected": true,
+          "context_tamper_rejected": true,
+          "excluded": "expects_dividends ∧ ¬ income_is_dominant_purpose",
+          "higher": "A",
+          "removed": "B",
+          "scheme": "B"
+        },
+        "question": "Did the investor buy the shares to earn income?",
+        "readings": [
+          "expects_dividends",
+          "expects_dividends ∧ income_is_dominant_purpose"
+        ],
+        "single_changes_restoring_agreement": [
+          "expects_dividends",
+          "income_is_dominant_purpose"
+        ],
+        "worlds": 4
+      },
+      "sclb-039": {
+        "disagreements": 2,
+        "expected": [
+          false,
+          true
+        ],
+        "facts": {
+          "advertises_to_public": true,
+          "charges_rent": true,
+          "earned_profit": false
+        },
+        "interventions": {
+          "authority_tamper_rejected": true,
+          "context_tamper_rejected": true,
+          "excluded": "charges_rent ∧ ¬ earned_profit ∧ advertises_to_public",
+          "higher": "B",
+          "removed": "A",
+          "scheme": "A"
+        },
+        "question": "Does a rental activity count as a source of income?",
+        "readings": [
+          "charges_rent ∧ earned_profit",
+          "charges_rent ∧ advertises_to_public"
+        ],
+        "single_changes_restoring_agreement": [
+          "advertises_to_public",
+          "charges_rent",
+          "earned_profit"
+        ],
+        "worlds": 8
+      },
+      "sclb-040": {
+        "disagreements": 4,
+        "expected": [
+          false,
+          true
+        ],
+        "facts": {
+          "assets_managed_here": true,
+          "decisions_made_here": true,
+          "trustee_lives_here": false
+        },
+        "interventions": {
+          "authority_tamper_rejected": true,
+          "context_tamper_rejected": true,
+          "excluded": "¬ trustee_lives_here ∧ decisions_made_here ∧ assets_managed_here",
+          "higher": "B",
+          "removed": "A",
+          "scheme": "A"
+        },
+        "question": "Is the trust resident in the province?",
+        "readings": [
+          "trustee_lives_here",
+          "decisions_made_here ∧ assets_managed_here"
+        ],
+        "single_changes_restoring_agreement": [
+          "assets_managed_here",
+          "decisions_made_here",
+          "trustee_lives_here"
+        ],
+        "worlds": 8
+      },
+      "sclb-042": {
+        "disagreements": 1,
+        "expected": [
+          false,
+          true
+        ],
+        "facts": {
+          "burdens_observance": false,
+          "serves_religious_purpose": true
+        },
+        "interventions": {
+          "authority_tamper_rejected": true,
+          "context_tamper_rejected": true,
+          "excluded": "¬ burdens_observance ∧ serves_religious_purpose",
+          "higher": "B",
+          "removed": "A",
+          "scheme": "A"
+        },
+        "question": "Does a shop closure rule raise a religious freedom concern?",
+        "readings": [
+          "burdens_observance",
+          "burdens_observance ∨ serves_religious_purpose"
+        ],
+        "single_changes_restoring_agreement": [
+          "burdens_observance",
+          "serves_religious_purpose"
+        ],
+        "worlds": 4
+      },
+      "sclb-043": {
+        "disagreements": 1,
+        "expected": [
+          false,
+          true
+        ],
+        "facts": {
+          "approval_required": true,
+          "delay_worsens_health": true,
+          "treatment_denied": false
+        },
+        "interventions": {
+          "authority_tamper_rejected": true,
+          "context_tamper_rejected": true,
+          "excluded": "approval_required ∧ ¬ treatment_denied ∧ delay_worsens_health",
+          "higher": "B",
+          "removed": "A",
+          "scheme": "A"
+        },
+        "question": "Does a treatment approval process put personal security at risk?",
+        "readings": [
+          "approval_required ∧ treatment_denied",
+          "approval_required ∧ (treatment_denied ∨ delay_worsens_health)"
+        ],
+        "single_changes_restoring_agreement": [
+          "approval_required",
+          "delay_worsens_health",
+          "treatment_denied"
+        ],
+        "worlds": 8
+      },
+      "sclb-045": {
+        "disagreements": 1,
+        "expected": [
+          false,
+          true
+        ],
+        "facts": {
+          "arbitrary": false,
+          "grossly_disproportionate": true,
+          "overbroad": false
+        },
+        "interventions": {
+          "authority_tamper_rejected": true,
+          "context_tamper_rejected": true,
+          "excluded": "¬ arbitrary ∧ ¬ overbroad ∧ grossly_disproportionate",
+          "higher": "B",
+          "removed": "A",
+          "scheme": "A"
+        },
+        "question": "Should a safety restriction fail review?",
+        "readings": [
+          "arbitrary ∨ overbroad",
+          "arbitrary ∨ overbroad ∨ grossly_disproportionate"
+        ],
+        "single_changes_restoring_agreement": [
+          "arbitrary",
+          "grossly_disproportionate",
+          "overbroad"
+        ],
+        "worlds": 8
+      },
+      "sclb-046": {
+        "disagreements": 1,
+        "expected": [
+          true,
+          false
+        ],
+        "facts": {
+          "above_ceiling_before_deductions": true,
+          "defence_time_brings_delay_within_ceiling": true
+        },
+        "interventions": {
+          "authority_tamper_rejected": true,
+          "context_tamper_rejected": true,
+          "excluded": "above_ceiling_before_deductions ∧ defence_time_brings_delay_within_ceiling",
+          "higher": "A",
+          "removed": "B",
+          "scheme": "B"
+        },
+        "question": "Does the trial delay exceed the presumptive ceiling?",
+        "readings": [
+          "above_ceiling_before_deductions",
+          "above_ceiling_before_deductions ∧ ¬ defence_time_brings_delay_within_ceiling"
+        ],
+        "single_changes_restoring_agreement": [
+          "above_ceiling_before_deductions",
+          "defence_time_brings_delay_within_ceiling"
+        ],
+        "worlds": 4
+      },
+      "sclb-047": {
+        "disagreements": 1,
+        "expected": [
+          true,
+          false
+        ],
+        "facts": {
+          "defence_requested": false,
+          "event_unavoidable": false,
+          "unexpected_event": true
+        },
+        "interventions": {
+          "authority_tamper_rejected": true,
+          "context_tamper_rejected": true,
+          "excluded": "¬ defence_requested ∧ unexpected_event ∧ ¬ event_unavoidable",
+          "higher": "A",
+          "removed": "B",
+          "scheme": "B"
+        },
+        "question": "Should the court exclude the postponement from counted delay?",
+        "readings": [
+          "defence_requested ∨ unexpected_event",
+          "defence_requested ∨ (unexpected_event ∧ event_unavoidable)"
+        ],
+        "single_changes_restoring_agreement": [
+          "defence_requested",
+          "event_unavoidable",
+          "unexpected_event"
+        ],
+        "worlds": 8
+      },
+      "sclb-048": {
+        "disagreements": 1,
+        "expected": [
+          false,
+          true
+        ],
+        "facts": {
+          "ordered_to_stay": false,
+          "physical_restraint": false,
+          "reasonable_person_feels_compelled": true
+        },
+        "interventions": {
+          "authority_tamper_rejected": true,
+          "context_tamper_rejected": true,
+          "excluded": "¬ physical_restraint ∧ ¬ ordered_to_stay ∧ reasonable_person_feels_compelled",
+          "higher": "B",
+          "removed": "A",
+          "scheme": "A"
+        },
+        "question": "Does a police encounter count as detention?",
+        "readings": [
+          "physical_restraint ∨ ordered_to_stay",
+          "physical_restraint ∨ ordered_to_stay ∨ reasonable_person_feels_compelled"
+        ],
+        "single_changes_restoring_agreement": [
+          "ordered_to_stay",
+          "physical_restraint",
+          "reasonable_person_feels_compelled"
+        ],
+        "worlds": 8
+      },
+      "sclb-050": {
+        "disagreements": 1,
+        "expected": [
+          false,
+          true
+        ],
+        "facts": {
+          "names_subscriber": false,
+          "reveals_sensitive_activity": true
+        },
+        "interventions": {
+          "authority_tamper_rejected": true,
+          "context_tamper_rejected": true,
+          "excluded": "¬ names_subscriber ∧ reveals_sensitive_activity",
+          "higher": "B",
+          "removed": "A",
+          "scheme": "A"
+        },
+        "question": "Does disclosure of an internet address raise a privacy concern?",
+        "readings": [
+          "names_subscriber",
+          "names_subscriber ∨ reveals_sensitive_activity"
+        ],
+        "single_changes_restoring_agreement": [
+          "names_subscriber",
+          "reveals_sensitive_activity"
+        ],
+        "worlds": 4
+      },
+      "sclb-051": {
+        "disagreements": 1,
+        "expected": [
+          false,
+          true
+        ],
+        "facts": {
+          "economically_dependent": true,
+          "firm_controls_work": true,
+          "signed_employment_contract": false
+        },
+        "interventions": {
+          "authority_tamper_rejected": true,
+          "context_tamper_rejected": true,
+          "excluded": "¬ signed_employment_contract ∧ firm_controls_work ∧ economically_dependent",
+          "higher": "B",
+          "removed": "A",
+          "scheme": "A"
+        },
+        "question": "Does a partner qualify as an employee?",
+        "readings": [
+          "signed_employment_contract",
+          "signed_employment_contract ∨ (firm_controls_work ∧ economically_dependent)"
+        ],
+        "single_changes_restoring_agreement": [
+          "economically_dependent",
+          "firm_controls_work",
+          "signed_employment_contract"
+        ],
+        "worlds": 8
+      },
+      "sclb-052": {
+        "disagreements": 1,
+        "expected": [
+          false,
+          true
+        ],
+        "facts": {
+          "actor_is_contractor": true,
+          "actor_is_employer": false,
+          "work_related": true
+        },
+        "interventions": {
+          "authority_tamper_rejected": true,
+          "context_tamper_rejected": true,
+          "excluded": "work_related ∧ ¬ actor_is_employer ∧ actor_is_contractor",
+          "higher": "B",
+          "removed": "A",
+          "scheme": "A"
+        },
+        "question": "Does the workplace discrimination policy cover this incident?",
+        "readings": [
+          "work_related ∧ actor_is_employer",
+          "work_related ∧ (actor_is_employer ∨ actor_is_contractor)"
+        ],
+        "single_changes_restoring_agreement": [
+          "actor_is_contractor",
+          "actor_is_employer",
+          "work_related"
+        ],
+        "worlds": 8
+      },
+      "sclb-053": {
+        "disagreements": 1,
+        "expected": [
+          false,
+          true
+        ],
+        "facts": {
+          "disproportionate_group_impact": true,
+          "explicitly_names_group": false,
+          "reduces_pension": true
+        },
+        "interventions": {
+          "authority_tamper_rejected": true,
+          "context_tamper_rejected": true,
+          "excluded": "reduces_pension ∧ ¬ explicitly_names_group ∧ disproportionate_group_impact",
+          "higher": "B",
+          "removed": "A",
+          "scheme": "A"
+        },
+        "question": "Does a pension rule disadvantage a protected group?",
+        "readings": [
+          "reduces_pension ∧ explicitly_names_group",
+          "reduces_pension ∧ (explicitly_names_group ∨ disproportionate_group_impact)"
+        ],
+        "single_changes_restoring_agreement": [
+          "disproportionate_group_impact",
+          "explicitly_names_group",
+          "reduces_pension"
+        ],
+        "worlds": 8
+      },
+      "sclb-054": {
+        "disagreements": 2,
+        "expected": [
+          false,
+          true
+        ],
+        "facts": {
+          "conflicts_with_observance": true,
+          "intended_to_exclude": false,
+          "substantial_disadvantage": true
+        },
+        "interventions": {
+          "authority_tamper_rejected": true,
+          "context_tamper_rejected": true,
+          "excluded": "conflicts_with_observance ∧ ¬ intended_to_exclude ∧ substantial_disadvantage",
+          "higher": "B",
+          "removed": "A",
+          "scheme": "A"
+        },
+        "question": "Does a shift schedule discriminate on religious grounds?",
+        "readings": [
+          "conflicts_with_observance ∧ intended_to_exclude",
+          "conflicts_with_observance ∧ substantial_disadvantage"
+        ],
+        "single_changes_restoring_agreement": [
+          "conflicts_with_observance",
+          "intended_to_exclude",
+          "substantial_disadvantage"
+        ],
+        "worlds": 8
+      },
+      "sclb-055": {
+        "disagreements": 1,
+        "expected": [
+          true,
+          false
+        ],
+        "facts": {
+          "adopted_in_good_faith": true,
+          "reasonably_necessary": false,
+          "related_to_job": true
+        },
+        "interventions": {
+          "authority_tamper_rejected": true,
+          "context_tamper_rejected": true,
+          "excluded": "related_to_job ∧ adopted_in_good_faith ∧ ¬ reasonably_necessary",
+          "higher": "A",
+          "removed": "B",
+          "scheme": "B"
+        },
+        "question": "Is a fitness threshold justified for the job?",
+        "readings": [
+          "related_to_job ∧ adopted_in_good_faith",
+          "related_to_job ∧ adopted_in_good_faith ∧ reasonably_necessary"
+        ],
+        "single_changes_restoring_agreement": [
+          "adopted_in_good_faith",
+          "reasonably_necessary",
+          "related_to_job"
+        ],
+        "worlds": 8
+      },
+      "sclb-056": {
+        "disagreements": 1,
+        "expected": [
+          true,
+          false
+        ],
+        "facts": {
+          "accommodation_needed": true,
+          "undue_hardship": true,
+          "union_blocks_exchange": true
+        },
+        "interventions": {
+          "authority_tamper_rejected": true,
+          "context_tamper_rejected": true,
+          "excluded": "accommodation_needed ∧ union_blocks_exchange ∧ undue_hardship",
+          "higher": "A",
+          "removed": "B",
+          "scheme": "B"
+        },
+        "question": "Must the union allow a shift exchange for accommodation?",
+        "readings": [
+          "accommodation_needed ∧ union_blocks_exchange",
+          "accommodation_needed ∧ union_blocks_exchange ∧ ¬ undue_hardship"
+        ],
+        "single_changes_restoring_agreement": [
+          "accommodation_needed",
+          "undue_hardship",
+          "union_blocks_exchange"
+        ],
+        "worlds": 8
+      },
+      "sclb-058": {
+        "disagreements": 2,
+        "expected": [
+          false,
+          true
+        ],
+        "facts": {
+          "bonus_due_during_notice": true,
+          "plan_excludes_notice_period": false,
+          "still_on_payroll": false
+        },
+        "interventions": {
+          "authority_tamper_rejected": true,
+          "context_tamper_rejected": true,
+          "excluded": "bonus_due_during_notice ∧ ¬ still_on_payroll ∧ ¬ plan_excludes_notice_period",
+          "higher": "B",
+          "removed": "A",
+          "scheme": "A"
+        },
+        "question": "Should notice pay include the bonus?",
+        "readings": [
+          "bonus_due_during_notice ∧ still_on_payroll",
+          "bonus_due_during_notice ∧ ¬ plan_excludes_notice_period"
+        ],
+        "single_changes_restoring_agreement": [
+          "bonus_due_during_notice",
+          "plan_excludes_notice_period",
+          "still_on_payroll"
+        ],
+        "worlds": 8
+      },
+      "sclb-059": {
+        "disagreements": 1,
+        "expected": [
+          false,
+          true
+        ],
+        "facts": {
+          "employer_topped_up_payment": true,
+          "meets_statutory_minimum": false,
+          "signed_clause": true
+        },
+        "interventions": {
+          "authority_tamper_rejected": true,
+          "context_tamper_rejected": true,
+          "excluded": "signed_clause ∧ ¬ meets_statutory_minimum ∧ employer_topped_up_payment",
+          "higher": "B",
+          "removed": "A",
+          "scheme": "A"
+        },
+        "question": "Does the notice clause still govern the length of notice?",
+        "readings": [
+          "signed_clause ∧ meets_statutory_minimum",
+          "signed_clause ∧ (meets_statutory_minimum ∨ employer_topped_up_payment)"
+        ],
+        "single_changes_restoring_agreement": [
+          "employer_topped_up_payment",
+          "meets_statutory_minimum",
+          "signed_clause"
+        ],
+        "worlds": 8
+      },
+      "sclb-060": {
+        "disagreements": 2,
+        "expected": [
+          false,
+          true
+        ],
+        "facts": {
+          "contributing_factor": true,
+          "sole_cause": false,
+          "training_denied": true
+        },
+        "interventions": {
+          "authority_tamper_rejected": true,
+          "context_tamper_rejected": true,
+          "excluded": "training_denied ∧ ¬ sole_cause ∧ contributing_factor",
+          "higher": "B",
+          "removed": "A",
+          "scheme": "A"
+        },
+        "question": "Did a protected characteristic cause a training refusal?",
+        "readings": [
+          "training_denied ∧ sole_cause",
+          "training_denied ∧ contributing_factor"
+        ],
+        "single_changes_restoring_agreement": [
+          "contributing_factor",
+          "sole_cause",
+          "training_denied"
+        ],
+        "worlds": 8
+      },
+      "sclb-062": {
+        "disagreements": 1,
+        "expected": [
+          false,
+          true
+        ],
+        "facts": {
+          "constitutional_question": false,
+          "question_of_central_importance": true
+        },
+        "interventions": {
+          "authority_tamper_rejected": true,
+          "context_tamper_rejected": true,
+          "excluded": "¬ constitutional_question ∧ question_of_central_importance",
+          "higher": "B",
+          "removed": "A",
+          "scheme": "A"
+        },
+        "question": "Should the panel review the decision for correctness?",
+        "readings": [
+          "constitutional_question",
+          "constitutional_question ∨ question_of_central_importance"
+        ],
+        "single_changes_restoring_agreement": [
+          "constitutional_question",
+          "question_of_central_importance"
+        ],
+        "worlds": 4
+      },
+      "sclb-063": {
+        "disagreements": 1,
+        "expected": [
+          false,
+          true
+        ],
+        "facts": {
+          "credibility_is_decisive": true,
+          "hearing_requested": true,
+          "statute_guarantees_hearing": false
+        },
+        "interventions": {
+          "authority_tamper_rejected": true,
+          "context_tamper_rejected": true,
+          "excluded": "hearing_requested ∧ ¬ statute_guarantees_hearing ∧ credibility_is_decisive",
+          "higher": "B",
+          "removed": "A",
+          "scheme": "A"
+        },
+        "question": "Does procedural fairness require an oral hearing?",
+        "readings": [
+          "hearing_requested ∧ statute_guarantees_hearing",
+          "hearing_requested ∧ (statute_guarantees_hearing ∨ credibility_is_decisive)"
+        ],
+        "single_changes_restoring_agreement": [
+          "credibility_is_decisive",
+          "hearing_requested",
+          "statute_guarantees_hearing"
+        ],
+        "worlds": 8
+      },
+      "sclb-064": {
+        "disagreements": 1,
+        "expected": [
+          true,
+          false
+        ],
+        "facts": {
+          "balances_expression_fairly": false,
+          "protects_public": true,
+          "within_mandate": true
+        },
+        "interventions": {
+          "authority_tamper_rejected": true,
+          "context_tamper_rejected": true,
+          "excluded": "within_mandate ∧ protects_public ∧ ¬ balances_expression_fairly",
+          "higher": "A",
+          "removed": "B",
+          "scheme": "B"
+        },
+        "question": "Can a disciplinary sanction restricting expression stand?",
+        "readings": [
+          "within_mandate ∧ protects_public",
+          "within_mandate ∧ protects_public ∧ balances_expression_fairly"
+        ],
+        "single_changes_restoring_agreement": [
+          "balances_expression_fairly",
+          "protects_public",
+          "within_mandate"
+        ],
+        "worlds": 8
+      },
+      "sclb-065": {
+        "disagreements": 1,
+        "expected": [
+          true,
+          false
+        ],
+        "facts": {
+          "advances_curriculum_goal": true,
+          "less_restrictive_option_adequate": true
+        },
+        "interventions": {
+          "authority_tamper_rejected": true,
+          "context_tamper_rejected": true,
+          "excluded": "advances_curriculum_goal ∧ less_restrictive_option_adequate",
+          "higher": "A",
+          "removed": "B",
+          "scheme": "B"
+        },
+        "question": "Is a refusal to exempt the school proportionate?",
+        "readings": [
+          "advances_curriculum_goal",
+          "advances_curriculum_goal ∧ ¬ less_restrictive_option_adequate"
+        ],
+        "single_changes_restoring_agreement": [
+          "advances_curriculum_goal",
+          "less_restrictive_option_adequate"
+        ],
+        "worlds": 4
+      },
+      "sclb-066": {
+        "disagreements": 1,
+        "expected": [
+          false,
+          true
+        ],
+        "facts": {
+          "national_security_link": false,
+          "violent_act": true
+        },
+        "interventions": {
+          "authority_tamper_rejected": true,
+          "context_tamper_rejected": true,
+          "excluded": "violent_act ∧ ¬ national_security_link",
+          "higher": "B",
+          "removed": "A",
+          "scheme": "A"
+        },
+        "question": "Does a violent act trigger the security exclusion?",
+        "readings": [
+          "violent_act ∧ national_security_link",
+          "violent_act"
+        ],
+        "single_changes_restoring_agreement": [
+          "national_security_link",
+          "violent_act"
+        ],
+        "worlds": 4
+      },
+      "sclb-067": {
+        "disagreements": 1,
+        "expected": [
+          true,
+          false
+        ],
+        "facts": {
+          "decision_unreasonable": false,
+          "listed_ground": true
+        },
+        "interventions": {
+          "authority_tamper_rejected": true,
+          "context_tamper_rejected": true,
+          "excluded": "listed_ground ∧ ¬ decision_unreasonable",
+          "higher": "A",
+          "removed": "B",
+          "scheme": "B"
+        },
+        "question": "Does a listed review ground justify overturning the decision?",
+        "readings": [
+          "listed_ground",
+          "listed_ground ∧ decision_unreasonable"
+        ],
+        "single_changes_restoring_agreement": [
+          "decision_unreasonable",
+          "listed_ground"
+        ],
+        "worlds": 4
+      },
+      "sclb-068": {
+        "disagreements": 1,
+        "expected": [
+          true,
+          false
+        ],
+        "facts": {
+          "income_loss": false,
+          "legal_fees": true
+        },
+        "interventions": {
+          "authority_tamper_rejected": true,
+          "context_tamper_rejected": true,
+          "excluded": "¬ income_loss ∧ legal_fees",
+          "higher": "A",
+          "removed": "B",
+          "scheme": "B"
+        },
+        "question": "Can the tribunal reimburse this expense?",
+        "readings": [
+          "income_loss ∨ legal_fees",
+          "income_loss"
+        ],
+        "single_changes_restoring_agreement": [
+          "income_loss",
+          "legal_fees"
+        ],
+        "worlds": 4
+      },
+      "sclb-069": {
+        "disagreements": 1,
+        "expected": [
+          false,
+          true
+        ],
+        "facts": {
+          "new_hire": false,
+          "reassigned_manager": true,
+          "strike_work": true
+        },
+        "interventions": {
+          "authority_tamper_rejected": true,
+          "context_tamper_rejected": true,
+          "excluded": "strike_work ∧ ¬ new_hire ∧ reassigned_manager",
+          "higher": "B",
+          "removed": "A",
+          "scheme": "A"
+        },
+        "question": "Does the replacement worker restriction cover this assignment?",
+        "readings": [
+          "strike_work ∧ new_hire",
+          "strike_work ∧ (new_hire ∨ reassigned_manager)"
+        ],
+        "single_changes_restoring_agreement": [
+          "new_hire",
+          "reassigned_manager",
+          "strike_work"
+        ],
+        "worlds": 8
+      },
+      "sclb-070": {
+        "disagreements": 2,
+        "expected": [
+          false,
+          true
+        ],
+        "facts": {
+          "can_decide_law": true,
+          "express_constitutional_grant": false,
+          "express_exclusion": false
+        },
+        "interventions": {
+          "authority_tamper_rejected": true,
+          "context_tamper_rejected": true,
+          "excluded": "can_decide_law ∧ ¬ express_constitutional_grant ∧ ¬ express_exclusion",
+          "higher": "B",
+          "removed": "A",
+          "scheme": "A"
+        },
+        "question": "May this tribunal decide a constitutional question?",
+        "readings": [
+          "can_decide_law ∧ express_constitutional_grant",
+          "can_decide_law ∧ ¬ express_exclusion"
+        ],
+        "single_changes_restoring_agreement": [
+          "can_decide_law",
+          "express_constitutional_grant",
+          "express_exclusion"
+        ],
+        "worlds": 8
+      },
+      "sclb-071": {
+        "disagreements": 1,
+        "expected": [
+          true,
+          false
+        ],
+        "facts": {
+          "destination_known": true,
+          "domestic_hardship": false,
+          "foreign_hardship": true
+        },
+        "interventions": {
+          "authority_tamper_rejected": true,
+          "context_tamper_rejected": true,
+          "excluded": "¬ domestic_hardship ∧ destination_known ∧ foreign_hardship",
+          "higher": "A",
+          "removed": "B",
+          "scheme": "B"
+        },
+        "question": "Can the appeal consider the hardship described?",
+        "readings": [
+          "domestic_hardship ∨ (destination_known ∧ foreign_hardship)",
+          "domestic_hardship"
+        ],
+        "single_changes_restoring_agreement": [
+          "destination_known",
+          "domestic_hardship",
+          "foreign_hardship"
+        ],
+        "worlds": 8
+      },
+      "sclb-072": {
+        "disagreements": 1,
+        "expected": [
+          true,
+          false
+        ],
+        "facts": {
+          "filed_before_change": true,
+          "hearing_started_before_change": false
+        },
+        "interventions": {
+          "authority_tamper_rejected": true,
+          "context_tamper_rejected": true,
+          "excluded": "filed_before_change ∧ ¬ hearing_started_before_change",
+          "higher": "A",
+          "removed": "B",
+          "scheme": "B"
+        },
+        "question": "Does a pending appeal survive the transition?",
+        "readings": [
+          "filed_before_change",
+          "filed_before_change ∧ hearing_started_before_change"
+        ],
+        "single_changes_restoring_agreement": [
+          "filed_before_change",
+          "hearing_started_before_change"
+        ],
+        "worlds": 4
+      },
+      "sclb-073": {
+        "disagreements": 1,
+        "expected": [
+          false,
+          true
+        ],
+        "facts": {
+          "estimated_cost_above_limit": true,
+          "support_plan_inadequate": false
+        },
+        "interventions": {
+          "authority_tamper_rejected": true,
+          "context_tamper_rejected": true,
+          "excluded": "estimated_cost_above_limit ∧ ¬ support_plan_inadequate",
+          "higher": "B",
+          "removed": "A",
+          "scheme": "A"
+        },
+        "question": "Would this applicant place excessive demand on services?",
+        "readings": [
+          "estimated_cost_above_limit ∧ support_plan_inadequate",
+          "estimated_cost_above_limit"
+        ],
+        "single_changes_restoring_agreement": [
+          "estimated_cost_above_limit",
+          "support_plan_inadequate"
+        ],
+        "worlds": 4
+      },
+      "sclb-074": {
+        "disagreements": 1,
+        "expected": [
+          true,
+          false
+        ],
+        "facts": {
+          "aware_of_conduct": true,
+          "member": true,
+          "voluntary_contribution": false
+        },
+        "interventions": {
+          "authority_tamper_rejected": true,
+          "context_tamper_rejected": true,
+          "excluded": "member ∧ aware_of_conduct ∧ ¬ voluntary_contribution",
+          "higher": "A",
+          "removed": "B",
+          "scheme": "B"
+        },
+        "question": "Does the person's role count as complicity?",
+        "readings": [
+          "member ∧ aware_of_conduct",
+          "member ∧ aware_of_conduct ∧ voluntary_contribution"
+        ],
+        "single_changes_restoring_agreement": [
+          "aware_of_conduct",
+          "member",
+          "voluntary_contribution"
+        ],
+        "worlds": 8
+      },
+      "sclb-075": {
+        "disagreements": 1,
+        "expected": [
+          false,
+          true
+        ],
+        "facts": {
+          "sentence_completed": true,
+          "serious_offence_abroad": true
+        },
+        "interventions": {
+          "authority_tamper_rejected": true,
+          "context_tamper_rejected": true,
+          "excluded": "serious_offence_abroad ∧ sentence_completed",
+          "higher": "B",
+          "removed": "A",
+          "scheme": "A"
+        },
+        "question": "Does a past offence still trigger the exclusion?",
+        "readings": [
+          "serious_offence_abroad ∧ ¬ sentence_completed",
+          "serious_offence_abroad"
+        ],
+        "single_changes_restoring_agreement": [
+          "sentence_completed",
+          "serious_offence_abroad"
+        ],
+        "worlds": 4
+      },
+      "sclb-077": {
+        "disagreements": 1,
+        "expected": [
+          true,
+          false
+        ],
+        "facts": {
+          "assisted_crossing": true,
+          "material_benefit": false
+        },
+        "interventions": {
+          "authority_tamper_rejected": true,
+          "context_tamper_rejected": true,
+          "excluded": "assisted_crossing ∧ ¬ material_benefit",
+          "higher": "A",
+          "removed": "B",
+          "scheme": "B"
+        },
+        "question": "Does assisting a crossing fall within the smuggling category?",
+        "readings": [
+          "assisted_crossing",
+          "assisted_crossing ∧ material_benefit"
+        ],
+        "single_changes_restoring_agreement": [
+          "assisted_crossing",
+          "material_benefit"
+        ],
+        "worlds": 4
+      },
+      "sclb-078": {
+        "disagreements": 1,
+        "expected": [
+          false,
+          true
+        ],
+        "facts": {
+          "facilitated_entry": true,
+          "humanitarian_rescue": true
+        },
+        "interventions": {
+          "authority_tamper_rejected": true,
+          "context_tamper_rejected": true,
+          "excluded": "facilitated_entry ∧ humanitarian_rescue",
+          "higher": "B",
+          "removed": "A",
+          "scheme": "A"
+        },
+        "question": "Does the prohibition cover emergency assistance?",
+        "readings": [
+          "facilitated_entry ∧ ¬ humanitarian_rescue",
+          "facilitated_entry"
+        ],
+        "single_changes_restoring_agreement": [
+          "facilitated_entry",
+          "humanitarian_rescue"
+        ],
+        "worlds": 4
+      },
+      "sclb-079": {
+        "disagreements": 1,
+        "expected": [
+          true,
+          false
+        ],
+        "facts": {
+          "broader_public_interest_satisfied": false,
+          "security_clearance": true
+        },
+        "interventions": {
+          "authority_tamper_rejected": true,
+          "context_tamper_rejected": true,
+          "excluded": "security_clearance ∧ ¬ broader_public_interest_satisfied",
+          "higher": "A",
+          "removed": "B",
+          "scheme": "B"
+        },
+        "question": "Is the proposed exemption compatible with the national interest?",
+        "readings": [
+          "security_clearance",
+          "security_clearance ∧ broader_public_interest_satisfied"
+        ],
+        "single_changes_restoring_agreement": [
+          "broader_public_interest_satisfied",
+          "security_clearance"
+        ],
+        "worlds": 4
+      },
+      "sclb-080": {
+        "disagreements": 1,
+        "expected": [
+          false,
+          true
+        ],
+        "facts": {
+          "group_qualifies": true,
+          "harm_sufficiently_severe": false,
+          "targeted_for_membership": true
+        },
+        "interventions": {
+          "authority_tamper_rejected": true,
+          "context_tamper_rejected": true,
+          "excluded": "targeted_for_membership ∧ group_qualifies ∧ ¬ harm_sufficiently_severe",
+          "higher": "B",
+          "removed": "A",
+          "scheme": "A"
+        },
+        "question": "Does the threat qualify as persecution based on group membership?",
+        "readings": [
+          "targeted_for_membership ∧ group_qualifies ∧ harm_sufficiently_severe",
+          "targeted_for_membership ∧ group_qualifies"
+        ],
+        "single_changes_restoring_agreement": [
+          "group_qualifies",
+          "harm_sufficiently_severe",
+          "targeted_for_membership"
+        ],
+        "worlds": 8
+      },
+      "sclb-081": {
+        "disagreements": 2,
+        "expected": [
+          true,
+          false
+        ],
+        "facts": {
+          "overall_dealing_fair": false,
+          "research_purpose": true,
+          "single_copy": true
+        },
+        "interventions": {
+          "authority_tamper_rejected": true,
+          "context_tamper_rejected": true,
+          "excluded": "research_purpose ∧ single_copy ∧ ¬ overall_dealing_fair",
+          "higher": "A",
+          "removed": "B",
+          "scheme": "B"
+        },
+        "question": "Does this research copy count as fair dealing?",
+        "readings": [
+          "research_purpose ∧ single_copy",
+          "research_purpose ∧ overall_dealing_fair"
+        ],
+        "single_changes_restoring_agreement": [
+          "overall_dealing_fair",
+          "research_purpose",
+          "single_copy"
+        ],
+        "worlds": 8
+      },
+      "sclb-082": {
+        "disagreements": 1,
+        "expected": [
+          false,
+          true
+        ],
+        "facts": {
+          "image_transferred": true,
+          "original_remains": false
+        },
+        "interventions": {
+          "authority_tamper_rejected": true,
+          "context_tamper_rejected": true,
+          "excluded": "image_transferred ∧ ¬ original_remains",
+          "higher": "B",
+          "removed": "A",
+          "scheme": "A"
+        },
+        "question": "Does moving an image onto another surface count as reproduction?",
+        "readings": [
+          "image_transferred ∧ original_remains",
+          "image_transferred"
+        ],
+        "single_changes_restoring_agreement": [
+          "image_transferred",
+          "original_remains"
+        ],
+        "worlds": 4
+      },
+      "sclb-083": {
+        "disagreements": 1,
+        "expected": [
+          true,
+          false
+        ],
+        "facts": {
+          "permanent_download": true,
+          "streamed": false
+        },
+        "interventions": {
+          "authority_tamper_rejected": true,
+          "context_tamper_rejected": true,
+          "excluded": "¬ streamed ∧ permanent_download",
+          "higher": "A",
+          "removed": "B",
+          "scheme": "B"
+        },
+        "question": "Is this digital delivery a communication?",
+        "readings": [
+          "streamed ∨ permanent_download",
+          "streamed"
+        ],
+        "single_changes_restoring_agreement": [
+          "permanent_download",
+          "streamed"
+        ],
+        "worlds": 4
+      },
+      "sclb-084": {
+        "disagreements": 1,
+        "expected": [
+          false,
+          true
+        ],
+        "facts": {
+          "open_to_subscribers": true,
+          "repeated_individual_streams": true,
+          "simultaneous_reception": false
+        },
+        "interventions": {
+          "authority_tamper_rejected": true,
+          "context_tamper_rejected": true,
+          "excluded": "open_to_subscribers ∧ ¬ simultaneous_reception ∧ repeated_individual_streams",
+          "higher": "B",
+          "removed": "A",
+          "scheme": "A"
+        },
+        "question": "Does a series of transmissions reach the public?",
+        "readings": [
+          "open_to_subscribers ∧ simultaneous_reception",
+          "open_to_subscribers ∧ (simultaneous_reception ∨ repeated_individual_streams)"
+        ],
+        "single_changes_restoring_agreement": [
+          "open_to_subscribers",
+          "repeated_individual_streams",
+          "simultaneous_reception"
+        ],
+        "worlds": 8
+      },
+      "sclb-085": {
+        "disagreements": 1,
+        "expected": [
+          true,
+          false
+        ],
+        "facts": {
+          "accessed_by_listener": false,
+          "available_online": true
+        },
+        "interventions": {
+          "authority_tamper_rejected": true,
+          "context_tamper_rejected": true,
+          "excluded": "available_online ∧ ¬ accessed_by_listener",
+          "higher": "A",
+          "removed": "B",
+          "scheme": "B"
+        },
+        "question": "Has the work been communicated online?",
+        "readings": [
+          "available_online",
+          "available_online ∧ accessed_by_listener"
+        ],
+        "single_changes_restoring_agreement": [
+          "accessed_by_listener",
+          "available_online"
+        ],
+        "worlds": 4
+      },
+      "sclb-086": {
+        "disagreements": 1,
+        "expected": [
+          false,
+          true
+        ],
+        "facts": {
+          "covered_use": true,
+          "opted_in": false
+        },
+        "interventions": {
+          "authority_tamper_rejected": true,
+          "context_tamper_rejected": true,
+          "excluded": "covered_use ∧ ¬ opted_in",
+          "higher": "B",
+          "removed": "A",
+          "scheme": "A"
+        },
+        "question": "Does the tariff bind this user?",
+        "readings": [
+          "covered_use ∧ opted_in",
+          "covered_use"
+        ],
+        "single_changes_restoring_agreement": [
+          "covered_use",
+          "opted_in"
+        ],
+        "worlds": 4
+      },
+      "sclb-087": {
+        "disagreements": 1,
+        "expected": [
+          false,
+          true
+        ],
+        "facts": {
+          "distinct_economic_value": false,
+          "production_copy": true
+        },
+        "interventions": {
+          "authority_tamper_rejected": true,
+          "context_tamper_rejected": true,
+          "excluded": "production_copy ∧ ¬ distinct_economic_value",
+          "higher": "B",
+          "removed": "A",
+          "scheme": "A"
+        },
+        "question": "Should a temporary production copy attract a separate fee?",
+        "readings": [
+          "production_copy ∧ distinct_economic_value",
+          "production_copy"
+        ],
+        "single_changes_restoring_agreement": [
+          "distinct_economic_value",
+          "production_copy"
+        ],
+        "worlds": 4
+      },
+      "sclb-088": {
+        "disagreements": 1,
+        "expected": [
+          true,
+          false
+        ],
+        "facts": {
+          "engineered_cell": false,
+          "engineered_whole_organism": true
+        },
+        "interventions": {
+          "authority_tamper_rejected": true,
+          "context_tamper_rejected": true,
+          "excluded": "¬ engineered_cell ∧ engineered_whole_organism",
+          "higher": "A",
+          "removed": "B",
+          "scheme": "B"
+        },
+        "question": "Does the engineered material fall in the claimed category?",
+        "readings": [
+          "engineered_cell ∨ engineered_whole_organism",
+          "engineered_cell"
+        ],
+        "single_changes_restoring_agreement": [
+          "engineered_cell",
+          "engineered_whole_organism"
+        ],
+        "worlds": 4
+      },
+      "sclb-089": {
+        "disagreements": 1,
+        "expected": [
+          false,
+          true
+        ],
+        "facts": {
+          "activated_feature": false,
+          "held_in_reserve": true,
+          "retained_feature": true
+        },
+        "interventions": {
+          "authority_tamper_rejected": true,
+          "context_tamper_rejected": true,
+          "excluded": "retained_feature ∧ ¬ activated_feature ∧ held_in_reserve",
+          "higher": "B",
+          "removed": "A",
+          "scheme": "A"
+        },
+        "question": "Does retaining the patented feature count as use?",
+        "readings": [
+          "retained_feature ∧ activated_feature",
+          "retained_feature ∧ (activated_feature ∨ held_in_reserve)"
+        ],
+        "single_changes_restoring_agreement": [
+          "activated_feature",
+          "held_in_reserve",
+          "retained_feature"
+        ],
+        "worlds": 8
+      },
+      "sclb-090": {
+        "disagreements": 1,
+        "expected": [
+          true,
+          false
+        ],
+        "facts": {
+          "evidence_adequate_for_broader_claim": false,
+          "one_demonstrated_use": true
+        },
+        "interventions": {
+          "authority_tamper_rejected": true,
+          "context_tamper_rejected": true,
+          "excluded": "one_demonstrated_use ∧ ¬ evidence_adequate_for_broader_claim",
+          "higher": "A",
+          "removed": "B",
+          "scheme": "B"
+        },
+        "question": "Does the invention satisfy the proposed utility threshold?",
+        "readings": [
+          "one_demonstrated_use",
+          "one_demonstrated_use ∧ evidence_adequate_for_broader_claim"
+        ],
+        "single_changes_restoring_agreement": [
+          "evidence_adequate_for_broader_claim",
+          "one_demonstrated_use"
+        ],
+        "worlds": 4
+      },
+      "sclb-092": {
+        "disagreements": 1,
+        "expected": [
+          false,
+          true
+        ],
+        "facts": {
+          "redo_defective_work": false,
+          "repair_resulting_damage": true
+        },
+        "interventions": {
+          "authority_tamper_rejected": true,
+          "context_tamper_rejected": true,
+          "excluded": "¬ redo_defective_work ∧ repair_resulting_damage",
+          "higher": "B",
+          "removed": "A",
+          "scheme": "A"
+        },
+        "question": "Is this repair cost excluded from insurance coverage?",
+        "readings": [
+          "redo_defective_work",
+          "redo_defective_work ∨ repair_resulting_damage"
+        ],
+        "single_changes_restoring_agreement": [
+          "redo_defective_work",
+          "repair_resulting_damage"
+        ],
+        "worlds": 4
+      },
+      "sclb-093": {
+        "disagreements": 1,
+        "expected": [
+          true,
+          false
+        ],
+        "facts": {
+          "bid_dispute": true,
+          "winner_eligible": false
+        },
+        "interventions": {
+          "authority_tamper_rejected": true,
+          "context_tamper_rejected": true,
+          "excluded": "bid_dispute ∧ ¬ winner_eligible",
+          "higher": "A",
+          "removed": "B",
+          "scheme": "B"
+        },
+        "question": "Does the exclusion clause cover this bidding dispute?",
+        "readings": [
+          "bid_dispute",
+          "bid_dispute ∧ winner_eligible"
+        ],
+        "single_changes_restoring_agreement": [
+          "bid_dispute",
+          "winner_eligible"
+        ],
+        "worlds": 4
+      },
+      "sclb-094": {
+        "disagreements": 1,
+        "expected": [
+          false,
+          true
+        ],
+        "facts": {
+          "express_honesty_term": false,
+          "implied_duty_justified": true
+        },
+        "interventions": {
+          "authority_tamper_rejected": true,
+          "context_tamper_rejected": true,
+          "excluded": "¬ express_honesty_term ∧ implied_duty_justified",
+          "higher": "B",
+          "removed": "A",
+          "scheme": "A"
+        },
+        "question": "Does a duty of honest performance apply here?",
+        "readings": [
+          "express_honesty_term",
+          "express_honesty_term ∨ implied_duty_justified"
+        ],
+        "single_changes_restoring_agreement": [
+          "express_honesty_term",
+          "implied_duty_justified"
+        ],
+        "worlds": 4
+      },
+      "sclb-095": {
+        "disagreements": 1,
+        "expected": [
+          true,
+          false
+        ],
+        "facts": {
+          "created_false_impression": true,
+          "false_statement": false,
+          "silence_materially_misleading": true
+        },
+        "interventions": {
+          "authority_tamper_rejected": true,
+          "context_tamper_rejected": true,
+          "excluded": "¬ false_statement ∧ created_false_impression ∧ silence_materially_misleading",
+          "higher": "A",
+          "removed": "B",
+          "scheme": "B"
+        },
+        "question": "Does this conduct breach the honesty requirement?",
+        "readings": [
+          "false_statement ∨ (created_false_impression ∧ silence_materially_misleading)",
+          "false_statement"
+        ],
+        "single_changes_restoring_agreement": [
+          "created_false_impression",
+          "false_statement",
+          "silence_materially_misleading"
+        ],
+        "worlds": 8
+      },
+      "sclb-096": {
+        "disagreements": 1,
+        "expected": [
+          false,
+          true
+        ],
+        "facts": {
+          "allocation_authorized": true,
+          "consistent_with_contract_purpose": false
+        },
+        "interventions": {
+          "authority_tamper_rejected": true,
+          "context_tamper_rejected": true,
+          "excluded": "allocation_authorized ∧ ¬ consistent_with_contract_purpose",
+          "higher": "B",
+          "removed": "A",
+          "scheme": "A"
+        },
+        "question": "Is the allocation decision within the discretion granted?",
+        "readings": [
+          "allocation_authorized ∧ consistent_with_contract_purpose",
+          "allocation_authorized"
+        ],
+        "single_changes_restoring_agreement": [
+          "allocation_authorized",
+          "consistent_with_contract_purpose"
+        ],
+        "worlds": 4
+      },
+      "sclb-098": {
+        "disagreements": 1,
+        "expected": [
+          true,
+          false
+        ],
+        "facts": {
+          "harm_depends_on_conduct": false,
+          "material_contribution": true
+        },
+        "interventions": {
+          "authority_tamper_rejected": true,
+          "context_tamper_rejected": true,
+          "excluded": "¬ harm_depends_on_conduct ∧ material_contribution",
+          "higher": "A",
+          "removed": "B",
+          "scheme": "B"
+        },
+        "question": "Is the causal link established under this test?",
+        "readings": [
+          "harm_depends_on_conduct ∨ material_contribution",
+          "harm_depends_on_conduct"
+        ],
+        "single_changes_restoring_agreement": [
+          "harm_depends_on_conduct",
+          "material_contribution"
+        ],
+        "worlds": 4
+      },
+      "sclb-099": {
+        "disagreements": 1,
+        "expected": [
+          false,
+          true
+        ],
+        "facts": {
+          "multiple_possible_causes": false,
+          "proof_impossible": true,
+          "risk_created": true
+        },
+        "interventions": {
+          "authority_tamper_rejected": true,
+          "context_tamper_rejected": true,
+          "excluded": "proof_impossible ∧ risk_created ∧ ¬ multiple_possible_causes",
+          "higher": "B",
+          "removed": "A",
+          "scheme": "A"
+        },
+        "question": "Can the exceptional causation test be invoked?",
+        "readings": [
+          "proof_impossible ∧ risk_created ∧ multiple_possible_causes",
+          "proof_impossible ∧ risk_created"
+        ],
+        "single_changes_restoring_agreement": [
+          "multiple_possible_causes",
+          "proof_impossible",
+          "risk_created"
+        ],
+        "worlds": 8
+      },
+      "sclb-100": {
+        "disagreements": 1,
+        "expected": [
+          true,
+          false
+        ],
+        "facts": {
+          "reliance_within_undertaking": false,
+          "relied_on_audit": true
+        },
+        "interventions": {
+          "authority_tamper_rejected": true,
+          "context_tamper_rejected": true,
+          "excluded": "relied_on_audit ∧ ¬ reliance_within_undertaking",
+          "higher": "A",
+          "removed": "B",
+          "scheme": "B"
+        },
+        "question": "Does the duty of care extend to this use of an audit?",
+        "readings": [
+          "relied_on_audit",
+          "relied_on_audit ∧ reliance_within_undertaking"
+        ],
+        "single_changes_restoring_agreement": [
+          "reliance_within_undertaking",
+          "relied_on_audit"
+        ],
+        "worlds": 4
+      }
+    },
+    "split": {
+      "control": 2,
+      "dev": 13
+    },
+    "stages": [
+      15,
+      14,
+      11,
+      15
+    ],
+    "total": 100,
+    "worlds": 552
+  },
+  "native": {
+    "comparisons": 1048576,
+    "grid_sha256": "b46aa9d5bea4cf98e4a4f38ee4dfd95e557a12c21f188b1910c1c774b0803902",
+    "predicates": {
+      "diff": {
+        "counts": {
+          "False": 214368,
+          "True": 47776
+        },
+        "expression": "max(0, (x - y)) ≥ k"
+      },
+      "nested": {
+        "counts": {
+          "False": 154448,
+          "True": 107696
+        },
+        "expression": "max(0, (x - max(0, (y - k)))) > y"
+      },
+      "shifted": {
+        "counts": {
+          "False": 151376,
+          "True": 110768
+        },
+        "expression": "(max(0, (x - y)) + k) ≤ y"
+      },
+      "signed": {
+        "counts": {
+          "False": 134144,
+          "True": 128000
+        },
+        "expression": "(x - y) < k"
+      }
+    },
+    "toolchain": "leanprover/lean4:v4.36.0"
+  },
+  "original": {
+    "UNSUPPORTED": 76,
+    "VERIFIED": 2
+  },
+  "scope": {
+    "fixed": 80,
+    "flagged": 20,
+    "groups": {
+      "deterministic": 80,
+      "mixed": 24,
+      "open_or_delegated": 35
+    },
+    "nonnumeric": 6,
+    "passed": 53
+  },
+  "strict": 2,
+  "templates": {
+    "age": 200,
+    "citizenship": 200,
+    "exception": 200,
+    "hours": 200,
+    "interval": 200
+  },
+  "timing": {
+    "needs_evidence": 35,
+    "rows": [
+      {
+        "clauses": [
+          {
+            "comparison": "<=",
+            "count": 23,
+            "dependencies": [],
+            "direction": "after",
+            "event": "the day on which it is made",
+            "excerpt": "within 23 days after the day on which it is made",
+            "quantity": "days",
+            "span": [
+              41,
+              89
+            ]
+          }
+        ],
+        "needs_evidence": false,
+        "original": "comparison",
+        "title": "Quarantine Act"
+      },
+      {
+        "clauses": [
+          {
+            "comparison": "<=",
+            "count": 30,
+            "dependencies": [
+              "longer period"
+            ],
+            "direction": "after",
+            "event": "the day on which the notice of violation is served",
+            "excerpt": "within 30 days after the day on which the notice of violation is served",
+            "quantity": "days",
+            "span": [
+              149,
+              220
+            ]
+          }
+        ],
+        "needs_evidence": true,
+        "original": "refused",
+        "title": "Indian Oil and Gas Act"
+      },
+      {
+        "clauses": [
+          {
+            "comparison": "<=",
+            "count": 90,
+            "dependencies": [
+              "longer period"
+            ],
+            "direction": "after",
+            "event": "the day on which the dissatisfied party was notified of the decision",
+            "excerpt": "within 90 days after the day on which the dissatisfied party was notified of the decision",
+            "quantity": "days",
+            "span": [
+              150,
+              239
+            ]
+          }
+        ],
+        "needs_evidence": true,
+        "original": "comparison",
+        "title": "Canadian Forces Superannuation Act"
+      },
+      {
+        "clauses": [
+          {
+            "comparison": "<=",
+            "count": 30,
+            "dependencies": [],
+            "direction": "after",
+            "event": "receiving notification of the decision",
+            "excerpt": "within 30 days after receiving notification of the decision",
+            "quantity": "days",
+            "span": [
+              110,
+              169
+            ]
+          }
+        ],
+        "needs_evidence": false,
+        "original": "comparison",
+        "title": "Nuclear Liability and Compensation Act"
+      },
+      {
+        "clauses": [
+          {
+            "comparison": "<=",
+            "count": 30,
+            "dependencies": [],
+            "direction": "after",
+            "event": "fixing a fee under this Act",
+            "excerpt": "within 30 days after fixing a fee under this Act",
+            "quantity": "days",
+            "span": [
+              20,
+              68
+            ]
+          }
+        ],
+        "needs_evidence": false,
+        "original": "refused",
+        "title": "Oceans Act"
+      },
+      {
+        "clauses": [
+          {
+            "comparison": "<=",
+            "count": 60,
+            "dependencies": [],
+            "direction": "after",
+            "event": "the date of the mailing of the notice",
+            "excerpt": "within 60 days after the date of the mailing of the notice",
+            "quantity": "days",
+            "span": [
+              259,
+              317
+            ]
+          }
+        ],
+        "needs_evidence": false,
+        "original": "comparison",
+        "title": "Animal Pedigree Act"
+      },
+      {
+        "clauses": [
+          {
+            "comparison": ">=",
+            "count": 14,
+            "dependencies": [
+              "shorter period"
+            ],
+            "direction": "before",
+            "event": "the day of argument",
+            "excerpt": "at least 14 days before the day of argument",
+            "quantity": "days",
+            "span": [
+              10,
+              53
+            ]
+          }
+        ],
+        "needs_evidence": true,
+        "original": "comparison",
+        "title": "Labrador Inuit Land Claims Agreement Act"
+      },
+      {
+        "clauses": [
+          {
+            "comparison": "<=",
+            "count": 90,
+            "dependencies": [],
+            "direction": "after",
+            "event": "the day on which the application is received",
+            "excerpt": "within 90 days after the day on which the application is received",
+            "quantity": "days",
+            "span": [
+              93,
+              158
+            ]
+          }
+        ],
+        "needs_evidence": false,
+        "original": "comparison",
+        "title": "Justice for Victims of Corrupt Foreign Officials Act (Sergei Magnitsky Law)"
+      },
+      {
+        "clauses": [
+          {
+            "comparison": "<=",
+            "count": 15,
+            "dependencies": [
+              "House sitting calendar"
+            ],
+            "direction": "after",
+            "event": "the report is so submitted",
+            "excerpt": "on any of the first 15 days on which that House is sitting after the report is so submitted",
+            "quantity": "sitting_day_index",
+            "span": [
+              143,
+              234
+            ]
+          }
+        ],
+        "needs_evidence": true,
+        "original": "refused",
+        "title": "Canadian International Trade Tribunal Act"
+      },
+      {
+        "clauses": [],
+        "needs_evidence": false,
+        "original": "refused",
+        "title": "Bank Act"
+      },
+      {
+        "clauses": [],
+        "needs_evidence": false,
+        "original": "comparison",
+        "title": "Canadian Security Intelligence Service Act"
+      },
+      {
+        "clauses": [],
+        "needs_evidence": false,
+        "original": "no_comparison",
+        "title": "Cooperative Credit Associations Act"
+      },
+      {
+        "clauses": [
+          {
+            "comparison": "<=",
+            "count": 15,
+            "dependencies": [
+              "House sitting calendar"
+            ],
+            "direction": "after",
+            "event": "the Minister receives it",
+            "excerpt": "on any of the first 15 days on which that House is sitting after the Minister receives it",
+            "quantity": "sitting_day_index",
+            "span": [
+              89,
+              178
+            ]
+          }
+        ],
+        "needs_evidence": true,
+        "original": "refused",
+        "title": "Asia-Pacific Foundation of Canada Act"
+      },
+      {
+        "clauses": [
+          {
+            "comparison": "<=",
+            "count": 90,
+            "dependencies": [],
+            "direction": "after",
+            "event": "its seizure",
+            "excerpt": "within 90 days after its seizure",
+            "quantity": "days",
+            "span": [
+              279,
+              311
+            ]
+          }
+        ],
+        "needs_evidence": false,
+        "original": "refused",
+        "title": "Canada National Parks Act"
+      },
+      {
+        "clauses": [],
+        "needs_evidence": false,
+        "original": "refused",
+        "title": "Air Travellers Security Charge Act"
+      },
+      {
+        "clauses": [],
+        "needs_evidence": false,
+        "original": "refused",
+        "title": "Borrowing Authority Act"
+      },
+      {
+        "clauses": [
+          {
+            "comparison": "<=",
+            "count": 30,
+            "dependencies": [],
+            "direction": "after",
+            "event": "it is made",
+            "excerpt": "within 30 days after it is made",
+            "quantity": "days",
+            "span": [
+              142,
+              173
+            ]
+          }
+        ],
+        "needs_evidence": false,
+        "original": "comparison",
+        "title": "Defence Production Act"
+      },
+      {
+        "clauses": [],
+        "needs_evidence": false,
+        "original": "refused",
+        "title": "Indian Act"
+      },
+      {
+        "clauses": [
+          {
+            "comparison": "<=",
+            "count": 15,
+            "dependencies": [
+              "House sitting calendar"
+            ],
+            "direction": "after",
+            "event": "the day on which the Minister receives it",
+            "excerpt": "on any of the first 15 days on which that House is sitting after the day on which the Minister receives it",
+            "quantity": "sitting_day_index",
+            "span": [
+              86,
+              192
+            ]
+          }
+        ],
+        "needs_evidence": true,
+        "original": "refused",
+        "title": "College of Immigration and Citizenship Consultants Act"
+      },
+      {
+        "clauses": [],
+        "needs_evidence": true,
+        "original": "refused",
+        "title": "Secure Air Travel Act"
+      },
+      {
+        "clauses": [],
+        "needs_evidence": false,
+        "original": "comparison",
+        "title": "Business Development Bank of Canada Act"
+      },
+      {
+        "clauses": [
+          {
+            "comparison": "<=",
+            "count": 30,
+            "dependencies": [
+              "House sitting calendar"
+            ],
+            "direction": "after",
+            "event": "the day on which a budget plan is tabled in Parliament",
+            "excerpt": "on any of the first 30 days on which that House is sitting after the day on which a budget plan is tabled in Parliament",
+            "quantity": "sitting_day_index",
+            "span": [
+              69,
+              188
+            ]
+          }
+        ],
+        "needs_evidence": true,
+        "original": "refused",
+        "title": "Canadian Gender Budgeting Act"
+      },
+      {
+        "clauses": [
+          {
+            "comparison": "<=",
+            "count": 60,
+            "dependencies": [],
+            "direction": "after",
+            "event": "the decision statement referred to in subsection 28(5) is made public",
+            "excerpt": "within 60 days after the decision statement referred to in subsection 28(5) is made public",
+            "quantity": "days",
+            "span": [
+              165,
+              255
+            ]
+          }
+        ],
+        "needs_evidence": false,
+        "original": "comparison",
+        "title": "Pest Control Products Act"
+      },
+      {
+        "clauses": [],
+        "needs_evidence": false,
+        "original": "comparison",
+        "title": "Excise Act"
+      },
+      {
+        "clauses": [],
+        "needs_evidence": false,
+        "original": "refused",
+        "title": "Canadian Air Transport Security Authority Act"
+      },
+      {
+        "clauses": [
+          {
+            "comparison": "==",
+            "count": 60,
+            "dependencies": [],
+            "direction": "after",
+            "event": "the day on which this Act receives royal assent",
+            "excerpt": "comes into force 60 days after the day on which this Act receives royal assent",
+            "quantity": "days",
+            "span": [
+              12,
+              90
+            ]
+          }
+        ],
+        "needs_evidence": false,
+        "original": "no_comparison",
+        "title": "Economic Action Plan 2014 Act, No. 1"
+      },
+      {
+        "clauses": [],
+        "needs_evidence": false,
+        "original": "comparison",
+        "title": "Olympic and Paralympic Marks Act"
+      },
+      {
+        "clauses": [
+          {
+            "comparison": "<=",
+            "count": 30,
+            "dependencies": [],
+            "direction": "after",
+            "event": "the making of the order of forfeiture",
+            "excerpt": "within 30 days after the making of the order of forfeiture",
+            "quantity": "days",
+            "span": [
+              312,
+              370
+            ]
+          }
+        ],
+        "needs_evidence": false,
+        "original": "refused",
+        "title": "Electricity and Gas Inspection Act"
+      },
+      {
+        "clauses": [],
+        "needs_evidence": false,
+        "original": "refused",
+        "title": "Canadian Space Agency Act"
+      },
+      {
+        "clauses": [
+          {
+            "comparison": "<=",
+            "count": 90,
+            "dependencies": [],
+            "direction": "after",
+            "event": "the day the notice of the assessment is sent to the person",
+            "excerpt": "within 90 days after the day the notice of the assessment is sent to the person",
+            "quantity": "days",
+            "span": [
+              92,
+              171
+            ]
+          }
+        ],
+        "needs_evidence": false,
+        "original": "comparison",
+        "title": "Customs Act"
+      },
+      {
+        "clauses": [
+          {
+            "comparison": "<=",
+            "count": 15,
+            "dependencies": [
+              "House sitting calendar"
+            ],
+            "direction": "after",
+            "event": "the day on which the report is completed",
+            "excerpt": "on any of the first 15 days on which that House is sitting after the day on which the report is completed",
+            "quantity": "sitting_day_index",
+            "span": [
+              77,
+              182
+            ]
+          }
+        ],
+        "needs_evidence": true,
+        "original": "refused",
+        "title": "Parliamentary Employment and Staff Relations Act"
+      },
+      {
+        "clauses": [
+          {
+            "comparison": "<=",
+            "count": 15,
+            "dependencies": [
+              "House sitting calendar"
+            ],
+            "direction": "after",
+            "event": "the day on which the order is made",
+            "excerpt": "on any of the first 15 days on which that House is sitting after the day on which the order is made",
+            "quantity": "sitting_day_index",
+            "span": [
+              116,
+              215
+            ]
+          }
+        ],
+        "needs_evidence": true,
+        "original": "no_comparison",
+        "title": "Budget 2025 Implementation Act, No. 1"
+      },
+      {
+        "clauses": [
+          {
+            "comparison": "<=",
+            "count": 10,
+            "dependencies": [],
+            "direction": "after",
+            "event": "the time limit set out in paragraph 12(c) expires",
+            "excerpt": "within 10 days after the time limit set out in paragraph 12(c) expires",
+            "quantity": "days",
+            "span": [
+              42,
+              112
+            ]
+          }
+        ],
+        "needs_evidence": false,
+        "original": "comparison",
+        "title": "Service Fees Act"
+      },
+      {
+        "clauses": [],
+        "needs_evidence": false,
+        "original": "refused",
+        "title": "Canadian Net-Zero Emissions Accountability Act"
+      },
+      {
+        "clauses": [
+          {
+            "comparison": "<=",
+            "count": 15,
+            "dependencies": [
+              "House sitting calendar"
+            ],
+            "direction": "after",
+            "event": "the report is completed",
+            "excerpt": "on any of the first 15 days on which that House is sitting after the report is completed",
+            "quantity": "sitting_day_index",
+            "span": [
+              225,
+              313
+            ]
+          }
+        ],
+        "needs_evidence": true,
+        "original": "refused",
+        "title": "National Framework for Diabetes Act"
+      },
+      {
+        "clauses": [],
+        "needs_evidence": false,
+        "original": "comparison",
+        "title": "Youth Criminal Justice Act"
+      },
+      {
+        "clauses": [
+          {
+            "comparison": "<=",
+            "count": 15,
+            "dependencies": [
+              "House sitting calendar"
+            ],
+            "direction": "after",
+            "event": "the review is completed",
+            "excerpt": "on any of the first 15 days on which that House is sitting after the review is completed",
+            "quantity": "sitting_day_index",
+            "span": [
+              238,
+              326
+            ]
+          }
+        ],
+        "needs_evidence": true,
+        "original": "refused",
+        "title": "Preclearance Act, 2016"
+      },
+      {
+        "clauses": [
+          {
+            "comparison": "<=",
+            "count": 120,
+            "dependencies": [],
+            "direction": "after",
+            "event": "the end of the fiscal year",
+            "excerpt": "within 120 days after the end of the fiscal year",
+            "quantity": "days",
+            "span": [
+              103,
+              151
+            ]
+          }
+        ],
+        "needs_evidence": false,
+        "original": "comparison",
+        "title": "First Nations Oil and Gas and Moneys Management Act"
+      },
+      {
+        "clauses": [
+          {
+            "comparison": "<=",
+            "count": 15,
+            "dependencies": [
+              "House sitting calendar"
+            ],
+            "direction": "after",
+            "event": "the day on which the directive is issued",
+            "excerpt": "on any of the first 15 days on which that House is sitting after the day on which the directive is issued",
+            "quantity": "sitting_day_index",
+            "span": [
+              90,
+              195
+            ]
+          }
+        ],
+        "needs_evidence": true,
+        "original": "no_comparison",
+        "title": "Economic Action Plan 2013 Act, No. 1"
+      },
+      {
+        "clauses": [
+          {
+            "comparison": "<=",
+            "count": 30,
+            "dependencies": [
+              "longer period"
+            ],
+            "direction": "after",
+            "event": "the day on which the notice is served",
+            "excerpt": "within 30 days after the day on which the notice is served",
+            "quantity": "days",
+            "span": [
+              84,
+              142
+            ]
+          }
+        ],
+        "needs_evidence": true,
+        "original": "comparison",
+        "title": "Stablecoin Act"
+      },
+      {
+        "clauses": [],
+        "needs_evidence": true,
+        "original": "refused",
+        "title": "Special Import Measures Act"
+      },
+      {
+        "clauses": [],
+        "needs_evidence": false,
+        "original": "comparison",
+        "title": "Feeds Act"
+      },
+      {
+        "clauses": [
+          {
+            "comparison": "<=",
+            "count": 30,
+            "dependencies": [],
+            "direction": "after",
+            "event": "a determination is made under section 40",
+            "excerpt": "Within 30 days after a determination is made under section 40",
+            "quantity": "days",
+            "span": [
+              0,
+              61
+            ]
+          }
+        ],
+        "needs_evidence": false,
+        "original": "comparison",
+        "title": "Railway Safety Act"
+      },
+      {
+        "clauses": [
+          {
+            "comparison": ">=",
+            "count": 14,
+            "dependencies": [
+              "shorter period"
+            ],
+            "direction": "before",
+            "event": "the day on which the issue is to be argued",
+            "excerpt": "at least 14 days before the day on which the issue is to be argued",
+            "quantity": "days",
+            "span": [
+              10,
+              76
+            ]
+          }
+        ],
+        "needs_evidence": true,
+        "original": "comparison",
+        "title": "Déline Final Self-Government Agreement Act"
+      },
+      {
+        "clauses": [
+          {
+            "comparison": "<=",
+            "count": 60,
+            "dependencies": [],
+            "direction": "after",
+            "event": "its entry into force",
+            "excerpt": "within 60 days after its entry into force",
+            "quantity": "days",
+            "span": [
+              185,
+              226
+            ]
+          }
+        ],
+        "needs_evidence": false,
+        "original": "comparison",
+        "title": "Canada–Turkey Tax Convention Act, 2010"
+      },
+      {
+        "clauses": [],
+        "needs_evidence": true,
+        "original": "refused",
+        "title": "Canada Early Learning and Child Care Act"
+      },
+      {
+        "clauses": [
+          {
+            "comparison": ">=",
+            "count": 30,
+            "dependencies": [],
+            "direction": "before",
+            "event": "its proposed effective date",
+            "excerpt": "at least 30 days before its proposed effective date",
+            "quantity": "days",
+            "span": [
+              129,
+              180
+            ]
+          }
+        ],
+        "needs_evidence": false,
+        "original": "refused",
+        "title": "Use of French in Federally Regulated Private Businesses Act"
+      },
+      {
+        "clauses": [
+          {
+            "comparison": "<=",
+            "count": 60,
+            "dependencies": [],
+            "direction": "after",
+            "event": "its entry into force",
+            "excerpt": "within 60 days after its entry into force",
+            "quantity": "days",
+            "span": [
+              156,
+              197
+            ]
+          }
+        ],
+        "needs_evidence": false,
+        "original": "comparison",
+        "title": "Income Tax Conventions Implementation Act, 1999"
+      },
+      {
+        "clauses": [],
+        "needs_evidence": true,
+        "original": "refused",
+        "title": "Investment Canada Act"
+      },
+      {
+        "clauses": [],
+        "needs_evidence": false,
+        "original": "comparison",
+        "title": "Parks Canada Agency Act"
+      },
+      {
+        "clauses": [],
+        "needs_evidence": false,
+        "original": "comparison",
+        "title": "Yukon Act"
+      },
+      {
+        "clauses": [
+          {
+            "comparison": "<=",
+            "count": 30,
+            "dependencies": [],
+            "direction": "after",
+            "event": "the day on which the review is completed",
+            "excerpt": "within 30 days after the day on which the review is completed",
+            "quantity": "days",
+            "span": [
+              69,
+              130
+            ]
+          }
+        ],
+        "needs_evidence": false,
+        "original": "comparison",
+        "title": "Environmental Violations Administrative Monetary Penalties Act"
+      },
+      {
+        "clauses": [
+          {
+            "comparison": "<=",
+            "count": 15,
+            "dependencies": [
+              "House sitting calendar"
+            ],
+            "direction": "after",
+            "event": "the Minister receives it",
+            "excerpt": "on any of the first 15 days on which that House is sitting after the Minister receives it",
+            "quantity": "sitting_day_index",
+            "span": [
+              110,
+              199
+            ]
+          }
+        ],
+        "needs_evidence": true,
+        "original": "refused",
+        "title": "Nunavik Inuit Land Claims Agreement Act"
+      },
+      {
+        "clauses": [],
+        "needs_evidence": true,
+        "original": "comparison",
+        "title": "Witness Protection Program Act"
+      },
+      {
+        "clauses": [],
+        "needs_evidence": false,
+        "original": "comparison",
+        "title": "Wrecked, Abandoned or Hazardous Vessels Act"
+      },
+      {
+        "clauses": [],
+        "needs_evidence": false,
+        "original": "refused",
+        "title": "Injured Military Members Compensation Act"
+      },
+      {
+        "clauses": [],
+        "needs_evidence": false,
+        "original": "comparison",
+        "title": "Canada Student Loans Act"
+      },
+      {
+        "clauses": [],
+        "needs_evidence": true,
+        "original": "refused",
+        "title": "Transportation Appeal Tribunal of Canada Act"
+      },
+      {
+        "clauses": [],
+        "needs_evidence": false,
+        "original": "refused",
+        "title": "Invest in Canada Act"
+      },
+      {
+        "clauses": [],
+        "needs_evidence": false,
+        "original": "refused",
+        "title": "Canada Deposit Insurance Corporation Act"
+      },
+      {
+        "clauses": [],
+        "needs_evidence": false,
+        "original": "refused",
+        "title": "Apprentice Loans Act"
+      },
+      {
+        "clauses": [],
+        "needs_evidence": false,
+        "original": "refused",
+        "title": "Naskapi and the Cree-Naskapi Commission Act"
+      },
+      {
+        "clauses": [
+          {
+            "comparison": "<=",
+            "count": 15,
+            "dependencies": [
+              "House sitting calendar"
+            ],
+            "direction": "after",
+            "event": "the report is completed",
+            "excerpt": "on any of the first 15 days on which that House is sitting after the report is completed",
+            "quantity": "sitting_day_index",
+            "span": [
+              269,
+              357
+            ]
+          }
+        ],
+        "needs_evidence": true,
+        "original": "refused",
+        "title": "National Framework on Cancers Linked to Firefighting Act"
+      },
+      {
+        "clauses": [
+          {
+            "comparison": "<=",
+            "count": 15,
+            "dependencies": [
+              "House sitting calendar"
+            ],
+            "direction": "after",
+            "event": "the Minister receives it",
+            "excerpt": "on any of the first 15 days on which that House is sitting after the Minister receives it",
+            "quantity": "sitting_day_index",
+            "span": [
+              308,
+              397
+            ]
+          }
+        ],
+        "needs_evidence": true,
+        "original": "refused",
+        "title": "Canada Foundation for Sustainable Development Technology Act"
+      },
+      {
+        "clauses": [],
+        "needs_evidence": false,
+        "original": "refused",
+        "title": "Impact Assessment Act"
+      },
+      {
+        "clauses": [
+          {
+            "comparison": "<=",
+            "count": 90,
+            "dependencies": [],
+            "direction": "after",
+            "event": "the day on which the notice was served",
+            "excerpt": "within 90 days after the day on which the notice was served",
+            "quantity": "days",
+            "span": [
+              94,
+              153
+            ]
+          }
+        ],
+        "needs_evidence": false,
+        "original": "comparison",
+        "title": "Underused Housing Tax Act"
+      },
+      {
+        "clauses": [
+          {
+            "comparison": "<=",
+            "count": 23,
+            "dependencies": [],
+            "direction": "after",
+            "event": "it is made",
+            "excerpt": "within 23 days after it is made",
+            "quantity": "days",
+            "span": [
+              41,
+              72
+            ]
+          }
+        ],
+        "needs_evidence": false,
+        "original": "comparison",
+        "title": "Radiation Emitting Devices Act"
+      },
+      {
+        "clauses": [
+          {
+            "comparison": "<=",
+            "count": 90,
+            "dependencies": [],
+            "direction": "after",
+            "event": "the day on which the designated operator becomes a member of a class of operators that is set out in Schedule 2",
+            "excerpt": "within 90 days after the day on which the designated operator becomes a member of a class of operators that is set out in Schedule 2",
+            "quantity": "days",
+            "span": [
+              30,
+              162
+            ]
+          }
+        ],
+        "needs_evidence": false,
+        "original": "comparison",
+        "title": "Critical Cyber Systems Protection Act"
+      },
+      {
+        "clauses": [
+          {
+            "comparison": "<=",
+            "count": 90,
+            "dependencies": [],
+            "direction": "after",
+            "event": "the day on which the notice is received",
+            "excerpt": "within 90 days after the day on which the notice is received",
+            "quantity": "days",
+            "span": [
+              319,
+              379
+            ]
+          }
+        ],
+        "needs_evidence": false,
+        "original": "comparison",
+        "title": "Canada Oil and Gas Operations Act"
+      },
+      {
+        "clauses": [
+          {
+            "comparison": "<=",
+            "count": 90,
+            "dependencies": [],
+            "direction": "after",
+            "event": "its seizure",
+            "excerpt": "within 90 days after its seizure",
+            "quantity": "days",
+            "span": [
+              302,
+              334
+            ]
+          }
+        ],
+        "needs_evidence": false,
+        "original": "refused",
+        "title": "Canada National Marine Conservation Areas Act"
+      },
+      {
+        "clauses": [
+          {
+            "comparison": "<=",
+            "count": 30,
+            "dependencies": [
+              "longer period"
+            ],
+            "direction": "after",
+            "event": "the day on which it is served",
+            "excerpt": "within 30 days after the day on which it is served",
+            "quantity": "days",
+            "span": [
+              55,
+              105
+            ]
+          }
+        ],
+        "needs_evidence": true,
+        "original": "comparison",
+        "title": "Nuclear Safety and Control Act"
+      },
+      {
+        "clauses": [],
+        "needs_evidence": true,
+        "original": "refused",
+        "title": "Canadian Agricultural Loans Act"
+      },
+      {
+        "clauses": [
+          {
+            "comparison": "<=",
+            "count": 90,
+            "dependencies": [],
+            "direction": "after",
+            "event": "the day on which this Division comes into force",
+            "excerpt": "within 90 days after the day on which this Division comes into force",
+            "quantity": "days",
+            "span": [
+              127,
+              195
+            ]
+          }
+        ],
+        "needs_evidence": false,
+        "original": "comparison",
+        "title": "Budget Implementation Act, 2021, No. 1"
+      },
+      {
+        "clauses": [
+          {
+            "comparison": "<=",
+            "count": 30,
+            "dependencies": [],
+            "direction": "after",
+            "event": "the day on which it receives the report",
+            "excerpt": "within 30 days after the day on which it receives the report",
+            "quantity": "days",
+            "span": [
+              30,
+              90
+            ]
+          }
+        ],
+        "needs_evidence": false,
+        "original": "comparison",
+        "title": "Financial Administration Act"
+      },
+      {
+        "clauses": [
+          {
+            "comparison": "<=",
+            "count": 30,
+            "dependencies": [],
+            "direction": "after",
+            "event": "the day on which it receives the proposal",
+            "excerpt": "within 30 days after the day on which it receives the proposal",
+            "quantity": "days",
+            "span": [
+              37,
+              99
+            ]
+          }
+        ],
+        "needs_evidence": false,
+        "original": "comparison",
+        "title": "Security Screening Services Commercialization Act"
+      },
+      {
+        "clauses": [
+          {
+            "comparison": "<=",
+            "count": 15,
+            "dependencies": [
+              "House sitting calendar"
+            ],
+            "direction": "after",
+            "event": "the day on which he",
+            "excerpt": "on any of the first 15 days on which that House is sitting after the day on which he",
+            "quantity": "sitting_day_index",
+            "span": [
+              357,
+              441
+            ]
+          }
+        ],
+        "needs_evidence": true,
+        "original": "no_comparison",
+        "title": "Jobs and Economic Growth Act"
+      },
+      {
+        "clauses": [],
+        "needs_evidence": false,
+        "original": "comparison",
+        "title": "Corrections and Conditional Release Act"
+      },
+      {
+        "clauses": [
+          {
+            "comparison": "<=",
+            "count": 14,
+            "dependencies": [
+              "period may be extended",
+              "additional period"
+            ],
+            "direction": "after",
+            "event": "the day on which they are appointed to endeavour to mediate the matters referred to in paragraph (1)(a)",
+            "excerpt": "not more than 14 days after the day on which they are appointed to endeavour to mediate the matters referred to in paragraph (1)(a)",
+            "quantity": "days",
+            "span": [
+              64,
+              195
+            ]
+          }
+        ],
+        "needs_evidence": true,
+        "original": "comparison",
+        "title": "Port of Montreal Operations Act, 2021"
+      },
+      {
+        "clauses": [
+          {
+            "comparison": "<=",
+            "count": 15,
+            "dependencies": [
+              "House sitting calendar"
+            ],
+            "direction": "after",
+            "event": "the Minister receives the report",
+            "excerpt": "on any of the first 15 days on which that House is sitting after the Minister receives the report",
+            "quantity": "sitting_day_index",
+            "span": [
+              89,
+              186
+            ]
+          }
+        ],
+        "needs_evidence": true,
+        "original": "refused",
+        "title": "Department of Public Works and Government Services Act"
+      },
+      {
+        "clauses": [
+          {
+            "comparison": "<=",
+            "count": 15,
+            "dependencies": [
+              "House sitting calendar"
+            ],
+            "direction": "after",
+            "event": "the Minister receives the report",
+            "excerpt": "on any of the first 15 days on which that House is sitting after the Minister receives the report",
+            "quantity": "sitting_day_index",
+            "span": [
+              79,
+              176
+            ]
+          }
+        ],
+        "needs_evidence": true,
+        "original": "refused",
+        "title": "Public Health Agency of Canada Act"
+      },
+      {
+        "clauses": [
+          {
+            "comparison": "<=",
+            "count": 60,
+            "dependencies": [],
+            "direction": "after",
+            "event": "the day on which the report under subsection (2) is laid",
+            "excerpt": "Within 60 days after the day on which the report under subsection (2) is laid",
+            "quantity": "days",
+            "span": [
+              0,
+              77
+            ]
+          }
+        ],
+        "needs_evidence": false,
+        "original": "comparison",
+        "title": "National Council for Reconciliation Act"
+      },
+      {
+        "clauses": [
+          {
+            "comparison": "<=",
+            "count": 30,
+            "dependencies": [],
+            "direction": "after",
+            "event": "section 14 comes into force",
+            "excerpt": "within 30 days after section 14 comes into force",
+            "quantity": "days",
+            "span": [
+              81,
+              129
+            ]
+          }
+        ],
+        "needs_evidence": false,
+        "original": "comparison",
+        "title": "Species at Risk Act"
+      },
+      {
+        "clauses": [
+          {
+            "comparison": "<=",
+            "count": 120,
+            "dependencies": [],
+            "direction": "after",
+            "event": "the day on which he",
+            "excerpt": "within 120 days after the day on which he",
+            "quantity": "days",
+            "span": [
+              40,
+              81
+            ]
+          }
+        ],
+        "needs_evidence": false,
+        "original": "comparison",
+        "title": "Conflict of Interest Act"
+      },
+      {
+        "clauses": [
+          {
+            "comparison": "<=",
+            "count": 15,
+            "dependencies": [
+              "House sitting calendar"
+            ],
+            "direction": "after",
+            "event": "the report is completed",
+            "excerpt": "on any of the first 15 days on which that House is sitting after the report is completed",
+            "quantity": "sitting_day_index",
+            "span": [
+              379,
+              467
+            ]
+          }
+        ],
+        "needs_evidence": true,
+        "original": "refused",
+        "title": "National Strategy for Alzheimer’s Disease and Other Dementias Act"
+      },
+      {
+        "clauses": [],
+        "needs_evidence": false,
+        "original": "refused",
+        "title": "Greenhouse Gas Pollution Pricing Act"
+      },
+      {
+        "clauses": [],
+        "needs_evidence": false,
+        "original": "refused",
+        "title": "Softwood Lumber Products Export Charge Act, 2006"
+      },
+      {
+        "clauses": [],
+        "needs_evidence": false,
+        "original": "refused",
+        "title": "Courts Administration Service Act"
+      },
+      {
+        "clauses": [
+          {
+            "comparison": "<=",
+            "count": 30,
+            "dependencies": [],
+            "direction": "after",
+            "event": "the day on which the injury occurred",
+            "excerpt": "within 30 days after the day on which the injury occurred",
+            "quantity": "days",
+            "span": [
+              26,
+              83
+            ]
+          }
+        ],
+        "needs_evidence": false,
+        "original": "comparison",
+        "title": "Veterans Well-being Act"
+      },
+      {
+        "clauses": [],
+        "needs_evidence": false,
+        "original": "comparison",
+        "title": "Mackenzie Valley Resource Management Act"
+      },
+      {
+        "clauses": [],
+        "needs_evidence": false,
+        "original": "refused",
+        "title": "Extractive Sector Transparency Measures Act"
+      },
+      {
+        "clauses": [
+          {
+            "comparison": "<=",
+            "count": 10,
+            "dependencies": [
+              "further time"
+            ],
+            "direction": "after",
+            "event": "the date of the determination appealed from",
+            "excerpt": "within 10 days after the date of the determination appealed from",
+            "quantity": "days",
+            "span": [
+              49,
+              113
+            ]
+          }
+        ],
+        "needs_evidence": true,
+        "original": "comparison",
+        "title": "Canada Evidence Act"
+      },
+      {
+        "clauses": [
+          {
+            "comparison": "<=",
+            "count": 60,
+            "dependencies": [],
+            "direction": "after",
+            "event": "its entry into force",
+            "excerpt": "within 60 days after its entry into force",
+            "quantity": "days",
+            "span": [
+              184,
+              225
+            ]
+          }
+        ],
+        "needs_evidence": false,
+        "original": "comparison",
+        "title": "Canada — Kuwait Tax Agreement Act, 2002"
+      },
+      {
+        "clauses": [],
+        "needs_evidence": true,
+        "original": "refused",
+        "title": "Canada Transportation Act"
+      },
+      {
+        "clauses": [
+          {
+            "comparison": "<=",
+            "count": 15,
+            "dependencies": [],
+            "direction": "after",
+            "event": "the day on which the order is made",
+            "excerpt": "within 15 days after the day on which the order is made",
+            "quantity": "days",
+            "span": [
+              166,
+              221
+            ]
+          }
+        ],
+        "needs_evidence": false,
+        "original": "comparison",
+        "title": "Royal Canadian Mounted Police Act"
+      },
+      {
+        "clauses": [
+          {
+            "comparison": "<=",
+            "count": 30,
+            "dependencies": [
+              "House sitting calendar"
+            ],
+            "direction": "after",
+            "event": "the report is completed",
+            "excerpt": "on any of the first 30 days on which that House is sitting after the report is completed",
+            "quantity": "sitting_day_index",
+            "span": [
+              86,
+              174
+            ]
+          }
+        ],
+        "needs_evidence": true,
+        "original": "refused",
+        "title": "Canada–Indonesia Comprehensive Economic Partnership Agreement Implementation Act"
+      },
+      {
+        "clauses": [
+          {
+            "comparison": "<=",
+            "count": 10,
+            "dependencies": [],
+            "direction": "after",
+            "event": "the day on which they are notified of the suspension",
+            "excerpt": "within 10 days after the day on which they are notified of the suspension",
+            "quantity": "days",
+            "span": [
+              16,
+              89
+            ]
+          }
+        ],
+        "needs_evidence": false,
+        "original": "comparison",
+        "title": "Hazardous Materials Information Review Act"
+      },
+      {
+        "clauses": [
+          {
+            "comparison": "<=",
+            "count": 90,
+            "dependencies": [],
+            "direction": "after",
+            "event": "the end the calendar year in which the request was made",
+            "excerpt": "within 90 days after the end the calendar year in which the request was made",
+            "quantity": "days",
+            "span": [
+              79,
+              155
+            ]
+          }
+        ],
+        "needs_evidence": false,
+        "original": "comparison",
+        "title": "Canada Business Corporations Act"
+      },
+      {
+        "clauses": [
+          {
+            "comparison": "<=",
+            "count": 30,
+            "dependencies": [
+              "longer period"
+            ],
+            "direction": "after",
+            "event": "the notice is served",
+            "excerpt": "within 30 days after the notice is served",
+            "quantity": "days",
+            "span": [
+              64,
+              105
+            ]
+          }
+        ],
+        "needs_evidence": true,
+        "original": "comparison",
+        "title": "Financial Consumer Agency of Canada Act"
+      },
+      {
+        "clauses": [
+          {
+            "comparison": "<=",
+            "count": 10,
+            "dependencies": [],
+            "direction": "after",
+            "event": "the day on which the report is tabled in Parliament",
+            "excerpt": "within 10 days after the day on which the report is tabled in Parliament",
+            "quantity": "days",
+            "span": [
+              114,
+              186
+            ]
+          }
+        ],
+        "needs_evidence": false,
+        "original": "comparison",
+        "title": "Reduction of Recidivism Framework Act"
+      },
+      {
+        "clauses": [
+          {
+            "comparison": ">=",
+            "count": 14,
+            "dependencies": [
+              "shorter period"
+            ],
+            "direction": "before",
+            "event": "the day on which the issue is to be argued",
+            "excerpt": "at least 14 days before the day on which the issue is to be argued",
+            "quantity": "days",
+            "span": [
+              242,
+              308
+            ]
+          }
+        ],
+        "needs_evidence": true,
+        "original": "comparison",
+        "title": "Final Self-Government Agreement for the Tłegǫ́hłı̨ Got’įnę Act"
+      }
+    ],
+    "sitting": 17,
+    "with_clause": 62
+  },
+  "transfer": {
+    "all_day_counts": 49,
+    "changed": {
+      "REFUTED": 100
+    },
+    "compositional": {
+      "comparison": 51,
+      "no_comparison": 5,
+      "refused": 44
+    },
+    "errors": 0,
+    "exact_witness": 100,
+    "opaque": 49,
+    "same": {
+      "VERIFIED": 100
+    },
+    "strict": {
+      "refused": 100
+    }
+  }
+}

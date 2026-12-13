@@ -35,11 +35,19 @@ entry 1 holds the reproduction runs behind several items.
   cross-reference. Twenty of the 53 passing climb models
   trigger it, and the true count of dependency-carrying
   models can be higher.
-- Full statutory dependency resolution is unbuilt. There is
-  no versioned dependency graph with cycle detection and
-  replay of each target.
+- Interpretation bundles carry a versioned dependency
+  graph with cycle detection and a per-target status
+  (semantica/dependencies.py). The graph runs over the
+  dependencies a bundle declares. A dependency whose
+  target text the bundle lacks stays unresolved, and an
+  unresolved material dependency caps the bundle at the
+  local-condition scope. The certificate path has no such
+  graph; the scope guard above is still its only
+  dependency discipline.
 - Certificates carry no validity window. Amendment
-  versioning is unmodelled.
+  versioning is unmodelled. A bundle carries its own
+  effective date and authority window; certificates gain
+  neither from it.
 - Authority is modelled only inside declared bundles and
   graphs. Outside them, a certificate says nothing about
   precedent.

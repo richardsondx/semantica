@@ -26,5 +26,13 @@ Homepage = "https://github.com/richardsondx/semantica"
 [tool.setuptools.packages.find]
 include = ["semantica*"]
 
+# Runtime resources inside the package (Phase 4 packaging fix):
+# semantica/toolchains.json is read by semantica.workspace and
+# semantica.project at runtime; without this it was missing from
+# the built wheel and every installed-package doctor/workspace call
+# failed on a checkout-relative assumption.
+[tool.setuptools.package-data]
+semantica = ["*.json"]
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]

@@ -121,9 +121,25 @@ def _exporter_env(toolchain: str) -> dict:
     return env
 
 
+def exporter_location() -> dict:
+    """Where the Lean exporter is expected. The exporter binary is
+    checkout-declared: it is built from the Semantica checkout's
+    lean/export package and is NOT bundled in the installed Python
+    package. When it is absent, workspace resolution fails
+    explicitly with this location named, never silently."""
+    return {"export_dir": str(_EXPORT_DIR), "export_bin": str(_EXPORT_BIN),
+            "available": _EXPORT_BIN.exists(),
+            "checkout_present": (_EXPORT_DIR / "lakefile.lean").exists()}
+
+
 def _ensure_exporter(toolchain: str) -> str | None:
     if _EXPORT_BIN.exists():
         return str(_EXPORT_BIN)
+    if not (_EXPORT_DIR / "lakefile.lean").exists():
+        # Installed package without a checkout: there is nothing to
+        # build the exporter from. Fail explicitly (the caller names
+        # this location), do not improvise a substitute exporter.
+        return None
     lake = _elan_bin("lake")
     if lake is None:
         return None
@@ -233,7 +249,14 @@ def resolve_declaration(project_root, module: str, declaration: str,
             result.lockfile_hash = _sha256_file(manifest)
     exporter = _ensure_exporter(toolchain)
     if exporter is None:
-        result.reason = "the Lean exporter is unavailable"
+        loc = exporter_location()
+        result.reason = (
+            "the Lean exporter is unavailable: expected a built "
+            f"semantica_export at {loc['export_bin']} (built from the "
+            "Semantica checkout's lean/export package); the installed "
+            "Python package does not bundle the exporter binary, so "
+            "workspace resolution fails explicitly rather than "
+            "silently substituting another exporter")
         return result
     env = _exporter_env(toolchain)
     lean_path = _lean_path(root)
@@ -280,4 +303,5 @@ def resolve_declaration(project_root, module: str, declaration: str,
 __all__ = [
     "WORKSPACE_PROTOCOL", "WorkspaceResult", "resolve_declaration",
     "load_toolchain_matrix", "tested_consumer_toolchains",
+    "exporter_location",
 ]

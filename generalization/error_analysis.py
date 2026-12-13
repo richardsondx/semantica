@@ -194,12 +194,33 @@ def classify_pilot_failures(results):
     return records
 
 
+def classify_dependency_scope(arm, record):
+    """A verified claim on a provision whose scope the
+    climb record flags as unresolved. The case passes the
+    climb standard, so this is not a standard failure. It
+    is a scope failure: the per-case claim carries no scope
+    limit. The corpus-level climb report names the flagged
+    ids; the verdict itself does not."""
+    return _base(
+        arm, record["id"], "dependency gap",
+        f"{arm} issued a verified claim on {record['id']}. "
+        "The climb record flags this provision with an "
+        "unresolved scope guard: a local result cannot "
+        "certify the whole provision. The per-case claim "
+        "carries no scope limit, so a reader of the verdict "
+        "alone cannot see the restriction.",
+        f"{arm} verdict scope")
+
+
 def main() -> int:
     results = json.loads((HERE / "results.json").read_text())
     manifest = json.loads(
         (HERE / "splits_manifest.json").read_text())
     structure = {c["id"]: c["categories"]["structure"] for c in
                  manifest["corpora"]["benchmark100"]["cases"]}
+    dependency = {c["id"]: c["categories"]["dependency_complexity"]
+                  for c in
+                  manifest["corpora"]["benchmark100"]["cases"]}
     records = []
     for arm, data in results["arms"].items():
         for record in data["records"]:
@@ -209,6 +230,9 @@ def main() -> int:
             if failed:
                 records.append(classify_provision_failure(
                     arm, record, structure[record["id"]]))
+            if dependency[record["id"]] == "unresolved dependency" \
+                    and record["claim"] == "verified":
+                records.append(classify_dependency_scope(arm, record))
     records += classify_pilot_failures(results)
     by_class = Counter(r["classification"] for r in records)
     by_component = Counter(r["component"] for r in records)

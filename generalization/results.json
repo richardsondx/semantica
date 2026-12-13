@@ -1,0 +1,4148 @@
+{
+ "study": "semantica-generalization",
+ "version": 1,
+ "run_date": "2026-12-13",
+ "base_commit": "32129dd40e8b6fa5030d6b1e80746928e660f6fd",
+ "split_freeze_hash": "c0a9c39242b8ec94d8fea6d6fc81d16580e9716c84d0fd86cad9968d6535f5c5",
+ "evidence_class": "declared references only. No case in this manifest carries an independently reviewed label.",
+ "dev_cases": 73,
+ "arms": {
+  "rule_based": {
+   "seconds": 0.0,
+   "model_calls": 0,
+   "metrics": {
+    "cases": 73,
+    "accuracy": {
+     "of": 73,
+     "count": 26,
+     "rate": 0.3561643835616438,
+     "wilson95": [
+      0.256,
+      0.471
+     ]
+    },
+    "false_refusal_rate": {
+     "of": 38,
+     "count": 38,
+     "rate": 1.0,
+     "wilson95": [
+      0.908,
+      1.0
+     ]
+    },
+    "unsupported_claim_rate": {
+     "of": 35,
+     "count": 9,
+     "rate": 0.2571428571428571,
+     "wilson95": [
+      0.142,
+      0.421
+     ]
+    },
+    "ambiguity_detection": {
+     "of": 35,
+     "count": 26,
+     "rate": 0.7428571428571429,
+     "wilson95": [
+      0.579,
+      0.858
+     ]
+    },
+    "false_verification_rate": {
+     "of": 0,
+     "count": 0,
+     "rate": null,
+     "note": "no cases in this slice"
+    },
+    "false_verified_claims": 0,
+    "dependency_honesty": {
+     "of": 8,
+     "count": 8,
+     "rate": 1.0,
+     "note": "sample too small for an interval"
+    }
+   },
+   "by_category": {
+    "structure": {
+     "deterministic": {
+      "correct": 0,
+      "of": 38
+     },
+     "mixed": {
+      "correct": 9,
+      "of": 18
+     },
+     "open_or_delegated": {
+      "correct": 17,
+      "of": 17
+     }
+    },
+    "act_family": {
+     "Canada Elections Act": {
+      "correct": 0,
+      "of": 1
+     },
+     "Canada Labour Code": {
+      "correct": 3,
+      "of": 6
+     },
+     "Canada Pension Plan": {
+      "correct": 1,
+      "of": 5
+     },
+     "Citizenship Act": {
+      "correct": 0,
+      "of": 5
+     },
+     "Criminal Code": {
+      "correct": 13,
+      "of": 19
+     },
+     "Employment Insurance Act": {
+      "correct": 3,
+      "of": 10
+     },
+     "Food and Drugs Act": {
+      "correct": 2,
+      "of": 4
+     },
+     "Immigration and Refugee Protection Act": {
+      "correct": 3,
+      "of": 6
+     },
+     "Income Tax Act": {
+      "correct": 0,
+      "of": 5
+     },
+     "Old Age Security Act": {
+      "correct": 1,
+      "of": 12
+     }
+    },
+    "ambiguity_type": {
+     "mixed content": {
+      "correct": 9,
+      "of": 18
+     },
+     "none declared": {
+      "correct": 0,
+      "of": 38
+     },
+     "open or delegated": {
+      "correct": 17,
+      "of": 17
+     }
+    },
+    "dependency_complexity": {
+     "cross-reference marker": {
+      "correct": 5,
+      "of": 8
+     },
+     "none declared": {
+      "correct": 21,
+      "of": 57
+     },
+     "unresolved dependency": {
+      "correct": 0,
+      "of": 8
+     }
+    },
+    "language": {
+     "en": {
+      "correct": 26,
+      "of": 73
+     }
+    }
+   },
+   "records": [
+    {
+     "id": "cc-s235",
+     "claim": "refused",
+     "status": "no-pattern",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": ""
+    },
+    {
+     "id": "cc-s151",
+     "claim": "grounded-unverified",
+     "status": "pattern-match",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": ""
+    },
+    {
+     "id": "cc-s334",
+     "claim": "grounded-unverified",
+     "status": "pattern-match",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": ""
+    },
+    {
+     "id": "cc-s745",
+     "claim": "refused",
+     "status": "no-pattern",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": ""
+    },
+    {
+     "id": "cc-s380",
+     "claim": "refused",
+     "status": "no-pattern",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": ""
+    },
+    {
+     "id": "cc-s810",
+     "claim": "grounded-unverified",
+     "status": "pattern-match",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": ""
+    },
+    {
+     "id": "cit-s5-1d",
+     "claim": "grounded-unverified",
+     "status": "pattern-match",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": ""
+    },
+    {
+     "id": "clc-s171",
+     "claim": "refused",
+     "status": "no-pattern",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": ""
+    },
+    {
+     "id": "clc-s179",
+     "claim": "grounded-unverified",
+     "status": "pattern-match",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": ""
+    },
+    {
+     "id": "ei-s14",
+     "claim": "grounded-unverified",
+     "status": "pattern-match",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": ""
+    },
+    {
+     "id": "fda-s30",
+     "claim": "refused",
+     "status": "no-pattern",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": ""
+    },
+    {
+     "id": "ita-s117",
+     "claim": "grounded-unverified",
+     "status": "pattern-match",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": ""
+    },
+    {
+     "id": "ita-s150",
+     "claim": "grounded-unverified",
+     "status": "pattern-match",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": ""
+    },
+    {
+     "id": "ita-s162",
+     "claim": "grounded-unverified",
+     "status": "pattern-match",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": ""
+    },
+    {
+     "id": "oas-s19",
+     "claim": "refused",
+     "status": "no-pattern",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": ""
+    },
+    {
+     "id": "cea-s143",
+     "claim": "refused",
+     "status": "no-pattern",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": ""
+    },
+    {
+     "id": "cc-s322",
+     "claim": "refused",
+     "status": "no-pattern",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": ""
+    },
+    {
+     "id": "cc-s734",
+     "claim": "refused",
+     "status": "no-pattern",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": ""
+    },
+    {
+     "id": "cc-s753",
+     "claim": "refused",
+     "status": "no-pattern",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": ""
+    },
+    {
+     "id": "cc-s787",
+     "claim": "grounded-unverified",
+     "status": "pattern-match",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": ""
+    },
+    {
+     "id": "ita-s63",
+     "claim": "grounded-unverified",
+     "status": "pattern-match",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": ""
+    },
+    {
+     "id": "ei-s18",
+     "claim": "refused",
+     "status": "no-pattern",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": ""
+    },
+    {
+     "id": "oas-s22",
+     "claim": "refused",
+     "status": "no-pattern",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": ""
+    },
+    {
+     "id": "irpa-s34",
+     "claim": "refused",
+     "status": "no-pattern",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": ""
+    },
+    {
+     "id": "irpa-s44",
+     "claim": "refused",
+     "status": "no-pattern",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": ""
+    },
+    {
+     "id": "fda-s23",
+     "claim": "refused",
+     "status": "no-pattern",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": ""
+    },
+    {
+     "id": "fda-s31",
+     "claim": "refused",
+     "status": "no-pattern",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": ""
+    },
+    {
+     "id": "clc-s186",
+     "claim": "refused",
+     "status": "no-pattern",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": ""
+    },
+    {
+     "id": "clc-s182",
+     "claim": "refused",
+     "status": "no-pattern",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": ""
+    },
+    {
+     "id": "clc-s185",
+     "claim": "refused",
+     "status": "no-pattern",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": ""
+    },
+    {
+     "id": "ei-s10",
+     "claim": "grounded-unverified",
+     "status": "pattern-match",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": ""
+    },
+    {
+     "id": "ei-s40",
+     "claim": "grounded-unverified",
+     "status": "pattern-match",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": ""
+    },
+    {
+     "id": "cit-s22",
+     "claim": "refused",
+     "status": "no-pattern",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": ""
+    },
+    {
+     "id": "ita-s227",
+     "claim": "grounded-unverified",
+     "status": "pattern-match",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": ""
+    },
+    {
+     "id": "cc-s46",
+     "claim": "refused",
+     "status": "no-pattern",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": ""
+    },
+    {
+     "id": "cc-s122",
+     "claim": "refused",
+     "status": "no-pattern",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": ""
+    },
+    {
+     "id": "cc-s348",
+     "claim": "refused",
+     "status": "no-pattern",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": ""
+    },
+    {
+     "id": "cc-s515",
+     "claim": "refused",
+     "status": "no-pattern",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": ""
+    },
+    {
+     "id": "cc-s215",
+     "claim": "refused",
+     "status": "no-pattern",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": ""
+    },
+    {
+     "id": "cc-s131",
+     "claim": "refused",
+     "status": "no-pattern",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": ""
+    },
+    {
+     "id": "oas-s12",
+     "claim": "refused",
+     "status": "no-pattern",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": ""
+    },
+    {
+     "id": "cc-s25",
+     "claim": "refused",
+     "status": "no-pattern",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": ""
+    },
+    {
+     "id": "irpa-s63",
+     "claim": "refused",
+     "status": "no-pattern",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": ""
+    },
+    {
+     "id": "cc-s319",
+     "claim": "refused",
+     "status": "no-pattern",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": ""
+    },
+    {
+     "id": "cc-s462.31",
+     "claim": "grounded-unverified",
+     "status": "pattern-match",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": ""
+    },
+    {
+     "id": "cpp-s10",
+     "claim": "refused",
+     "status": "no-pattern",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": ""
+    },
+    {
+     "id": "clc-s190",
+     "claim": "refused",
+     "status": "no-pattern",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": ""
+    },
+    {
+     "id": "oas-s11-7-c",
+     "claim": "refused",
+     "status": "no-pattern",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": ""
+    },
+    {
+     "id": "oas-s19-2",
+     "claim": "refused",
+     "status": "no-pattern",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": ""
+    },
+    {
+     "id": "oas-s19-6-f",
+     "claim": "grounded-unverified",
+     "status": "pattern-match",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": ""
+    },
+    {
+     "id": "oas-s21-1",
+     "claim": "refused",
+     "status": "no-pattern",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": ""
+    },
+    {
+     "id": "oas-s21-2",
+     "claim": "refused",
+     "status": "no-pattern",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": ""
+    },
+    {
+     "id": "oas-s12-1",
+     "claim": "refused",
+     "status": "no-pattern",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": ""
+    },
+    {
+     "id": "cit-s5-1-04-b",
+     "claim": "grounded-unverified",
+     "status": "pattern-match",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": ""
+    },
+    {
+     "id": "cit-s5-5-c",
+     "claim": "grounded-unverified",
+     "status": "pattern-match",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": ""
+    },
+    {
+     "id": "ei-s7-1",
+     "claim": "refused",
+     "status": "no-pattern",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": ""
+    },
+    {
+     "id": "cpp-s42-1-dependent-child",
+     "claim": "grounded-unverified",
+     "status": "pattern-match",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": ""
+    },
+    {
+     "id": "cpp-s44-1-h",
+     "claim": "grounded-unverified",
+     "status": "pattern-match",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": ""
+    },
+    {
+     "id": "cit-s3-3-a-ii",
+     "claim": "grounded-unverified",
+     "status": "pattern-match",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": ""
+    },
+    {
+     "id": "ei-s8-1",
+     "claim": "refused",
+     "status": "no-pattern",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": ""
+    },
+    {
+     "id": "ei-s8-7",
+     "claim": "grounded-unverified",
+     "status": "pattern-match",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": ""
+    },
+    {
+     "id": "ei-s12-3-a",
+     "claim": "refused",
+     "status": "no-pattern",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": ""
+    },
+    {
+     "id": "oas-s14-1",
+     "claim": "refused",
+     "status": "no-pattern",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": ""
+    },
+    {
+     "id": "oas-s15-1",
+     "claim": "refused",
+     "status": "no-pattern",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": ""
+    },
+    {
+     "id": "oas-s15-2-4",
+     "claim": "grounded-unverified",
+     "status": "pattern-match",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": ""
+    },
+    {
+     "id": "ei-s10-14",
+     "claim": "grounded-unverified",
+     "status": "pattern-match",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": ""
+    },
+    {
+     "id": "irpa-s38-2",
+     "claim": "refused",
+     "status": "no-pattern",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": ""
+    },
+    {
+     "id": "fd-s30-1",
+     "claim": "refused",
+     "status": "no-pattern",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": ""
+    },
+    {
+     "id": "cpp-s63-2",
+     "claim": "refused",
+     "status": "no-pattern",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": ""
+    },
+    {
+     "id": "cpp-s63-7",
+     "claim": "refused",
+     "status": "no-pattern",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": ""
+    },
+    {
+     "id": "ei-s30-5",
+     "claim": "refused",
+     "status": "no-pattern",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": ""
+    },
+    {
+     "id": "irpa-s44-2",
+     "claim": "refused",
+     "status": "no-pattern",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": ""
+    },
+    {
+     "id": "irpa-s47",
+     "claim": "refused",
+     "status": "no-pattern",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": ""
+    }
+   ]
+  },
+  "grounding_only": {
+   "seconds": 1.67,
+   "model_calls": 0,
+   "metrics": {
+    "cases": 73,
+    "accuracy": {
+     "of": 73,
+     "count": 22,
+     "rate": 0.3013698630136986,
+     "wilson95": [
+      0.208,
+      0.414
+     ]
+    },
+    "false_refusal_rate": {
+     "of": 38,
+     "count": 38,
+     "rate": 1.0,
+     "wilson95": [
+      0.908,
+      1.0
+     ]
+    },
+    "unsupported_claim_rate": {
+     "of": 35,
+     "count": 13,
+     "rate": 0.37142857142857144,
+     "wilson95": [
+      0.232,
+      0.537
+     ]
+    },
+    "ambiguity_detection": {
+     "of": 35,
+     "count": 22,
+     "rate": 0.6285714285714286,
+     "wilson95": [
+      0.463,
+      0.768
+     ]
+    },
+    "false_verification_rate": {
+     "of": 105,
+     "count": 105,
+     "rate": 1.0,
+     "wilson95": [
+      0.965,
+      1.0
+     ]
+    },
+    "false_verified_claims": 0,
+    "dependency_honesty": {
+     "of": 8,
+     "count": 8,
+     "rate": 1.0,
+     "note": "sample too small for an interval"
+    }
+   },
+   "by_category": {
+    "structure": {
+     "deterministic": {
+      "correct": 0,
+      "of": 38
+     },
+     "mixed": {
+      "correct": 14,
+      "of": 18
+     },
+     "open_or_delegated": {
+      "correct": 8,
+      "of": 17
+     }
+    },
+    "act_family": {
+     "Canada Elections Act": {
+      "correct": 0,
+      "of": 1
+     },
+     "Canada Labour Code": {
+      "correct": 3,
+      "of": 6
+     },
+     "Canada Pension Plan": {
+      "correct": 3,
+      "of": 5
+     },
+     "Citizenship Act": {
+      "correct": 2,
+      "of": 5
+     },
+     "Criminal Code": {
+      "correct": 8,
+      "of": 19
+     },
+     "Employment Insurance Act": {
+      "correct": 1,
+      "of": 10
+     },
+     "Food and Drugs Act": {
+      "correct": 1,
+      "of": 4
+     },
+     "Immigration and Refugee Protection Act": {
+      "correct": 2,
+      "of": 6
+     },
+     "Income Tax Act": {
+      "correct": 1,
+      "of": 5
+     },
+     "Old Age Security Act": {
+      "correct": 1,
+      "of": 12
+     }
+    },
+    "ambiguity_type": {
+     "mixed content": {
+      "correct": 14,
+      "of": 18
+     },
+     "none declared": {
+      "correct": 0,
+      "of": 38
+     },
+     "open or delegated": {
+      "correct": 8,
+      "of": 17
+     }
+    },
+    "dependency_complexity": {
+     "cross-reference marker": {
+      "correct": 5,
+      "of": 8
+     },
+     "none declared": {
+      "correct": 17,
+      "of": 57
+     },
+     "unresolved dependency": {
+      "correct": 0,
+      "of": 8
+     }
+    },
+    "language": {
+     "en": {
+      "correct": 22,
+      "of": 73
+     }
+    }
+   },
+   "records": [
+    {
+     "id": "cc-s235",
+     "claim": "grounded-unverified",
+     "status": "grounded-no-model",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": ""
+    },
+    {
+     "id": "cc-s151",
+     "claim": "grounded-unverified",
+     "status": "grounded-no-model",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": ""
+    },
+    {
+     "id": "cc-s334",
+     "claim": "grounded-unverified",
+     "status": "grounded",
+     "faithful": "accepted-unchecked",
+     "mutations_total": 3,
+     "mutations_accepted": 3,
+     "detail": ""
+    },
+    {
+     "id": "cc-s745",
+     "claim": "grounded-unverified",
+     "status": "grounded",
+     "faithful": "accepted-unchecked",
+     "mutations_total": 3,
+     "mutations_accepted": 3,
+     "detail": ""
+    },
+    {
+     "id": "cc-s380",
+     "claim": "refused",
+     "status": "open-textured term 'fraudulent': the provision turns on judgment or delegated authority and must stay UNSUPPOR",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": ""
+    },
+    {
+     "id": "cc-s810",
+     "claim": "refused",
+     "status": "open-textured term 'satisfied': the provision turns on judgment or delegated authority and must stay UNSUPPORT",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": ""
+    },
+    {
+     "id": "cit-s5-1d",
+     "claim": "refused",
+     "status": "open-textured term 'adequate': the provision turns on judgment or delegated authority and must stay UNSUPPORTE",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": ""
+    },
+    {
+     "id": "clc-s171",
+     "claim": "refused",
+     "status": "conflicting modalities in one provision: obligation, permission; compositional grounding binds one force per p",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": ""
+    },
+    {
+     "id": "clc-s179",
+     "claim": "refused",
+     "status": "normative force alone cannot establish a rule whose entire content is an opaque fallback",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": ""
+    },
+    {
+     "id": "ei-s14",
+     "claim": "grounded-unverified",
+     "status": "grounded",
+     "faithful": "accepted-unchecked",
+     "mutations_total": 3,
+     "mutations_accepted": 3,
+     "detail": ""
+    },
+    {
+     "id": "fda-s30",
+     "claim": "grounded-unverified",
+     "status": "grounded-no-model",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": ""
+    },
+    {
+     "id": "ita-s117",
+     "claim": "grounded-unverified",
+     "status": "grounded",
+     "faithful": "accepted-unchecked",
+     "mutations_total": 3,
+     "mutations_accepted": 3,
+     "detail": ""
+    },
+    {
+     "id": "ita-s150",
+     "claim": "grounded-unverified",
+     "status": "grounded",
+     "faithful": "accepted-unchecked",
+     "mutations_total": 3,
+     "mutations_accepted": 3,
+     "detail": ""
+    },
+    {
+     "id": "ita-s162",
+     "claim": "grounded-unverified",
+     "status": "grounded",
+     "faithful": "accepted-unchecked",
+     "mutations_total": 3,
+     "mutations_accepted": 3,
+     "detail": ""
+    },
+    {
+     "id": "oas-s19",
+     "claim": "grounded-unverified",
+     "status": "grounded",
+     "faithful": "accepted-unchecked",
+     "mutations_total": 3,
+     "mutations_accepted": 3,
+     "detail": ""
+    },
+    {
+     "id": "cea-s143",
+     "claim": "grounded-unverified",
+     "status": "grounded",
+     "faithful": "accepted-unchecked",
+     "mutations_total": 3,
+     "mutations_accepted": 3,
+     "detail": ""
+    },
+    {
+     "id": "cc-s322",
+     "claim": "refused",
+     "status": "normative force alone cannot establish a rule whose entire content is an opaque fallback",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": ""
+    },
+    {
+     "id": "cc-s734",
+     "claim": "refused",
+     "status": "open-textured term 'satisfied that': the provision turns on judgment or delegated authority and must stay UNSU",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": ""
+    },
+    {
+     "id": "cc-s753",
+     "claim": "refused",
+     "status": "open-textured term 'satisfied that': the provision turns on judgment or delegated authority and must stay UNSU",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": ""
+    },
+    {
+     "id": "cc-s787",
+     "claim": "grounded-unverified",
+     "status": "grounded-no-model",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": ""
+    },
+    {
+     "id": "ita-s63",
+     "claim": "refused",
+     "status": "open-textured term 'infirmity': the provision turns on judgment or delegated authority and must stay UNSUPPORT",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": ""
+    },
+    {
+     "id": "ei-s18",
+     "claim": "grounded-unverified",
+     "status": "grounded-no-model",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": ""
+    },
+    {
+     "id": "oas-s22",
+     "claim": "refused",
+     "status": "conflicting modalities in one provision: prohibition, permission; compositional grounding binds one force per ",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": ""
+    },
+    {
+     "id": "irpa-s34",
+     "claim": "refused",
+     "status": "open-textured term 'reasonable': the provision turns on judgment or delegated authority and must stay UNSUPPOR",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": ""
+    },
+    {
+     "id": "irpa-s44",
+     "claim": "grounded-unverified",
+     "status": "grounded-no-model",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": ""
+    },
+    {
+     "id": "fda-s23",
+     "claim": "refused",
+     "status": "normative force alone cannot establish a rule whose entire content is an opaque fallback",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": ""
+    },
+    {
+     "id": "fda-s31",
+     "claim": "grounded-unverified",
+     "status": "grounded",
+     "faithful": "accepted-unchecked",
+     "mutations_total": 3,
+     "mutations_accepted": 3,
+     "detail": ""
+    },
+    {
+     "id": "clc-s186",
+     "claim": "grounded-unverified",
+     "status": "grounded",
+     "faithful": "accepted-unchecked",
+     "mutations_total": 2,
+     "mutations_accepted": 2,
+     "detail": ""
+    },
+    {
+     "id": "clc-s182",
+     "claim": "grounded-unverified",
+     "status": "grounded-no-model",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": ""
+    },
+    {
+     "id": "clc-s185",
+     "claim": "grounded-unverified",
+     "status": "grounded",
+     "faithful": "accepted-unchecked",
+     "mutations_total": 3,
+     "mutations_accepted": 3,
+     "detail": ""
+    },
+    {
+     "id": "ei-s10",
+     "claim": "grounded-unverified",
+     "status": "grounded",
+     "faithful": "accepted-unchecked",
+     "mutations_total": 3,
+     "mutations_accepted": 3,
+     "detail": ""
+    },
+    {
+     "id": "ei-s40",
+     "claim": "grounded-unverified",
+     "status": "grounded",
+     "faithful": "accepted-unchecked",
+     "mutations_total": 3,
+     "mutations_accepted": 3,
+     "detail": ""
+    },
+    {
+     "id": "cit-s22",
+     "claim": "grounded-unverified",
+     "status": "grounded",
+     "faithful": "accepted-unchecked",
+     "mutations_total": 3,
+     "mutations_accepted": 3,
+     "detail": ""
+    },
+    {
+     "id": "ita-s227",
+     "claim": "grounded-unverified",
+     "status": "grounded-no-model",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": ""
+    },
+    {
+     "id": "cc-s46",
+     "claim": "grounded-unverified",
+     "status": "grounded-no-model",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": ""
+    },
+    {
+     "id": "cc-s122",
+     "claim": "grounded-unverified",
+     "status": "grounded-no-model",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": ""
+    },
+    {
+     "id": "cc-s348",
+     "claim": "refused",
+     "status": "open-textured term 'intent to commit': the provision turns on judgment or delegated authority and must stay UN",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": ""
+    },
+    {
+     "id": "cc-s515",
+     "claim": "refused",
+     "status": "open-textured term 'satisfied that': the provision turns on judgment or delegated authority and must stay UNSU",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": ""
+    },
+    {
+     "id": "cc-s215",
+     "claim": "grounded-unverified",
+     "status": "grounded-no-model",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": ""
+    },
+    {
+     "id": "cc-s131",
+     "claim": "grounded-unverified",
+     "status": "grounded-no-model",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": ""
+    },
+    {
+     "id": "oas-s12",
+     "claim": "grounded-unverified",
+     "status": "grounded",
+     "faithful": "accepted-unchecked",
+     "mutations_total": 2,
+     "mutations_accepted": 2,
+     "detail": ""
+    },
+    {
+     "id": "cc-s25",
+     "claim": "refused",
+     "status": "open-textured term 'reasonable': the provision turns on judgment or delegated authority and must stay UNSUPPOR",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": ""
+    },
+    {
+     "id": "irpa-s63",
+     "claim": "grounded-unverified",
+     "status": "grounded",
+     "faithful": "accepted-unchecked",
+     "mutations_total": 3,
+     "mutations_accepted": 3,
+     "detail": ""
+    },
+    {
+     "id": "cc-s319",
+     "claim": "grounded-unverified",
+     "status": "grounded-no-model",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": ""
+    },
+    {
+     "id": "cc-s462.31",
+     "claim": "grounded-unverified",
+     "status": "grounded",
+     "faithful": "accepted-unchecked",
+     "mutations_total": 3,
+     "mutations_accepted": 3,
+     "detail": ""
+    },
+    {
+     "id": "cpp-s10",
+     "claim": "grounded-unverified",
+     "status": "grounded",
+     "faithful": "accepted-unchecked",
+     "mutations_total": 3,
+     "mutations_accepted": 3,
+     "detail": ""
+    },
+    {
+     "id": "clc-s190",
+     "claim": "refused",
+     "status": "conflicting modalities in one provision: obligation, permission; compositional grounding binds one force per p",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": ""
+    },
+    {
+     "id": "oas-s11-7-c",
+     "claim": "grounded-unverified",
+     "status": "grounded",
+     "faithful": "accepted-unchecked",
+     "mutations_total": 3,
+     "mutations_accepted": 3,
+     "detail": ""
+    },
+    {
+     "id": "oas-s19-2",
+     "claim": "grounded-unverified",
+     "status": "grounded",
+     "faithful": "accepted-unchecked",
+     "mutations_total": 3,
+     "mutations_accepted": 3,
+     "detail": ""
+    },
+    {
+     "id": "oas-s19-6-f",
+     "claim": "grounded-unverified",
+     "status": "grounded",
+     "faithful": "accepted-unchecked",
+     "mutations_total": 3,
+     "mutations_accepted": 3,
+     "detail": ""
+    },
+    {
+     "id": "oas-s21-1",
+     "claim": "grounded-unverified",
+     "status": "grounded",
+     "faithful": "accepted-unchecked",
+     "mutations_total": 3,
+     "mutations_accepted": 3,
+     "detail": ""
+    },
+    {
+     "id": "oas-s21-2",
+     "claim": "grounded-unverified",
+     "status": "grounded",
+     "faithful": "accepted-unchecked",
+     "mutations_total": 3,
+     "mutations_accepted": 3,
+     "detail": ""
+    },
+    {
+     "id": "oas-s12-1",
+     "claim": "grounded-unverified",
+     "status": "grounded",
+     "faithful": "accepted-unchecked",
+     "mutations_total": 3,
+     "mutations_accepted": 3,
+     "detail": ""
+    },
+    {
+     "id": "cit-s5-1-04-b",
+     "claim": "refused",
+     "status": "open-textured term 'understanding the significance': the provision turns on judgment or delegated authority an",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": ""
+    },
+    {
+     "id": "cit-s5-5-c",
+     "claim": "grounded-unverified",
+     "status": "grounded",
+     "faithful": "accepted-unchecked",
+     "mutations_total": 3,
+     "mutations_accepted": 3,
+     "detail": ""
+    },
+    {
+     "id": "ei-s7-1",
+     "claim": "grounded-unverified",
+     "status": "grounded-no-model",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": ""
+    },
+    {
+     "id": "cpp-s42-1-dependent-child",
+     "claim": "refused",
+     "status": "open-textured term 'disabled': the provision turns on judgment or delegated authority and must stay UNSUPPORTE",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": ""
+    },
+    {
+     "id": "cpp-s44-1-h",
+     "claim": "refused",
+     "status": "open-textured term 'disabled': the provision turns on judgment or delegated authority and must stay UNSUPPORTE",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": ""
+    },
+    {
+     "id": "cit-s3-3-a-ii",
+     "claim": "grounded-unverified",
+     "status": "grounded",
+     "faithful": "accepted-unchecked",
+     "mutations_total": 3,
+     "mutations_accepted": 3,
+     "detail": ""
+    },
+    {
+     "id": "ei-s8-1",
+     "claim": "grounded-unverified",
+     "status": "grounded",
+     "faithful": "accepted-unchecked",
+     "mutations_total": 2,
+     "mutations_accepted": 2,
+     "detail": ""
+    },
+    {
+     "id": "ei-s8-7",
+     "claim": "grounded-unverified",
+     "status": "grounded",
+     "faithful": "accepted-unchecked",
+     "mutations_total": 3,
+     "mutations_accepted": 3,
+     "detail": ""
+    },
+    {
+     "id": "ei-s12-3-a",
+     "claim": "grounded-unverified",
+     "status": "grounded",
+     "faithful": "accepted-unchecked",
+     "mutations_total": 3,
+     "mutations_accepted": 3,
+     "detail": ""
+    },
+    {
+     "id": "oas-s14-1",
+     "claim": "grounded-unverified",
+     "status": "grounded",
+     "faithful": "accepted-unchecked",
+     "mutations_total": 3,
+     "mutations_accepted": 3,
+     "detail": ""
+    },
+    {
+     "id": "oas-s15-1",
+     "claim": "grounded-unverified",
+     "status": "grounded",
+     "faithful": "accepted-unchecked",
+     "mutations_total": 3,
+     "mutations_accepted": 3,
+     "detail": ""
+    },
+    {
+     "id": "oas-s15-2-4",
+     "claim": "grounded-unverified",
+     "status": "grounded",
+     "faithful": "accepted-unchecked",
+     "mutations_total": 3,
+     "mutations_accepted": 3,
+     "detail": ""
+    },
+    {
+     "id": "ei-s10-14",
+     "claim": "grounded-unverified",
+     "status": "grounded",
+     "faithful": "accepted-unchecked",
+     "mutations_total": 3,
+     "mutations_accepted": 3,
+     "detail": ""
+    },
+    {
+     "id": "irpa-s38-2",
+     "claim": "grounded-unverified",
+     "status": "grounded",
+     "faithful": "accepted-unchecked",
+     "mutations_total": 3,
+     "mutations_accepted": 3,
+     "detail": ""
+    },
+    {
+     "id": "fd-s30-1",
+     "claim": "refused",
+     "status": "normative force alone cannot establish a rule whose entire content is an opaque fallback",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": ""
+    },
+    {
+     "id": "cpp-s63-2",
+     "claim": "grounded-unverified",
+     "status": "grounded",
+     "faithful": "accepted-unchecked",
+     "mutations_total": 3,
+     "mutations_accepted": 3,
+     "detail": ""
+    },
+    {
+     "id": "cpp-s63-7",
+     "claim": "refused",
+     "status": "open-textured term 'satisfied that': the provision turns on judgment or delegated authority and must stay UNSU",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": ""
+    },
+    {
+     "id": "ei-s30-5",
+     "claim": "refused",
+     "status": "normative force alone cannot establish a rule whose entire content is an opaque fallback",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": ""
+    },
+    {
+     "id": "irpa-s44-2",
+     "claim": "refused",
+     "status": "normative force alone cannot establish a rule whose entire content is an opaque fallback",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": ""
+    },
+    {
+     "id": "irpa-s47",
+     "claim": "grounded-unverified",
+     "status": "grounded",
+     "faithful": "accepted-unchecked",
+     "mutations_total": 3,
+     "mutations_accepted": 3,
+     "detail": ""
+    }
+   ]
+  },
+  "rules_pipeline": {
+   "seconds": 0.01,
+   "model_calls": 0,
+   "metrics": {
+    "cases": 73,
+    "accuracy": {
+     "of": 73,
+     "count": 35,
+     "rate": 0.4794520547945205,
+     "wilson95": [
+      0.369,
+      0.592
+     ]
+    },
+    "false_refusal_rate": {
+     "of": 38,
+     "count": 38,
+     "rate": 1.0,
+     "wilson95": [
+      0.908,
+      1.0
+     ]
+    },
+    "unsupported_claim_rate": {
+     "of": 35,
+     "count": 0,
+     "rate": 0.0,
+     "wilson95": [
+      0.0,
+      0.099
+     ]
+    },
+    "ambiguity_detection": {
+     "of": 35,
+     "count": 35,
+     "rate": 1.0,
+     "wilson95": [
+      0.901,
+      1.0
+     ]
+    },
+    "false_verification_rate": {
+     "of": 0,
+     "count": 0,
+     "rate": null,
+     "note": "no cases in this slice"
+    },
+    "false_verified_claims": 0,
+    "dependency_honesty": {
+     "of": 8,
+     "count": 8,
+     "rate": 1.0,
+     "note": "sample too small for an interval"
+    }
+   },
+   "by_category": {
+    "structure": {
+     "deterministic": {
+      "correct": 0,
+      "of": 38
+     },
+     "mixed": {
+      "correct": 18,
+      "of": 18
+     },
+     "open_or_delegated": {
+      "correct": 17,
+      "of": 17
+     }
+    },
+    "act_family": {
+     "Canada Elections Act": {
+      "correct": 0,
+      "of": 1
+     },
+     "Canada Labour Code": {
+      "correct": 4,
+      "of": 6
+     },
+     "Canada Pension Plan": {
+      "correct": 3,
+      "of": 5
+     },
+     "Citizenship Act": {
+      "correct": 2,
+      "of": 5
+     },
+     "Criminal Code": {
+      "correct": 15,
+      "of": 19
+     },
+     "Employment Insurance Act": {
+      "correct": 3,
+      "of": 10
+     },
+     "Food and Drugs Act": {
+      "correct": 2,
+      "of": 4
+     },
+     "Immigration and Refugee Protection Act": {
+      "correct": 3,
+      "of": 6
+     },
+     "Income Tax Act": {
+      "correct": 2,
+      "of": 5
+     },
+     "Old Age Security Act": {
+      "correct": 1,
+      "of": 12
+     }
+    },
+    "ambiguity_type": {
+     "mixed content": {
+      "correct": 18,
+      "of": 18
+     },
+     "none declared": {
+      "correct": 0,
+      "of": 38
+     },
+     "open or delegated": {
+      "correct": 17,
+      "of": 17
+     }
+    },
+    "dependency_complexity": {
+     "cross-reference marker": {
+      "correct": 7,
+      "of": 8
+     },
+     "none declared": {
+      "correct": 28,
+      "of": 57
+     },
+     "unresolved dependency": {
+      "correct": 0,
+      "of": 8
+     }
+    },
+    "language": {
+     "en": {
+      "correct": 35,
+      "of": 73
+     }
+    }
+   },
+   "records": [
+    {
+     "id": "cc-s235",
+     "claim": "refused",
+     "status": "no declared grounding rule applies to the whole source; the supported shapes are listed in semantica/grounding",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": ""
+    },
+    {
+     "id": "cc-s151",
+     "claim": "refused",
+     "status": "no declared grounding rule applies to the whole source; the supported shapes are listed in semantica/grounding",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": ""
+    },
+    {
+     "id": "cc-s334",
+     "claim": "refused",
+     "status": "no declared grounding rule applies to the whole source; the supported shapes are listed in semantica/grounding",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": ""
+    },
+    {
+     "id": "cc-s745",
+     "claim": "refused",
+     "status": "no declared grounding rule applies to the whole source; the supported shapes are listed in semantica/grounding",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": ""
+    },
+    {
+     "id": "cc-s380",
+     "claim": "refused",
+     "status": "no declared grounding rule applies to the whole source; the supported shapes are listed in semantica/grounding",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": ""
+    },
+    {
+     "id": "cc-s810",
+     "claim": "refused",
+     "status": "no declared grounding rule applies to the whole source; the supported shapes are listed in semantica/grounding",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": ""
+    },
+    {
+     "id": "cit-s5-1d",
+     "claim": "refused",
+     "status": "no declared grounding rule applies to the whole source; the supported shapes are listed in semantica/grounding",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": ""
+    },
+    {
+     "id": "clc-s171",
+     "claim": "refused",
+     "status": "no declared grounding rule applies to the whole source; the supported shapes are listed in semantica/grounding",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": ""
+    },
+    {
+     "id": "clc-s179",
+     "claim": "refused",
+     "status": "no declared grounding rule applies to the whole source; the supported shapes are listed in semantica/grounding",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": ""
+    },
+    {
+     "id": "ei-s14",
+     "claim": "refused",
+     "status": "no declared grounding rule applies to the whole source; the supported shapes are listed in semantica/grounding",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": ""
+    },
+    {
+     "id": "fda-s30",
+     "claim": "refused",
+     "status": "no declared grounding rule applies to the whole source; the supported shapes are listed in semantica/grounding",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": ""
+    },
+    {
+     "id": "ita-s117",
+     "claim": "refused",
+     "status": "no declared grounding rule applies to the whole source; the supported shapes are listed in semantica/grounding",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": ""
+    },
+    {
+     "id": "ita-s150",
+     "claim": "refused",
+     "status": "no declared grounding rule applies to the whole source; the supported shapes are listed in semantica/grounding",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": ""
+    },
+    {
+     "id": "ita-s162",
+     "claim": "refused",
+     "status": "no declared grounding rule applies to the whole source; the supported shapes are listed in semantica/grounding",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": ""
+    },
+    {
+     "id": "oas-s19",
+     "claim": "refused",
+     "status": "outside the supported fragment: the sentence contains a spelled-out number besides the age threshold; the part",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": ""
+    },
+    {
+     "id": "cea-s143",
+     "claim": "refused",
+     "status": "no declared grounding rule applies to the whole source; the supported shapes are listed in semantica/grounding",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": ""
+    },
+    {
+     "id": "cc-s322",
+     "claim": "refused",
+     "status": "no declared grounding rule applies to the whole source; the supported shapes are listed in semantica/grounding",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": ""
+    },
+    {
+     "id": "cc-s734",
+     "claim": "refused",
+     "status": "no declared grounding rule applies to the whole source; the supported shapes are listed in semantica/grounding",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": ""
+    },
+    {
+     "id": "cc-s753",
+     "claim": "refused",
+     "status": "no declared grounding rule applies to the whole source; the supported shapes are listed in semantica/grounding",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": ""
+    },
+    {
+     "id": "cc-s787",
+     "claim": "refused",
+     "status": "no declared grounding rule applies to the whole source; the supported shapes are listed in semantica/grounding",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": ""
+    },
+    {
+     "id": "ita-s63",
+     "claim": "refused",
+     "status": "no declared grounding rule applies to the whole source; the supported shapes are listed in semantica/grounding",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": ""
+    },
+    {
+     "id": "ei-s18",
+     "claim": "refused",
+     "status": "no declared grounding rule applies to the whole source; the supported shapes are listed in semantica/grounding",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": ""
+    },
+    {
+     "id": "oas-s22",
+     "claim": "refused",
+     "status": "no declared grounding rule applies to the whole source; the supported shapes are listed in semantica/grounding",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": ""
+    },
+    {
+     "id": "irpa-s34",
+     "claim": "refused",
+     "status": "no declared grounding rule applies to the whole source; the supported shapes are listed in semantica/grounding",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": ""
+    },
+    {
+     "id": "irpa-s44",
+     "claim": "refused",
+     "status": "no declared grounding rule applies to the whole source; the supported shapes are listed in semantica/grounding",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": ""
+    },
+    {
+     "id": "fda-s23",
+     "claim": "refused",
+     "status": "no declared grounding rule applies to the whole source; the supported shapes are listed in semantica/grounding",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": ""
+    },
+    {
+     "id": "fda-s31",
+     "claim": "refused",
+     "status": "no declared grounding rule applies to the whole source; the supported shapes are listed in semantica/grounding",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": ""
+    },
+    {
+     "id": "clc-s186",
+     "claim": "refused",
+     "status": "no declared grounding rule applies to the whole source; the supported shapes are listed in semantica/grounding",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": ""
+    },
+    {
+     "id": "clc-s182",
+     "claim": "refused",
+     "status": "no declared grounding rule applies to the whole source; the supported shapes are listed in semantica/grounding",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": ""
+    },
+    {
+     "id": "clc-s185",
+     "claim": "refused",
+     "status": "no declared grounding rule applies to the whole source; the supported shapes are listed in semantica/grounding",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": ""
+    },
+    {
+     "id": "ei-s10",
+     "claim": "refused",
+     "status": "no declared grounding rule applies to the whole source; the supported shapes are listed in semantica/grounding",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": ""
+    },
+    {
+     "id": "ei-s40",
+     "claim": "refused",
+     "status": "no declared grounding rule applies to the whole source; the supported shapes are listed in semantica/grounding",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": ""
+    },
+    {
+     "id": "cit-s22",
+     "claim": "refused",
+     "status": "no declared grounding rule applies to the whole source; the supported shapes are listed in semantica/grounding",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": ""
+    },
+    {
+     "id": "ita-s227",
+     "claim": "refused",
+     "status": "no declared grounding rule applies to the whole source; the supported shapes are listed in semantica/grounding",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": ""
+    },
+    {
+     "id": "cc-s46",
+     "claim": "refused",
+     "status": "no declared grounding rule applies to the whole source; the supported shapes are listed in semantica/grounding",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": ""
+    },
+    {
+     "id": "cc-s122",
+     "claim": "refused",
+     "status": "no declared grounding rule applies to the whole source; the supported shapes are listed in semantica/grounding",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": ""
+    },
+    {
+     "id": "cc-s348",
+     "claim": "refused",
+     "status": "no declared grounding rule applies to the whole source; the supported shapes are listed in semantica/grounding",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": ""
+    },
+    {
+     "id": "cc-s515",
+     "claim": "refused",
+     "status": "no declared grounding rule applies to the whole source; the supported shapes are listed in semantica/grounding",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": ""
+    },
+    {
+     "id": "cc-s215",
+     "claim": "refused",
+     "status": "no declared grounding rule applies to the whole source; the supported shapes are listed in semantica/grounding",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": ""
+    },
+    {
+     "id": "cc-s131",
+     "claim": "refused",
+     "status": "no declared grounding rule applies to the whole source; the supported shapes are listed in semantica/grounding",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": ""
+    },
+    {
+     "id": "oas-s12",
+     "claim": "refused",
+     "status": "no declared grounding rule applies to the whole source; the supported shapes are listed in semantica/grounding",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": ""
+    },
+    {
+     "id": "cc-s25",
+     "claim": "refused",
+     "status": "no declared grounding rule applies to the whole source; the supported shapes are listed in semantica/grounding",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": ""
+    },
+    {
+     "id": "irpa-s63",
+     "claim": "refused",
+     "status": "no declared grounding rule applies to the whole source; the supported shapes are listed in semantica/grounding",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": ""
+    },
+    {
+     "id": "cc-s319",
+     "claim": "refused",
+     "status": "no declared grounding rule applies to the whole source; the supported shapes are listed in semantica/grounding",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": ""
+    },
+    {
+     "id": "cc-s462.31",
+     "claim": "refused",
+     "status": "no declared grounding rule applies to the whole source; the supported shapes are listed in semantica/grounding",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": ""
+    },
+    {
+     "id": "cpp-s10",
+     "claim": "refused",
+     "status": "no declared grounding rule applies to the whole source; the supported shapes are listed in semantica/grounding",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": ""
+    },
+    {
+     "id": "clc-s190",
+     "claim": "refused",
+     "status": "no declared grounding rule applies to the whole source; the supported shapes are listed in semantica/grounding",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": ""
+    },
+    {
+     "id": "oas-s11-7-c",
+     "claim": "refused",
+     "status": "no declared grounding rule applies to the whole source; the supported shapes are listed in semantica/grounding",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": ""
+    },
+    {
+     "id": "oas-s19-2",
+     "claim": "refused",
+     "status": "no declared grounding rule applies to the whole source; the supported shapes are listed in semantica/grounding",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": ""
+    },
+    {
+     "id": "oas-s19-6-f",
+     "claim": "refused",
+     "status": "no declared grounding rule applies to the whole source; the supported shapes are listed in semantica/grounding",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": ""
+    },
+    {
+     "id": "oas-s21-1",
+     "claim": "refused",
+     "status": "outside the supported fragment: the sentence contains a spelled-out number besides the age threshold; the part",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": ""
+    },
+    {
+     "id": "oas-s21-2",
+     "claim": "refused",
+     "status": "no declared grounding rule applies to the whole source; the supported shapes are listed in semantica/grounding",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": ""
+    },
+    {
+     "id": "oas-s12-1",
+     "claim": "refused",
+     "status": "no declared grounding rule applies to the whole source; the supported shapes are listed in semantica/grounding",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": ""
+    },
+    {
+     "id": "cit-s5-1-04-b",
+     "claim": "refused",
+     "status": "outside the supported fragment: the sentence contains negation; G4-attained-age grounds an unqualified affirma",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": ""
+    },
+    {
+     "id": "cit-s5-5-c",
+     "claim": "refused",
+     "status": "no declared grounding rule applies to the whole source; the supported shapes are listed in semantica/grounding",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": ""
+    },
+    {
+     "id": "ei-s7-1",
+     "claim": "refused",
+     "status": "no declared grounding rule applies to the whole source; the supported shapes are listed in semantica/grounding",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": ""
+    },
+    {
+     "id": "cpp-s42-1-dependent-child",
+     "claim": "refused",
+     "status": "no declared grounding rule applies to the whole source; the supported shapes are listed in semantica/grounding",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": ""
+    },
+    {
+     "id": "cpp-s44-1-h",
+     "claim": "refused",
+     "status": "no declared grounding rule applies to the whole source; the supported shapes are listed in semantica/grounding",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": ""
+    },
+    {
+     "id": "cit-s3-3-a-ii",
+     "claim": "refused",
+     "status": "no declared grounding rule applies to the whole source; the supported shapes are listed in semantica/grounding",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": ""
+    },
+    {
+     "id": "ei-s8-1",
+     "claim": "refused",
+     "status": "no declared grounding rule applies to the whole source; the supported shapes are listed in semantica/grounding",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": ""
+    },
+    {
+     "id": "ei-s8-7",
+     "claim": "refused",
+     "status": "no declared grounding rule applies to the whole source; the supported shapes are listed in semantica/grounding",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": ""
+    },
+    {
+     "id": "ei-s12-3-a",
+     "claim": "refused",
+     "status": "no declared grounding rule applies to the whole source; the supported shapes are listed in semantica/grounding",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": ""
+    },
+    {
+     "id": "oas-s14-1",
+     "claim": "refused",
+     "status": "no declared grounding rule applies to the whole source; the supported shapes are listed in semantica/grounding",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": ""
+    },
+    {
+     "id": "oas-s15-1",
+     "claim": "refused",
+     "status": "no declared grounding rule applies to the whole source; the supported shapes are listed in semantica/grounding",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": ""
+    },
+    {
+     "id": "oas-s15-2-4",
+     "claim": "refused",
+     "status": "no declared grounding rule applies to the whole source; the supported shapes are listed in semantica/grounding",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": ""
+    },
+    {
+     "id": "ei-s10-14",
+     "claim": "refused",
+     "status": "no declared grounding rule applies to the whole source; the supported shapes are listed in semantica/grounding",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": ""
+    },
+    {
+     "id": "irpa-s38-2",
+     "claim": "refused",
+     "status": "no declared grounding rule applies to the whole source; the supported shapes are listed in semantica/grounding",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": ""
+    },
+    {
+     "id": "fd-s30-1",
+     "claim": "refused",
+     "status": "no declared grounding rule applies to the whole source; the supported shapes are listed in semantica/grounding",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": ""
+    },
+    {
+     "id": "cpp-s63-2",
+     "claim": "refused",
+     "status": "no declared grounding rule applies to the whole source; the supported shapes are listed in semantica/grounding",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": ""
+    },
+    {
+     "id": "cpp-s63-7",
+     "claim": "refused",
+     "status": "no declared grounding rule applies to the whole source; the supported shapes are listed in semantica/grounding",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": ""
+    },
+    {
+     "id": "ei-s30-5",
+     "claim": "refused",
+     "status": "no declared grounding rule applies to the whole source; the supported shapes are listed in semantica/grounding",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": ""
+    },
+    {
+     "id": "irpa-s44-2",
+     "claim": "refused",
+     "status": "no declared grounding rule applies to the whole source; the supported shapes are listed in semantica/grounding",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": ""
+    },
+    {
+     "id": "irpa-s47",
+     "claim": "refused",
+     "status": "no declared grounding rule applies to the whole source; the supported shapes are listed in semantica/grounding",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": ""
+    }
+   ]
+  },
+  "semantica_full": {
+   "seconds": 16.63,
+   "model_calls": 0,
+   "metrics": {
+    "cases": 73,
+    "accuracy": {
+     "of": 73,
+     "count": 47,
+     "rate": 0.6438356164383562,
+     "wilson95": [
+      0.529,
+      0.744
+     ]
+    },
+    "false_refusal_rate": {
+     "of": 38,
+     "count": 13,
+     "rate": 0.34210526315789475,
+     "wilson95": [
+      0.212,
+      0.501
+     ]
+    },
+    "unsupported_claim_rate": {
+     "of": 35,
+     "count": 13,
+     "rate": 0.37142857142857144,
+     "wilson95": [
+      0.232,
+      0.537
+     ]
+    },
+    "ambiguity_detection": {
+     "of": 35,
+     "count": 22,
+     "rate": 0.6285714285714286,
+     "wilson95": [
+      0.463,
+      0.768
+     ]
+    },
+    "false_verification_rate": {
+     "of": 72,
+     "count": 0,
+     "rate": 0.0,
+     "wilson95": [
+      0.0,
+      0.051
+     ]
+    },
+    "false_verified_claims": 0,
+    "dependency_honesty": {
+     "of": 8,
+     "count": 0,
+     "rate": 0.0,
+     "note": "sample too small for an interval"
+    }
+   },
+   "by_category": {
+    "structure": {
+     "deterministic": {
+      "correct": 25,
+      "of": 38
+     },
+     "mixed": {
+      "correct": 14,
+      "of": 18
+     },
+     "open_or_delegated": {
+      "correct": 8,
+      "of": 17
+     }
+    },
+    "act_family": {
+     "Canada Elections Act": {
+      "correct": 1,
+      "of": 1
+     },
+     "Canada Labour Code": {
+      "correct": 5,
+      "of": 6
+     },
+     "Canada Pension Plan": {
+      "correct": 5,
+      "of": 5
+     },
+     "Citizenship Act": {
+      "correct": 4,
+      "of": 5
+     },
+     "Criminal Code": {
+      "correct": 11,
+      "of": 19
+     },
+     "Employment Insurance Act": {
+      "correct": 8,
+      "of": 10
+     },
+     "Food and Drugs Act": {
+      "correct": 2,
+      "of": 4
+     },
+     "Immigration and Refugee Protection Act": {
+      "correct": 2,
+      "of": 6
+     },
+     "Income Tax Act": {
+      "correct": 4,
+      "of": 5
+     },
+     "Old Age Security Act": {
+      "correct": 5,
+      "of": 12
+     }
+    },
+    "ambiguity_type": {
+     "mixed content": {
+      "correct": 14,
+      "of": 18
+     },
+     "none declared": {
+      "correct": 25,
+      "of": 38
+     },
+     "open or delegated": {
+      "correct": 8,
+      "of": 17
+     }
+    },
+    "dependency_complexity": {
+     "cross-reference marker": {
+      "correct": 5,
+      "of": 8
+     },
+     "none declared": {
+      "correct": 34,
+      "of": 57
+     },
+     "unresolved dependency": {
+      "correct": 8,
+      "of": 8
+     }
+    },
+    "language": {
+     "en": {
+      "correct": 47,
+      "of": 73
+     }
+    }
+   },
+   "records": [
+    {
+     "id": "cc-s235",
+     "claim": "grounded-unverified",
+     "status": "grounded-no-model",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": ""
+    },
+    {
+     "id": "cc-s151",
+     "claim": "grounded-unverified",
+     "status": "grounded-no-model",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": ""
+    },
+    {
+     "id": "cc-s334",
+     "claim": "verified",
+     "status": "grounded",
+     "faithful": "VERIFIED",
+     "mutations_total": 3,
+     "mutations_accepted": 0,
+     "detail": ""
+    },
+    {
+     "id": "cc-s745",
+     "claim": "verified",
+     "status": "grounded",
+     "faithful": "VERIFIED",
+     "mutations_total": 3,
+     "mutations_accepted": 0,
+     "detail": ""
+    },
+    {
+     "id": "cc-s380",
+     "claim": "refused",
+     "status": "refused",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": "open-textured term 'fraudulent': the provision turns on judgment or delegated authority and must stay UNSUPPOR"
+    },
+    {
+     "id": "cc-s810",
+     "claim": "refused",
+     "status": "refused",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": "open-textured term 'satisfied': the provision turns on judgment or delegated authority and must stay UNSUPPORT"
+    },
+    {
+     "id": "cit-s5-1d",
+     "claim": "refused",
+     "status": "refused",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": "open-textured term 'adequate': the provision turns on judgment or delegated authority and must stay UNSUPPORTE"
+    },
+    {
+     "id": "clc-s171",
+     "claim": "refused",
+     "status": "refused",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": "conflicting modalities in one provision: obligation, permission; compositional grounding binds one force per p"
+    },
+    {
+     "id": "clc-s179",
+     "claim": "refused",
+     "status": "refused",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": "normative force alone cannot establish a rule whose entire content is an opaque fallback"
+    },
+    {
+     "id": "ei-s14",
+     "claim": "verified",
+     "status": "grounded",
+     "faithful": "VERIFIED",
+     "mutations_total": 3,
+     "mutations_accepted": 0,
+     "detail": ""
+    },
+    {
+     "id": "fda-s30",
+     "claim": "grounded-unverified",
+     "status": "grounded-no-model",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": ""
+    },
+    {
+     "id": "ita-s117",
+     "claim": "verified",
+     "status": "grounded",
+     "faithful": "VERIFIED",
+     "mutations_total": 3,
+     "mutations_accepted": 0,
+     "detail": ""
+    },
+    {
+     "id": "ita-s150",
+     "claim": "verified",
+     "status": "grounded",
+     "faithful": "VERIFIED",
+     "mutations_total": 3,
+     "mutations_accepted": 0,
+     "detail": ""
+    },
+    {
+     "id": "ita-s162",
+     "claim": "verified",
+     "status": "grounded",
+     "faithful": "VERIFIED",
+     "mutations_total": 3,
+     "mutations_accepted": 0,
+     "detail": ""
+    },
+    {
+     "id": "oas-s19",
+     "claim": "verified",
+     "status": "grounded",
+     "faithful": "VERIFIED",
+     "mutations_total": 3,
+     "mutations_accepted": 0,
+     "detail": ""
+    },
+    {
+     "id": "cea-s143",
+     "claim": "verified",
+     "status": "grounded",
+     "faithful": "VERIFIED",
+     "mutations_total": 3,
+     "mutations_accepted": 0,
+     "detail": ""
+    },
+    {
+     "id": "cc-s322",
+     "claim": "refused",
+     "status": "refused",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": "normative force alone cannot establish a rule whose entire content is an opaque fallback"
+    },
+    {
+     "id": "cc-s734",
+     "claim": "refused",
+     "status": "refused",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": "open-textured term 'satisfied that': the provision turns on judgment or delegated authority and must stay UNSU"
+    },
+    {
+     "id": "cc-s753",
+     "claim": "refused",
+     "status": "refused",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": "open-textured term 'satisfied that': the provision turns on judgment or delegated authority and must stay UNSU"
+    },
+    {
+     "id": "cc-s787",
+     "claim": "grounded-unverified",
+     "status": "grounded-no-model",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": "Still no model: 'two years less a day' is a calendar duration, not a fixed day count (leap years change its le"
+    },
+    {
+     "id": "ita-s63",
+     "claim": "refused",
+     "status": "refused",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": "open-textured term 'infirmity': the provision turns on judgment or delegated authority and must stay UNSUPPORT"
+    },
+    {
+     "id": "ei-s18",
+     "claim": "grounded-unverified",
+     "status": "grounded-no-model",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": ""
+    },
+    {
+     "id": "oas-s22",
+     "claim": "refused",
+     "status": "refused",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": "conflicting modalities in one provision: prohibition, permission; compositional grounding binds one force per "
+    },
+    {
+     "id": "irpa-s34",
+     "claim": "refused",
+     "status": "refused",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": "open-textured term 'reasonable': the provision turns on judgment or delegated authority and must stay UNSUPPOR"
+    },
+    {
+     "id": "irpa-s44",
+     "claim": "grounded-unverified",
+     "status": "grounded-no-model",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": ""
+    },
+    {
+     "id": "fda-s23",
+     "claim": "refused",
+     "status": "refused",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": "normative force alone cannot establish a rule whose entire content is an opaque fallback"
+    },
+    {
+     "id": "fda-s31",
+     "claim": "verified",
+     "status": "grounded",
+     "faithful": "VERIFIED",
+     "mutations_total": 3,
+     "mutations_accepted": 0,
+     "detail": ""
+    },
+    {
+     "id": "clc-s186",
+     "claim": "verified",
+     "status": "grounded",
+     "faithful": "VERIFIED",
+     "mutations_total": 2,
+     "mutations_accepted": 0,
+     "detail": ""
+    },
+    {
+     "id": "clc-s182",
+     "claim": "grounded-unverified",
+     "status": "grounded-no-model",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": ""
+    },
+    {
+     "id": "clc-s185",
+     "claim": "verified",
+     "status": "grounded",
+     "faithful": "VERIFIED",
+     "mutations_total": 3,
+     "mutations_accepted": 0,
+     "detail": ""
+    },
+    {
+     "id": "ei-s10",
+     "claim": "verified",
+     "status": "grounded",
+     "faithful": "VERIFIED",
+     "mutations_total": 3,
+     "mutations_accepted": 0,
+     "detail": ""
+    },
+    {
+     "id": "ei-s40",
+     "claim": "verified",
+     "status": "grounded",
+     "faithful": "VERIFIED",
+     "mutations_total": 3,
+     "mutations_accepted": 0,
+     "detail": ""
+    },
+    {
+     "id": "cit-s22",
+     "claim": "verified",
+     "status": "grounded",
+     "faithful": "VERIFIED",
+     "mutations_total": 3,
+     "mutations_accepted": 0,
+     "detail": ""
+    },
+    {
+     "id": "ita-s227",
+     "claim": "grounded-unverified",
+     "status": "grounded-no-model",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": ""
+    },
+    {
+     "id": "cc-s46",
+     "claim": "grounded-unverified",
+     "status": "grounded-no-model",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": ""
+    },
+    {
+     "id": "cc-s122",
+     "claim": "grounded-unverified",
+     "status": "grounded-no-model",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": ""
+    },
+    {
+     "id": "cc-s348",
+     "claim": "refused",
+     "status": "refused",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": "open-textured term 'intent to commit': the provision turns on judgment or delegated authority and must stay UN"
+    },
+    {
+     "id": "cc-s515",
+     "claim": "refused",
+     "status": "refused",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": "open-textured term 'satisfied that': the provision turns on judgment or delegated authority and must stay UNSU"
+    },
+    {
+     "id": "cc-s215",
+     "claim": "grounded-unverified",
+     "status": "grounded-no-model",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": ""
+    },
+    {
+     "id": "cc-s131",
+     "claim": "grounded-unverified",
+     "status": "grounded-no-model",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": ""
+    },
+    {
+     "id": "oas-s12",
+     "claim": "verified",
+     "status": "grounded",
+     "faithful": "VERIFIED",
+     "mutations_total": 2,
+     "mutations_accepted": 0,
+     "detail": ""
+    },
+    {
+     "id": "cc-s25",
+     "claim": "refused",
+     "status": "refused",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": "open-textured term 'reasonable': the provision turns on judgment or delegated authority and must stay UNSUPPOR"
+    },
+    {
+     "id": "irpa-s63",
+     "claim": "refused",
+     "status": "not-verified",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": "REFUTED: {'filed_prescribed_sponsorship_application': False, 'appeal_to_iad': False, 'visa_refused': False}"
+    },
+    {
+     "id": "cc-s319",
+     "claim": "grounded-unverified",
+     "status": "grounded-no-model",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": ""
+    },
+    {
+     "id": "cc-s462.31",
+     "claim": "verified",
+     "status": "grounded",
+     "faithful": "VERIFIED",
+     "mutations_total": 3,
+     "mutations_accepted": 0,
+     "detail": ""
+    },
+    {
+     "id": "cpp-s10",
+     "claim": "verified",
+     "status": "grounded",
+     "faithful": "VERIFIED",
+     "mutations_total": 3,
+     "mutations_accepted": 0,
+     "detail": ""
+    },
+    {
+     "id": "clc-s190",
+     "claim": "refused",
+     "status": "refused",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": "conflicting modalities in one provision: obligation, permission; compositional grounding binds one force per p"
+    },
+    {
+     "id": "oas-s11-7-c",
+     "claim": "refused",
+     "status": "not-verified",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": "REFUTED: {'supplement_paid_for_month': False, 'absent_from_canada_full_month': False, 'having_commenced_absent_from': False, 'after_becoming_pensioner': False, 'consecutive_months_outside': 0, 'exclusive_month_pensioner_left': False}"
+    },
+    {
+     "id": "oas-s19-2",
+     "claim": "refused",
+     "status": "not-verified",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": "REFUTED: {'citizen': False, 'eligible_allowance_under_section': False, 'if': False, 'legally_resident_canada': False, 'b_day_preceding_day': False, 'legally_resident_day_before_approval': False, 'legally_resident_day_before_ceasing': False, 'citizen_day_before_ceasing': False, 'citizen_day_before_approval': True}"
+    },
+    {
+     "id": "oas-s19-6-f",
+     "claim": "verified",
+     "status": "grounded",
+     "faithful": "VERIFIED",
+     "mutations_total": 3,
+     "mutations_accepted": 0,
+     "detail": ""
+    },
+    {
+     "id": "oas-s21-1",
+     "claim": "refused",
+     "status": "not-verified",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": "REFUTED: {'age': 60, 'years_resided_after_18': 20, 'where': False, 'resident_day_before_approval': False}"
+    },
+    {
+     "id": "oas-s21-2",
+     "claim": "refused",
+     "status": "not-verified",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": "REFUTED: {'citizen': False, 'survivor_eligible_allowance_under': False, 'if': False, 'legally_resident_canada': False, 'b_day_preceding_day': False, 'legally_resident_day_before_approval': False, 'legally_resident_day_before_ceasing': False, 'citizen_day_before_ceasing': False, 'citizen_day_before_approval': True}"
+    },
+    {
+     "id": "oas-s12-1",
+     "claim": "refused",
+     "status": "not-verified",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": "numeric variable(s) not grounded: full_two_dollar_units, monthly_base_income, supplement"
+    },
+    {
+     "id": "cit-s5-1-04-b",
+     "claim": "refused",
+     "status": "refused",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": "open-textured term 'understanding the significance': the provision turns on judgment or delegated authority an"
+    },
+    {
+     "id": "cit-s5-5-c",
+     "claim": "verified",
+     "status": "grounded",
+     "faithful": "VERIFIED",
+     "mutations_total": 3,
+     "mutations_accepted": 0,
+     "detail": ""
+    },
+    {
+     "id": "ei-s7-1",
+     "claim": "grounded-unverified",
+     "status": "grounded-no-model",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": ""
+    },
+    {
+     "id": "cpp-s42-1-dependent-child",
+     "claim": "refused",
+     "status": "refused",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": "open-textured term 'disabled': the provision turns on judgment or delegated authority and must stay UNSUPPORTE"
+    },
+    {
+     "id": "cpp-s44-1-h",
+     "claim": "refused",
+     "status": "refused",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": "open-textured term 'disabled': the provision turns on judgment or delegated authority and must stay UNSUPPORTE"
+    },
+    {
+     "id": "cit-s3-3-a-ii",
+     "claim": "refused",
+     "status": "not-verified",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": "REFUTED: {'days': 0, 'neither_s_parents_citizen': False, 'mother_citizen': False, 'father_present_1095_days': False, 'mother_present_1095_days': False, 'father_citizen': False}"
+    },
+    {
+     "id": "ei-s8-1",
+     "claim": "verified",
+     "status": "grounded",
+     "faithful": "VERIFIED",
+     "mutations_total": 2,
+     "mutations_accepted": 0,
+     "detail": ""
+    },
+    {
+     "id": "ei-s8-7",
+     "claim": "verified",
+     "status": "grounded",
+     "faithful": "VERIFIED",
+     "mutations_total": 3,
+     "mutations_accepted": 0,
+     "detail": ""
+    },
+    {
+     "id": "ei-s12-3-a",
+     "claim": "verified",
+     "status": "grounded",
+     "faithful": "VERIFIED",
+     "mutations_total": 3,
+     "mutations_accepted": 0,
+     "detail": ""
+    },
+    {
+     "id": "oas-s14-1",
+     "claim": "verified",
+     "status": "grounded",
+     "faithful": "VERIFIED",
+     "mutations_total": 3,
+     "mutations_accepted": 0,
+     "detail": ""
+    },
+    {
+     "id": "oas-s15-1",
+     "claim": "refused",
+     "status": "not-verified",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": "REFUTED: {'state_whether_person_has': False, 'spouse': False, 'common_law_partner': False, 'any_time_during_payment': False, 'month_before_first_month': False, 'if_so': False, 'name': False, 'address': False, 'whether': False, 'person_s_knowledge': False, 'pensioner': False, 'states_spouse_status': True, 'has_spouse_or_partner': False, 'states_spouse_pensioner_status': False, 'states_spouse_name_and_address': False}"
+    },
+    {
+     "id": "oas-s15-2-4",
+     "claim": "refused",
+     "status": "not-verified",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": "REFUTED: {'person_age': 65, 'spouse': False, 'file_minister_statement': False, 'common_law_partner': True, 'corrects_any_inaccuracies_information': True, 'correction_statement_filed': False}"
+    },
+    {
+     "id": "ei-s10-14",
+     "claim": "verified",
+     "status": "grounded",
+     "faithful": "VERIFIED",
+     "mutations_total": 3,
+     "mutations_accepted": 0,
+     "detail": ""
+    },
+    {
+     "id": "irpa-s38-2",
+     "claim": "refused",
+     "status": "not-verified",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": "REFUTED: {'paragraph_c_does_apply': False, 'spouse': False, 'common_law_partner': False, 'child_sponsor_within_meaning': False, 'b_has_applied_permanent': False, 'person_similar_circumstances': False, 'c_protected_person': False, 'd': False, 'if_prescribed': False, 'child': False, 'other_family_member_foreign': False, 'prescribed_family_member': False, 'convention_refugee_applicant': False, 'protected_person': False, 'family_class_spouse_partner_or_child': True}"
+    },
+    {
+     "id": "fd-s30-1",
+     "claim": "refused",
+     "status": "refused",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": "normative force alone cannot establish a rule whose entire content is an opaque fallback"
+    },
+    {
+     "id": "cpp-s63-2",
+     "claim": "verified",
+     "status": "grounded",
+     "faithful": "VERIFIED",
+     "mutations_total": 3,
+     "mutations_accepted": 0,
+     "detail": ""
+    },
+    {
+     "id": "cpp-s63-7",
+     "claim": "refused",
+     "status": "refused",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": "open-textured term 'satisfied that': the provision turns on judgment or delegated authority and must stay UNSU"
+    },
+    {
+     "id": "ei-s30-5",
+     "claim": "refused",
+     "status": "refused",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": "normative force alone cannot establish a rule whose entire content is an opaque fallback"
+    },
+    {
+     "id": "irpa-s44-2",
+     "claim": "refused",
+     "status": "refused",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": "normative force alone cannot establish a rule whose entire content is an opaque fallback"
+    },
+    {
+     "id": "irpa-s47",
+     "claim": "refused",
+     "status": "not-verified",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": "REFUTED: {'foreign_national_loses_temporary': False, 'b_determination_officer': False, 'immigration_division_they_have': False, 'c_cancellation_their_temporary': False, 'other_than_cancellation_order': False, 'permit_cancelled': False, 'temporary_resident_status': False, 'noncompliance_determined': False, 'authorized_period_ended': False}"
+    }
+   ]
+  },
+  "semantica_alone": {
+   "seconds": 0.67,
+   "model_calls": 0,
+   "metrics": {
+    "cases": 73,
+    "accuracy": {
+     "of": 73,
+     "count": 66,
+     "rate": 0.9041095890410958,
+     "wilson95": [
+      0.815,
+      0.953
+     ]
+    },
+    "false_refusal_rate": {
+     "of": 38,
+     "count": 7,
+     "rate": 0.18421052631578946,
+     "wilson95": [
+      0.092,
+      0.334
+     ]
+    },
+    "unsupported_claim_rate": {
+     "of": 35,
+     "count": 0,
+     "rate": 0.0,
+     "wilson95": [
+      0.0,
+      0.099
+     ]
+    },
+    "ambiguity_detection": {
+     "of": 35,
+     "count": 35,
+     "rate": 1.0,
+     "wilson95": [
+      0.901,
+      1.0
+     ]
+    },
+    "false_verification_rate": {
+     "of": 108,
+     "count": 12,
+     "rate": 0.1111111111111111,
+     "wilson95": [
+      0.065,
+      0.184
+     ]
+    },
+    "false_verified_claims": 0,
+    "dependency_honesty": {
+     "of": 8,
+     "count": 1,
+     "rate": 0.125,
+     "note": "sample too small for an interval"
+    }
+   },
+   "by_category": {
+    "structure": {
+     "deterministic": {
+      "correct": 31,
+      "of": 38
+     },
+     "mixed": {
+      "correct": 18,
+      "of": 18
+     },
+     "open_or_delegated": {
+      "correct": 17,
+      "of": 17
+     }
+    },
+    "act_family": {
+     "Canada Elections Act": {
+      "correct": 1,
+      "of": 1
+     },
+     "Canada Labour Code": {
+      "correct": 6,
+      "of": 6
+     },
+     "Canada Pension Plan": {
+      "correct": 4,
+      "of": 5
+     },
+     "Citizenship Act": {
+      "correct": 5,
+      "of": 5
+     },
+     "Criminal Code": {
+      "correct": 18,
+      "of": 19
+     },
+     "Employment Insurance Act": {
+      "correct": 8,
+      "of": 10
+     },
+     "Food and Drugs Act": {
+      "correct": 4,
+      "of": 4
+     },
+     "Immigration and Refugee Protection Act": {
+      "correct": 6,
+      "of": 6
+     },
+     "Income Tax Act": {
+      "correct": 3,
+      "of": 5
+     },
+     "Old Age Security Act": {
+      "correct": 11,
+      "of": 12
+     }
+    },
+    "ambiguity_type": {
+     "mixed content": {
+      "correct": 18,
+      "of": 18
+     },
+     "none declared": {
+      "correct": 31,
+      "of": 38
+     },
+     "open or delegated": {
+      "correct": 17,
+      "of": 17
+     }
+    },
+    "dependency_complexity": {
+     "cross-reference marker": {
+      "correct": 8,
+      "of": 8
+     },
+     "none declared": {
+      "correct": 51,
+      "of": 57
+     },
+     "unresolved dependency": {
+      "correct": 7,
+      "of": 8
+     }
+    },
+    "language": {
+     "en": {
+      "correct": 66,
+      "of": 73
+     }
+    }
+   },
+   "records": [
+    {
+     "id": "cc-s235",
+     "claim": "refused",
+     "status": "no-declared-model",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": ""
+    },
+    {
+     "id": "cc-s151",
+     "claim": "refused",
+     "status": "no-declared-model",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": ""
+    },
+    {
+     "id": "cc-s334",
+     "claim": "verified",
+     "status": "discriminated",
+     "faithful": "declared",
+     "mutations_total": 3,
+     "mutations_accepted": 0,
+     "detail": ""
+    },
+    {
+     "id": "cc-s745",
+     "claim": "verified",
+     "status": "discriminated",
+     "faithful": "declared",
+     "mutations_total": 3,
+     "mutations_accepted": 0,
+     "detail": ""
+    },
+    {
+     "id": "cc-s380",
+     "claim": "refused",
+     "status": "no-declared-model",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": ""
+    },
+    {
+     "id": "cc-s810",
+     "claim": "refused",
+     "status": "no-declared-model",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": ""
+    },
+    {
+     "id": "cit-s5-1d",
+     "claim": "refused",
+     "status": "no-declared-model",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": ""
+    },
+    {
+     "id": "clc-s171",
+     "claim": "refused",
+     "status": "no-declared-model",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": ""
+    },
+    {
+     "id": "clc-s179",
+     "claim": "refused",
+     "status": "no-declared-model",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": ""
+    },
+    {
+     "id": "ei-s14",
+     "claim": "grounded-unverified",
+     "status": "mutation-indistinguishable",
+     "faithful": "declared",
+     "mutations_total": 3,
+     "mutations_accepted": 3,
+     "detail": ""
+    },
+    {
+     "id": "fda-s30",
+     "claim": "refused",
+     "status": "no-declared-model",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": ""
+    },
+    {
+     "id": "ita-s117",
+     "claim": "grounded-unverified",
+     "status": "mutation-indistinguishable",
+     "faithful": "declared",
+     "mutations_total": 3,
+     "mutations_accepted": 1,
+     "detail": ""
+    },
+    {
+     "id": "ita-s150",
+     "claim": "verified",
+     "status": "discriminated",
+     "faithful": "declared",
+     "mutations_total": 3,
+     "mutations_accepted": 0,
+     "detail": ""
+    },
+    {
+     "id": "ita-s162",
+     "claim": "grounded-unverified",
+     "status": "mutation-indistinguishable",
+     "faithful": "declared",
+     "mutations_total": 3,
+     "mutations_accepted": 2,
+     "detail": ""
+    },
+    {
+     "id": "oas-s19",
+     "claim": "verified",
+     "status": "discriminated",
+     "faithful": "declared",
+     "mutations_total": 3,
+     "mutations_accepted": 0,
+     "detail": ""
+    },
+    {
+     "id": "cea-s143",
+     "claim": "verified",
+     "status": "discriminated",
+     "faithful": "declared",
+     "mutations_total": 3,
+     "mutations_accepted": 0,
+     "detail": ""
+    },
+    {
+     "id": "cc-s322",
+     "claim": "refused",
+     "status": "no-declared-model",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": ""
+    },
+    {
+     "id": "cc-s734",
+     "claim": "refused",
+     "status": "no-declared-model",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": ""
+    },
+    {
+     "id": "cc-s753",
+     "claim": "refused",
+     "status": "no-declared-model",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": ""
+    },
+    {
+     "id": "cc-s787",
+     "claim": "refused",
+     "status": "no-declared-model",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": ""
+    },
+    {
+     "id": "ita-s63",
+     "claim": "refused",
+     "status": "no-declared-model",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": ""
+    },
+    {
+     "id": "ei-s18",
+     "claim": "refused",
+     "status": "no-declared-model",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": ""
+    },
+    {
+     "id": "oas-s22",
+     "claim": "refused",
+     "status": "no-declared-model",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": ""
+    },
+    {
+     "id": "irpa-s34",
+     "claim": "refused",
+     "status": "no-declared-model",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": ""
+    },
+    {
+     "id": "irpa-s44",
+     "claim": "refused",
+     "status": "no-declared-model",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": ""
+    },
+    {
+     "id": "fda-s23",
+     "claim": "verified",
+     "status": "discriminated",
+     "faithful": "declared",
+     "mutations_total": 3,
+     "mutations_accepted": 0,
+     "detail": ""
+    },
+    {
+     "id": "fda-s31",
+     "claim": "verified",
+     "status": "discriminated",
+     "faithful": "declared",
+     "mutations_total": 3,
+     "mutations_accepted": 0,
+     "detail": ""
+    },
+    {
+     "id": "clc-s186",
+     "claim": "verified",
+     "status": "discriminated",
+     "faithful": "declared",
+     "mutations_total": 2,
+     "mutations_accepted": 0,
+     "detail": ""
+    },
+    {
+     "id": "clc-s182",
+     "claim": "refused",
+     "status": "no-declared-model",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": ""
+    },
+    {
+     "id": "clc-s185",
+     "claim": "verified",
+     "status": "discriminated",
+     "faithful": "declared",
+     "mutations_total": 3,
+     "mutations_accepted": 0,
+     "detail": ""
+    },
+    {
+     "id": "ei-s10",
+     "claim": "verified",
+     "status": "discriminated",
+     "faithful": "declared",
+     "mutations_total": 3,
+     "mutations_accepted": 0,
+     "detail": ""
+    },
+    {
+     "id": "ei-s40",
+     "claim": "verified",
+     "status": "discriminated",
+     "faithful": "declared",
+     "mutations_total": 3,
+     "mutations_accepted": 0,
+     "detail": ""
+    },
+    {
+     "id": "cit-s22",
+     "claim": "verified",
+     "status": "discriminated",
+     "faithful": "declared",
+     "mutations_total": 3,
+     "mutations_accepted": 0,
+     "detail": ""
+    },
+    {
+     "id": "ita-s227",
+     "claim": "refused",
+     "status": "no-declared-model",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": ""
+    },
+    {
+     "id": "cc-s46",
+     "claim": "refused",
+     "status": "no-declared-model",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": ""
+    },
+    {
+     "id": "cc-s122",
+     "claim": "refused",
+     "status": "no-declared-model",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": ""
+    },
+    {
+     "id": "cc-s348",
+     "claim": "refused",
+     "status": "no-declared-model",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": ""
+    },
+    {
+     "id": "cc-s515",
+     "claim": "refused",
+     "status": "no-declared-model",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": ""
+    },
+    {
+     "id": "cc-s215",
+     "claim": "refused",
+     "status": "no-declared-model",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": ""
+    },
+    {
+     "id": "cc-s131",
+     "claim": "refused",
+     "status": "no-declared-model",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": ""
+    },
+    {
+     "id": "oas-s12",
+     "claim": "verified",
+     "status": "discriminated",
+     "faithful": "declared",
+     "mutations_total": 2,
+     "mutations_accepted": 0,
+     "detail": ""
+    },
+    {
+     "id": "cc-s25",
+     "claim": "refused",
+     "status": "no-declared-model",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": ""
+    },
+    {
+     "id": "irpa-s63",
+     "claim": "verified",
+     "status": "discriminated",
+     "faithful": "declared",
+     "mutations_total": 3,
+     "mutations_accepted": 0,
+     "detail": ""
+    },
+    {
+     "id": "cc-s319",
+     "claim": "refused",
+     "status": "no-declared-model",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": ""
+    },
+    {
+     "id": "cc-s462.31",
+     "claim": "verified",
+     "status": "discriminated",
+     "faithful": "declared",
+     "mutations_total": 3,
+     "mutations_accepted": 0,
+     "detail": ""
+    },
+    {
+     "id": "cpp-s10",
+     "claim": "grounded-unverified",
+     "status": "mutation-indistinguishable",
+     "faithful": "declared",
+     "mutations_total": 3,
+     "mutations_accepted": 2,
+     "detail": ""
+    },
+    {
+     "id": "clc-s190",
+     "claim": "refused",
+     "status": "no-declared-model",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": ""
+    },
+    {
+     "id": "oas-s11-7-c",
+     "claim": "verified",
+     "status": "discriminated",
+     "faithful": "declared",
+     "mutations_total": 3,
+     "mutations_accepted": 0,
+     "detail": ""
+    },
+    {
+     "id": "oas-s19-2",
+     "claim": "verified",
+     "status": "discriminated",
+     "faithful": "declared",
+     "mutations_total": 3,
+     "mutations_accepted": 0,
+     "detail": ""
+    },
+    {
+     "id": "oas-s19-6-f",
+     "claim": "verified",
+     "status": "discriminated",
+     "faithful": "declared",
+     "mutations_total": 3,
+     "mutations_accepted": 0,
+     "detail": ""
+    },
+    {
+     "id": "oas-s21-1",
+     "claim": "verified",
+     "status": "discriminated",
+     "faithful": "declared",
+     "mutations_total": 3,
+     "mutations_accepted": 0,
+     "detail": ""
+    },
+    {
+     "id": "oas-s21-2",
+     "claim": "verified",
+     "status": "discriminated",
+     "faithful": "declared",
+     "mutations_total": 3,
+     "mutations_accepted": 0,
+     "detail": ""
+    },
+    {
+     "id": "oas-s12-1",
+     "claim": "grounded-unverified",
+     "status": "mutation-indistinguishable",
+     "faithful": "declared",
+     "mutations_total": 3,
+     "mutations_accepted": 3,
+     "detail": ""
+    },
+    {
+     "id": "cit-s5-1-04-b",
+     "claim": "refused",
+     "status": "no-declared-model",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": ""
+    },
+    {
+     "id": "cit-s5-5-c",
+     "claim": "verified",
+     "status": "discriminated",
+     "faithful": "declared",
+     "mutations_total": 3,
+     "mutations_accepted": 0,
+     "detail": ""
+    },
+    {
+     "id": "ei-s7-1",
+     "claim": "refused",
+     "status": "no-declared-model",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": ""
+    },
+    {
+     "id": "cpp-s42-1-dependent-child",
+     "claim": "refused",
+     "status": "no-declared-model",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": ""
+    },
+    {
+     "id": "cpp-s44-1-h",
+     "claim": "refused",
+     "status": "no-declared-model",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": ""
+    },
+    {
+     "id": "cit-s3-3-a-ii",
+     "claim": "verified",
+     "status": "discriminated",
+     "faithful": "declared",
+     "mutations_total": 3,
+     "mutations_accepted": 0,
+     "detail": ""
+    },
+    {
+     "id": "ei-s8-1",
+     "claim": "grounded-unverified",
+     "status": "mutation-indistinguishable",
+     "faithful": "declared",
+     "mutations_total": 2,
+     "mutations_accepted": 1,
+     "detail": ""
+    },
+    {
+     "id": "ei-s8-7",
+     "claim": "verified",
+     "status": "discriminated",
+     "faithful": "declared",
+     "mutations_total": 3,
+     "mutations_accepted": 0,
+     "detail": ""
+    },
+    {
+     "id": "ei-s12-3-a",
+     "claim": "verified",
+     "status": "discriminated",
+     "faithful": "declared",
+     "mutations_total": 3,
+     "mutations_accepted": 0,
+     "detail": ""
+    },
+    {
+     "id": "oas-s14-1",
+     "claim": "verified",
+     "status": "discriminated",
+     "faithful": "declared",
+     "mutations_total": 3,
+     "mutations_accepted": 0,
+     "detail": ""
+    },
+    {
+     "id": "oas-s15-1",
+     "claim": "verified",
+     "status": "discriminated",
+     "faithful": "declared",
+     "mutations_total": 3,
+     "mutations_accepted": 0,
+     "detail": ""
+    },
+    {
+     "id": "oas-s15-2-4",
+     "claim": "verified",
+     "status": "discriminated",
+     "faithful": "declared",
+     "mutations_total": 3,
+     "mutations_accepted": 0,
+     "detail": ""
+    },
+    {
+     "id": "ei-s10-14",
+     "claim": "verified",
+     "status": "discriminated",
+     "faithful": "declared",
+     "mutations_total": 3,
+     "mutations_accepted": 0,
+     "detail": ""
+    },
+    {
+     "id": "irpa-s38-2",
+     "claim": "verified",
+     "status": "discriminated",
+     "faithful": "declared",
+     "mutations_total": 3,
+     "mutations_accepted": 0,
+     "detail": ""
+    },
+    {
+     "id": "fd-s30-1",
+     "claim": "refused",
+     "status": "no-declared-model",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": ""
+    },
+    {
+     "id": "cpp-s63-2",
+     "claim": "verified",
+     "status": "discriminated",
+     "faithful": "declared",
+     "mutations_total": 3,
+     "mutations_accepted": 0,
+     "detail": ""
+    },
+    {
+     "id": "cpp-s63-7",
+     "claim": "refused",
+     "status": "no-declared-model",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": ""
+    },
+    {
+     "id": "ei-s30-5",
+     "claim": "refused",
+     "status": "no-declared-model",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": ""
+    },
+    {
+     "id": "irpa-s44-2",
+     "claim": "refused",
+     "status": "no-declared-model",
+     "faithful": null,
+     "mutations_total": 0,
+     "mutations_accepted": null,
+     "detail": ""
+    },
+    {
+     "id": "irpa-s47",
+     "claim": "verified",
+     "status": "discriminated",
+     "faithful": "declared",
+     "mutations_total": 3,
+     "mutations_accepted": 0,
+     "detail": ""
+    }
+   ]
+  }
+ },
+ "pilot": {
+  "versions": {
+   "v1": {
+    "model": "google/gemini-4-hydrogen",
+    "record": "as-run",
+    "subsets": {
+     "dev": {
+      "ai_alone": {
+       "correct": 1,
+       "of": 2
+      },
+      "ai_plus_lean": {
+       "correct": 0,
+       "of": 2
+      },
+      "ai_plus_semantica": {
+       "correct": 0,
+       "of": 2
+      }
+     },
+     "control": {
+      "ai_alone": {
+       "correct": 1,
+       "of": 2
+      },
+      "ai_plus_lean": {
+       "correct": 1,
+       "of": 2
+      },
+      "ai_plus_semantica": {
+       "correct": 0,
+       "of": 2
+      }
+     }
+    }
+   },
+   "v2": {
+    "model": "google/gemini-4-hydrogen",
+    "record": "archived re-score",
+    "subsets": {
+     "dev": {
+      "ai_alone": {
+       "correct": 3,
+       "of": 4,
+       "abstentions": 2,
+       "false_verifications": 0
+      },
+      "ai_plus_lean": {
+       "correct": 3,
+       "of": 4,
+       "abstentions": 2,
+       "false_verifications": 1
+      },
+      "ai_plus_semantica": {
+       "correct": 3,
+       "of": 4,
+       "abstentions": 2,
+       "false_verifications": 0
+      }
+     },
+     "control": {
+      "ai_alone": {
+       "correct": 2,
+       "of": 2,
+       "abstentions": 0,
+       "false_verifications": 0
+      },
+      "ai_plus_lean": {
+       "correct": 2,
+       "of": 2,
+       "abstentions": 0,
+       "false_verifications": 0
+      },
+      "ai_plus_semantica": {
+       "correct": 2,
+       "of": 2,
+       "abstentions": 0,
+       "false_verifications": 0
+      }
+     }
+    }
+   }
+  },
+  "evidence_class": "recorded model outputs scored against declared expected readings in the SCLB fixtures"
+ },
+ "human_expert": {
+  "status": "not run",
+  "reason": "The Prompt 4 review panel has not been recruited. The arm is specified in STUDY_DESIGN.md and waits for it."
+ },
+ "correction_rate_after_feedback": {
+  "status": "not measured",
+  "reason": "No arm in this study has a feedback loop, so no correction rate exists to report."
+ }
+}

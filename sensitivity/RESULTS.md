@@ -15,9 +15,9 @@ Dimensions the engine tests: precedent selection, grounding choice, canon select
 - Controlling premise: premise-rizzo-scc. Removing it: the governing reading changes from SCC-contextual to ONCA-narrow.
 - Variant variant-reading-scc-contextual (precedent selection, evidence-supported): SCC-contextual. Basis: authority node(s) rizzo-scc-1998 adopt this reading; premise premise-rizzo-scc carries the node(s).
 - Variant variant-canon-canon-remedial-liberal (canon selection, evidence-supported): SCC-contextual. Basis: canon Canon-Remedial-Liberal, declared in this bundle, selects this reading when applied alone over the declared readings.
-- Witness, baseline against variant-reading-scc-contextual: the expressions part company (evaluation). First separating world: direct_agent=employer, termination_cause=employee_quit. Smallest separating world: direct_agent=employee, termination_cause=bankruptcy_order. The search enumerated every world in the declared domain (20 worlds); the result decides separation inside the declared domain only..
-- Witness, baseline against variant-canon-canon-remedial-liberal: the expressions part company (evaluation). First separating world: direct_agent=employer, termination_cause=employee_quit. Smallest separating world: direct_agent=employee, termination_cause=bankruptcy_order. The search enumerated every world in the declared domain (20 worlds); the result decides separation inside the declared domain only..
-- Witness, variant-reading-scc-contextual against variant-canon-canon-remedial-liberal: no separating world. the two expressions are identical; they agree on every world in the declared domain by construction. The search enumerated every world in the declared domain (20 worlds); the result decides separation inside the declared domain only..
+- Witness, baseline against variant-reading-scc-contextual: the expressions part company (evaluation). First separating world: direct_agent=employer, termination_cause=employee_quit. Smallest separating world: direct_agent=employee, termination_cause=bankruptcy_order. The search enumerated every world in the declared domain (20 worlds); the result decides separation inside the declared domain only.
+- Witness, baseline against variant-canon-canon-remedial-liberal: the expressions part company (evaluation). First separating world: direct_agent=employer, termination_cause=employee_quit. Smallest separating world: direct_agent=employee, termination_cause=bankruptcy_order. The search enumerated every world in the declared domain (20 worlds); the result decides separation inside the declared domain only.
+- Witness, variant-reading-scc-contextual against variant-canon-canon-remedial-liberal: no separating world. The two expressions are identical; they agree on every world in the declared domain by construction The search enumerated every world in the declared domain (20 worlds); the result decides separation inside the declared domain only.
 - Canons: the declared set ['Canon-Remedial-Liberal'] selects SCC-contextual.
 - Canon Canon-Remedial-Liberal applied alone selects SCC-contextual.
 - Canon Canon-Remedial-Liberal removed: the remaining declared canons select None.
@@ -38,9 +38,9 @@ Dimensions the engine tests: precedent selection, grounding choice, canon select
 - Controlling premise: premise-bell-scc. Removing it: the governing reading changes from SCC-scheme-licensed to BCCA-broad-lawful.
 - Variant variant-reading-scc-scheme (precedent selection, evidence-supported): SCC-scheme-licensed. Basis: authority node(s) scc-2002 adopt this reading; premise premise-bell-scc carries the node(s).
 - Variant variant-canon-canon-statutory-scheme (canon selection, evidence-supported): SCC-scheme-licensed. Basis: canon Canon-Statutory-Scheme, declared in this bundle, selects this reading when applied alone over the declared readings.
-- Witness, baseline against variant-reading-scc-scheme: the expressions part company (evaluation). First separating world: distributor_license=foreign_us_licensed, signal_origin=domestic_signal. Smallest separating world: distributor_license=foreign_us_licensed, signal_origin=domestic_signal. The search enumerated every world in the declared domain (6 worlds); the result decides separation inside the declared domain only..
-- Witness, baseline against variant-canon-canon-statutory-scheme: the expressions part company (evaluation). First separating world: distributor_license=foreign_us_licensed, signal_origin=domestic_signal. Smallest separating world: distributor_license=foreign_us_licensed, signal_origin=domestic_signal. The search enumerated every world in the declared domain (6 worlds); the result decides separation inside the declared domain only..
-- Witness, variant-reading-scc-scheme against variant-canon-canon-statutory-scheme: no separating world. the two expressions are identical; they agree on every world in the declared domain by construction. The search enumerated every world in the declared domain (6 worlds); the result decides separation inside the declared domain only..
+- Witness, baseline against variant-reading-scc-scheme: the expressions part company (evaluation). First separating world: distributor_license=foreign_us_licensed, signal_origin=domestic_signal. Smallest separating world: distributor_license=foreign_us_licensed, signal_origin=domestic_signal. The search enumerated every world in the declared domain (6 worlds); the result decides separation inside the declared domain only.
+- Witness, baseline against variant-canon-canon-statutory-scheme: the expressions part company (evaluation). First separating world: distributor_license=foreign_us_licensed, signal_origin=domestic_signal. Smallest separating world: distributor_license=foreign_us_licensed, signal_origin=domestic_signal. The search enumerated every world in the declared domain (6 worlds); the result decides separation inside the declared domain only.
+- Witness, variant-reading-scc-scheme against variant-canon-canon-statutory-scheme: no separating world. The two expressions are identical; they agree on every world in the declared domain by construction The search enumerated every world in the declared domain (6 worlds); the result decides separation inside the declared domain only.
 - Canons: the declared set ['Canon-Statutory-Scheme'] selects SCC-scheme-licensed.
 - Canon Canon-Statutory-Scheme applied alone selects SCC-scheme-licensed.
 - Canon Canon-Statutory-Scheme removed: the remaining declared canons select None.
@@ -60,9 +60,9 @@ Dimensions the engine tests: precedent selection, grounding choice, canon select
 - Baseline claim: the expression (age ≥ 18 ∧ citizen ∧ on_polling_day), read as no named reading, claims the scope whole-provision. The governing reading at the bundle date is no reading. The supported scope is whole-provision (SUPPORTED).
 - Controlling premises: none. Removing any single premise leaves the conclusion unchanged.
 - Variants: none. The bundle declares no competing reading, and no declared variant data names this bundle.
-- Canons: not applicable. the bundle declares no interpretive canons.
-- Precedents: not applicable. the bundle declares no authority graph.
-- Temporal: not applicable. the bundle, its authority graph and its dependencies declare no effective dates, versions or amendments; no temporal data is invented.
+- Canons: not applicable. The bundle declares no interpretive canons.
+- Precedents: not applicable. The bundle declares no authority graph.
+- Temporal: not applicable. The bundle, its authority graph and its dependencies declare no effective dates, versions or amendments; no temporal data is invented.
 - Evidence gaps: none recorded.
 - Certificate: sensitivity/certificates/cea-s3-elector.json, id e18e0f9f0d5f50de6172eff38bced9cbf20cc044a3a2fbcc4bc0192ad978d10f.
 
@@ -72,9 +72,9 @@ Dimensions the engine tests: precedent selection, grounding choice, canon select
 - Baseline claim: the expression penalty = min((1000 * days_of_default), 5000), read as no named reading, claims the scope local-condition. The governing reading at the bundle date is no reading. The supported scope is local-condition (SUPPORTED).
 - Controlling premises: none. Removing any single premise leaves the conclusion unchanged.
 - Variants: none. The bundle declares no competing reading, and no declared variant data names this bundle.
-- Canons: not applicable. the bundle declares no interpretive canons.
-- Precedents: not applicable. the bundle declares no authority graph.
-- Temporal: not applicable. the bundle, its authority graph and its dependencies declare no effective dates, versions or amendments; no temporal data is invented.
+- Canons: not applicable. The bundle declares no interpretive canons.
+- Precedents: not applicable. The bundle declares no authority graph.
+- Temporal: not applicable. The bundle, its authority graph and its dependencies declare no effective dates, versions or amendments; no temporal data is invented.
 - Evidence gap (unresolved dependency, dep-ita-150-3): the dependency on subsection 150(3) is unresolved; its target text is not established in the bundle.
 - Evidence gap (open clause, clause-ita-duty): the clause carries the disposition unresolved.
 - Certificate: sensitivity/certificates/ita-s162.json, id 8e56c3b1286fd05ee1ed1df93ee977045928d3c9434be16077ea264085d34116.
@@ -84,11 +84,11 @@ Dimensions the engine tests: precedent selection, grounding choice, canon select
 - Stability classification: underdetermined.
 - Baseline claim: the expression (hours_after_ceasing ≤ 2 ∧ blood_alcohol_concentration ≥ 80), read as no named reading, claims the scope whole-provision. The governing reading at the bundle date is no reading. The supported scope is local-condition (INSUFFICIENT).
 - Controlling premises: none. Removing any single premise leaves the conclusion unchanged.
-- Variant variant-cc-subsection-5-guard (exception priority, speculative): subsection (5) guard applied, declared paraphrase. Basis: tests/test_integrity.py declares a paraphrase guard for subsection (5), and the test marks it as a declared paraphrase. The subsection (5) text is not carried in this repository, so the guard is a paraphrase and the variant is speculative..
-- Witness, baseline against variant-cc-subsection-5-guard: the expressions part company (evaluation). First separating world: blood_alcohol_concentration=80, consistent_evidence=True, hours_after_ceasing=0, post_consumption=True, unexpected_sampling=True. Smallest separating world: blood_alcohol_concentration=80, consistent_evidence=True, hours_after_ceasing=0, post_consumption=True, unexpected_sampling=True. The search enumerated every world in the declared domain (192 worlds); the result decides separation inside the declared domain only..
-- Canons: not applicable. the bundle declares no interpretive canons.
-- Precedents: not applicable. the bundle declares no authority graph.
-- Temporal: not applicable. the bundle, its authority graph and its dependencies declare no effective dates, versions or amendments; no temporal data is invented.
+- Variant variant-cc-subsection-5-guard (exception priority, speculative): subsection (5) guard applied, declared paraphrase. Basis: tests/test_integrity.py declares a paraphrase guard for subsection (5), and the test marks it as a declared paraphrase. The subsection (5) text is not carried in this repository, so the guard is a paraphrase and the variant is speculative.
+- Witness, baseline against variant-cc-subsection-5-guard: the expressions part company (evaluation). First separating world: blood_alcohol_concentration=80, consistent_evidence=True, hours_after_ceasing=0, post_consumption=True, unexpected_sampling=True. Smallest separating world: blood_alcohol_concentration=80, consistent_evidence=True, hours_after_ceasing=0, post_consumption=True, unexpected_sampling=True. The search enumerated every world in the declared domain (192 worlds); the result decides separation inside the declared domain only.
+- Canons: not applicable. The bundle declares no interpretive canons.
+- Precedents: not applicable. The bundle declares no authority graph.
+- Temporal: not applicable. The bundle, its authority graph and its dependencies declare no effective dates, versions or amendments; no temporal data is invented.
 - Evidence gap (unresolved dependency, dep-cc-subsection-5): the dependency on subsection (5) is unresolved; its target text is not established in the bundle.
 - Evidence gap (open clause, clause-cc-header): the clause carries the disposition unresolved.
 - Evidence gap (unresolved premise, premise-cc-subsection-5): the premise is declared as an unresolved question.

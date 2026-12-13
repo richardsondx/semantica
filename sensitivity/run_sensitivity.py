@@ -39,6 +39,18 @@ def build_certificates() -> list:
             for bundle in all_bundles()]
 
 
+def _end(text: str) -> str:
+    """A text as the end of a sentence: exactly one full
+    stop."""
+    return str(text).rstrip().rstrip(".") + "."
+
+
+def _cap(text: str) -> str:
+    """A text as the start of a sentence."""
+    text = str(text)
+    return text[:1].upper() + text[1:]
+
+
 def _world_text(world) -> str:
     if world is None:
         return "none"
@@ -90,7 +102,7 @@ def _bundle_section(cert: dict) -> list:
             lines.append(
                 f"- Variant {v['id']} "
                 f"({v['dimension']}, {v['evidence_label']}): "
-                f"{v['name']}. Basis: {v['basis']}.")
+                f"{v['name']}. Basis: {_end(v['basis'])}")
     else:
         lines.append(
             "- Variants: none. The bundle declares no "
@@ -105,12 +117,12 @@ def _bundle_section(cert: dict) -> list:
                 f"{_world_text(w['first_world'])}. "
                 f"Smallest separating world: "
                 f"{_world_text(w['smallest_world'])}. "
-                f"{w['scope']}.")
+                f"{_end(w['scope'])}")
         else:
             lines.append(
                 f"- Witness, {w['a']} against {w['b']}: "
-                f"no separating world. {w['note']}. "
-                f"{w['scope']}.")
+                f"no separating world. {_cap(w['note'])} "
+                f"{_end(w['scope'])}")
     canons = cert["canon_sensitivity"]
     if canons["applicable"]:
         lines.append(
@@ -128,7 +140,7 @@ def _bundle_section(cert: dict) -> list:
                 f"{without['selected']}.")
     else:
         lines.append(f"- Canons: not applicable. "
-                     f"{canons['reason']}.")
+                     f"{_end(_cap(canons['reason']))}")
     prec = cert["precedent_sensitivity"]
     if prec["applicable"]:
         for row in prec["removals"]:
@@ -145,7 +157,7 @@ def _bundle_section(cert: dict) -> list:
                 f"{row['after']['governing_reading']}.")
     else:
         lines.append(f"- Precedents: not applicable. "
-                     f"{prec['reason']}.")
+                     f"{_end(_cap(prec['reason']))}")
     temporal = cert["temporal_sensitivity"]
     if temporal["applicable"]:
         for point in temporal["points"]:
@@ -166,16 +178,16 @@ def _bundle_section(cert: dict) -> list:
                 "declared dates.")
     else:
         lines.append(f"- Temporal: not applicable. "
-                     f"{temporal['reason']}.")
+                     f"{_end(_cap(temporal['reason']))}")
     for conflict in cert["conflicts"]:
         lines.append(
             f"- Conflict finding ({conflict['kind']}): "
-            f"{conflict['consequence']}.")
+            f"{_end(conflict['consequence'])}")
     if cert["evidence_gaps"]:
         for gap in cert["evidence_gaps"]:
             lines.append(
                 f"- Evidence gap ({gap['kind']}, "
-                f"{gap['item']}): {gap['detail']}.")
+                f"{gap['item']}): {_end(gap['detail'])}")
     else:
         lines.append("- Evidence gaps: none recorded.")
     lines.append(

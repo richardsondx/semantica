@@ -1,0 +1,1 @@
+A person is a resident if they are resident or deemed resident.

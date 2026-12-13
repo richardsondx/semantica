@@ -53,6 +53,7 @@ class Binding:
     domain: dict = field(default_factory=dict)
     assumptions: list = field(default_factory=list)
     adapter_id: str | None = None
+    adapter: dict | None = None  # route B adapter declaration (Phase 4)
     native_theorem: str | None = None
     route: str = "A"
     dependencies: list = field(default_factory=list)
@@ -74,6 +75,7 @@ class Binding:
             "domain": self.domain,
             "assumptions": self.assumptions,
             "adapter_id": self.adapter_id,
+            "adapter": self.adapter,
             "native_theorem": self.native_theorem,
             "route": self.route,
             "dependencies": self.dependencies,
@@ -83,9 +85,17 @@ class Binding:
 
 _KNOWN_FIELDS = set(REQUIRED_FIELDS) | {
     "protocol", "reference_representation", "variable_mapping",
-    "domain", "assumptions", "adapter_id", "native_theorem",
+    "domain", "assumptions", "adapter_id", "adapter", "native_theorem",
     "dependencies",
 }
+
+# Route B adapter declaration (Phase 4): what the adapter is, which
+# actual declaration it adapts, what it preserves and omits, its
+# domain restriction, and the proof theorem the trusted path checks.
+ADAPTER_REQUIRED = ("adapter_id", "target_declaration",
+                    "preserved_proposition", "proof_theorem", "binder")
+ADAPTER_KNOWN = set(ADAPTER_REQUIRED) | {
+    "encode_declaration", "preserves", "omits", "restriction"}
 
 
 def _nonempty_str(data: dict, name: str, problems: list) -> None:
@@ -139,6 +149,30 @@ def validate_binding(data) -> list:
         problems.append(f"route: must be one of {list(ROUTES)}, got {route!r}")
     if route == "B" and not data.get("adapter_id"):
         problems.append("adapter_id: required for route B (proof-carrying adapter)")
+    adapter = data.get("adapter")
+    if adapter is not None:
+        if not isinstance(adapter, dict):
+            problems.append("adapter: must be an object (adapter declaration)")
+        else:
+            extra = set(adapter) - ADAPTER_KNOWN
+            if extra:
+                problems.append(f"adapter: unknown field(s): {sorted(extra)}")
+            for name in ADAPTER_REQUIRED:
+                value = adapter.get(name)
+                if not isinstance(value, str) or not value.strip():
+                    problems.append(
+                        f"adapter.{name}: required non-empty string in "
+                        "the adapter declaration")
+            for name in ("preserves", "omits"):
+                value = adapter.get(name)
+                if value is not None and not (
+                        isinstance(value, list) and
+                        all(isinstance(v, str) for v in value)):
+                    problems.append(f"adapter.{name}: must be an array of strings")
+            if data.get("adapter_id") and adapter.get("adapter_id") and \
+                    adapter["adapter_id"] != data["adapter_id"]:
+                problems.append(
+                    "adapter.adapter_id: must match the binding's adapter_id")
     if route == "C" and not data.get("native_theorem"):
         problems.append("native_theorem: required for route C (native Lean proof)")
     vm = data.get("variable_mapping")
@@ -169,6 +203,7 @@ def binding_from_json(data: dict) -> Binding:
         domain=data.get("domain") or {},
         assumptions=data.get("assumptions") or [],
         adapter_id=data.get("adapter_id"),
+        adapter=data.get("adapter"),
         native_theorem=data.get("native_theorem"),
         route=data["route"],
         dependencies=data.get("dependencies") or [],
@@ -198,7 +233,8 @@ def schema_path() -> Path:
 
 
 __all__ = [
-    "BINDING_PROTOCOL", "ROUTES", "REQUIRED_FIELDS", "BindingError",
+    "BINDING_PROTOCOL", "ROUTES", "REQUIRED_FIELDS", "ADAPTER_REQUIRED",
+    "BindingError",
     "Binding", "validate_binding", "binding_from_json", "load_bindings",
     "schema_path",
 ]

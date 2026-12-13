@@ -1,3 +1,8 @@
+For a new jurisdiction, follow docs/JURISDICTIONS.md and Steward's review
+workflow (https://github.com/richardsondx/steward) in a separate repository.
+Keep this checkout read-only. Agree on scope before editing and ask before
+publishing. The steps below apply only to a separate upstream contribution.
+
 Semantica · one contribution with Steward
 
 Use the review-branch workflow from https://github.com/richardsondx/steward

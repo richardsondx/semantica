@@ -530,29 +530,26 @@ python -m pytest -q
 
 ### Extend Semantica to other jurisdictions
 
-Canadian law remains our focus. Semantica’s verification kernel checks formal rules under stated assumptions, so contributors can reuse it for other legal systems. We welcome small, reproducible examples from Germany, France, Japan and elsewhere.
+Canadian law is our focus and reference implementation. We welcome independent projects for other jurisdictions. **Start a separate repository that depends on Semantica.** Your team owns the sources, interpretations, legal review and updates. A permanent fork means maintaining a second copy of the engine.
 
-Replace both placeholders with the jurisdiction and a public legal source, then copy the prompt into your coding agent. For example, use `Germany` and [Gesetze im Internet](https://www.gesetze-im-internet.de/).
+We welcome upstream fixes to the shared checker, reusable LawLib primitives and extension interfaces. Keep local statutes, judgments, language rules and benchmarks in your project. [See the extension guide and runnable example](docs/JURISDICTIONS.md).
+
+Replace the two placeholders and copy this prompt into your coding agent.
 
 ```text
-Read CONTRIBUTE.txt and study Semantica’s architecture and lean/LawLib/.
-Use Steward’s review workflow for a jurisdiction extension. Treat one
-unsupported local rule as the starting example for this contribution.
+Read CONTRIBUTE.txt and docs/JURISDICTIONS.md in Semantica.
+Use Steward to plan an independent project for [JURISDICTION]
+using [LEGAL DATA SOURCE]. Leave the Semantica checkout unchanged.
 
-Extend Semantica to support [JURISDICTION] using [LEGAL DATA SOURCE].
-Start with a small set of related provisions and relevant court decisions.
-Record citations, source versions and effective dates so others can reproduce it.
+Show me the scope and proposed location before editing. Pin the Semantica
+revision. Start with one provision and any decisions needed to interpret it.
+Document the source, language, effective dates, assumptions and dependencies.
+Reuse the checker and applicable LawLib definitions. Test a competing reading,
+a counterexample and a case that must be declined.
 
-Identify local definitions, exceptions, interpretive rules and the authority
-of each decision. Keep jurisdiction-specific rules separate from the shared
-kernel. Reuse LawLib where appropriate and preserve Canadian behavior.
-
-Add regression tests, a concrete case where two readings disagree, and
-unsupported cases where the checker must decline. Run the full suite.
-Document what was verified, the assumptions and what remains unresolved.
-
-Use Steward to prepare a pull request. Show me the changes, test results
-and PR draft. Ask before pushing the branch or publishing the PR.
+Report technical results and legal review separately. Identify who will
+maintain the project. Propose any reusable upstream fix separately.
+Ask before creating a public repository, pushing or opening a pull request.
 ```
 
 ## Author

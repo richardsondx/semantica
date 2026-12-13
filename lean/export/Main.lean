@@ -514,10 +514,17 @@ end
 
 def paramKind (env : Environment) (type : Expr) : String :=
   match type.getAppFn.constName? with
-  | some ``Nat => "nat"
-  | some ``Int => "int"
-  | some ``Rat => "rat"
-  | some ``Bool => "bool"
+  | some n =>
+      -- `Rat` is matched by name, not by constant quotation: the
+      -- v4.23.0 toolchain has no core `Rat` constant, and a ``Rat
+      -- pattern fails to elaborate there. Nat and Int stay distinct
+      -- kinds, as the typed proof path expects.
+      if n == ``Nat then "nat"
+      else if n == ``Int then "int"
+      else if n == Name.mkStr1 "Rat" then "rat"
+      else if n == ``Bool then "bool"
+      else if (getStructureFields? env type).isSome then "struct"
+      else "prop"
   | _ =>
       if type.isAppOf ``Bool then "bool"
       else if (getStructureFields? env type).isSome then "struct"
@@ -539,7 +546,9 @@ def axiomsOf (env : Environment) (defName : String) : IO (List String) := do
   let mut names : List String := []
   for msg in msgs.toList do
     let s ← msg.toString
-    if s.contains "does not depend on any axioms" then
+    -- `String.contains` takes a `Char` on v4.23.0 and a substring
+    -- on v4.36.0; `splitOn` behaves the same on both.
+    if (s.splitOn "does not depend on any axioms").length > 1 then
       continue
     match s.splitOn "[" with
     | _ :: rest :: _ =>

@@ -59,7 +59,7 @@ def test_declaration_resolved_in_v423_workspace(resolved):
     assert resolved.lean_version == "4.23.0"
     assert resolved.sir == {"kind": "compare", "var": "age",
                             "op": ">=", "value": 18}
-    assert resolved.params == [{"name": "age", "kind": "int"}]
+    assert resolved.params == [{"name": "age", "kind": "nat"}]
     assert resolved.declaration_fingerprint
     assert "Consumer/Basic.lean" in resolved.dependency_fingerprints
     assert "Consumer/Rules.lean" in resolved.dependency_fingerprints

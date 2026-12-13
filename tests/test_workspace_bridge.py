@@ -57,7 +57,7 @@ def test_declaration_resolved_inside_consumer_workspace(resolved):
     # Consumer.Basic.adult: the SIR is age >= 18.
     assert resolved.sir == {"kind": "compare", "var": "age",
                             "op": ">=", "value": 18}
-    assert resolved.params == [{"name": "age", "kind": "int"}]
+    assert resolved.params == [{"name": "age", "kind": "nat"}]
     assert resolved.declaration_fingerprint
     assert len(resolved.declaration_fingerprint) == 64
     # Dependency fingerprints cover both consumer modules.

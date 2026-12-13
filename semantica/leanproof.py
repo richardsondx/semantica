@@ -43,7 +43,13 @@ A proof that does not establish the declared statement is
 stated) or reported as a rejection with the named reason in
 ``reasons``. An axiom-gate failure is ``INSUFFICIENT``: the evidence
 does not establish the claim. An operational failure (no Lake
-project, build failure, missing theorem) is never a verdict.
+project, build failure, a module that cannot be imported or
+loaded, a theorem or declaration that cannot be found) is never a
+verdict: it sets ``operational_error`` and leaves the state
+``INSUFFICIENT``, the same classification the workspace bridge
+makes for the identical input. Only a failure to prove the
+expected statement about declarations that were actually found
+and elaborated is ``REFUTED``.
 """
 from __future__ import annotations
 
@@ -184,6 +190,41 @@ def _parse_axioms(output: str, theorem: str) -> list | None:
     return None
 
 
+def _operational_reason(output: str, module: str, theorem: str):
+    """Classify a failed checker run as operational, or return None.
+
+    Operational means the run failed before any semantic question
+    was reached: the consumer project did not build, the binding's
+    Lean module could not be imported or its object file loaded,
+    or a named theorem or declaration could not be found in the
+    workspace. Those failures say nothing about whether the proof
+    statement holds, so they must never surface as ``REFUTED``.
+    A genuine proof mismatch (the theorem was found, the expected
+    statement elaborated, and the assignment failed on types)
+    returns None here and stays ``REFUTED`` in the caller.
+    """
+    low = output.lower()
+    if "consumer project build failed" in output or \
+            "no lake binary" in output:
+        return f"operational error: {output[:300]}"
+    if ("object file" in low and
+            ("not found" in low or "does not exist" in low)) or \
+            "unknown package" in low or "no such file" in low:
+        return (f"operational error: could not load Lean module "
+                f"{module} in the consumer workspace (import "
+                f"failed); this is not a semantic verdict. "
+                f"Lean said: {output[:300]}")
+    if "unknown identifier" in low or "unknown constant" in low:
+        m = re.search(r"unknown (?:identifier|constant)\W{0,4}"
+                      r"([A-Za-z_][A-Za-z0-9_.]*)", output)
+        name = m.group(1) if m else theorem
+        return (f"operational error: declaration not found in the "
+                f"consumer workspace: {name} could not be resolved; "
+                f"this is not a semantic verdict. "
+                f"Lean said: {output[:300]}")
+    return None
+
+
 def _check_theorem(root, binding, theorem: str, binder: str,
                    body: str) -> LeanProofResult:
     """The shared trusted check: build the expected statement from
@@ -226,9 +267,11 @@ def _check_theorem(root, binding, theorem: str, binder: str,
                f"#print axioms {theorem}\n")
     ok, output = _run_checker(root, binding.lean_module, checker, toolchain)
     if not ok:
-        if "build failed" in output or "no lake binary" in output:
-            result.operational_error = output
-            result.reasons.append(output)
+        operational = _operational_reason(
+            output, binding.lean_module, theorem)
+        if operational is not None:
+            result.operational_error = operational
+            result.reasons.append(operational)
             return result
         result.state = "REFUTED"
         result.reasons.append(

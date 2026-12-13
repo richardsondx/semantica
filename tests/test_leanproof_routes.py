@@ -27,7 +27,8 @@ sys.path.insert(0, str(ROOT))
 
 from semantica.binding import binding_from_json, load_bindings  # noqa: E402
 from semantica.leanproof import (  # noqa: E402
-    PERMITTED_AXIOMS, verify_route_b, verify_route_c)
+    PERMITTED_AXIOMS, _operational_reason, verify_route_b,
+    verify_route_c)
 
 FIXTURE = ROOT / "tests" / "fixtures" / "consumer_project"
 
@@ -173,6 +174,72 @@ def test_route_c_sorry_proof_is_rejected_at_axiom_gate(raw_bindings):
     assert "sorryAx" in result.axioms
     assert any("axiom gate" in r and "sorryAx" in r
                for r in result.reasons), result.reasons
+
+
+# --------------------------------------- operational, never REFUTED
+# Regression (Part II protocol gap 1): a binding whose Lean module
+# does not exist at all made the checker module's import fail, and
+# routes B and C reported REFUTED. A load, import, build, or
+# not-found failure is operational, exactly as the workspace bridge
+# classifies the identical input. Only a proof mismatch on a
+# declaration that was found and elaborated is REFUTED (pinned by
+# test_route_b_false_preservation_is_refuted above).
+
+def test_operational_classifier_import_failure():
+    out = (".semantica-check-x.lean:1:0: error: object file "
+           "'Consumer/DoesNotExist.olean' not found")
+    reason = _operational_reason(out, "Consumer.DoesNotExist", "T.thm")
+    assert reason is not None and "could not load" in reason
+    # The wording the current Lean actually emits for a missing
+    # module: the object file "does not exist".
+    out2 = ("error: object file '/x/.lake/build/lib/lean/Consumer/"
+            "DoesNotExist.olean' of module Consumer.DoesNotExist "
+            "does not exist")
+    reason2 = _operational_reason(out2, "Consumer.DoesNotExist",
+                                  "T.thm")
+    assert reason2 is not None and "could not load" in reason2
+
+
+def test_operational_classifier_genuine_mismatch_is_none():
+    out = ("error: type mismatch\n  Consumer.Residency.proves_true "
+           "has type True but is expected to have type "
+           "∀ (s : Consumer.Residency.ResidencyStatus), True")
+    assert _operational_reason(
+        out, "Consumer.Residency",
+        "Consumer.Residency.proves_true") is None
+
+
+def test_route_b_missing_module_is_operational(raw_bindings):
+    bad = copy.deepcopy(raw_bindings[0])
+    bad["semantic_id"] = "residency.adapter-missing-module"
+    bad["lean_module"] = "Consumer.DoesNotExist"
+    result = verify_route_b(FIXTURE, binding_from_json(bad))
+    assert result.state != "REFUTED", result.reasons
+    assert result.operational_error, result.reasons
+    assert "could not load" in result.operational_error
+    assert any("operational error" in r for r in result.reasons)
+
+
+def test_route_c_missing_module_is_operational(raw_bindings):
+    bad = copy.deepcopy(raw_bindings[1])
+    bad["semantic_id"] = "residency.native-missing-module"
+    bad["lean_module"] = "Consumer.DoesNotExist"
+    result = verify_route_c(FIXTURE, binding_from_json(bad))
+    assert result.state != "REFUTED", result.reasons
+    assert result.operational_error, result.reasons
+    assert "could not load" in result.operational_error
+    assert any("operational error" in r for r in result.reasons)
+
+
+def test_route_c_missing_declaration_is_operational(raw_bindings):
+    bad = variant(raw_bindings[1],
+                  semantic_id="residency.native-missing-decl",
+                  native_theorem="Consumer.Residency.noSuchTheorem")
+    result = verify_route_c(FIXTURE, bad)
+    assert result.state != "REFUTED", result.reasons
+    assert result.operational_error, result.reasons
+    assert "declaration not found" in result.operational_error
+    assert "noSuchTheorem" in result.operational_error
 
 
 def test_route_c_target_must_mention_actual_declaration(raw_bindings):

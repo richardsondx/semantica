@@ -378,11 +378,12 @@
     "tests/test_readme_sync.py, which passes in the dependency-complete environment and binds the README counts to collection"
    ],
    "known_counterexamples": [],
-   "last_verified_commit": "f5065ddb8199f2e3713e6c7d0bbec742d58ad72e",
+   "last_verified_commit": "1b106cb",
    "scope": "README.md, docs/VERIFICATION.md, benchmark100 reports and benchmark_sclb reports.",
    "supporting_evidence": [
     "README.md states that the climb numbers measure development coverage with no estimate for unseen legislation, and that phrase maps were developed on this corpus.",
-    "The transfer reproduction matched the published numbers exactly: synthetic 16 of 16 accepted and 64 of 64 faulty refuted; development 2 of 78 accepted and 6 of 232 faulty refuted. docs/RESEARCH_REGISTER.md entry 1, claim 6."
+    "The transfer reproduction matched the published numbers exactly: synthetic 16 of 16 accepted and 64 of 64 faulty refuted; development 2 of 78 accepted and 6 of 232 faulty refuted. docs/RESEARCH_REGISTER.md entry 1, claim 6.",
+    "Prompt 5 (2026-12-13): the generalization study in generalization/ labels every reported number with its split, its denominator, and its evidence class (declared references). The dev-only runner refuses cases outside the frozen dev partition, and the results report states the evidence class on its face. docs/GENERALIZATION.md."
    ],
    "trust_assumptions": [],
    "unresolved_dependencies": [],
@@ -397,12 +398,13 @@
     "tests/test_integrity.py::test_partial_or_unpinned_blind_split_rejected"
    ],
    "known_counterexamples": [],
-   "last_verified_commit": "32641ae2fc7773ebd4c382f4d1ef06dee3d501ab",
+   "last_verified_commit": "1b106cb",
    "scope": "benchmark_sclb/blind.py, benchmark_sclb/validate_bundle.py and the frozen manifest in benchmark_sclb/manifest.json.",
    "supporting_evidence": [
     "The manifest holds 100 cases: 2 control, 18 dev, 20 val, 60 holdout. The blind runner enforces complete split membership, frozen manifest integrity, source hashes, historical dates and reviewer declarations.",
     "tests/test_integrity.py::test_partial_or_unpinned_blind_split_rejected and tests/test_sclb_validator.py passed, including outright refusal of a holdout bundle through the development validator.",
-    "Prompt 4 (2026-12-13): the administration machinery around the blind runner now exists and is tested. semantica/review.py holds reviewer records, blind assignments and independent formalizations, and derives the reviewed state; benchmark_sclb/corpus.py records the split selection, verifies all 60 holdout pins and the freeze hashes, and holds the append-only access log. The review store refuses holdout assignments and formalizations, so the holdout stays sealed from development."
+    "Prompt 4 (2026-12-13): the administration machinery around the blind runner now exists and is tested. semantica/review.py holds reviewer records, blind assignments and independent formalizations, and derives the reviewed state; benchmark_sclb/corpus.py records the split selection, verifies all 60 holdout pins and the freeze hashes, and holds the append-only access log. The review store refuses holdout assignments and formalizations, so the holdout stays sealed from development.",
+    "Prompt 5 (2026-12-13): generalization/splits.py freezes further split manifests over benchmark100 (73 dev, 27 validation, 39 holdout) with a freeze hash verified by --check and by tests/test_generalization.py. The arm runners ran the dev partition only; the validation and holdout partitions were not run or tuned on."
    ],
    "trust_assumptions": [
     "Bundle metadata is attested. A hash checks integrity. It does not establish the independence or competence of a reviewer, per docs/VERIFICATION.md."
@@ -418,12 +420,13 @@
    "guarantee_id": "G5.3",
    "independent_tests": [],
    "known_counterexamples": [],
-   "last_verified_commit": "32641ae2fc7773ebd4c382f4d1ef06dee3d501ab",
+   "last_verified_commit": "1b106cb",
    "scope": "SCLB-100 validation split (20 cases) and holdout split (60 cases).",
    "supporting_evidence": [
     "benchmark_sclb/RESULTS.md at f5065dd: val evaluated 0 of 20, holdout evaluated 0 of 60. Reproduced by running benchmark_sclb/run_sclb.py on the assessing machine.",
     "The repository contains the preregistered manifest and frozen case identities. It does not contain completed historical source bundles, independently reviewed readings or expected evidence for those splits.",
-    "Prompt 4 (2026-12-13) re-verified the counts on the assessing machine: benchmark_sclb/run_sclb.py reported val evaluated 0 of 20 and holdout evaluated 0 of 60, and the Prompt 4 scoring harness reported 0 reviewed cases with every metric not measurable."
+    "Prompt 4 (2026-12-13) re-verified the counts on the assessing machine: benchmark_sclb/run_sclb.py reported val evaluated 0 of 20 and holdout evaluated 0 of 60, and the Prompt 4 scoring harness reported 0 reviewed cases with every metric not measurable.",
+    "Prompt 5 (2026-12-13) re-verified the counts on the assessing machine: benchmark_sclb/corpus.py reported the freeze intact with no problems, and benchmark_sclb/scoring.py reported 0 reviewed cases with every metric not measurable, each denominator 0. The Prompt 5 comparative study measured against declared references only and ran neither the validation nor the holdout split."
    ],
    "trust_assumptions": [],
    "unresolved_dependencies": [

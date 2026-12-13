@@ -74,6 +74,25 @@ entry 1 holds the reproduction runs behind several items.
 - The LLM pilot covers six cases. It cannot support a
   superiority claim for any arm. Effort, cost and human
   review time went unmeasured in it.
+- Prompt 5 froze a split of the benchmark100 corpus
+  (generalization/splits_manifest.json) and ran the dev
+  partition only. The pipeline was developed against the
+  whole corpus before the partition existed, so the dev
+  numbers are development numbers. They estimate nothing
+  about unseen legislation. docs/GENERALIZATION.md.
+- A per-case verdict carries no scope limit. On a
+  provision the climb record flags with an unresolved
+  dependency, the full pipeline issues a verified claim
+  for the local model, and the verdict itself does not
+  say the claim is local. The corpus-level climb report
+  names the flagged ids. Prompt 5 recorded each dev case
+  as a dependency gap in generalization/
+  error_analysis.json.
+- The kernel-only arm of the Prompt 5 study
+  (semantica_alone) builds its finite domains from stated
+  probe values for variables inside arithmetic
+  expressions. Its discrimination numbers hold under
+  that convention, which its code states.
 - The climb report generator prints counterexample
   dictionaries in varying key order. Regenerating
   benchmark100/CLIMB.md can change bytes while results stay

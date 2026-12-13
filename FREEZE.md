@@ -1,5 +1,14 @@
 # Protocol Freeze — Semantica Universal Integration
 
+## Addendum, Phase 7 documentation pass
+
+After this freeze record was written, a documentation pass
+changed README.md, PACKAGING.md, and FREEZE.md, and added
+docs/EXTENSION_AUTHORING.md and docs/BINDINGS.md. The pass closed
+the documentation gaps the Consumer D blind challenge reported.
+It changed no protocol, no schema, and no code behavior. The
+frozen protocol versions below stand as written.
+
 **Freeze commit:** `37958a6363e633c8c4aeea4e0fc415fd2b0782e1`
 (branch `steward/universal-phase1-audit`; this file is committed
 directly on top of the freeze commit and changes no code.)

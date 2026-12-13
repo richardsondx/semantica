@@ -9,7 +9,13 @@ check, from a working directory outside the checkout.
 
 ## Commands run
 
+The `build` package must be installed before the first command.
+A clean environment has no `build` module, and
+`python -m build` fails there with "No module named build".
+Install it into the same Python first, or into a build venv:
+
 ```
+python -m pip install build
 python -m build --outdir /tmp/semantica-dist
 python3 -m venv /tmp/semantica-clean-venv
 /tmp/semantica-clean-venv/bin/pip install /tmp/semantica-dist/semantica-0.1.0-py3-none-any.whl
@@ -58,6 +64,18 @@ toolchain `leanprover/lean4:v4.36.0`).
   expected location, and `resolve_declaration` now fails
   explicitly, naming the expected `semantica_export` path, instead
   of the previous bare "the Lean exporter is unavailable".
+
+## The wheel and the Lean exporter, stated plainly
+
+The wheel does not bundle the Lean exporter. Pure-Python work
+runs from the wheel alone: SDK verification over declared
+expressions, binding validation, the extension registry, and
+envelope replay. Lean-side verification needs the Semantica
+checkout beside the wheel, with the exporter built inside the
+checkout, because the bridge loads the exporter binary from the
+checkout tree. A wheel-only install returns an explicit
+operational error for workspace resolution. A future release may
+bundle the exporter. Until that release, keep the checkout.
 
 ## Known remaining checkout-relative resources (not needed by the
 four operations above)

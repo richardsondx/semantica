@@ -109,6 +109,16 @@ Project: `conformance/consumer_c_science` (Lake, v4.36.0)
   Both forms are the consumer's own code, so no core change
   was needed, but the asymmetry is a fragment sharp edge worth
   a future exporter fix on its own merits.
+  **Fixed in Phase 6** (commit 8f7be1a): the cause was that
+  `LE.le` and `LT.lt` are also structure projection functions
+  (fields of the `LE` and `LT` classes), so the exporter's
+  projection pre-check swallowed them before the comparison
+  dispatch ran; `GE.ge` is a plain definition and never hit the
+  clash. All four comparison constants now go straight to the
+  dispatch. Regression tests in `tests/test_le_orientation.py`
+  pin both orientations, over variables, structure projections,
+  and Int, to identical SIR, and the fix was verified on the
+  merged exporter under both v4.36.0 and v4.23.0.
 
 ## Reusable GitHub Action
 
@@ -153,6 +163,14 @@ stored an INSUFFICIENT envelope; the next run skipped the
 binding as fresh until the envelope was deleted by hand, after
 which the same binding verified. Freeze-gate work should make
 non-verified envelopes never count as fresh.
+**Fixed in Phase 6** (commit c3d04c7): only envelopes in a
+terminal state (`VERIFIED` or `REFUTED`) may be skipped as
+fresh; every other stored state is re-verified, with
+`non_verified_envelope` named among the changed inputs.
+Regression tests in `tests/test_project_cli.py` reproduce the
+Consumer B scenario end to end (build failure in a file that is
+not a freshness input, then recovery to VERIFIED with no manual
+envelope deletion) and pin the freshness behaviour of REFUTED.
 
 ## Commands
 

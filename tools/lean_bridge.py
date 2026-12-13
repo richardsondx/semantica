@@ -1,6 +1,10 @@
 """Check a trusted local Lean module against a strict source condition.
 
 Both entry points require elaboration and a separate Lean equivalence proof.
+The proof is stated against the typed SIR in lean/SemanticaKernel.lean
+whenever the translation transcribes into that language
+(lean-condition/2, with a proof-carrying Lean certificate); the
+older textual rendering (lean-condition/1) is the fallback.
 Lean compilation executes code. Only compile trusted, caller-supplied files.
 """
 import hashlib
@@ -17,11 +21,15 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from semantica.certificate import build_certificate, verify_certificate
 from semantica.grounding import interpret_source
+from semantica.lean_certificate import (
+    build_lean_certificate, check_lean_certificate_consistency)
 from semantica.sir import Expr, SIRerror
+from semantica.sir_lean import proof_text_typed
 
 _EXPORT_DIR = Path(__file__).resolve().parents[1] / "lean" / "export"
 _EXPORT_BIN = _EXPORT_DIR / ".lake/build/bin/semantica_export"
 _TOOLCHAIN = (_EXPORT_DIR / "lean-toolchain").read_text().strip()
+_KERNEL_FILE = Path(__file__).resolve().parents[1] / "lean" / "SemanticaKernel.lean"
 
 # The only axioms a checked declaration or a generated proof may
 # rest on. `sorryAx` (from a `sorry` anywhere in the dependency
@@ -117,6 +125,44 @@ def _run(args, cwd, env):
                           text=True, timeout=300)
 
 
+_kernel_dir_cache = {}
+
+
+def _kernel_olean_dir():
+    """Compile lean/SemanticaKernel.lean (the kernel model and the
+    typed SIR) once per process and return the directory holding
+    the olean. The typed proof path imports it; the textual path
+    never did."""
+    data = _KERNEL_FILE.read_bytes()
+    key = hashlib.sha256(data).hexdigest()
+    if key not in _kernel_dir_cache:
+        d = Path(tempfile.mkdtemp(prefix="semantica-kernel-"))
+        (d / "SemanticaKernel.lean").write_bytes(data)
+        env = dict(os.environ, ELAN_TOOLCHAIN=_TOOLCHAIN)
+        run = _run(["lean", "-o", "SemanticaKernel.olean",
+                    "SemanticaKernel.lean"], d, env)
+        if run.returncode:
+            raise ValueError("cannot build the typed SIR kernel model: "
+                             + (run.stdout + run.stderr)[:300])
+        _kernel_dir_cache[key] = d
+    return _kernel_dir_cache[key]
+
+
+def _axiom_report(stdout, name):
+    """The axiom list Lean reports for one generated theorem.
+    Raises when the report is missing or names an axiom outside
+    the allowed set."""
+    m = re.search(rf"'{name}' depends on axioms: \[([^\]]*)\]", stdout)
+    if m:
+        used = [a for a in m[1].split(", ") if a]
+        if set(used) - ALLOWED_AXIOMS:
+            raise ValueError("unexpected axiom")
+        return sorted(used)
+    if f"'{name}' does not depend on any axioms" in stdout:
+        return []
+    raise ValueError("missing Lean axiom report")
+
+
 def _prove(td, env, symbol, params, candidate, interp, state, data):
     proof = proof_text(symbol, params, candidate,
                        interp.expr if state == "VERIFIED" else None,
@@ -126,13 +172,30 @@ def _prove(td, env, symbol, params, candidate, interp, state, data):
     if checked.returncode:
         raise ValueError("Lean equivalence proof unavailable: " + checked.stdout[:400])
     for name in ["translationChecked"] + (["conditionChecked"] if state == "VERIFIED" else []):
-        m = re.search(rf"'{name}' depends on axioms: \[([^\]]*)\]", checked.stdout)
-        if m:
-            if set(m[1].split(", ")) - ALLOWED_AXIOMS:
-                raise ValueError("unexpected axiom")
-        elif f"'{name}' does not depend on any axioms" not in checked.stdout:
-            raise ValueError("missing Lean axiom report")
+        _axiom_report(checked.stdout, name)
     return proof
+
+
+def _prove_typed(td, env, symbol, params, candidate, interp, state, data):
+    """The typed proof path (lean-condition/2). The generated
+    script states the equivalence against evalP of the transcribed
+    typed SIR in lean/SemanticaKernel.lean, for every parameter
+    assignment. Returns (script, axiom report by theorem)."""
+    proof = proof_text_typed(
+        symbol, params, candidate,
+        interp.expr if state == "VERIFIED" else None,
+        re.findall(r"^def ([A-Za-z][A-Za-z0-9_]*)\s", data.decode(), re.M))
+    env = dict(env, LEAN_PATH=env["LEAN_PATH"] + os.pathsep
+               + str(_kernel_olean_dir()))
+    (td / "Check.lean").write_text(proof)
+    checked = _run(["lean", "Check.lean"], td, env)
+    if checked.returncode:
+        raise ValueError("typed Lean equivalence proof unavailable: "
+                         + checked.stdout[:400])
+    report = {}
+    for name in ["translationChecked"] + (["conditionChecked"] if state == "VERIFIED" else []):
+        report[name] = _axiom_report(checked.stdout, name)
+    return proof, report
 
 
 def _check(source, data, symbol, result, td):
@@ -210,13 +273,41 @@ def _check(source, data, symbol, result, td):
     state = cert["result"]["state"]
     if state not in ("VERIFIED", "REFUTED"):
         raise ValueError(str(cert["result"]))
-    proof = _prove(td, env, symbol, payload["params"], candidate, interp, state, data)
-    evidence = dict(version="lean-condition/1", symbol=symbol, toolchain=_TOOLCHAIN,
+    # The typed proof path is tried first: it proves the
+    # equivalence against the formal evaluator of the typed SIR,
+    # so the claim rests on a stated semantics. The textual path
+    # (lean-condition/1) remains as the fallback for translations
+    # the typed language cannot state or whose typed proof the
+    # automation cannot close. A failure on both paths leaves the
+    # verdict UNSUPPORTED, as before.
+    proof = None
+    proof_axioms = None
+    version = "lean-condition/1"
+    try:
+        proof, proof_axioms = _prove_typed(td, env, symbol, payload["params"],
+                                           candidate, interp, state, data)
+        version = "lean-condition/2"
+    except (ValueError, KeyError, TypeError, IndexError, AttributeError):
+        proof = None
+    if proof is None:
+        proof = _prove(td, env, symbol, payload["params"], candidate,
+                       interp, state, data)
+    evidence = dict(version=version, symbol=symbol, toolchain=_TOOLCHAIN,
                     module_sha256=hashlib.sha256(data).hexdigest(), params=payload["params"],
                     proof=proof, source_modality=interp.modality,
                     sir_certificate_id=cert["certificate_id"])
+    lean_cert = None
+    if version == "lean-condition/2":
+        lean_cert = build_lean_certificate(
+            state=state, source_text=source, module_bytes=data,
+            symbol=symbol, payload=payload, toolchain=_TOOLCHAIN,
+            interp=interp, candidate=candidate, kernel_cert=cert,
+            proof_script=proof, proof_axioms=proof_axioms)
+        evidence["lean_certificate_id"] = lean_cert["certificate_id"]
     result.update(verdict=state, counterexample=cert["result"]["counterexample"],
-                  certificate=cert, lean_evidence=evidence)
+                  certificate=cert, lean_evidence=evidence,
+                  verification_scope="universal-lean-checked",
+                  lean_certificate=lean_cert)
 
 
 def check_lean_model_elaborated(source_text, lean_path, symbol):
@@ -251,6 +342,49 @@ def check_lean_model(source_text, lean_path, symbol):
     return check_lean_model_elaborated(source_text, lean_path, symbol)
 
 
+def _verify_typed(result, cert, record, source, data, symbol, params,
+                  candidate, interp, state, helpers):
+    """Replay for lean-condition/2 evidence. Regenerates the typed
+    proof from the SIR, compares the whole evidence record and the
+    Lean certificate's recorded proof and axiom report, and
+    re-runs the proof. The full independent check of the Lean
+    certificate lives in tools/verify_lean_certificate.py."""
+    lean_cert = result.get("lean_certificate")
+    if lean_cert is None or result.get("verification_scope") \
+            != "universal-lean-checked":
+        return False
+    ok, _errors = check_lean_certificate_consistency(
+        lean_cert, source_text=source, module_bytes=data, kernel_cert=cert)
+    if not ok:
+        return False
+    proof = proof_text_typed(symbol, params, candidate,
+                             interp.expr if state == "VERIFIED" else None,
+                             helpers)
+    expected = dict(version="lean-condition/2", symbol=symbol,
+                    toolchain=_TOOLCHAIN,
+                    module_sha256=hashlib.sha256(data).hexdigest(),
+                    params=params, proof=proof,
+                    source_modality=interp.modality,
+                    sir_certificate_id=cert["certificate_id"],
+                    lean_certificate_id=lean_cert["certificate_id"])
+    if expected != record:
+        return False
+    if lean_cert["proof_script"] != proof or lean_cert["symbol"] != symbol \
+            or lean_cert["params"] != params:
+        return False
+    with tempfile.TemporaryDirectory() as directory:
+        td = Path(directory)
+        env = dict(os.environ, ELAN_TOOLCHAIN=_TOOLCHAIN, LEAN_PATH=str(td))
+        (td / "Subject.lean").write_bytes(data)
+        run = _run(["lean", "-o", "Subject.olean", "Subject.lean"], td, env)
+        if run.returncode or re.search(r"uses [`']sorry[`']",
+                                       run.stdout + run.stderr):
+            return False
+        replayed, report = _prove_typed(td, env, symbol, params, candidate,
+                                        interp, state, data)
+        return replayed == proof and report == lean_cert["proof_axioms"]
+
+
 def verify_lean_result(result, source, trusted_path, symbol):
     """Replay using independently supplied local inputs. Never execute bundle text."""
     try:
@@ -273,9 +407,14 @@ def verify_lean_result(result, source, trusted_path, symbol):
                 return False
             candidate = candidate.args[0]
         params = record["params"]
+        helpers = re.findall(r"^def ([A-Za-z][A-Za-z0-9_]*)\s",
+                             data.decode(), re.M)
+        if record.get("version") == "lean-condition/2":
+            return _verify_typed(result, cert, record, source, data, symbol,
+                                 params, candidate, interp, state, helpers)
         proof = proof_text(symbol, params, candidate,
                            interp.expr if state == "VERIFIED" else None,
-                           re.findall(r"^def ([A-Za-z][A-Za-z0-9_]*)\s", data.decode(), re.M))
+                           helpers)
         expected = dict(version="lean-condition/1", symbol=symbol, toolchain=_TOOLCHAIN,
                         module_sha256=hashlib.sha256(data).hexdigest(), params=params,
                         proof=proof, source_modality=interp.modality,

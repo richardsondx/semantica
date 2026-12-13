@@ -23,6 +23,9 @@ open Lean Elab Frontend
 def jStr (s : String) : String :=
   let s := s.replace "\\" "\\\\"
   let s := s.replace "\"" "\\\""
+  let s := s.replace "\n" "\\n"
+  let s := s.replace "\r" "\\r"
+  let s := s.replace "\t" "\\t"
   "\"" ++ s ++ "\""
 
 def jObj (fields : List (String × String)) : String :=
@@ -455,6 +458,81 @@ def axiomsOf (env : Environment) (defName : String) : IO (List String) := do
     | _ => continue
   return names
 
+/-- Run `#print <name>` in `env` and return the printed text. The
+bridge hashes this text into the declaration fingerprint in the
+Lean certificate, so a changed declaration is visible to the
+independent verifier. -/
+def printOf (env : Environment) (defName : String) : IO String := do
+  let input := s!"#print {defName}\n"
+  let (_, msgs) ← process input env {} "print.lean"
+  let mut out := ""
+  for msg in msgs.toList do
+    out := out ++ (← msg.toString)
+  return out
+
+/-- Constants an expression mentions. -/
+partial def constsOf : Expr → List Name
+  | .const n _ => [n]
+  | .app a b => constsOf a ++ constsOf b
+  | .lam _ t b _ => constsOf t ++ constsOf b
+  | .forallE _ t b _ => constsOf t ++ constsOf b
+  | .letE _ t v b _ => constsOf t ++ constsOf v ++ constsOf b
+  | .mdata _ e => constsOf e
+  | .proj _ _ e => constsOf e
+  | _ => []
+
+/-- The name of the module that defines a constant, or the empty
+string for a constant defined by the file under processing
+itself. -/
+def moduleNameOf (env : Environment) (n : Name) : String :=
+  match env.getModuleIdxFor? n with
+  | some idx =>
+      match env.header.moduleNames[idx]? with
+      | some m => m.toString
+      | none => ""
+  | none => ""
+
+/-- Toolchain modules ship with Lean itself. Their constants are
+pinned by the recorded Lean version, so dependency fingerprints
+cover only declarations outside them. -/
+def toolchainModule (m : String) : Bool :=
+  m.startsWith "Init" || m.startsWith "Lean" || m.startsWith "Std"
+    || m.startsWith "Lake"
+
+/-- Every definition, theorem, or inductive reachable from the
+declaration and defined outside the toolchain modules, paired
+with its `#print` text. The verifier recomputes this list from
+the module and compares fingerprints, so changing a helper
+definition changes the certificate. -/
+partial def dependencyPrints (env : Environment) (root : Name) :
+    IO (List (String × String)) := do
+  let mut seen : List Name := []
+  let mut work : List Name := []
+  let mut out : List (String × String) := []
+  match env.find? root with
+  | some (.defnInfo d) => work := constsOf d.type ++ constsOf d.value
+  | some (.thmInfo d) => work := constsOf d.type ++ constsOf d.value
+  | _ => pure ()
+  while !work.isEmpty do
+    let n := work.head!
+    work := work.tail!
+    if seen.contains n then continue
+    seen := n :: seen
+    if n == root then continue
+    let mod := moduleNameOf env n
+    if toolchainModule mod then continue
+    match env.find? n with
+    | some (.defnInfo d) =>
+        out := (n.toString, ← printOf env n.toString) :: out
+        work := work ++ constsOf d.type ++ constsOf d.value
+    | some (.thmInfo d) =>
+        out := (n.toString, ← printOf env n.toString) :: out
+        work := work ++ constsOf d.type ++ constsOf d.value
+    | some (.inductInfo _) =>
+        out := (n.toString, ← printOf env n.toString) :: out
+    | _ => pure ()
+  return out.reverse
+
 def exportFrom (env : Environment) (defName : String) : IO UInt32 := do
   let name := defName.toName
   match env.find? name with
@@ -486,6 +564,9 @@ def exportFrom (env : Environment) (defName : String) : IO UInt32 := do
       locals := params.map fun (pname, _) => (pname, .fvar (⟨pname.toName⟩ : FVarId))
       let axioms ← axiomsOf env defName
       let axiomJson := jArr (axioms.map jStr)
+      let declPrint ← printOf env defName
+      let depPrints ← dependencyPrints env name
+      let depJson := jObj (depPrints.map fun (n, t) => (n, jStr t))
       match lowerProp ctx locals body with
       | .ok sir =>
           let paramJson := jArr (params.map fun (p, k) =>
@@ -494,6 +575,8 @@ def exportFrom (env : Environment) (defName : String) : IO UInt32 := do
                             ("sir", sir),
                             ("params", paramJson),
                             ("axioms", axiomJson),
+                            ("decl_print", jStr declPrint),
+                            ("dependency_prints", depJson),
                             ("lean_version", jStr Lean.versionString)])
           return 0
       | .error msg =>

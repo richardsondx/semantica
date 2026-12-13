@@ -91,18 +91,21 @@ def test_doctor_healthy_on_fixture(project_copy, capsys):
 
 
 def test_doctor_names_toolchain_mismatch(tmp_path, capsys):
+    # v4.20.0 has no tested row in the compatibility matrix.
+    # (v4.23.0 and v4.36.0 are both tested consumer toolchains
+    # since the Phase 6 merge of the v4.23.0 track.)
     (tmp_path / "lakefile.lean").write_text(
         "import Lake\nopen Lake DSL\npackage p where\n")
-    (tmp_path / "lean-toolchain").write_text("leanprover/lean4:v4.23.0\n")
+    (tmp_path / "lean-toolchain").write_text("leanprover/lean4:v4.20.0\n")
     assert main(["init", str(tmp_path)]) == 0
     capsys.readouterr()
     code, out = run_cli(capsys, "doctor", str(tmp_path), "--json")
     assert code == 2
     payload = json.loads(out)
     assert payload["healthy"] is False
-    assert payload["toolchain"] == "leanprover/lean4:v4.23.0"
+    assert payload["toolchain"] == "leanprover/lean4:v4.20.0"
     assert payload["toolchain_tested"] is False
-    assert any("toolchain mismatch" in p and "v4.23.0" in p
+    assert any("toolchain mismatch" in p and "v4.20.0" in p
                for p in payload["problems"])
 
 

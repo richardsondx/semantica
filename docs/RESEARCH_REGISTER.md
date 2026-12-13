@@ -271,3 +271,69 @@ campaign's zero-failure result is a statement about the cases
 run. It is not a proof about future cases, and entry G1.2 of
 the guarantee register keeps that limit in its trust
 assumptions.
+
+## Entry 4, 2026-12-13: Prompt 2, proof-carrying semantic translation
+
+Branch steward/prompt2-proof-carrying-translation, based on
+Prompt 1's tip 069d8ee. Nothing pushed, nothing merged.
+
+### What was built
+
+The kernel model in lean/SemanticaKernel.lean now works over
+exact rationals. Its World assigns rational values. Its Mode
+type carries all six modes. A typed SIR lives in the same file:
+typed terms over Nat, Int, exact rationals, and Bool, with
+explicit coercion constructors and no division or modulo
+constructor. TEval and evalP give the typed language executable
+semantics. The embedding theorems TEval_ofTerm and evalP_ofExpr
+prove the typed evaluator agrees with the kernel model
+evaluator on every expression the model can state.
+
+The bridge gained a typed proof path, evidence version
+lean-condition/2. A transcription in semantica/sir_lean.py
+renders a candidate SIR and a reference as typed terms. The
+generated proof states that the declaration and its typed form
+agree on every input. A positive verdict adds a second proof
+from the typed form to the grounded reference. Results record
+the scope universal-lean-checked. The textual path remains as
+a fallback at lean-condition/1.
+
+A Lean certificate format, semantica/lean_certificate.py,
+records the source hash, the module hash, the elaborated
+declaration fingerprint, the transitive dependency
+fingerprints, the Lean version, the typed SIR, the grounded
+reference, the domain, the assumptions, both proof obligations,
+the axiom report, the verification scope, and the trusted
+premises. An independent verifier,
+tools/verify_lean_certificate.py, rechecks a certificate with
+its own transcription and its own proof generator. It compiles
+only its own regenerated proof script. A tamper battery of 14
+tests covers acceptance of two genuine certificates and
+rejection of twelve tampered ones.
+
+### The gap the verdict campaign found
+
+The new differential verdict campaign (seed 20261214, 160
+pairs over 48 worlds) disagreed with the Python kernel on 14
+pairs in its first run. Every disagreement was a modal mode
+flipped inside a larger expression. The Python kernel compares
+deontic force inside a claim, as a multiset of modal subterms
+with conjunction and disjunction order normalized. The Lean
+model compared only top-level force. The model now defines
+canonKey, modalNodes, and skeletonKey, and checkEquiv compares
+skeletons after the top-level mode check. verified_sound is
+unchanged in statement. refuted_valid gained the skeleton
+witness case. Both campaigns now pass: 1920 evaluation checks
+(seed 20261213) and 160 verdict pairs plus one inconsistency
+check (seed 20261214). Differential testing is evidence. The
+campaign result is not a proof.
+
+### What remains open
+
+The Python kernel still carries no machine-checked link to its
+Lean model. Register entry G2.4b stays PARTIALLY_ESTABLISHED
+with the campaigns and the embedding theorems as its evidence.
+General sibling imports stay refused. Register entry G2.2
+records the LawLib special case and the general gap. Enum
+labels, dates, and string comparisons stay outside the typed
+path. Division and modulo stay refused on every Lean path.

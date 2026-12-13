@@ -472,3 +472,74 @@ dependency graph; the priority marker guard is still its
 only dependency discipline. Authority stays modelled only
 inside declared bundles and graphs. Certificates carry no
 validity window.
+
+## Entry 6, 2026-12-13: Prompt 4, independent semantic ground truth
+
+Scope: branch steward/prompt4-ground-truth on main at 36d379b.
+Prompt 4 built the review machinery and the corpus machinery.
+It ran no review and recruited no reviewer. Every count below
+comes from a command run on this machine.
+
+### What was built
+
+- semantica/review.py: reviewer records, blind assignments,
+  independent formalizations, an append-only audit trail, and
+  reviewer agreement computed from recorded formalizations
+  only. The reviewed state is derived: two distinct domain
+  reviewers, each recorded, conflict-declared, blind-assigned
+  before formalizing, and blind-attested. No method sets the
+  state directly. The store refuses holdout assignments and
+  formalizations.
+- semantica/taxonomy.py: the seven disagreement classes as
+  data, and the adjudication record shape.
+- benchmark_sclb/completion_queue.py and completion_queue.json:
+  one state per SCLB topic, derived from repository facts.
+  Counts: 15 drafted, 2 source gathered, 83 unpopulated.
+  Holdout topics stay unpopulated by construction.
+- benchmark_sclb/corpus.py, freeze_record.json and
+  access_log.json: the split selection record, the freeze
+  hashes, and the append-only access log. All 60 holdout pins
+  recompute clean, and both freeze hashes match.
+- benchmark_sclb/scoring.py: the scoring harness. It scores
+  only cases the store derives as reviewed, and reports each
+  metric with its numerator and denominator.
+- benchmark_sclb/ground_truth_report.py and GROUND_TRUTH.md:
+  the status report, generated from the recorded data.
+- benchmark_sclb/adjudications.json: six adjudication records
+  seeded from disagreements already recorded in this
+  repository. Three stand unresolved: FV-20 (grounding error,
+  suspected), FV-14 (system error), and the cc-s320.14
+  subsection (5) dependency gap.
+
+### What the harness reported
+
+The recorded review store holds no reviewers, no assignments
+and no formalizations. The harness reported 0 reviewed cases,
+0 scored cases, and accuracy, false verification rate, false
+refusal rate, ambiguity detection and unsupported-claim rate
+all not measurable, each 0 of 0. Reviewer agreement is not
+measurable: 0 cases carry two or more formalizations.
+benchmark_sclb/run_sclb.py on this tree reported val
+evaluated 0 of 20 and holdout evaluated 0 of 60, with the
+staged results on the 15 populated cases unchanged.
+
+### Verification
+
+Full suite in the CI environment (z3 and Hypothesis
+installed, elan on PATH): 1,869 passed, 0 failed, at commit
+ce007ba. Before this prompt the same environment collected
+1,843 at 36d379b; the 26 new tests are tests/test_ground_truth.py.
+In a pytest-only environment the new tests pass and
+test_readme_sync skips with its stated reason. The Prompt 1
+adversarial gate reported GATE: PASS on this tree.
+
+### What remains open
+
+The panel. The protocol needs two domain reviewers, one
+formal methods reviewer, one adjudicator and one evaluation
+custodian, with both authoritative languages covered for
+bilingual legislation. Richardson recruits the panel or names
+its members. Each member supplies a reviewer record. Until
+then validation stands at 0 of 20, holdout at 0 of 60, and
+register entry G5.3 stays UNESTABLISHED. Nothing in this entry
+claims otherwise.

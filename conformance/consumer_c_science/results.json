@@ -1,0 +1,67 @@
+{
+  "consumer": "consumer_c_science",
+  "passed": 12,
+  "total": 12,
+  "items": [
+    {
+      "item": "binding-manifests-validate",
+      "pass": true,
+      "evidence": "2 workflow bindings, 1 route A bindings"
+    },
+    {
+      "item": "sir-dose-limit-verified",
+      "pass": true,
+      "evidence": "state=VERIFIED sir={'kind': 'compare', 'var': 'dose', 'op': '<=', 'value': 500}"
+    },
+    {
+      "item": "sir-dose-limit-refuted",
+      "pass": true,
+      "evidence": "state=REFUTED counterexample={'dose': 500}"
+    },
+    {
+      "item": "envelope-replay",
+      "pass": true,
+      "evidence": "ok=True problems=[]"
+    },
+    {
+      "item": "envelope-tamper-detected",
+      "pass": true,
+      "evidence": "ok=False problems=['envelope_id does not match envelope contents (envelope was tampered with)']"
+    },
+    {
+      "item": "envelope-stale-on-input-change",
+      "pass": true,
+      "evidence": "freshness={'status': 'stale', 'changed': ['source_sha256']}"
+    },
+    {
+      "item": "envelope-fresh-when-unchanged",
+      "pass": true,
+      "evidence": "freshness={'status': 'fresh', 'changed': []}"
+    },
+    {
+      "item": "competing-interpretations-compared",
+      "pass": true,
+      "evidence": "state=AMBIGUOUS distinguishing_world={'dose': 251}"
+    },
+    {
+      "item": "unsupported-declaration-refused",
+      "pass": true,
+      "evidence": "status=unsupported reason=structure projection outside the fragment"
+    },
+    {
+      "item": "workflow-spec.band-adapter",
+      "pass": true,
+      "evidence": "state=VERIFIED envelope=None"
+    },
+    {
+      "item": "workflow-spec.band-native",
+      "pass": true,
+      "evidence": "state=VERIFIED envelope=None"
+    },
+    {
+      "item": "cli-doctor-healthy",
+      "pass": true,
+      "evidence": "exit=0 healthy=True"
+    }
+  ]
+}

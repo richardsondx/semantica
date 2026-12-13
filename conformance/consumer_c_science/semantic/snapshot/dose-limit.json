@@ -1,0 +1,320 @@
+{
+  "reference_representation": "dose <= 500 (milligrams)",
+  "envelope": {
+    "schema": "semantica-certificate-envelope/1",
+    "state": "VERIFIED",
+    "reasons": [
+      "candidate and reference agree on all 151 admissible world(s) in the declared domain (151 world(s) enumerated)"
+    ],
+    "counterexample": null,
+    "binding_id": "dose-limit",
+    "declaration": "Spec.withinLimit",
+    "module": "Spec.Basic",
+    "toolchain": "leanprover/lean4:v4.36.0",
+    "workspace_revision": null,
+    "assumptions": [],
+    "scope": "dose ceiling only, in milligrams",
+    "certificate_hash": "aa47558fa83e6384fb598e9ca02e7e13de89a3fe3e1f356b67e01aeaf926130a",
+    "certificate_id": "aa47558fa83e6384fb598e9ca02e7e13de89a3fe3e1f356b67e01aeaf926130a",
+    "dimensions": {
+      "source_integrity": {
+        "name": "source_integrity",
+        "status": "verified",
+        "detail": "source sha256 1e2944c8068e91ff3e23be56b98a3ebde371e65e0bc5ea294b1a777c76108a36"
+      },
+      "source_evidence_integrity": {
+        "name": "source_evidence_integrity",
+        "status": "verified",
+        "detail": "all spans match the source"
+      },
+      "interpretation_provenance": {
+        "name": "interpretation_provenance",
+        "status": "verified",
+        "detail": "grounding rules: ['G1-at-least']"
+      },
+      "declared_source_coverage": {
+        "name": "declared_source_coverage",
+        "status": "verified",
+        "detail": "1 evidence span(s) declared; coverage is limited to those spans"
+      },
+      "formal_declaration_identity": {
+        "name": "formal_declaration_identity",
+        "status": "not_checked",
+        "detail": ""
+      },
+      "adapter_or_translation_correctness": {
+        "name": "adapter_or_translation_correctness",
+        "status": "not_checked",
+        "detail": ""
+      },
+      "formal_correspondence": {
+        "name": "formal_correspondence",
+        "status": "verified",
+        "detail": "candidate and reference agree on all 151 admissible world(s) in the declared domain (151 world(s) enumerated)"
+      },
+      "domain_restrictions_and_assumptions": {
+        "name": "domain_restrictions_and_assumptions",
+        "status": "verified",
+        "detail": "kernel checked the declared domain and assumptions only"
+      },
+      "non_vacuity": {
+        "name": "non_vacuity",
+        "status": "verified",
+        "detail": "151 admissible world(s)"
+      },
+      "dependency_closure": {
+        "name": "dependency_closure",
+        "status": "not_checked",
+        "detail": ""
+      },
+      "competing_interpretation_status": {
+        "name": "competing_interpretation_status",
+        "status": "not_checked",
+        "detail": ""
+      },
+      "independent_review_status": {
+        "name": "independent_review_status",
+        "status": "not_checked",
+        "detail": ""
+      },
+      "verification_freshness": {
+        "name": "verification_freshness",
+        "status": "verified",
+        "detail": "computed by the trusted kernel in this call"
+      }
+    },
+    "freshness_inputs": {
+      "source_sha256": "1e2944c8068e91ff3e23be56b98a3ebde371e65e0bc5ea294b1a777c76108a36",
+      "interpretation_sha256": "676024b3cd0e63ee7d71739a69cc988e6a0ccbda8440cb6c8962e21d9e623033",
+      "declaration_fingerprint": null,
+      "toolchain": "leanprover/lean4:v4.36.0"
+    },
+    "envelope_id": "26ae7e738c1769ffc3852118b85c7dd6807f80cb7067f4b70fc637b6081ad314"
+  },
+  "certificate": {
+    "version": "semantica-cert/1",
+    "scope": "Declared reference interpretation only. This certificate establishes equivalence between the candidate formalization and the reference interpretation under the declared grounding rules, domain and assumptions. It does not establish absolute legislative intent.",
+    "certification_level": 4,
+    "source": {
+      "text": "A person must be at least 18 years old.",
+      "sha256": "1e2944c8068e91ff3e23be56b98a3ebde371e65e0bc5ea294b1a777c76108a36"
+    },
+    "reference": {
+      "kind": "compare",
+      "var": "age",
+      "op": ">=",
+      "value": 18
+    },
+    "candidate": {
+      "kind": "modal",
+      "value": "obligation",
+      "args": [
+        {
+          "kind": "compare",
+          "var": "age",
+          "op": ">=",
+          "value": 18
+        }
+      ]
+    },
+    "candidate_source": "must(age ≥ 18)",
+    "domain": {
+      "variables": {
+        "age": {
+          "type": "int",
+          "values": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41,
+            42,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50,
+            51,
+            52,
+            53,
+            54,
+            55,
+            56,
+            57,
+            58,
+            59,
+            60,
+            61,
+            62,
+            63,
+            64,
+            65,
+            66,
+            67,
+            68,
+            69,
+            70,
+            71,
+            72,
+            73,
+            74,
+            75,
+            76,
+            77,
+            78,
+            79,
+            80,
+            81,
+            82,
+            83,
+            84,
+            85,
+            86,
+            87,
+            88,
+            89,
+            90,
+            91,
+            92,
+            93,
+            94,
+            95,
+            96,
+            97,
+            98,
+            99,
+            100,
+            101,
+            102,
+            103,
+            104,
+            105,
+            106,
+            107,
+            108,
+            109,
+            110,
+            111,
+            112,
+            113,
+            114,
+            115,
+            116,
+            117,
+            118,
+            119,
+            120,
+            121,
+            122,
+            123,
+            124,
+            125,
+            126,
+            127,
+            128,
+            129,
+            130,
+            131,
+            132,
+            133,
+            134,
+            135,
+            136,
+            137,
+            138,
+            139,
+            140,
+            141,
+            142,
+            143,
+            144,
+            145,
+            146,
+            147,
+            148,
+            149,
+            150
+          ],
+          "unit": "years"
+        }
+      }
+    },
+    "assumptions": [],
+    "extra_interpretations": [],
+    "extra_interpretation_sources": [],
+    "extra_interpretation_provenance": [],
+    "modality": "obligation",
+    "validity_window": null,
+    "source_uri": null,
+    "grounding_rules": [
+      {
+        "id": "G1-at-least",
+        "description": "'at least N' means >= N (boundary included).",
+        "trusted_premise": "The phrase 'at least N' includes N itself."
+      }
+    ],
+    "evidence_spans": [
+      {
+        "start": 17,
+        "end": 28,
+        "text": "at least 18",
+        "rule": "G1-at-least"
+      }
+    ],
+    "interpretation_notes": [
+      "Modality: the source states an obligation (must/shall). The certificate records the deontic force of the source separately from the propositional content; a candidate that states a different force, or none, is a different claim and is REFUTED."
+    ],
+    "method": "exhaustive enumeration over the declared finite domain",
+    "result": {
+      "state": "VERIFIED",
+      "reasons": [
+        "candidate and reference agree on all 151 admissible world(s) in the declared domain (151 world(s) enumerated)"
+      ],
+      "counterexample": null,
+      "worlds_checked": 151,
+      "admissible_worlds": 151,
+      "unsat_proof": null
+    },
+    "certificate_id": "aa47558fa83e6384fb598e9ca02e7e13de89a3fe3e1f356b67e01aeaf926130a"
+  }
+}

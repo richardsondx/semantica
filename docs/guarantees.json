@@ -249,7 +249,7 @@
     "tests/test_interpretation_bundles.py"
    ],
    "known_counterexamples": [],
-   "last_verified_commit": "93b59705028bbda018031bf619cc3779f478fdda",
+   "last_verified_commit": "eaa5f7a9cd44078f51c8f138796309a80a4eb5e3",
    "scope": "semantica/priority.py scope guard and check_linked_exception, applied in compositional grounding and the benchmark100 climb; and the interpretation bundle dependency engine in semantica/dependencies.py with the completeness scoping in semantica/completeness.py.",
    "supporting_evidence": [
     "The climb reproduction at f5065dd: 53 of 80 local models pass, 20 of the 53 trigger the unresolved scope guard, and benchmark100/CLIMB.md states those local results cannot certify the whole provision.",
@@ -265,9 +265,10 @@
    ],
    "unresolved_dependencies": [
     "The certificate path still relies on the priority.py marker guard. Certificates carry no dependency graph.",
-    "The Criminal Code section 320.14 regression uses a paraphrased exception premise. A reviewer must still establish the target text, date and fidelity of each fact."
+    "The Criminal Code section 320.14 regression uses a paraphrased exception premise. A reviewer must still establish the target text, date and fidelity of each fact.",
+    "Prompt 7 falsification audit (docs/FALSIFICATION_AUDIT.md, findings M1 and M2): the bundle dependency engine counts a dependency as resolved when its target text field holds any non-empty string, so a whitespace target text upgrades the s. 320.14 bundle from INSUFFICIENT to SUPPORTED at whole-provision scope; and on the benchmark100 climb, per-case verified claims on unresolved-dependency provisions carry no scope limit. G3.2 is downgraded to PARTIALLY_ESTABLISHED on this evidence."
    ],
-   "verification_status": "INDEPENDENTLY_TESTED"
+   "verification_status": "PARTIALLY_ESTABLISHED"
   },
   {
    "exact_claim": "Authority and time are exposed in every interpretation that depends on them.",

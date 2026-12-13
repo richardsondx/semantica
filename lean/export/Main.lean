@@ -226,7 +226,16 @@ partial def lowerProp (ctx : LowerCtx) (locals : List (String × Expr)) :
         else throw s!"malformed application {e}"
       match fn.constName? with
       | some n =>
-          if let some info := ctx.env.getProjectionFnInfo? n then
+          if n == ``LE.le || n == ``LT.lt || n == ``GE.ge || n == ``GT.gt then
+            -- The comparison constants are NOT structure projections
+            -- for our purposes: LE.le and LT.lt happen to also be
+            -- projection functions (the fields of the LE and LT
+            -- classes), so the projection check below would swallow
+            -- every `a ≤ b` and `a < b` and refuse it as a
+            -- "structure projection". Send all four comparisons
+            -- straight to the dispatch, which handles them by name.
+            return ← lowerPropDispatch ctx locals e fn args
+          else if let some info := ctx.env.getProjectionFnInfo? n then
             let arg := args[args.size - 1]!
             match arg, ctx.env.getProjectionStructureName? n with
             | .fvar id, some sname =>

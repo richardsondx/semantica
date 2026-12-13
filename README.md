@@ -518,7 +518,9 @@ The project investigates:
 Copy this into your coding agent in a Semantica checkout. Add a sentence you think Semantica gets wrong, or let the agent find one.
 
 ```text
-Read CONTRIBUTE.txt and use Steward to reproduce one semantic error, add a regression test and prepare a pull request. Show me the change and ask before publishing it.
+Read CONTRIBUTE.txt and the README for Steward (https://github.com/richardsondx/steward).
+Follow its review workflow to reproduce one semantic error, add a regression
+test and prepare a pull request. Show me the change and ask before publishing it.
 ```
 
 The [contributor guide](CONTRIBUTE.txt) follows [Steward’s review workflow](https://github.com/richardsondx/steward). A useful report includes the source, proposed interpretation and a concrete case where it fails. Every confirmed semantic failure should become a permanent regression test.
@@ -538,7 +540,8 @@ Replace the two placeholders and copy this prompt into your coding agent.
 
 ```text
 Read CONTRIBUTE.txt and docs/JURISDICTIONS.md in Semantica.
-Use Steward to plan an independent project for [JURISDICTION]
+Read the README for Steward (https://github.com/richardsondx/steward).
+Follow its review workflow to plan an independent project for [JURISDICTION]
 using [LEGAL DATA SOURCE]. Leave the Semantica checkout unchanged.
 
 Show me the scope and proposed location before editing. Pin the Semantica

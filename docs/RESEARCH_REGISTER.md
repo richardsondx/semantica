@@ -807,3 +807,34 @@ its result is the one recorded.
 - Accuracy on unseen legislation (G5.3) is untouched by
   this prompt and stays UNESTABLISHED. Nothing in the
   sensitivity results is a ground-truth claim.
+
+## Correction, 2026-12-13: Prompt 5 split manifest re-frozen
+
+Prompt 5 froze the SHA-256 of
+benchmark_adversarial/results.json inside
+generalization/splits_manifest.json at freeze hash
+c0a9c39242b8ec94. Prompt 5's own final commit, 3738f40,
+then rewrote that results file to record the adversarial
+gate run, so the frozen hash no longer matched the file.
+The freeze test failed from that commit onward, on main
+itself. Prompt 6 found the failure, verified it on a
+pristine checkout of main, and left the artifact
+untouched.
+
+This correction re-freezes the manifest. The only change
+is the recorded source hash of
+benchmark_adversarial/results.json, from
+444be1f3d3bf8eabb0ba6606b420a98b56a26fbcc057316a38ec1f65f6073228
+to
+f55e2ec999643b100e7c02dbdb4f953fd39f4847ffafc5d5f3bf995859f74028,
+and the freeze hash derived from it, now
+1369e2b1020e2db34839cdb70c5bc4be1813aaea80a09689cf02eea8ab9747d2.
+The rewrite that caused the drift changed the results
+file's recorded gate commit. The adversarial corpus
+itself, its 1,305 cases and its gate result, did not
+change. Every partition count in the manifest is
+unchanged: benchmark100 dev 73, validation 27, holdout
+39; SCLB control 2, dev 18, validation 20, holdout 60.
+The correction was approved by Richardson on 2026-12-13
+and is recorded here so the re-freeze is an auditable
+event, not a silent edit.

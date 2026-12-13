@@ -2890,7 +2890,7 @@
    {
     "corpus": "benchmark_adversarial",
     "source": "benchmark_adversarial/results.json",
-    "source_sha256": "444be1f3d3bf8eabb0ba6606b420a98b56a26fbcc057316a38ec1f65f6073228",
+    "source_sha256": "f55e2ec999643b100e7c02dbdb4f953fd39f4847ffafc5d5f3bf995859f74028",
     "cases": 1305,
     "origin": "synthetic",
     "note": "Generated adversarial cases from Prompt 1. Development-side by construction. Scored by the adversarial gate, not by the arm runners."
@@ -2920,5 +2920,5 @@
    "note": "External Canadian Acts from the frozen first transfer run. Development-side record; the arm runners do not re-run it."
   }
  },
- "freeze_hash": "c0a9c39242b8ec94d8fea6d6fc81d16580e9716c84d0fd86cad9968d6535f5c5"
+ "freeze_hash": "1369e2b1020e2db34839cdb70c5bc4be1813aaea80a09689cf02eea8ab9747d2"
 }

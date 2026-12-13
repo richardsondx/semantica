@@ -301,6 +301,30 @@ class SemanticProject:
         verifier. Returns (ok, problems). Trusts nothing in the cert."""
         return verify_certificate(cert, source_text=source_text)
 
+    # -- certificate envelope (Phase 3) --------------------------------
+    def export_envelope(self, result: VerificationResult, **kw) -> dict:
+        """Export a verification result as a versioned certificate
+        envelope (semantica-certificate-envelope/1). See
+        semantica.envelope. The envelope references the existing
+        certificate by hash; it does not replace it."""
+        from ..envelope import build_envelope
+        return build_envelope(result, **kw)
+
+    def replay_envelope(self, envelope: dict, **kw) -> tuple:
+        """Replay a certificate envelope: integrity, referenced
+        certificate hash, source hash, and freshness. Returns
+        (ok, problems). See semantica.envelope.replay_envelope."""
+        from ..envelope import replay_envelope
+        return replay_envelope(envelope, **kw)
+
+    def check_envelope_freshness(self, envelope: dict,
+                                 current: dict) -> dict:
+        """Pure staleness check for an envelope against current
+        input hashes. Returns {"status", "changed"} with each
+        changed input named."""
+        from ..envelope import check_freshness
+        return check_freshness(envelope, current)
+
     def verify_binding(self, binding, source_text: str,
                        candidate_text: str, **kw) -> VerificationResult:
         """Verify the declaration named by a binding. The binding

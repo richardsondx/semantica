@@ -100,7 +100,12 @@ entry 1 holds the reproduction runs behind several items.
   say the claim is local. The corpus-level climb report
   names the flagged ids. Prompt 5 recorded each dev case
   as a dependency gap in generalization/
-  error_analysis.json.
+  error_analysis.json. Closed on 2026-12-13: the climb
+  record now states its scope and names the unresolved
+  dependency, and the rerun dependency honesty measure
+  for the full pipeline reads 8 of 8. The addendum in
+  docs/GENERALIZATION.md records the fix. The Prompt 5
+  record above stands as the state before the fix.
 - The kernel-only arm of the Prompt 5 study
   (semantica_alone) builds its finite domains from stated
   probe values for variables inside arithmetic

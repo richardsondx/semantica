@@ -8,11 +8,11 @@
 - mixed/open refused outright: 35
 
 - cea-s3 [deterministic]: grounded :: (citizen ∧ (on_polling_day ∧ age ≥ 18))
-- cc-s320.14 [deterministic]: grounded :: (hours_after_ceasing ≤ 2 ∧ blood_alcohol_concentration ≥ 80)
+- cc-s320.14 [deterministic]: grounded :: (hours_after_ceasing ≤ 2 ∧ blood_alcohol_concentration ≥ 80) [scope: local-condition; unresolved dependency: subsection (5)]
 - cc-s235 [open_or_delegated]: grounded-no-model () :: (((convicted_first_degree_murder ∧ commits) ∨ second_degree_murder) ∧ sentenced_imprisonme
 - cc-s151 [mixed]: grounded-no-model () :: ((((((((((((every_person ∨ sexual_purpose) ∨ touches) ∨ directly) ∨ indirectly) ∨ part_bod
-- cc-s334 [deterministic]: grounded :: (((stolen_value > 500000 ∨ testamentary_instrument) ∧ indictable_max_years = 10) ∨ (stolen
-- cc-s745 [deterministic]: grounded :: ((convicted_high_treason ∨ convicted_first_degree_murder) ∧ (¬(parole_eligible) ∨ years_se
+- cc-s334 [deterministic]: grounded :: (((stolen_value > 500000 ∨ testamentary_instrument) ∧ indictable_max_years = 10) ∨ (stolen [scope: local-condition; unresolved dependency: Except where otherwise provided by law]
+- cc-s745 [deterministic]: grounded :: ((convicted_high_treason ∨ convicted_first_degree_murder) ∧ (¬(parole_eligible) ∨ years_se [scope: local-condition; unresolved dependency: section 745.1]
 - cc-s380 [mixed]: refused (open-textured term 'fraudulent': the provision turns on judgment or delegated authority and must stay UNSUPPOR)
 - cc-s718.2 [open_or_delegated]: grounded-no-model () :: sentence_should_similar_sentences
 - cc-s810 [mixed]: refused (open-textured term 'satisfied': the provision turns on judgment or delegated authority and must stay UNSUPPORT)
@@ -22,8 +22,8 @@
 - irpa-s28 [open_or_delegated]: refused (normative force alone cannot establish a rule whose entire content is an opaque fallback)
 - irpa-s36 [deterministic]: grounded :: ((convicted_in_canada ∧ max_term_years ≥ 10) ∨ (convicted_in_canada ∧ imposed_term_months 
 - clc-s171 [mixed]: refused (conflicting modalities in one provision: obligation, permission; compositional grounding binds one force per p)
-- clc-s169 [deterministic]: grounded :: (hours_per_day ≤ 8 ∧ hours_per_week ≤ 40)
-- clc-s174 [deterministic]: grounded :: overtime_rate ≥ (3/2 * regular_rate)
+- clc-s169 [deterministic]: grounded :: (hours_per_day ≤ 8 ∧ hours_per_week ≤ 40) [scope: local-condition; unresolved dependency: Except as otherwise provided by or under this Division (a)]
+- clc-s174 [deterministic]: grounded :: overtime_rate ≥ (3/2 * regular_rate) [scope: local-condition; unresolved dependency: any regulations made under section 175]
 - clc-s179 [mixed]: refused (normative force alone cannot establish a rule whose entire content is an opaque fallback)
 - clc-s230 [deterministic]: grounded :: (notice_weeks = 2 ∧ months_of_continuous_employment ≥ 3)
 - clc-s124 [open_or_delegated]: refused (normative force alone cannot establish a rule whose entire content is an opaque fallback)
@@ -37,9 +37,9 @@
 - ita-s150 [deterministic]: grounded :: days_from_year_end ≤ 90
 - ita-s162 [deterministic]: grounded :: penalty = min((1000 * days_of_default), 5000)
 - cpp-s8 [deterministic]: refused (normative force alone cannot establish a rule whose entire content is an opaque fallback)
-- cpp-s44 [deterministic]: grounded :: (contributor ∧ age ≥ 60)
+- cpp-s44 [deterministic]: grounded :: (contributor ∧ age ≥ 60) [scope: local-condition; unresolved dependency: this Part]
 - oas-s19 [deterministic]: grounded :: (((spouse ∨ common_law_partner) ∨ former_common_law_partner) ∧ (age ≥ 60 ∧ age < 65))
-- cea-s22 [deterministic]: grounded :: (may(age < 18) ∧ must(age ≥ 16))
+- cea-s22 [deterministic]: grounded :: (may(age < 18) ∧ must(age ≥ 16)) [scope: local-condition; unresolved dependency: subsection (4)]
 - cea-s143 [deterministic]: grounded :: ((id_pieces ≥ 2 ∧ each_establishes_name) ∧ at_least_one_establishes_address)
 - cc-s21 [open_or_delegated]: grounded-no-model () :: (((every_one_party_offence ∧ b_does) ∨ omits_do_anything_purpose) ∧ c_abets_any_person)
 - cc-s265 [open_or_delegated]: refused (open-textured term 'reasonable': the provision turns on judgment or delegated authority and must stay UNSUPPOR)
@@ -60,14 +60,14 @@
 - irpa-s44 [open_or_delegated]: grounded-no-model () :: ((officer_opinion_permanent_resident ∨ foreign_national_canada_inadmissible) ∧ report_tran
 - fda-s5 [open_or_delegated]: refused (normative force alone cannot establish a rule whose entire content is an opaque fallback)
 - fda-s23 [deterministic]: refused (normative force alone cannot establish a rule whose entire content is an opaque fallback)
-- fda-s31 [deterministic]: grounded :: ((summary_conviction ∧ first_offence ∧ fine ≤ 50000 ∧ term_months ≤ 3) ∨ (summary_convicti
+- fda-s31 [deterministic]: grounded :: ((summary_conviction ∧ first_offence ∧ fine ≤ 50000 ∧ term_months ≤ 3) ∨ (summary_convicti [scope: local-condition; unresolved dependency: sections 31.1]
 - clc-s186 [deterministic]: grounded :: vacation_pay_deemed_wages
 - clc-s182 [open_or_delegated]: grounded-no-model () :: (((((purposes_ascertaining_whether_discriminatory ∨ has_been_engaged) ∧ sections) ∧ apply)
 - clc-s185 [deterministic]: grounded :: months_to_vacation_start ≤ 10
-- ei-s10 [deterministic]: grounded :: benefit_period_weeks = 52
+- ei-s10 [deterministic]: grounded :: benefit_period_weeks = 52 [scope: local-condition; unresolved dependency: Except as otherwise provided in subsections (10) to (15)]
 - ei-s40 [deterministic]: grounded :: (must_not(penalty_imposed) unless (prosecution_initiated ∨ months_since_act ≥ 36))
-- cit-s11 [deterministic]: grounded :: ((permanent_resident ∧ no_unfulfilled_conditions) ∧ (days ≥ 365 ∧ within_two_year_window))
-- cit-s22 [deterministic]: grounded :: (¬(citizenship_granted) ∨ ¬(years_since_prohibition < 5))
+- cit-s11 [deterministic]: grounded :: ((permanent_resident ∧ no_unfulfilled_conditions) ∧ (days ≥ 365 ∧ within_two_year_window)) [scope: local-condition; unresolved dependency: subject to the regulations]
+- cit-s22 [deterministic]: grounded :: (¬(citizenship_granted) ∨ ¬(years_since_prohibition < 5)) [scope: local-condition; unresolved dependency: anything in this Act]
 - ita-s238 [deterministic]: grounded :: ((((failed_to_file_or_comply ∨ failed_to_file_or_comply) ∨ failed_to_file_or_comply) ∧ fin
 - ita-s230 [deterministic]: grounded :: years_records_retained ≥ 6
 - ita-s227 [mixed]: grounded-no-model () :: ((((((((every_person_has_failed ∨ withhold_any_amount_required) ∨ section_liable_penalty_a
@@ -80,12 +80,12 @@
 - cc-s215 [mixed]: grounded-no-model () :: ((((every_one_under_legal ∨ foster_parent) ∨ guardian) ∨ head_family) ∧ provide_necessarie
 - cc-s430 [deterministic]: grounded :: (((mischief ∧ testamentary_instrument) ∨ (mischief ∧ property_value > 500000)) ∧ max_term_
 - cc-s131 [open_or_delegated]: grounded-no-model () :: ((((((((every_one_commits_perjury ∨ intent_mislead) ∨ makes_before_person_authorized) ∨ so
-- ei-s23 [deterministic]: not-verified (REFUTED: {'election_irrevocable_once_benefits': False, 'under_section_respect_same': False, 'children': False, 'benefits_paid_152_05_same_child': False, 'election_irrevocable': False, 'benefits_paid_this_section': False}) :: ((election_irrevocable_once_benefits ∨ under_section_respect_same) ∨ children)
+- ei-s23 [deterministic]: not-verified (REFUTED: {'election_irrevocable_once_benefits': False, 'under_section_respect_same': False, 'children': False, 'benefits_paid_this_section': False, 'benefits_paid_152_05_same_child': False, 'election_irrevocable': False}) :: ((election_irrevocable_once_benefits ∨ under_section_respect_same) ∨ children)
 - cpp-s21 [deterministic]: grounded :: (months_since_failed_deduction ≤ 12 ∧ failed_amounts_recovered_per_payment ≤ 1)
-- irpa-s25 [deterministic]: not-verified (REFUTED: {'designated_foreign_national_make': False, 'years_since_final_determination': 0, 'respect_claim_made': False, 'refugee_claim_made': False, 'protection_application_made': False, 'request_made': False}) :: (designated_foreign_national_make ∧ (years_since_final_determination ≥ 5 ∧ respect_claim_m
+- irpa-s25 [deterministic]: not-verified (REFUTED: {'designated_foreign_national_make': False, 'years_since_final_determination': 0, 'respect_claim_made': False, 'protection_application_made': False, 'refugee_claim_made': False, 'request_made': False}) :: (designated_foreign_national_make ∧ (years_since_final_determination ≥ 5 ∧ respect_claim_m
 - clc-s206 [deterministic]: not-verified (numeric variable(s) not grounded: leave_weeks, weeks_after_actual_confinement, weeks_before_estimated_confinement) :: ((((every_employee_entitled ∧ granted_leave_absence_from) ∧ leave_begin_earlier_than) ∧ en
 - clc-s242 [deterministic]: grounded :: (must_not(complaint_considered) unless ¬(((laid_off_lack_of_work ∨ laid_off_discontinued_f
-- oas-s12 [deterministic]: grounded :: supplement_max_current_quarter ≥ supplement_max_previous_period
+- oas-s12 [deterministic]: grounded :: supplement_max_current_quarter ≥ supplement_max_previous_period [scope: local-condition; unresolved dependency: subsection (2)]
 - cit-s28 [open_or_delegated]: refused (normative force alone cannot establish a rule whose entire content is an opaque fallback)
 - cc-s25 [open_or_delegated]: refused (open-textured term 'reasonable': the provision turns on judgment or delegated authority and must stay UNSUPPOR)
 - cc-s139 [mixed]: grounded-no-model () :: ((((every_person_intentionally_attempts ∨ pervert) ∨ defeat_course_justice_guilty) ∧ liabl
@@ -98,51 +98,51 @@
 - ei-s46 [open_or_delegated]: refused (normative force alone cannot establish a rule whose entire content is an opaque fallback)
 - ita-s81 [deterministic]: not-verified (REFUTED: {'age': 0, 'income_year_from_any': False, 'behalf_person_award': False, 'pursuant_action': False, 'damages_respect_physical': False, 'mental_injury_person': False, 'from_any_property_substituted': False, 'any_taxable_capital_gain': False, 'ii_any_other_case': False, 'if_during_any_part': False}) :: ((((((((income_year_from_any ∨ behalf_person_award) ∨ pursuant_action) ∨ damages_respect_p
 - cpp-s10 [deterministic]: grounded :: self_employed_contribution = (contribution_rate * min((contributory_earnings - (basic_exem
-- ei-s67 [deterministic]: grounded :: premium = (insurable_earnings * premium_rate)
-- clc-s239 [deterministic]: grounded :: days_of_paid_medical_leave ≤ 10
+- ei-s67 [deterministic]: grounded :: premium = (insurable_earnings * premium_rate) [scope: local-condition; unresolved dependency: section 70]
+- clc-s239 [deterministic]: grounded :: days_of_paid_medical_leave ≤ 10 [scope: local-condition; unresolved dependency: the regulations]
 - irpa-s72 [deterministic]: not-verified (numeric variable(s) not grounded: days_to_file) :: (((((((following_provisions_govern_application ∧ notice_application_served_other) ∧ (days 
-- ita-s38 [deterministic]: grounded :: taxable_capital_gain = (1/2 * capital_gain)
-- ei-s36 [deterministic]: grounded :: (¬(lost_employment_due_to_stoppage) ∨ benefits_resume_date = min(stoppage_end_date, engage
-- clc-s251 [deterministic]: not-verified (REFUTED: {'if': False, 'under_subsection': False, 'head_determines_there_difference': False, 'other_amounts_actually_paid': False, 'wages': False, 'other_amounts_employee_entitled': False, 'amount_difference_agreed_writing': False, 'his_her_employer': False, 'employer': False, 'days_to_payment': 0, 'date_agreement': False, 'pay_amount_employee_direction': False, 'b_head': False, 'paid_to_employee_on_direction': False, 'paid_to_head': False, 'agreed_difference': False}) :: (((((((((((if ∨ under_subsection) ∨ head_determines_there_difference) ∨ other_amounts_actu
+- ita-s38 [deterministic]: grounded :: taxable_capital_gain = (1/2 * capital_gain) [scope: local-condition; unresolved dependency: subject to paragraphs (a.1) to (a.3)]
+- ei-s36 [deterministic]: grounded :: (¬(lost_employment_due_to_stoppage) ∨ benefits_resume_date = min(stoppage_end_date, engage [scope: local-condition; unresolved dependency: the regulations]
+- clc-s251 [deterministic]: not-verified (REFUTED: {'if': False, 'under_subsection': False, 'head_determines_there_difference': False, 'other_amounts_actually_paid': False, 'wages': False, 'other_amounts_employee_entitled': False, 'amount_difference_agreed_writing': False, 'his_her_employer': False, 'employer': False, 'days_to_payment': 0, 'date_agreement': False, 'pay_amount_employee_direction': False, 'b_head': False, 'paid_to_head': False, 'agreed_difference': False, 'paid_to_employee_on_direction': False}) :: (((((((((((if ∨ under_subsection) ∨ head_determines_there_difference) ∨ other_amounts_actu
 - irpa-s101 [deterministic]: grounded :: (¬(claim_ineligible_by_serious_criminality) unless (convicted_in_canada ∧ max_term_years ≥
 - ei-s25 [open_or_delegated]: grounded-no-model () :: (((((((((((((((purposes_part ∧ claimant_unemployed) ∧ capable) ∧ available_work_during_per
 - clc-s190 [open_or_delegated]: refused (conflicting modalities in one provision: obligation, permission; compositional grounding binds one force per p)
 - oas-s11-1 [open_or_delegated]: grounded-no-model () :: (regulations ∧ (supplement_paid_for_month ∧ monthly_guaranteed_income_pensioner))
 - oas-s11-3-1 [mixed]: refused (open-textured term 'satisfied': the provision turns on judgment or delegated authority and must stay UNSUPPORT)
 - oas-s11-7-c [deterministic]: not-verified (REFUTED: {'supplement_paid_for_month': False, 'absent_from_canada_full_month': False, 'having_commenced_absent_from': False, 'after_becoming_pensioner': False, 'consecutive_months_outside': 0, 'exclusive_month_pensioner_left': False}) :: (((((supplement_paid_for_month ∧ absent_from_canada_full_month) ∧ having_commenced_absent_
-- oas-s19-2 [deterministic]: not-verified (REFUTED: {'citizen': False, 'eligible_allowance_under_section': False, 'if': False, 'legally_resident_canada': False, 'b_day_preceding_day': False, 'legally_resident_day_before_ceasing': False, 'citizen_day_before_ceasing': False, 'legally_resident_day_before_approval': False, 'citizen_day_before_approval': True}) :: ((((((citizen ∧ eligible_allowance_under_section) ∧ if) ∧ legally_resident_canada) ∧ (citi
-- oas-s19-6-f [deterministic]: grounded :: ((sentence_days > 90 ∧ served_in_prison) ∧ provincial_agreement_in_force)
+- oas-s19-2 [deterministic]: not-verified (REFUTED: {'citizen': False, 'eligible_allowance_under_section': False, 'if': False, 'legally_resident_canada': False, 'b_day_preceding_day': False, 'citizen_day_before_approval': False, 'legally_resident_day_before_ceasing': False, 'legally_resident_day_before_approval': False, 'citizen_day_before_ceasing': True}) :: ((((((citizen ∧ eligible_allowance_under_section) ∧ if) ∧ legally_resident_canada) ∧ (citi
+- oas-s19-6-f [deterministic]: grounded :: ((sentence_days > 90 ∧ served_in_prison) ∧ provincial_agreement_in_force) [scope: local-condition; unresolved dependency: subject to a sentence of imprisonment (ii) that exceeds 90]
 - oas-s21-1 [deterministic]: not-verified (REFUTED: {'age': 60, 'years_resided_after_18': 20, 'where': False, 'resident_day_before_approval': False}) :: ((((age ≥ 60 ∧ age < 65) ∧ years_resided_after_18 ≥ 10) ∧ (years_resided_after_18 < 20 ∧ w
-- oas-s21-2 [deterministic]: not-verified (REFUTED: {'citizen': False, 'survivor_eligible_allowance_under': False, 'if': False, 'legally_resident_canada': False, 'b_day_preceding_day': False, 'legally_resident_day_before_ceasing': False, 'citizen_day_before_ceasing': False, 'legally_resident_day_before_approval': False, 'citizen_day_before_approval': True}) :: ((((((citizen ∧ survivor_eligible_allowance_under) ∧ if) ∧ legally_resident_canada) ∧ (cit
-- oas-s21-8 [deterministic]: not-verified (REFUTED: {'allowance_under_section_ceases': False, 'age': 65, 'ceases_survivor': False, 'allowance_payable': False, 'died': False, 'survivor': False}) :: (allowance_under_section_ceases ∧ (age ≥ 65 ∧ ceases_survivor))
+- oas-s21-2 [deterministic]: not-verified (REFUTED: {'citizen': False, 'survivor_eligible_allowance_under': False, 'if': False, 'legally_resident_canada': False, 'b_day_preceding_day': False, 'citizen_day_before_approval': False, 'legally_resident_day_before_ceasing': False, 'legally_resident_day_before_approval': False, 'citizen_day_before_ceasing': True}) :: ((((((citizen ∧ survivor_eligible_allowance_under) ∧ if) ∧ legally_resident_canada) ∧ (cit
+- oas-s21-8 [deterministic]: not-verified (REFUTED: {'allowance_under_section_ceases': False, 'age': 65, 'ceases_survivor': False, 'survivor': False, 'allowance_payable': False, 'died': False}) :: (allowance_under_section_ceases ∧ (age ≥ 65 ∧ ceases_survivor))
 - oas-s12-1 [deterministic]: not-verified (numeric variable(s) not grounded: full_two_dollar_units, monthly_base_income, supplement) :: (((((((((((((((((((amount_supplement_paid_pensioner ∧ person_other_than_person) ∧ five_hun
 - cit-s5-1-04-b [mixed]: refused (open-textured term 'understanding the significance': the provision turns on judgment or delegated authority an)
 - cit-s5-5-c [deterministic]: grounded :: age < 23
 - irpa-s28-2-a [mixed]: refused (open-textured term 'referred to in regulations': the provision turns on judgment or delegated authority and mu)
 - ei-s7-1 [open_or_delegated]: grounded-no-model () :: unemployment_benefits_payable_provided
 - ei-s7-2 [open_or_delegated]: grounded-no-model () :: insured_person_qualifies_if
-- oas-s11-2 [deterministic]: grounded :: (must_not(supplement_paid) unless (application_made ∧ supplement_approved))
+- oas-s11-2 [deterministic]: grounded :: (must_not(supplement_paid) unless (application_made ∧ supplement_approved)) [scope: local-condition; unresolved dependency: subsections (3.1) and (4)]
 - cpp-s42-1-dependent-child [mixed]: refused (open-textured term 'disabled': the provision turns on judgment or delegated authority and must stay UNSUPPORTE)
 - cpp-s44-1-d-i-a [deterministic]: grounded :: age ≥ 65
 - cpp-s44-1-h [mixed]: refused (open-textured term 'disabled': the provision turns on judgment or delegated authority and must stay UNSUPPORTE)
-- cit-s3-3-a-ii [deterministic]: not-verified (REFUTED: {'days': 0, 'neither_s_parents_citizen': False, 'father_citizen': False, 'mother_citizen': False, 'mother_present_1095_days': False, 'father_present_1095_days': False}) :: (days ≥ 1095 ∧ neither_s_parents_citizen)
-- ei-s8-1 [deterministic]: grounded :: qualifying_period_weeks = min(52, weeks_since_preceding_benefit_period)
+- cit-s3-3-a-ii [deterministic]: not-verified (REFUTED: {'days': 0, 'neither_s_parents_citizen': False, 'father_present_1095_days': False, 'mother_citizen': False, 'father_citizen': False, 'mother_present_1095_days': False}) :: (days ≥ 1095 ∧ neither_s_parents_citizen)
+- ei-s8-1 [deterministic]: grounded :: qualifying_period_weeks = min(52, weeks_since_preceding_benefit_period) [scope: local-condition; unresolved dependency: subsections (2) to (7)]
 - ei-s8-7 [deterministic]: grounded :: qualifying_period_weeks ≤ 104
 - ei-s12-3-a [deterministic]: grounded :: pregnancy_benefit_weeks ≤ 15
 - ei-s12-6 [deterministic]: not-verified (REFUTED: {'claimant_s_benefit_period': False, 'claimant': False, 'combine_weeks_benefits_claimant': False, 'because_reason_mentioned_subsection': False, 'total_benefit_weeks': 0}) :: (may((((claimant_s_benefit_period ∨ claimant) ∨ combine_weeks_benefits_claimant) ∧ because
 - oas-s14-1 [deterministic]: grounded :: statement_of_income_made
 - fd-s3-2 [deterministic]: refused (normative force alone cannot establish a rule whose entire content is an opaque fallback)
-- oas-s15-1 [deterministic]: not-verified (REFUTED: {'state_whether_person_has': False, 'spouse': False, 'common_law_partner': False, 'any_time_during_payment': False, 'month_before_first_month': False, 'if_so': False, 'name': False, 'address': False, 'whether': False, 'person_s_knowledge': False, 'pensioner': False, 'has_spouse_or_partner': False, 'states_spouse_pensioner_status': False, 'states_spouse_status': True, 'states_spouse_name_and_address': False}) :: (((((((((((state_whether_person_has ∨ spouse) ∨ (common_law_partner ∧ any_time_during_paym
+- oas-s15-1 [deterministic]: not-verified (REFUTED: {'state_whether_person_has': False, 'spouse': False, 'common_law_partner': False, 'any_time_during_payment': False, 'month_before_first_month': False, 'if_so': False, 'name': False, 'address': False, 'whether': False, 'person_s_knowledge': False, 'pensioner': False, 'states_spouse_name_and_address': False, 'has_spouse_or_partner': False, 'states_spouse_status': True, 'states_spouse_pensioner_status': False}) :: (((((((((((state_whether_person_has ∨ spouse) ∨ (common_law_partner ∧ any_time_during_paym
 - oas-s15-2-4 [deterministic]: not-verified (REFUTED: {'person_age': 65, 'spouse': False, 'file_minister_statement': False, 'common_law_partner': True, 'corrects_any_inaccuracies_information': True, 'correction_statement_filed': False}) :: ((person_age < 65 ∨ (spouse ∧ file_minister_statement)) ∨ (common_law_partner ∧ corrects_a
 - ei-s10-14 [deterministic]: grounded :: benefit_period_weeks ≤ 104
-- irpa-s38-2 [deterministic]: not-verified (REFUTED: {'paragraph_c_does_apply': False, 'spouse': False, 'common_law_partner': False, 'child_sponsor_within_meaning': False, 'b_has_applied_permanent': False, 'person_similar_circumstances': False, 'c_protected_person': False, 'd': False, 'if_prescribed': False, 'child': False, 'other_family_member_foreign': False, 'convention_refugee_applicant': False, 'family_class_spouse_partner_or_child': False, 'protected_person': False, 'prescribed_family_member': True}) :: ((((((((((((paragraph_c_does_apply ∧ spouse) ∨ common_law_partner) ∨ child_sponsor_within_
+- irpa-s38-2 [deterministic]: not-verified (REFUTED: {'paragraph_c_does_apply': False, 'spouse': False, 'common_law_partner': False, 'child_sponsor_within_meaning': False, 'b_has_applied_permanent': False, 'person_similar_circumstances': False, 'c_protected_person': False, 'd': False, 'if_prescribed': False, 'child': False, 'other_family_member_foreign': False, 'family_class_spouse_partner_or_child': False, 'convention_refugee_applicant': False, 'protected_person': False, 'prescribed_family_member': True}) :: ((((((((((((paragraph_c_does_apply ∧ spouse) ∨ common_law_partner) ∨ child_sponsor_within_
 - fd-s30-1 [open_or_delegated]: refused (normative force alone cannot establish a rule whose entire content is an opaque fallback)
 - cpp-s63-2 [deterministic]: grounded :: (¬(survivor_pension_continues) ∨ ¬(remarried))
 - cpp-s63-7 [mixed]: refused (open-textured term 'satisfied that': the provision turns on judgment or delegated authority and must stay UNSU)
 - ei-s30-5 [mixed]: refused (normative force alone cannot establish a rule whose entire content is an opaque fallback)
 - irpa-s44-2 [open_or_delegated]: refused (normative force alone cannot establish a rule whose entire content is an opaque fallback)
 - ei-s14-1-1 [deterministic]: grounded :: ((benefit_period_year ≤ 2000 ∧ max_weekly_insurable_earnings = 75000) ∨ (benefit_period_ye
-- cit-s22-1-f [deterministic]: not-verified (REFUTED: {'if': False, 'years_since_ceasing': 10, 'person_ceased_citizen_under': False, 'read_immediately_before_coming': False, 'under_subsection': False, 'never_ceased_citizenship': False, 'citizenship_granted': False}) :: ((((if ∨ years_since_ceasing < 10) ∨ person_ceased_citizen_under) ∨ read_immediately_befor
-- cit-s22-2 [deterministic]: grounded :: (¬(citizenship_granted) ∨ ¬((convicted_listed_offence_within_4_years ∨ convicted_listed_of
+- cit-s22-1-f [deterministic]: not-verified (REFUTED: {'if': False, 'years_since_ceasing': 10, 'person_ceased_citizen_under': False, 'read_immediately_before_coming': False, 'under_subsection': False, 'citizenship_granted': False, 'never_ceased_citizenship': False}) :: ((((if ∨ years_since_ceasing < 10) ∨ person_ceased_citizen_under) ∨ read_immediately_befor
+- cit-s22-2 [deterministic]: grounded :: (¬(citizenship_granted) ∨ ¬((convicted_listed_offence_within_4_years ∨ convicted_listed_of [scope: local-condition; unresolved dependency: anything in this Act]
 - cpp-s66-1 [deterministic]: refused (normative force alone cannot establish a rule whose entire content is an opaque fallback)
-- irpa-s47 [deterministic]: not-verified (REFUTED: {'foreign_national_loses_temporary': False, 'b_determination_officer': False, 'immigration_division_they_have': False, 'c_cancellation_their_temporary': False, 'other_than_cancellation_order': False, 'temporary_resident_status': False, 'noncompliance_determined': False, 'authorized_period_ended': False, 'permit_cancelled': False}) :: ((((foreign_national_loses_temporary ∧ b_determination_officer) ∨ immigration_division_the
+- irpa-s47 [deterministic]: not-verified (REFUTED: {'foreign_national_loses_temporary': False, 'b_determination_officer': False, 'immigration_division_they_have': False, 'c_cancellation_their_temporary': False, 'other_than_cancellation_order': False, 'noncompliance_determined': False, 'authorized_period_ended': False, 'temporary_resident_status': False, 'permit_cancelled': False}) :: ((((foreign_national_loses_temporary ∧ b_determination_officer) ∨ immigration_division_the

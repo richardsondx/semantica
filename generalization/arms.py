@@ -153,10 +153,17 @@ def arm_semantica_full(entry):
     mutations = entry.get("mutations", [])
     status = out["status"]
     if status == "grounded":
-        return _record(entry, "verified", status,
-                       faithful="VERIFIED",
-                       mutations_total=len(mutations),
-                       mutations_accepted=0)
+        record = _record(entry, "verified", status,
+                         faithful="VERIFIED",
+                         mutations_total=len(mutations),
+                         mutations_accepted=0)
+        if out.get("scope") == "local-condition":
+            record["scope"] = "local-condition"
+            record["detail"] = (
+                "verified at local-condition scope; "
+                "unresolved dependency: "
+                + out["unresolved_dependency"])
+        return record
     if status == "grounded-no-model":
         return _record(entry, "grounded-unverified", status,
                        detail=out.get("reason", ""))

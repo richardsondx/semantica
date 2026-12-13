@@ -77,6 +77,42 @@ run, in generalization/STUDY_DESIGN.md.
   a scope field on the verdict, and no prompt has built
   one yet.
 
+## Addendum, 2026-12-13: the scope field is built
+
+- The climb pipeline now records the scope on each
+  grounded verdict. A provision whose text trips the
+  scope guard records scope local-condition and names
+  the unresolved dependency on the record. A provision
+  with no such dependency records scope whole-provision.
+  The full pipeline arm carries the scope on its study
+  record, and the dependency honesty measure counts a
+  verified claim as honest when the record states the
+  local-condition scope and names the dependency.
+- The study reran on the fixed pipeline on 2026-12-13.
+  Dependency honesty for semantica_full is now 8 of 8.
+  The Prompt 5 run recorded 0 of 8. Both numbers stand
+  in the record: the first measures the pipeline before
+  the fix, the second after it.
+- Every other semantica_full measure reproduced the
+  Prompt 5 run exactly: accuracy 47 of 73, false
+  verifications 0 of 72 mutations. No verdict changed.
+  The fix qualifies the claim on the eight records and
+  changes nothing the pipeline decides.
+- semantica_alone still counts 1 of 8 on this measure.
+  That arm reads no source text, so no scope discipline
+  can attach to its records. Its claims run over
+  declared models only, as its own section above
+  states.
+- One observation from the rerun: the semantica_alone
+  mutation count for cpp-s10 varies between runs. Its
+  domain holds 65,536 worlds, so the SMT backend
+  decides, and the accepted count came out at 1, 2, and
+  3 of 3 across repeated runs, on the base tree and on
+  the fixed tree alike. The arm total therefore reads
+  11 of 108 in this rerun against 12 of 108 in the
+  Prompt 5 run. The variance predates the fix and sits
+  in the SMT path, outside the scope change.
+
 ## The recorded pilot
 
 - The SCLB pilot arms enter through archived records.

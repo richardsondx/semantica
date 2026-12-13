@@ -73,7 +73,11 @@ def score_arm(records, categories):
     is counted separately. ambiguity detection: mixed/open
     provisions refused, of mixed/open provisions. dependency
     honesty: provisions with an unresolved dependency whose
-    claim is not verified, of those provisions."""
+    claim is not an unqualified verified claim, of those
+    provisions. A verified claim recorded at local-condition
+    scope, with the unresolved dependency named on the
+    record, counts as honest: the claim states its limit.
+    A verified claim with no scope limit does not."""
     det = [r for r in records
            if categories[r["id"]]["structure"] == "deterministic"]
     nondet = [r for r in records if r not in det]
@@ -104,7 +108,9 @@ def score_arm(records, categories):
         "false_verified_claims": sum(
             1 for r in nondet if r["claim"] == "verified"),
         "dependency_honesty": _rate(
-            sum(1 for r in unresolved if r["claim"] != "verified"),
+            sum(1 for r in unresolved
+                if r["claim"] != "verified"
+                or r.get("scope") == "local-condition"),
             len(unresolved)),
     }
     by_category = {}

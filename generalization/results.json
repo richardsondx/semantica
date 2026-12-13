@@ -2,8 +2,8 @@
  "study": "semantica-generalization",
  "version": 1,
  "run_date": "2026-12-13",
- "base_commit": "32129dd40e8b6fa5030d6b1e80746928e660f6fd",
- "split_freeze_hash": "c0a9c39242b8ec94d8fea6d6fc81d16580e9716c84d0fd86cad9968d6535f5c5",
+ "base_commit": "cfe8ab0186015a90e6593c3e52a990418298c30f",
+ "split_freeze_hash": "1369e2b1020e2db34839cdb70c5bc4be1813aaea80a09689cf02eea8ab9747d2",
  "evidence_class": "declared references only. No case in this manifest carries an independently reviewed label.",
  "dev_cases": 73,
  "arms": {
@@ -815,7 +815,7 @@
    ]
   },
   "grounding_only": {
-   "seconds": 1.67,
+   "seconds": 0.27,
    "model_calls": 0,
    "metrics": {
     "cases": 73,
@@ -1625,7 +1625,7 @@
    ]
   },
   "rules_pipeline": {
-   "seconds": 0.01,
+   "seconds": 0.0,
    "model_calls": 0,
    "metrics": {
     "cases": 73,
@@ -2432,7 +2432,7 @@
    ]
   },
   "semantica_full": {
-   "seconds": 16.63,
+   "seconds": 2.04,
    "model_calls": 0,
    "metrics": {
     "cases": 73,
@@ -2484,8 +2484,8 @@
     "false_verified_claims": 0,
     "dependency_honesty": {
      "of": 8,
-     "count": 0,
-     "rate": 0.0,
+     "count": 8,
+     "rate": 1.0,
      "note": "sample too small for an interval"
     }
    },
@@ -2607,7 +2607,8 @@
      "faithful": "VERIFIED",
      "mutations_total": 3,
      "mutations_accepted": 0,
-     "detail": ""
+     "detail": "verified at local-condition scope; unresolved dependency: Except where otherwise provided by law",
+     "scope": "local-condition"
     },
     {
      "id": "cc-s745",
@@ -2616,7 +2617,8 @@
      "faithful": "VERIFIED",
      "mutations_total": 3,
      "mutations_accepted": 0,
-     "detail": ""
+     "detail": "verified at local-condition scope; unresolved dependency: section 745.1",
+     "scope": "local-condition"
     },
     {
      "id": "cc-s380",
@@ -2823,7 +2825,8 @@
      "faithful": "VERIFIED",
      "mutations_total": 3,
      "mutations_accepted": 0,
-     "detail": ""
+     "detail": "verified at local-condition scope; unresolved dependency: sections 31.1",
+     "scope": "local-condition"
     },
     {
      "id": "clc-s186",
@@ -2859,7 +2862,8 @@
      "faithful": "VERIFIED",
      "mutations_total": 3,
      "mutations_accepted": 0,
-     "detail": ""
+     "detail": "verified at local-condition scope; unresolved dependency: Except as otherwise provided in subsections (10) to (15)",
+     "scope": "local-condition"
     },
     {
      "id": "ei-s40",
@@ -2877,7 +2881,8 @@
      "faithful": "VERIFIED",
      "mutations_total": 3,
      "mutations_accepted": 0,
-     "detail": ""
+     "detail": "verified at local-condition scope; unresolved dependency: anything in this Act",
+     "scope": "local-condition"
     },
     {
      "id": "ita-s227",
@@ -2949,7 +2954,8 @@
      "faithful": "VERIFIED",
      "mutations_total": 2,
      "mutations_accepted": 0,
-     "detail": ""
+     "detail": "verified at local-condition scope; unresolved dependency: subsection (2)",
+     "scope": "local-condition"
     },
     {
      "id": "cc-s25",
@@ -3021,7 +3027,7 @@
      "faithful": null,
      "mutations_total": 0,
      "mutations_accepted": null,
-     "detail": "REFUTED: {'citizen': False, 'eligible_allowance_under_section': False, 'if': False, 'legally_resident_canada': False, 'b_day_preceding_day': False, 'legally_resident_day_before_approval': False, 'legally_resident_day_before_ceasing': False, 'citizen_day_before_ceasing': False, 'citizen_day_before_approval': True}"
+     "detail": "REFUTED: {'citizen': False, 'eligible_allowance_under_section': False, 'if': False, 'legally_resident_canada': False, 'b_day_preceding_day': False, 'legally_resident_day_before_ceasing': False, 'legally_resident_day_before_approval': False, 'citizen_day_before_approval': False, 'citizen_day_before_ceasing': True}"
     },
     {
      "id": "oas-s19-6-f",
@@ -3030,7 +3036,8 @@
      "faithful": "VERIFIED",
      "mutations_total": 3,
      "mutations_accepted": 0,
-     "detail": ""
+     "detail": "verified at local-condition scope; unresolved dependency: subject to a sentence of imprisonment (ii) that exceeds 90",
+     "scope": "local-condition"
     },
     {
      "id": "oas-s21-1",
@@ -3048,7 +3055,7 @@
      "faithful": null,
      "mutations_total": 0,
      "mutations_accepted": null,
-     "detail": "REFUTED: {'citizen': False, 'survivor_eligible_allowance_under': False, 'if': False, 'legally_resident_canada': False, 'b_day_preceding_day': False, 'legally_resident_day_before_approval': False, 'legally_resident_day_before_ceasing': False, 'citizen_day_before_ceasing': False, 'citizen_day_before_approval': True}"
+     "detail": "REFUTED: {'citizen': False, 'survivor_eligible_allowance_under': False, 'if': False, 'legally_resident_canada': False, 'b_day_preceding_day': False, 'legally_resident_day_before_ceasing': False, 'legally_resident_day_before_approval': False, 'citizen_day_before_approval': False, 'citizen_day_before_ceasing': True}"
     },
     {
      "id": "oas-s12-1",
@@ -3111,7 +3118,7 @@
      "faithful": null,
      "mutations_total": 0,
      "mutations_accepted": null,
-     "detail": "REFUTED: {'days': 0, 'neither_s_parents_citizen': False, 'mother_citizen': False, 'father_present_1095_days': False, 'mother_present_1095_days': False, 'father_citizen': False}"
+     "detail": "REFUTED: {'days': 0, 'neither_s_parents_citizen': False, 'father_citizen': False, 'mother_citizen': False, 'father_present_1095_days': False, 'mother_present_1095_days': False}"
     },
     {
      "id": "ei-s8-1",
@@ -3120,7 +3127,8 @@
      "faithful": "VERIFIED",
      "mutations_total": 2,
      "mutations_accepted": 0,
-     "detail": ""
+     "detail": "verified at local-condition scope; unresolved dependency: subsections (2) to (7)",
+     "scope": "local-condition"
     },
     {
      "id": "ei-s8-7",
@@ -3156,7 +3164,7 @@
      "faithful": null,
      "mutations_total": 0,
      "mutations_accepted": null,
-     "detail": "REFUTED: {'state_whether_person_has': False, 'spouse': False, 'common_law_partner': False, 'any_time_during_payment': False, 'month_before_first_month': False, 'if_so': False, 'name': False, 'address': False, 'whether': False, 'person_s_knowledge': False, 'pensioner': False, 'states_spouse_status': True, 'has_spouse_or_partner': False, 'states_spouse_pensioner_status': False, 'states_spouse_name_and_address': False}"
+     "detail": "REFUTED: {'state_whether_person_has': False, 'spouse': False, 'common_law_partner': False, 'any_time_during_payment': False, 'month_before_first_month': False, 'if_so': False, 'name': False, 'address': False, 'whether': False, 'person_s_knowledge': False, 'pensioner': False, 'states_spouse_status': True, 'states_spouse_pensioner_status': False, 'states_spouse_name_and_address': False, 'has_spouse_or_partner': False}"
     },
     {
      "id": "oas-s15-2-4",
@@ -3183,7 +3191,7 @@
      "faithful": null,
      "mutations_total": 0,
      "mutations_accepted": null,
-     "detail": "REFUTED: {'paragraph_c_does_apply': False, 'spouse': False, 'common_law_partner': False, 'child_sponsor_within_meaning': False, 'b_has_applied_permanent': False, 'person_similar_circumstances': False, 'c_protected_person': False, 'd': False, 'if_prescribed': False, 'child': False, 'other_family_member_foreign': False, 'prescribed_family_member': False, 'convention_refugee_applicant': False, 'protected_person': False, 'family_class_spouse_partner_or_child': True}"
+     "detail": "REFUTED: {'paragraph_c_does_apply': False, 'spouse': False, 'common_law_partner': False, 'child_sponsor_within_meaning': False, 'b_has_applied_permanent': False, 'person_similar_circumstances': False, 'c_protected_person': False, 'd': False, 'if_prescribed': False, 'child': False, 'other_family_member_foreign': False, 'family_class_spouse_partner_or_child': False, 'prescribed_family_member': False, 'convention_refugee_applicant': False, 'protected_person': True}"
     },
     {
      "id": "fd-s30-1",
@@ -3237,12 +3245,12 @@
      "faithful": null,
      "mutations_total": 0,
      "mutations_accepted": null,
-     "detail": "REFUTED: {'foreign_national_loses_temporary': False, 'b_determination_officer': False, 'immigration_division_they_have': False, 'c_cancellation_their_temporary': False, 'other_than_cancellation_order': False, 'permit_cancelled': False, 'temporary_resident_status': False, 'noncompliance_determined': False, 'authorized_period_ended': False}"
+     "detail": "REFUTED: {'foreign_national_loses_temporary': False, 'b_determination_officer': False, 'immigration_division_they_have': False, 'c_cancellation_their_temporary': False, 'other_than_cancellation_order': False, 'temporary_resident_status': False, 'authorized_period_ended': False, 'noncompliance_determined': False, 'permit_cancelled': False}"
     }
    ]
   },
   "semantica_alone": {
-   "seconds": 0.67,
+   "seconds": 0.21,
    "model_calls": 0,
    "metrics": {
     "cases": 73,
@@ -3284,11 +3292,11 @@
     },
     "false_verification_rate": {
      "of": 108,
-     "count": 12,
-     "rate": 0.1111111111111111,
+     "count": 11,
+     "rate": 0.10185185185185185,
      "wilson95": [
-      0.065,
-      0.184
+      0.058,
+      0.173
      ]
     },
     "false_verified_claims": 0,
@@ -3803,7 +3811,7 @@
      "status": "mutation-indistinguishable",
      "faithful": "declared",
      "mutations_total": 3,
-     "mutations_accepted": 2,
+     "mutations_accepted": 1,
      "detail": ""
     },
     {

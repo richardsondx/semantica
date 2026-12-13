@@ -16,6 +16,15 @@ these hold (the standard set by the programme's quality rules):
 Mixed and open_or_delegated provisions must refuse. Any that
 grounds at all is a false accept and is reported in full.
 
+Scope discipline: a grounded provision whose text trips the
+unresolved scope guard in semantica.priority carries a
+material dependency the local model does not resolve. Its
+record states scope "local-condition" and names the
+unresolved dependency on the record itself. A grounded
+record with no such dependency states scope
+"whole-provision". No grounded record presents a local
+result as an unqualified whole-provision claim.
+
 Run: python3 benchmark100/run_climb.py [--ids a,b,c]
 Writes benchmark100/CLIMB.md.
 """
@@ -129,6 +138,13 @@ def evaluate(p):
         out["reason"] = f"{bad[0][1]}: {bad[0][0][:80]}"
         return out
     out["status"] = "grounded"
+    from semantica.priority import unresolved_dependency_name
+    dependency = unresolved_dependency_name(p["text_en"])
+    if dependency is not None:
+        out["scope"] = "local-condition"
+        out["unresolved_dependency"] = dependency
+    else:
+        out["scope"] = "whole-provision"
     return out
 
 
@@ -205,11 +221,15 @@ def main():
                  f"{sum(1 for r in rows if r['slice'] != 'deterministic' and r['status'] == 'refused')}")
     lines.append("")
     for r in rows:
-        lines.append(f"- {r['id']} [{r['slice']}]: {r['status']}"
-                     + (f" ({r.get('reason', '')})" if r["status"]
-                        != "grounded" else "")
-                     + (f" :: {r.get('reference', '')[:90]}"
-                        if r.get("reference") else ""))
+        line = (f"- {r['id']} [{r['slice']}]: {r['status']}"
+                + (f" ({r.get('reason', '')})" if r["status"]
+                   != "grounded" else "")
+                + (f" :: {r.get('reference', '')[:90]}"
+                   if r.get("reference") else ""))
+        if r.get("scope") == "local-condition":
+            line += (f" [scope: local-condition; unresolved "
+                     f"dependency: {r['unresolved_dependency']}]")
+        lines.append(line)
     (HERE / "CLIMB.md").write_text("\n".join(lines) + "\n")
     print(f"deterministic grounded {det_grounded}/{det_total}, "
           f"false accepts {len(false_accepts)}")

@@ -107,13 +107,53 @@ def make_priority_record(link: PriorityLink, self_expr: Expr,
             "input_hash": _record_hash(inputs)}
 
 
+_SCOPE_MARKER_RE = re.compile(
+    r"\b(?:subject to|notwithstanding|despite|except as|unless otherwise|"
+    r"except (?:under|where|when|if)|sous réserve|malgré)\b",
+    re.IGNORECASE)
+
+
 def unresolved_scope(text):
     """Conservative guard, including headers blanked by phrase maps."""
     from .deadlines import needs_time_evidence
-    return needs_time_evidence(text) or bool(re.search(
-        r"\b(?:subject to|notwithstanding|despite|except as|unless otherwise|"
-        r"except (?:under|where|when|if)|sous réserve|malgré)\b",
-        text, re.IGNORECASE))
+    return needs_time_evidence(text) or bool(
+        _SCOPE_MARKER_RE.search(text or ""))
+
+
+def scope_guard_markers(text):
+    """The markers that make the scope guard fire, each named
+    as written in the text with up to eight of the words that
+    follow it, so a record can name what it flags. A text
+    that needs time evidence and carries no marker is named
+    for that need."""
+    from .deadlines import needs_time_evidence
+    names = []
+    for m in _SCOPE_MARKER_RE.finditer(text or ""):
+        following = (text[m.end():].split(",", 1)[0]).split()
+        words = following[:8]
+        while words and words[-1].casefold() in (
+                "and", "or", "the", "a", "an", "to", "of", "in"):
+            words.pop()
+        name = m.group(0)
+        if words:
+            name += " " + " ".join(words)
+        names.append(name)
+    if not names and needs_time_evidence(text):
+        names.append("time evidence")
+    return names
+
+
+def unresolved_dependency_name(text):
+    """The name a record gives the unresolved dependency the
+    scope guard flags in a text: the target reference of a
+    leading priority header where the text carries one, else
+    the first scope guard marker as written. None when the
+    guard does not fire."""
+    header = parse_priority_header(text)
+    if header:
+        return header[1]
+    markers = scope_guard_markers(text)
+    return markers[0] if markers else None
 
 
 def check_linked_exception(source, target, target_text, guard, candidate):

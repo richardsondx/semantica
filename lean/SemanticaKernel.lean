@@ -28,6 +28,11 @@ String-valued comparisons stay outside this model: `cmp` and
 `cmpT` compare rationals, and enum labels and dates have no
 counterpart here.
 
+Deontic force is compared at the top level and inside the
+claim, as a multiset of modal subterms whose contents are
+canonicalized with conjunction and disjunction order normalized.
+That is the Python kernel's skeleton check, stated in Lean.
+
 It does not model the Python code itself, the grounding layer, or
 certificates. What it proves is that the *decision procedure's
 design* is sound: a VERIFIED verdict means agreement on every
@@ -166,6 +171,86 @@ inductive Verdict where
   | refuted (witness : World)
   | inconsistent
 
+/-- A comparison operator as a string, for canonical keys. -/
+def opKey : CmpOp → String
+  | .ge => "ge" | .gt => "gt" | .le => "le" | .lt => "lt"
+  | .eq => "eq" | .ne => "ne"
+
+/-- A mode as a string, for canonical keys. -/
+def modeKey : Mode → String
+  | .plain => "plain" | .obligation => "obligation"
+  | .permission => "permission" | .prohibition => "prohibition"
+  | .power => "power" | .immunity => "immunity" | .exemption => "exemption"
+
+/-- A term as a canonical string. Argument order is kept:
+arithmetic is ordered, as in the Python canonical form. -/
+def termKey : Term → String
+  | .var v => "var(" ++ v ++ ")"
+  | .const q => "const(" ++ toString q ++ ")"
+  | .add a b => "add(" ++ termKey a ++ "," ++ termKey b ++ ")"
+  | .sub a b => "sub(" ++ termKey a ++ "," ++ termKey b ++ ")"
+  | .mul a b => "mul(" ++ termKey a ++ "," ++ termKey b ++ ")"
+  | .min a b => "min(" ++ termKey a ++ "," ++ termKey b ++ ")"
+  | .max a b => "max(" ++ termKey a ++ "," ++ termKey b ++ ")"
+
+def insertKey (k : String) : List String → List String
+  | [] => [k]
+  | x :: xs => if k ≤ x then k :: x :: xs else x :: insertKey k xs
+
+def sortKeys : List String → List String
+  | [] => []
+  | k :: ks => insertKey k (sortKeys ks)
+
+mutual
+/-- A canonical string for an expression, mirroring the Python
+kernel's canonical form: nested `and` trees and nested `or`
+trees are flattened and their leaves sorted, so reordering a
+conjunction or a disjunction keeps the same key. Every other
+construct keeps its order and shape. -/
+def canonKey : Expr → String
+  | .cmp v op n => "cmp(" ++ v ++ "," ++ opKey op ++ "," ++ toString n ++ ")"
+  | .cmpT a b op => "cmpT(" ++ termKey a ++ "," ++ opKey op ++ "," ++ termKey b ++ ")"
+  | .var v => "var(" ++ v ++ ")"
+  | .const b => "const(" ++ toString b ++ ")"
+  | .and a b => "and[" ++ ",".intercalate (sortKeys (andKeys a ++ andKeys b)) ++ "]"
+  | .or a b => "or[" ++ ",".intercalate (sortKeys (orKeys a ++ orKeys b)) ++ "]"
+  | .not a => "not(" ++ canonKey a ++ ")"
+  | .unless a b => "unless(" ++ canonKey a ++ "," ++ canonKey b ++ ")"
+  | .branch g o r => "branch(" ++ canonKey g ++ "," ++ canonKey o ++ "," ++ canonKey r ++ ")"
+  | .modal m e => "modal(" ++ modeKey m ++ "," ++ canonKey e ++ ")"
+
+def andKeys : Expr → List String
+  | .and a b => andKeys a ++ andKeys b
+  | e => [canonKey e]
+
+def orKeys : Expr → List String
+  | .or a b => orKeys a ++ orKeys b
+  | e => [canonKey e]
+end
+
+/-- Every modal node in an expression, as (mode, inner) pairs. -/
+def modalNodes : Expr → List (Mode × Expr)
+  | .cmp _ _ _ => []
+  | .cmpT _ _ _ => []
+  | .var _ => []
+  | .const _ => []
+  | .and a b => modalNodes a ++ modalNodes b
+  | .or a b => modalNodes a ++ modalNodes b
+  | .not a => modalNodes a
+  | .unless a b => modalNodes a ++ modalNodes b
+  | .branch g o r => modalNodes g ++ modalNodes o ++ modalNodes r
+  | .modal m e => (m, e) :: modalNodes e
+
+/-- The deontic skeleton of an expression: the sorted list of
+its modal nodes, each rendered as mode plus the canonical key
+of its content. Two expressions have the same skeleton exactly
+when their modal nodes match as a multiset in force and in
+canonical content. This mirrors the Python kernel's nested
+skeleton check. -/
+def skeletonKey (e : Expr) : List String :=
+  sortKeys ((modalNodes e).map fun (m, inner) =>
+    modeKey m ++ ":" ++ canonKey inner)
+
 /-- The admissible worlds: in the domain, satisfying the assumptions. -/
 def admWorlds (worlds : List World) (asm : List Expr) : List World :=
   worlds.filter (fun w => admissible asm w)
@@ -179,14 +264,19 @@ def diffWorlds (ref cand : Expr) (worlds : List World) (asm : List Expr) :
 admissible set is INCONSISTENT; differing deontic force is
 REFUTED at the first admissible world; a distinguishing
 admissible world is a counterexample; otherwise the expressions
-agree everywhere admissible. -/
+agree everywhere admissible. Deontic force is compared at the
+top level (splitModal) and inside the claim (skeletonKey): a
+force flip inside a conjunction refutes exactly as a top-level
+force flip does, because boolean evaluation cannot see force. -/
 def checkEquiv (ref cand : Expr) (worlds : List World) (asm : List Expr) :
     Verdict :=
   if (admWorlds worlds asm).isEmpty then .inconsistent
   else if (splitModal ref).1 = (splitModal cand).1 then
-    if (diffWorlds (splitModal ref).2 (splitModal cand).2 worlds asm).isEmpty
-      then .verified
-    else .refuted (diffWorlds (splitModal ref).2 (splitModal cand).2 worlds asm).head!
+    if skeletonKey (splitModal ref).2 = skeletonKey (splitModal cand).2 then
+      if (diffWorlds (splitModal ref).2 (splitModal cand).2 worlds asm).isEmpty
+        then .verified
+      else .refuted (diffWorlds (splitModal ref).2 (splitModal cand).2 worlds asm).head!
+    else .refuted (admWorlds worlds asm).head!
   else .refuted (admWorlds worlds asm).head!
 
 theorem mem_adm {worlds : List World} {asm : List Expr} {w : World} :
@@ -254,8 +344,13 @@ theorem verified_sound (ref cand : Expr) (worlds : List World) (asm : List Expr)
     simp only [hane, Bool.false_eq_true, if_false] at h
     by_cases hm : (splitModal ref).1 = (splitModal cand).1
     · rw [if_pos hm] at h
-      simp only [hdne, Bool.false_eq_true, if_false] at h
-      exact Verdict.noConfusion h
+      by_cases hsk : skeletonKey (splitModal ref).2
+          = skeletonKey (splitModal cand).2
+      · rw [if_pos hsk] at h
+        simp only [hdne, Bool.false_eq_true, if_false] at h
+        exact Verdict.noConfusion h
+      · rw [if_neg hsk] at h
+        exact Verdict.noConfusion h
     · rw [if_neg hm] at h
       exact Verdict.noConfusion h
 
@@ -267,6 +362,7 @@ theorem refuted_valid (ref cand : Expr) (worlds : List World) (asm : List Expr)
     (w : World) (h : checkEquiv ref cand worlds asm = .refuted w) :
     w ∈ worlds ∧ admissible asm w = true ∧
     ((splitModal ref).1 ≠ (splitModal cand).1 ∨
+     skeletonKey (splitModal ref).2 ≠ skeletonKey (splitModal cand).2 ∨
      eval ref w ≠ eval cand w) := by
   unfold checkEquiv at h
   by_cases hempty : (admWorlds worlds asm).isEmpty
@@ -278,26 +374,36 @@ theorem refuted_valid (ref cand : Expr) (worlds : List World) (asm : List Expr)
     simp only [hane, Bool.false_eq_true, if_false] at h
     by_cases hm : (splitModal ref).1 = (splitModal cand).1
     · rw [if_pos hm] at h
-      by_cases hdiff : (diffWorlds (splitModal ref).2 (splitModal cand).2
-          worlds asm).isEmpty
-      · simp only [hdiff, if_true] at h
-        exact Verdict.noConfusion h
-      · have hdne : (diffWorlds (splitModal ref).2 (splitModal cand).2
-            worlds asm).isEmpty = false := by
-          cases h2 : (diffWorlds (splitModal ref).2 (splitModal cand).2
-              worlds asm).isEmpty with
-          | false => rfl
-          | true => exact absurd h2 hdiff
-        simp only [hdne, Bool.false_eq_true, if_false] at h
-        have hw_eq : (diffWorlds (splitModal ref).2 (splitModal cand).2
-            worlds asm).head! = w := Verdict.refuted.inj h
-        have hmem := mem_of_head! hdne
+      by_cases hsk : skeletonKey (splitModal ref).2
+          = skeletonKey (splitModal cand).2
+      · rw [if_pos hsk] at h
+        by_cases hdiff : (diffWorlds (splitModal ref).2 (splitModal cand).2
+            worlds asm).isEmpty
+        · simp only [hdiff, if_true] at h
+          exact Verdict.noConfusion h
+        · have hdne : (diffWorlds (splitModal ref).2 (splitModal cand).2
+              worlds asm).isEmpty = false := by
+            cases h2 : (diffWorlds (splitModal ref).2 (splitModal cand).2
+                worlds asm).isEmpty with
+            | false => rfl
+            | true => exact absurd h2 hdiff
+          simp only [hdne, Bool.false_eq_true, if_false] at h
+          have hw_eq : (diffWorlds (splitModal ref).2 (splitModal cand).2
+              worlds asm).head! = w := Verdict.refuted.inj h
+          have hmem := mem_of_head! hdne
+          rw [hw_eq] at hmem
+          obtain ⟨⟨hworld, hadm⟩, hne⟩ := mem_diff.mp hmem
+          refine ⟨hworld, hadm, Or.inr (Or.inr ?_)⟩
+          intro hcon
+          apply hne
+          rwa [← eval_splitModal ref, ← eval_splitModal cand] at hcon
+      · rw [if_neg hsk] at h
+        have hw_eq : (admWorlds worlds asm).head! = w :=
+          Verdict.refuted.inj h
+        have hmem := mem_of_head! hane
         rw [hw_eq] at hmem
-        obtain ⟨⟨hworld, hadm⟩, hne⟩ := mem_diff.mp hmem
-        refine ⟨hworld, hadm, Or.inr ?_⟩
-        intro hcon
-        apply hne
-        rwa [← eval_splitModal ref, ← eval_splitModal cand] at hcon
+        obtain ⟨hworld, hadm⟩ := mem_adm.mp hmem
+        exact ⟨hworld, hadm, Or.inr (Or.inl hsk)⟩
     · rw [if_neg hm] at h
       have hw_eq : (admWorlds worlds asm).head! = w := Verdict.refuted.inj h
       have hmem := mem_of_head! hane
@@ -330,17 +436,22 @@ theorem inconsistent_iff (ref cand : Expr) (worlds : List World)
       simp only [hane, Bool.false_eq_true, if_false] at h
       by_cases hm : (splitModal ref).1 = (splitModal cand).1
       · rw [if_pos hm] at h
-        by_cases hdiff : (diffWorlds (splitModal ref).2 (splitModal cand).2
-            worlds asm).isEmpty
-        · simp only [hdiff, if_true] at h
-          exact Verdict.noConfusion h
-        · have hdne : (diffWorlds (splitModal ref).2 (splitModal cand).2
-              worlds asm).isEmpty = false := by
-            cases h2 : (diffWorlds (splitModal ref).2 (splitModal cand).2
-                worlds asm).isEmpty with
-            | false => rfl
-            | true => exact absurd h2 hdiff
-          simp only [hdne, Bool.false_eq_true, if_false] at h
+        by_cases hsk : skeletonKey (splitModal ref).2
+            = skeletonKey (splitModal cand).2
+        · rw [if_pos hsk] at h
+          by_cases hdiff : (diffWorlds (splitModal ref).2 (splitModal cand).2
+              worlds asm).isEmpty
+          · simp only [hdiff, if_true] at h
+            exact Verdict.noConfusion h
+          · have hdne : (diffWorlds (splitModal ref).2 (splitModal cand).2
+                worlds asm).isEmpty = false := by
+              cases h2 : (diffWorlds (splitModal ref).2 (splitModal cand).2
+                  worlds asm).isEmpty with
+              | false => rfl
+              | true => exact absurd h2 hdiff
+            simp only [hdne, Bool.false_eq_true, if_false] at h
+            exact Verdict.noConfusion h
+        · rw [if_neg hsk] at h
           exact Verdict.noConfusion h
       · rw [if_neg hm] at h
         exact Verdict.noConfusion h

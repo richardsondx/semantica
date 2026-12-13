@@ -66,36 +66,43 @@
       "verification_status": "PARTIALLY_ESTABLISHED"
     },
     {
-      "exact_claim": "For a supported standalone Lean module, a positive bridge verdict carries a Lean-checked equivalence proof between the original declaration and the extracted expression, plus a Lean proof that the original declaration agrees with the grounded reference condition on every typed input.",
+      "exact_claim": "For a supported standalone Lean module, a positive bridge verdict carries a Lean-checked equivalence proof between the original declaration and its typed SIR form, plus a Lean proof that the typed form agrees with the grounded reference condition on every typed input. Each result carries a Lean certificate recording the proofs, and an independent verifier rechecks the certificate.",
       "formal_theorems": [
-        "Per-declaration generated equivalence theorems, checked by Lean at verification time and stored under lean_evidence.proof in each issued result. These are theorems about individual declarations. No theorem in the repository proves the translator correct for all declarations."
+        "Per-declaration generated theorems (translationChecked, and conditionChecked for a positive verdict), checked by Lean at verification time and stored in the Lean certificate under lean_certificate. These are theorems about individual declarations. No theorem in the repository proves the transcription correct for all declarations.",
+        "Semantica.TEval_ofTerm and Semantica.evalP_ofExpr in lean/SemanticaKernel.lean: the typed evaluator agrees with the kernel model evaluator on every expression the model can state.",
+        "Semantica.CmpOp.applyN_eq_apply and Semantica.CmpOp.applyZ_eq_apply: the native Nat and Int comparisons agree with the rational comparison through the casts."
       ],
       "guarantee_id": "G2.1",
       "independent_tests": [
         "tests/test_nat_subtraction.py",
         "tests/test_lean_bridge.py",
         "tests/test_elaboration_bridge.py",
-        "tests/test_lean_kernel.py"
+        "tests/test_lean_kernel.py",
+        "tests/test_lean_certificate.py",
+        "tests/test_python_lean_differential.py"
       ],
       "known_counterexamples": [
         "Division and modulo declarations receive UNSUPPORTED. They sit outside the supported scope, and the refusal is the recorded behaviour."
       ],
-      "last_verified_commit": "f5065ddb8199f2e3713e6c7d0bbec742d58ad72e",
+      "last_verified_commit": "c13eefbf169bae81528da12468fc43b37456a862",
       "scope": "The strengthened path in tools/lean_bridge.py for trusted standalone Lean modules without sibling project imports.",
       "supporting_evidence": [
         "tests/test_nat_subtraction.py passed in full, including cases where finite agreement through age 150 and age 1000000 received UNSUPPORTED and the age < 150 case received REFUTED.",
         "tests/test_lean_bridge.py and tests/test_elaboration_bridge.py passed in the full suite run.",
         "Replay reconstructs both proof obligations from the original module without calling the exporter, and the tamper cases in test_replay_requires_original_module_and_independent_proof were rejected.",
-        "docs/RESEARCH_REGISTER.md entry 1, claim 2."
+        "Prompt 2: the typed path issues lean-condition/2 evidence and a Lean certificate. tests/test_lean_certificate.py runs a 14-case tamper battery against the independent verifier: two genuine certificates accepted, twelve tampered certificates rejected.",
+        "examples/lean-condition Model.json and Fault.json were reissued through the typed path. Both replays pass. The independent verifier accepts both certificates.",
+        "docs/RESEARCH_REGISTER.md entry 4."
       ],
       "trust_assumptions": [
-        "The proof statement generator states the intended claim. docs/VERIFICATION.md names it as a trusted component.",
-        "The mapping between SIR values and Lean values is correct. It is tested and it is also trusted, per docs/VERIFICATION.md.",
+        "The proof statement generation follows one written specification with two implementations, in semantica/sir_lean.py and in tools/verify_lean_certificate.py. The two must agree byte for byte. A wording error in the shared specification would pass both. docs/TRUST_BOUNDARY.md names it.",
+        "The transcription rules between SIR and the typed Lean language follow the same two-implementation discipline. docs/TRUST_BOUNDARY.md names it.",
+        "The grounding rules are shared by the bridge and the verifier. A grounding error is a shared premise of both.",
         "Lean compilation of the supplied module is safe to run. Compilation can execute code, so modules must be trusted."
       ],
       "unresolved_dependencies": [
-        "Typed SIR as data inside Lean, with a proved correspondence to its executable evaluator, is future work named in docs/VERIFICATION.md.",
-        "The elaborated declaration fingerprint and transitive import digests are not yet bound to the issued artifact."
+        "A general theorem proving the transcription correct for all declarations does not exist. Each translation is checked individually instead.",
+        "Enum labels, dates, and string comparisons stay outside the typed path. Such declarations use the textual path or receive UNSUPPORTED."
       ],
       "verification_status": "INDEPENDENTLY_TESTED"
     },
@@ -105,16 +112,16 @@
       "guarantee_id": "G2.2",
       "independent_tests": [],
       "known_counterexamples": [],
-      "last_verified_commit": "f5065ddb8199f2e3713e6c7d0bbec742d58ad72e",
-      "scope": "Lean projects with sibling imports, including projects arranged like the LawLib package.",
+      "last_verified_commit": "c13eefbf169bae81528da12468fc43b37456a862",
+      "scope": "Lean projects with sibling imports. One special case is supported: import LawLib, the package merged with PR #1. The claim covers every other sibling import.",
       "supporting_evidence": [
         "docs/VERIFICATION.md states the current implementation supports standalone files, without sibling project imports.",
-        "The strengthened bridge declines such modules. No positive verdict issues for them, so no false claim is made on this path."
+        "The strengthened bridge declines such modules. No positive verdict issues for them, so no false claim is made on this path.",
+        "Prompt 2 state: lean/LawLib/LawLib/ is present in this tree. The bridge detects import LawLib, builds the package once, and puts its compiled modules on the path. Modules importing LawLib receive the typed treatment. No other sibling import is supported."
       ],
       "trust_assumptions": [],
       "unresolved_dependencies": [
-        "Sibling import support in the strengthened bridge is unbuilt.",
-        "The LawLib package layout that would exercise this path lives only on the PR #1 branch at 242ee38 and is absent from this tree. In this tree lean/LawLib holds top-level modules."
+        "General sibling import support beyond the LawLib special case is unbuilt. A module importing any other sibling project file receives a conservative refusal."
       ],
       "verification_status": "UNESTABLISHED"
     },
@@ -144,57 +151,66 @@
       "verification_status": "PARTIALLY_ESTABLISHED"
     },
     {
-      "guarantee_id": "G2.4a",
       "exact_claim": "The Lean model of the kernel decision procedure is sound: in lean/SemanticaKernel.lean, a verified verdict from checkEquiv implies agreement in content and deontic force on every admissible world, a refuted verdict carries a genuine distinguishing world, and an inconsistent verdict holds exactly when the assumptions admit no world.",
-      "scope": "The modelled fragment only: comparisons of integer variables against constants, generalized integer arithmetic terms built from variables, constants, add, sub, mul, min and max, boolean variables, and/or/not, the unless form, prioritized decision lists, and deontic modality. Exact rational terms have no counterpart in the model. The Python code itself is outside this scope.",
-      "trust_assumptions": [
-        "The Lean 4.36.0 kernel checks the proofs. The file header states the fragment and the rational exclusion plainly."
-      ],
-      "supporting_evidence": [
-        "lean/SemanticaKernel.lean, 343 lines, theorems verified_sound, refuted_valid and inconsistent_iff, proved with no sorry.",
-        "tests/test_lean_kernel.py compiles the file with the real Lean toolchain and fails on any sorry or admit in the code. It passed in the full suite run at f5065dd.",
-        "README.md states the same scope: the model is the design, proved; the Python code itself is not verified."
-      ],
       "formal_theorems": [
         "Semantica.verified_sound in lean/SemanticaKernel.lean",
         "Semantica.refuted_valid in lean/SemanticaKernel.lean",
-        "Semantica.inconsistent_iff in lean/SemanticaKernel.lean"
+        "Semantica.inconsistent_iff in lean/SemanticaKernel.lean",
+        "Semantica.CmpOp.applyN_eq_apply in lean/SemanticaKernel.lean",
+        "Semantica.CmpOp.applyZ_eq_apply in lean/SemanticaKernel.lean",
+        "Semantica.TEval_ofTerm in lean/SemanticaKernel.lean",
+        "Semantica.evalP_ofExpr in lean/SemanticaKernel.lean"
       ],
+      "guarantee_id": "G2.4a",
       "independent_tests": [
         "tests/test_lean_kernel.py::test_no_sorry_in_kernel_model",
-        "tests/test_lean_kernel.py::test_kernel_model_compiles_with_theorems"
+        "tests/test_lean_kernel.py::test_kernel_model_compiles_with_theorems",
+        "tests/test_lean_kernel.py::test_kernel_theorems_use_only_approved_axioms"
       ],
       "known_counterexamples": [],
+      "last_verified_commit": "c13eefbf169bae81528da12468fc43b37456a862",
+      "scope": "The modelled fragment: comparisons over exact rationals, generalized arithmetic terms built from variables, rational constants, add, sub, mul, min and max, boolean variables, and/or/not, the unless form, prioritized decision lists, and deontic modality with force compared at the top level and inside a claim (the skeleton check). The typed SIR in the same file is bound to the model by the embedding theorems. The Python code itself is outside this scope.",
+      "supporting_evidence": [
+        "lean/SemanticaKernel.lean, 732 lines, theorems verified_sound, refuted_valid and inconsistent_iff, proved with no sorry. Prompt 2 generalized the model from integers to exact rationals, added all six modality modes, and added the nested skeleton check to checkEquiv. verified_sound is unchanged in statement. refuted_valid gained the skeleton witness case.",
+        "tests/test_lean_kernel.py compiles the file with the real Lean toolchain and fails on any sorry or admit in the code. A further test checks #print axioms for all seven named theorems and finds only propext, Classical.choice and Quot.sound.",
+        "README.md states the same scope: the model is the design, proved; the Python code itself is not verified."
+      ],
+      "trust_assumptions": [
+        "The Lean 4.36.0 kernel checks the proofs. The file header states the fragment plainly."
+      ],
       "unresolved_dependencies": [
         "The correspondence between this model and the Python kernel is a separate claim, recorded as G2.4b."
       ],
-      "verification_status": "PROVED",
-      "last_verified_commit": "f5065ddb8199f2e3713e6c7d0bbec742d58ad72e"
+      "verification_status": "PROVED"
     },
     {
-      "guarantee_id": "G2.4b",
       "exact_claim": "The Python kernel in semantica/kernel.py implements the proved Lean model faithfully, so the model's soundness theorems describe the Python kernel's verdicts.",
-      "scope": "semantica/kernel.py and the SIR evaluator, across the full Python fragment, which includes exact rational terms the Lean model excludes.",
-      "trust_assumptions": [
-        "The two implementations were written to mirror each other. Mirroring is a discipline, and this entry records that no machine-checked link joins them."
-      ],
-      "supporting_evidence": [
-        "The model file header states that the Python kernel and the model are kept in correspondence by the shared tests.",
-        "The SMT cross-check compared the Python kernel against an independent SMT encoding on 96 pairs at f5065dd with 0 disagreements.",
-        "The full suite passed in the dependency-complete environment: 334 passed, 1 skipped, 0 failed."
-      ],
       "formal_theorems": [],
+      "guarantee_id": "G2.4b",
       "independent_tests": [
         "tests/test_kernel.py",
         "tests/test_lean_kernel.py",
+        "tests/test_python_lean_differential.py",
         "tools/smt_crosscheck.py, 96 pairs, 0 disagreements at f5065dd"
       ],
-      "known_counterexamples": [],
+      "known_counterexamples": [
+        "The verdict differential campaign found 14 disagreements on its first run. Every one was a modal mode flipped inside a larger expression: the Python kernel refuted on nested force and the Lean model verified. The model gained the skeleton check. The campaign passes at the verified commit. The counterexamples were against the model, and the fix changed the model."
+      ],
+      "last_verified_commit": "c13eefbf169bae81528da12468fc43b37456a862",
+      "scope": "semantica/kernel.py and the SIR evaluator, across the full Python fragment. The Lean model now states the same fragment, exact rationals and nested deontic force included.",
+      "supporting_evidence": [
+        "The model file header states that the Python kernel and the model are kept in correspondence by the shared tests.",
+        "The SMT cross-check compared the Python kernel against an independent SMT encoding on 96 pairs at f5065dd with 0 disagreements.",
+        "Prompt 2 differential campaigns, tests/test_python_lean_differential.py: 240 generated expressions evaluated by Python and by the typed Lean evaluator on 8 worlds each, 1920 checks, seed 20261213, all agree; 160 reference and candidate pairs decided by the Python kernel and by the Lean model over the same 48 worlds, seed 20261214, all agree, plus one deterministic inconsistency check.",
+        "The embedding theorems TEval_ofTerm and evalP_ofExpr bind the typed language to the proved model. The bridge's typed proofs run against that language."
+      ],
+      "trust_assumptions": [
+        "The two implementations were written to mirror each other. Mirroring is a discipline, and this entry records that no machine-checked link joins them."
+      ],
       "unresolved_dependencies": [
         "A machine-checked correspondence between the Python code and the Lean model does not exist. Differential and cross-backend testing carry this claim today."
       ],
-      "verification_status": "PARTIALLY_ESTABLISHED",
-      "last_verified_commit": "f5065ddb8199f2e3713e6c7d0bbec742d58ad72e"
+      "verification_status": "PARTIALLY_ESTABLISHED"
     },
     {
       "exact_claim": "Every certificate exposes its assumptions, evidence spans, grounding rules, declared domain and result, and verification re-derives the result from those declared inputs alone.",
@@ -403,9 +419,10 @@
     }
   ],
   "notes": [
-    "PROVED is reserved for claims established by a machine-checked theorem that states exactly the claim. One entry holds PROVED in this version: G2.4a, the soundness of the Lean model of the kernel decision procedure, inside its stated integer fragment. Every other entry is INDEPENDENTLY_TESTED, PARTIALLY_ESTABLISHED or UNESTABLISHED.",
+    "PROVED is reserved for claims established by a machine-checked theorem that states exactly the claim. One entry holds PROVED in this version: G2.4a, the soundness of the Lean model of the kernel decision procedure, inside its stated fragment, which now covers exact rationals and nested deontic force. Every other entry is INDEPENDENTLY_TESTED, PARTIALLY_ESTABLISHED or UNESTABLISHED.",
     "Every entry was assessed against commit f5065dd during the Master Prompt opening entry in docs/RESEARCH_REGISTER.md.",
-    "The LawLib package layout at lean/LawLib/LawLib/ exists only on the parallel PR #1 branch steward/lawlib-contributor-architecture at 242ee38. That branch is not an ancestor of f5065dd. Entries that would depend on it record it as an unresolved dependency."
+    "The LawLib package layout at lean/LawLib/LawLib/ is present in this tree. PR #1 merged into main at 0b70dd0. The bridge supports import LawLib as a special case. G2.2 records the remaining general gap.",
+    "G2 entries were re-assessed during Prompt 2, entry 4 in docs/RESEARCH_REGISTER.md. Their last_verified_commit names the Prompt 2 verification commit."
   ],
   "register": "semantica-guarantees",
   "statuses": [

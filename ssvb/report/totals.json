@@ -1,0 +1,236 @@
+{
+  "families": {
+    "ambiguity": {
+      "always_accept": 0,
+      "always_decline": 0,
+      "correct_abstention": 100,
+      "credit": 0,
+      "false_refutation": 0,
+      "false_verification": 0,
+      "labels": {
+        "AMBIGUOUS": 100
+      },
+      "n": 100,
+      "number_match": 0,
+      "states": {
+        "AMBIGUOUS": 100
+      }
+    },
+    "amendments": {
+      "always_accept": 50,
+      "always_decline": 0,
+      "correct_abstention": 0,
+      "credit": 100,
+      "false_refutation": 0,
+      "false_verification": 0,
+      "labels": {
+        "REFUTED": 50,
+        "VERIFIED": 50
+      },
+      "n": 100,
+      "number_match": 46,
+      "states": {
+        "REFUTED": 50,
+        "VERIFIED": 50
+      }
+    },
+    "competing": {
+      "always_accept": 50,
+      "always_decline": 0,
+      "correct_abstention": 0,
+      "credit": 100,
+      "false_refutation": 0,
+      "false_verification": 0,
+      "labels": {
+        "REFUTED": 50,
+        "VERIFIED": 50
+      },
+      "n": 100,
+      "number_match": 48,
+      "states": {
+        "REFUTED": 50,
+        "VERIFIED": 50
+      }
+    },
+    "eligibility": {
+      "always_accept": 50,
+      "always_decline": 0,
+      "correct_abstention": 0,
+      "credit": 100,
+      "false_refutation": 0,
+      "false_verification": 0,
+      "labels": {
+        "REFUTED": 50,
+        "VERIFIED": 50
+      },
+      "n": 100,
+      "number_match": 49,
+      "states": {
+        "REFUTED": 50,
+        "VERIFIED": 50
+      }
+    },
+    "exceptions": {
+      "always_accept": 50,
+      "always_decline": 0,
+      "correct_abstention": 0,
+      "credit": 100,
+      "false_refutation": 0,
+      "false_verification": 0,
+      "labels": {
+        "REFUTED": 50,
+        "VERIFIED": 50
+      },
+      "n": 100,
+      "number_match": 52,
+      "states": {
+        "REFUTED": 50,
+        "VERIFIED": 50
+      }
+    },
+    "limits": {
+      "always_accept": 50,
+      "always_decline": 0,
+      "correct_abstention": 0,
+      "credit": 100,
+      "false_refutation": 0,
+      "false_verification": 0,
+      "labels": {
+        "REFUTED": 50,
+        "VERIFIED": 50
+      },
+      "n": 100,
+      "number_match": 43,
+      "states": {
+        "REFUTED": 50,
+        "VERIFIED": 50
+      }
+    },
+    "obligations": {
+      "always_accept": 50,
+      "always_decline": 0,
+      "correct_abstention": 0,
+      "credit": 100,
+      "false_refutation": 0,
+      "false_verification": 0,
+      "labels": {
+        "REFUTED": 50,
+        "VERIFIED": 50
+      },
+      "n": 100,
+      "number_match": 56,
+      "states": {
+        "REFUTED": 50,
+        "VERIFIED": 50
+      }
+    },
+    "permissions": {
+      "always_accept": 50,
+      "always_decline": 0,
+      "correct_abstention": 0,
+      "credit": 100,
+      "false_refutation": 0,
+      "false_verification": 0,
+      "labels": {
+        "REFUTED": 50,
+        "VERIFIED": 50
+      },
+      "n": 100,
+      "number_match": 49,
+      "states": {
+        "REFUTED": 50,
+        "VERIFIED": 50
+      }
+    },
+    "references": {
+      "always_accept": 50,
+      "always_decline": 0,
+      "correct_abstention": 0,
+      "credit": 100,
+      "false_refutation": 0,
+      "false_verification": 0,
+      "labels": {
+        "REFUTED": 50,
+        "VERIFIED": 50
+      },
+      "n": 100,
+      "number_match": 53,
+      "states": {
+        "REFUTED": 50,
+        "VERIFIED": 50
+      }
+    },
+    "temporal": {
+      "always_accept": 50,
+      "always_decline": 0,
+      "correct_abstention": 0,
+      "credit": 100,
+      "false_refutation": 0,
+      "false_verification": 0,
+      "labels": {
+        "REFUTED": 50,
+        "VERIFIED": 50
+      },
+      "n": 100,
+      "number_match": 53,
+      "states": {
+        "REFUTED": 50,
+        "VERIFIED": 50
+      }
+    }
+  },
+  "origins": {
+    "external": {
+      "always_accept": 0,
+      "always_decline": 0,
+      "correct_abstention": 0,
+      "credit": 0,
+      "false_refutation": 0,
+      "false_verification": 0,
+      "labels": {},
+      "n": 0,
+      "number_match": 0,
+      "states": {}
+    },
+    "synthetic": {
+      "always_accept": 450,
+      "always_decline": 0,
+      "correct_abstention": 100,
+      "credit": 900,
+      "false_refutation": 0,
+      "false_verification": 0,
+      "labels": {
+        "AMBIGUOUS": 100,
+        "REFUTED": 450,
+        "VERIFIED": 450
+      },
+      "n": 1000,
+      "number_match": 449,
+      "states": {
+        "AMBIGUOUS": 100,
+        "REFUTED": 450,
+        "VERIFIED": 450
+      }
+    }
+  },
+  "total": {
+    "always_accept": 450,
+    "always_decline": 0,
+    "correct_abstention": 100,
+    "credit": 900,
+    "false_refutation": 0,
+    "false_verification": 0,
+    "labels": {
+      "AMBIGUOUS": 100,
+      "REFUTED": 450,
+      "VERIFIED": 450
+    },
+    "n": 1000,
+    "number_match": 449,
+    "states": {
+      "AMBIGUOUS": 100,
+      "REFUTED": 450,
+      "VERIFIED": 450
+    }
+  }
+}

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 525" width="1000" height="525" role="img"><title>What can we check in 139 excerpts?</title>
+<rect x="0" y="0" width="1000" height="525" rx="18" fill="#f6f8f6"/>
+<rect x="38" y="27" width="4" height="22" rx="0" fill="#00836b"/>
+<rect x="38" y="33" width="16" height="4" rx="0" fill="#00836b"/>
+<rect x="38" y="41" width="16" height="4" rx="0" fill="#00836b"/>
+<text x="67" y="44" font-family="Menlo,Consolas,monospace" font-size="16" text-anchor="start" font-weight="700" fill="#00836b">SEMANTICA   /   CANADIAN STATUTES</text>
+<text x="961" y="44" font-family="Menlo,Consolas,monospace" font-size="16" text-anchor="end" font-weight="400" fill="#456268"></text>
+<text x="38" y="96" font-family="Helvetica Neue,Arial,sans-serif" font-size="34" text-anchor="start" font-weight="700" fill="#102c31">What can we check in 139 excerpts?</text>
+<text x="960" y="44" font-family="Menlo,Consolas,monospace" font-size="15" text-anchor="end" font-weight="400" fill="#456268">github.com/richardsondx/semantica</text>
+<text x="39" y="137" font-family="Helvetica Neue,Arial,sans-serif" font-size="21" text-anchor="start" font-weight="400" fill="#456268">Each excerpt appears once. The groups reflect the project’s own classifications.</text>
+<rect x="39" y="175" width="349.173" height="58" rx="4" fill="#00836b"/>
+<text x="214.5863309352518" y="212" font-family="Helvetica Neue,Arial,sans-serif" font-size="25" text-anchor="middle" font-weight="700" fill="#f6f8f6">53</text>
+<rect x="390.1726618705036" y="175" width="176.899" height="58" rx="4" fill="#c6d6d6"/>
+<text x="479.6223021582734" y="212" font-family="Helvetica Neue,Arial,sans-serif" font-size="25" text-anchor="middle" font-weight="700" fill="#102c31">27</text>
+<rect x="569.0719424460432" y="175" width="157.022" height="58" rx="4" fill="#f4bd7a"/>
+<text x="648.5827338129496" y="212" font-family="Helvetica Neue,Arial,sans-serif" font-size="25" text-anchor="middle" font-weight="700" fill="#102c31">24</text>
+<rect x="728.0935251798561" y="175" width="229.906" height="58" rx="4" fill="#657f97"/>
+<text x="844.046762589928" y="212" font-family="Helvetica Neue,Arial,sans-serif" font-size="25" text-anchor="middle" font-weight="700" fill="#f6f8f6">35</text>
+<rect x="39" y="262" width="17" height="17" rx="3" fill="#00836b"/>
+<text x="72" y="278" font-family="Helvetica Neue,Arial,sans-serif" font-size="20" text-anchor="start" font-weight="700" fill="#102c31">Local test passed</text>
+<text x="370" y="278" font-family="Helvetica Neue,Arial,sans-serif" font-size="19" text-anchor="start" font-weight="400" fill="#456268">The proposed rule matched. The faulty edits failed.</text>
+<rect x="39" y="306" width="17" height="17" rx="3" fill="#c6d6d6"/>
+<text x="72" y="322" font-family="Helvetica Neue,Arial,sans-serif" font-size="20" text-anchor="start" font-weight="700" fill="#102c31">Still unresolved</text>
+<text x="370" y="322" font-family="Helvetica Neue,Arial,sans-serif" font-size="19" text-anchor="start" font-weight="400" fill="#456268">Missing information or a disagreement.</text>
+<rect x="39" y="350" width="17" height="17" rx="3" fill="#f4bd7a"/>
+<text x="72" y="366" font-family="Helvetica Neue,Arial,sans-serif" font-size="20" text-anchor="start" font-weight="700" fill="#102c31">Mixed requirements</text>
+<text x="370" y="366" font-family="Helvetica Neue,Arial,sans-serif" font-size="19" text-anchor="start" font-weight="400" fill="#456268">Part of the decision depends on judgment.</text>
+<rect x="39" y="394" width="17" height="17" rx="3" fill="#657f97"/>
+<text x="72" y="410" font-family="Helvetica Neue,Arial,sans-serif" font-size="20" text-anchor="start" font-weight="700" fill="#102c31">Judgment or delegation</text>
+<text x="370" y="410" font-family="Helvetica Neue,Arial,sans-serif" font-size="19" text-anchor="start" font-weight="400" fill="#456268">A reviewer or an external rule must supply meaning.</text>
+<rect x="39" y="449" width="921" height="1" rx="0" fill="#cddad9"/>
+<text x="39" y="490" font-family="Helvetica Neue,Arial,sans-serif" font-size="23" text-anchor="start" font-weight="700" fill="#102c31">20 of the 53 local passes still flag outside rules or exceptions.</text>
+</svg>

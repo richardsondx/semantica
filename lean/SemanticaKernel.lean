@@ -50,6 +50,12 @@ on the shared fragment, so the two semantics cannot drift apart.
 The Python kernel and this model are kept in correspondence by
 the shared test vectors in tests/test_lean_kernel.py and by the
 differential campaign in tests/test_python_lean_differential.py.
+
+Boundary.checkAll adds a Lean-only all-worlds decision procedure
+for threshold expressions over integer worlds. Its examples are
+checked below. The Python test invokes Lean and checks that the
+theorems are present. It does not establish equivalence with the
+Python implementation.
 -/
 
 namespace Semantica
@@ -464,6 +470,599 @@ theorem inconsistent_iff (ref cand : Expr) (worlds : List World)
       intro w hw hcontra
       simp [hall w hw] at hcontra
     simp [hempty]
+
+/-- Exact characterization for every expression in this model,
+including arbitrarily nested decision lists. Force is compared
+at the top level and in the nested skeleton: a VERIFIED verdict
+requires both to match, exactly as `checkEquiv` checks them. -/
+theorem verified_iff (r c : Expr) (ws : List World) (a : List Expr) :
+    checkEquiv r c ws a = .verified ↔
+    (∃ w ∈ ws, admissible a w = true) ∧
+    (splitModal r).1 = (splitModal c).1 ∧
+    skeletonKey (splitModal r).2 = skeletonKey (splitModal c).2 ∧
+    ∀ w ∈ ws, admissible a w = true → eval r w = eval c w := by
+  constructor
+  · intro h
+    refine ⟨?_, ?_, ?_, verified_sound r c ws a h⟩
+    · apply Classical.byContradiction
+      intro hn
+      have hi : checkEquiv r c ws a = .inconsistent :=
+        (inconsistent_iff r c ws a).mpr (by
+          intro w hw
+          cases ha : admissible a w with
+          | false => rfl
+          | true => exact False.elim (hn ⟨w, hw, ha⟩))
+      rw [h] at hi
+      contradiction
+    · unfold checkEquiv at h
+      split at h
+      · contradiction
+      · split at h
+        · assumption
+        · contradiction
+    · unfold checkEquiv at h
+      split at h
+      · contradiction
+      · split at h
+        · split at h
+          · assumption
+          · contradiction
+        · contradiction
+  · rintro ⟨⟨w,hw,ha⟩,hm,hsk,he⟩
+    cases h : checkEquiv r c ws a with
+    | verified => rfl
+    | inconsistent =>
+      have h0 := (inconsistent_iff r c ws a).mp h w hw
+      simp [ha] at h0
+    | refuted v =>
+      obtain ⟨hv,had,hd⟩ := refuted_valid r c ws a v h
+      exact False.elim (hd.elim (fun hne => hne hm)
+        (fun hne => hne.elim (fun hs => hs hsk)
+          (fun hev => hev (he v hv had))))
+
+namespace Boundary
+
+/-- A rational value is an integer value when it is the cast of
+an integer. The boundary procedure below is exact over integer
+values: its samples sit at k-1, k and k+1 around each cut k,
+which represent every integer's side of the cut. A fractional
+value strictly between two integers has no representative in
+that list, so the theorems state the integer scope directly
+instead of claiming every rational world. -/
+def IsInt (q : Rat) : Prop := ∃ n : Int, q = n
+
+/-- A world is an integer world when every value it assigns is
+an integer value. Boolean assignments are unrestricted. -/
+def IsIntWorld (w : World) : Prop := ∀ v, IsInt (w.vals v)
+
+/-- Two inputs lie on the same side of a cut, including equality. -/
+def Same (x y k : Rat) : Prop := (x < k ↔ y < k) ∧ (x > k ↔ y > k)
+
+/-- The samples around each cut are built from integer casts of
+the cut's numerator, not from rational subtraction and addition.
+Rational arithmetic normalizes through `Nat.gcd`, which the Lean
+kernel cannot reduce, so a grid built with `k-1` and `k+1` could
+be evaluated by compiled code but never by the kernel itself,
+and the `rfl` examples below would fail. For an integer cut the
+cast of `k.num - 1` is the same value as `k - 1`. -/
+def samples (ks : List Rat) : List Rat :=
+  0 :: ks.flatMap (fun k => [((k.num - 1 : Int) : Rat), k,
+    ((k.num + 1 : Int) : Rat)])
+
+private theorem isInt_of_den_eq_one {q : Rat} (h : q.den = 1) :
+    IsInt q := by
+  refine ⟨q.num, ?_⟩
+  rw [Rat.eq_iff_mul_eq_mul]
+  simp [h]
+
+private theorem same_cast {a b k : Int} :
+    Same (a : Rat) (b : Rat) (k : Rat) ↔
+    (a < k ↔ b < k) ∧ (a > k ↔ b > k) := by
+  unfold Same
+  simp only [Rat.intCast_lt_intCast]
+
+private theorem cast_min (a b : Int) :
+    ((min a b : Int) : Rat) = min (a : Rat) (b : Rat) := by
+  by_cases h : a ≤ b
+  · have h2 : (a : Rat) ≤ (b : Rat) := Rat.intCast_le_intCast.mpr h
+    simp only [min, h, h2, ite_true]
+  · have h2 : ¬ (a : Rat) ≤ (b : Rat) :=
+      fun hh => h (Rat.intCast_le_intCast.mp hh)
+    simp only [min, h, h2, ite_false]
+
+private theorem cast_max (a b : Int) :
+    ((max a b : Int) : Rat) = max (a : Rat) (b : Rat) := by
+  by_cases h : a ≤ b
+  · have h2 : (a : Rat) ≤ (b : Rat) := Rat.intCast_le_intCast.mpr h
+    simp only [max, h, h2, ite_true]
+  · have h2 : ¬ (a : Rat) ≤ (b : Rat) :=
+      fun hh => h (Rat.intCast_le_intCast.mp hh)
+    simp only [max, h, h2, ite_false]
+
+/-- If the existing representative disagrees on a new threshold, move
+towards x to the nearest point on x's side. No old cut is crossed. -/
+theorem covered (ks : List Rat) (a : Int) :
+    (∀ k ∈ ks, IsInt k) →
+    ∃ y ∈ samples ks, IsInt y ∧ ∀ k ∈ ks, Same (a : Rat) y k := by
+  induction ks with
+  | nil =>
+    intro _
+    exact ⟨0, by simp [samples], ⟨0, rfl⟩, by simp⟩
+  | cons n ks ih =>
+    intro hks
+    obtain ⟨y, hy, hyint, hold⟩ :=
+      ih (fun k hk => hks k (List.mem_cons_of_mem n hk))
+    obtain ⟨j, rfl⟩ := hyint
+    obtain ⟨m, rfl⟩ := hks n List.mem_cons_self
+    have hzi : (if a < m then min j (m - 1)
+        else if a > m then max j (m + 1) else m) = j ∨
+        (if a < m then min j (m - 1)
+        else if a > m then max j (m + 1) else m) = m - 1 ∨
+        (if a < m then min j (m - 1)
+        else if a > m then max j (m + 1) else m) = m ∨
+        (if a < m then min j (m - 1)
+        else if a > m then max j (m + 1) else m) = m + 1 := by
+      by_cases h1 : a < m
+      · rw [if_pos h1]
+        omega
+      · by_cases h2 : a > m
+        · rw [if_neg h1, if_pos h2]
+          omega
+        · rw [if_neg h1, if_neg h2]
+          omega
+    refine ⟨((if a < m then min j (m - 1)
+      else if a > m then max j (m + 1) else m : Int) : Rat),
+      ?_, ⟨_, rfl⟩, ?_⟩
+    · rcases hzi with h | h | h | h
+      · rw [h]
+        simp only [samples, List.flatMap_cons, List.mem_cons,
+          List.mem_append] at hy ⊢
+        rcases hy with h0 | h0
+        · exact Or.inl h0
+        · exact Or.inr (Or.inr h0)
+      · rw [h]
+        simp [samples, Rat.num_intCast]
+      · rw [h]
+        simp [samples]
+      · rw [h]
+        simp [samples, Rat.num_intCast]
+    · intro k hk
+      rcases List.mem_cons.mp hk with rfl | hk
+      · rw [same_cast]
+        split
+        · omega
+        · split
+          · omega
+          · omega
+      · obtain ⟨t, rfl⟩ := hks k (List.mem_cons_of_mem _ hk)
+        have hp := hold _ hk
+        rw [same_cast] at hp
+        rw [same_cast]
+        split
+        · omega
+        · split
+          · omega
+          · omega
+
+/-- Reject arithmetic comparisons between terms. Their boundaries can move.
+A variable-against-constant comparison is supported only when the
+constant is an integer value: the samples around a cut represent
+integers, and a fractional cut would need other samples. -/
+def supported : Expr → Bool
+  | .cmp _ _ k => k.den == 1
+  | .cmpT .. => false
+  | .and a b | .or a b | .unless a b => supported a && supported b
+  | .branch a b c => supported a && supported b && supported c
+  | .not a | .modal _ a => supported a
+  | _ => true
+
+/-- Zero is a harmless dummy cut for boolean variables. -/
+def deps : Expr → List (String × Rat)
+  | .cmp v _ k => [(v,k)]
+  | .var v => [(v,0)]
+  | .and a b | .or a b | .unless a b => deps a ++ deps b
+  | .branch a b c => deps a ++ deps b ++ deps c
+  | .not a | .modal _ a => deps a
+  | _ => []
+
+private theorem isInt_of_supported {e : Expr} (hs : supported e = true) :
+    ∀ d ∈ deps e, IsInt d.2 := by
+  induction e with
+  | cmp v op k =>
+    intro d hd
+    simp only [deps, List.mem_singleton] at hd
+    rw [hd]
+    exact isInt_of_den_eq_one (by simpa [supported] using hs)
+  | cmpT => simp [supported] at hs
+  | var v =>
+    intro d hd
+    simp only [deps, List.mem_singleton] at hd
+    rw [hd]
+    exact ⟨0, rfl⟩
+  | const => intro d hd; simp [deps] at hd
+  | and a b iha ihb =>
+    simp only [supported, Bool.and_eq_true] at hs
+    intro d hd
+    simp only [deps, List.mem_append] at hd
+    cases hd with
+    | inl h => exact iha hs.1 d h
+    | inr h => exact ihb hs.2 d h
+  | or a b iha ihb =>
+    simp only [supported, Bool.and_eq_true] at hs
+    intro d hd
+    simp only [deps, List.mem_append] at hd
+    cases hd with
+    | inl h => exact iha hs.1 d h
+    | inr h => exact ihb hs.2 d h
+  | «unless» a b iha ihb =>
+    simp only [supported, Bool.and_eq_true] at hs
+    intro d hd
+    simp only [deps, List.mem_append] at hd
+    cases hd with
+    | inl h => exact iha hs.1 d h
+    | inr h => exact ihb hs.2 d h
+  | branch g o r ihg iho ihr =>
+    simp only [supported, Bool.and_eq_true] at hs
+    intro d hd
+    simp only [deps, List.mem_append] at hd
+    cases hd with
+    | inl h =>
+      cases h with
+      | inl h => exact ihg hs.1.1 d h
+      | inr h => exact iho hs.1.2 d h
+    | inr h => exact ihr hs.2 d h
+  | not a ih =>
+    intro d hd
+    exact ih hs d hd
+  | modal m a ih =>
+    intro d hd
+    exact ih hs d hd
+
+def Matches (w u : World) (d : String × Rat) : Prop :=
+  Same (w.vals d.1) (u.vals d.1) d.2 ∧ w.bools d.1 = u.bools d.1
+
+private theorem apply_eq_of_same (op : CmpOp) {x y k : Rat}
+    (h : Same x y k) : op.apply x k = op.apply y k := by
+  obtain ⟨h1, h2⟩ := h
+  have hle : (x ≤ k ↔ y ≤ k) := by grind
+  have hge : (k ≤ x ↔ k ≤ y) := by grind
+  have heq : (x = k ↔ y = k) := by grind
+  have hbeq : (x == k) = (y == k) := by
+    rw [Bool.eq_iff_iff, beq_iff_eq, beq_iff_eq]
+    exact heq
+  cases op <;> simp only [CmpOp.apply, bne, h1, h2, hle, hge, heq,
+    hbeq]
+
+theorem stable (e : Expr) (w u : World) (hs : supported e = true)
+    (h : ∀ d ∈ deps e, Matches w u d) : eval e w = eval e u := by
+  induction e with
+  | cmp v op k =>
+    have hp := (h (v,k) (by simp [deps])).1
+    exact apply_eq_of_same op hp
+  | var v => exact (h (v,0) (by simp [deps])).2
+  | cmpT => simp [supported] at hs
+  | const => rfl
+  | _ =>
+    simp only [supported, Bool.and_eq_true] at hs
+    simp only [deps, List.mem_append] at h
+    simp only [eval]
+    grind
+
+def setAt (w : World) (v : String) (z : Rat) (b : Bool) : World :=
+  ⟨fun i => if i = v then z else w.vals i,
+   fun i => if i = v then b else w.bools i⟩
+
+def grid (ks : List Rat) : List String → List World
+  | [] => [default]
+  | v :: vs => (grid ks vs).flatMap fun w =>
+      (samples ks).flatMap fun z => [setAt w v z true, setAt w v z false]
+
+theorem represents (ks : List Rat) (hks : ∀ k ∈ ks, IsInt k)
+    (vs : List String) (w : World) :
+    (∀ v ∈ vs, IsInt (w.vals v)) →
+    ∃ u ∈ grid ks vs, ∀ v ∈ vs, ∀ k ∈ ks, Matches w u (v, k) := by
+  induction vs with
+  | nil =>
+    intro _
+    exact ⟨default, by simp [grid], by simp⟩
+  | cons v vs ih =>
+    intro hw
+    obtain ⟨u, hu, h⟩ := ih (fun x hx => hw x (List.mem_cons_of_mem v hx))
+    obtain ⟨a, ha⟩ := hw v List.mem_cons_self
+    obtain ⟨z, hz, -, hs⟩ := covered ks a hks
+    refine ⟨setAt u v z (w.bools v), ?_, ?_⟩
+    · rw [grid]
+      apply List.mem_flatMap.mpr
+      refine ⟨u, hu, List.mem_flatMap.mpr ⟨z, hz, ?_⟩⟩
+      cases hb : w.bools v <;> simp [hb]
+    · intro i hi k hk
+      by_cases he : i = v
+      · subst i
+        constructor
+        · have hvv : (setAt u v z (w.bools v)).vals v = z := if_pos rfl
+          rw [hvv, ha]
+          exact hs k hk
+        · have hbb : (setAt u v z (w.bools v)).bools v = w.bools v :=
+            if_pos rfl
+          rw [hbb]
+      · have hp := h i ((List.mem_cons.mp hi).resolve_left he) k hk
+        simpa [Matches, setAt, he] using hp
+
+private def unique [DecidableEq α] : List α → List α
+  | [] => []
+  | x :: xs => if x ∈ xs then unique xs else x :: unique xs
+
+private theorem keep [DecidableEq α] {x : α} {xs : List α} (h : x ∈ xs) :
+    x ∈ unique xs := by
+  induction xs with
+  | nil => contradiction
+  | cons y ys ih =>
+    rw [unique]
+    split <;> simp only [List.mem_cons] at * <;> grind
+
+private theorem unique_mem [DecidableEq α] {x : α} {xs : List α} :
+    x ∈ unique xs → x ∈ xs := by
+  induction xs with
+  | nil => simp [unique]
+  | cons y ys ih =>
+    intro h
+    rw [unique] at h
+    split at h
+    · exact List.mem_cons_of_mem y (ih h)
+    · cases List.mem_cons.mp h with
+      | inl h => cases h; exact List.mem_cons_self
+      | inr h => exact List.mem_cons_of_mem y (ih h)
+
+/-- All cuts and all variables, including those in the assumptions. -/
+def casesFor (es : List Expr) : List World :=
+  let ds := es.flatMap deps
+  grid (unique (ds.map Prod.snd)) (unique (ds.map Prod.fst))
+
+theorem representative (es : List Expr) (ok : es.all supported = true)
+    (w : World)
+    (hw : ∀ v ∈ (es.flatMap deps).map Prod.fst, IsInt (w.vals v)) :
+    ∃ u ∈ casesFor es, ∀ e ∈ es, eval e w = eval e u := by
+  let ds := es.flatMap deps
+  have hks : ∀ k ∈ unique (ds.map Prod.snd), IsInt k := by
+    intro k hk
+    have hk2 : k ∈ ds.map Prod.snd := unique_mem hk
+    obtain ⟨d, hd, hdk⟩ := List.mem_map.mp hk2
+    obtain ⟨e, he, hde⟩ := List.mem_flatMap.mp hd
+    have hdi := isInt_of_supported (List.all_eq_true.mp ok e he) d hde
+    rwa [hdk] at hdi
+  obtain ⟨u, hu, h⟩ := represents _ hks _ w (fun v hv => hw v (unique_mem hv))
+  refine ⟨u, hu, ?_⟩
+  intro e he
+  apply stable e w u (List.all_eq_true.mp ok e he)
+  intro d hd
+  have hm : d ∈ ds := List.mem_flatMap.mpr ⟨e, he, hd⟩
+  exact h d.1 (keep (List.mem_map_of_mem (f := Prod.fst) hm))
+    d.2 (keep (List.mem_map_of_mem (f := Prod.snd) hm))
+
+private theorem isInt_samples {ks : List Rat} (hks : ∀ k ∈ ks, IsInt k)
+    {z : Rat} (hz : z ∈ samples ks) : IsInt z := by
+  simp only [samples, List.mem_cons, List.mem_flatMap, List.mem_cons]
+    at hz
+  rcases hz with rfl | ⟨k, hk, rfl | rfl | rfl | h⟩
+  · exact ⟨0, rfl⟩
+  · exact ⟨k.num - 1, rfl⟩
+  · exact hks _ hk
+  · exact ⟨k.num + 1, rfl⟩
+  · simp at h
+
+private theorem isIntWorld_grid {ks : List Rat}
+    (hks : ∀ k ∈ ks, IsInt k) (vs : List String) :
+    ∀ {u : World}, u ∈ grid ks vs → IsIntWorld u := by
+  induction vs with
+  | nil =>
+    intro u hu
+    simp only [grid, List.mem_singleton] at hu
+    subst hu
+    intro v
+    exact ⟨0, rfl⟩
+  | cons v vs ih =>
+    intro u hu
+    rw [grid] at hu
+    obtain ⟨w, hw, h2⟩ := List.mem_flatMap.mp hu
+    obtain ⟨z, hz, h3⟩ := List.mem_flatMap.mp h2
+    have hwint : IsIntWorld w := ih hw
+    have hzint : IsInt z := isInt_samples hks hz
+    cases List.mem_cons.mp h3 with
+    | inl h =>
+      rw [h]
+      intro x
+      by_cases he : x = v
+      · subst he
+        have hvv : (setAt w x z true).vals x = z := if_pos rfl
+        rw [hvv]
+        exact hzint
+      · have hvv : (setAt w v z true).vals x = w.vals x := if_neg he
+        rw [hvv]
+        exact hwint x
+    | inr h =>
+      cases List.mem_cons.mp h with
+      | inl h =>
+        rw [h]
+        intro x
+        by_cases he : x = v
+        · subst he
+          have hvv : (setAt w x z false).vals x = z := if_pos rfl
+          rw [hvv]
+          exact hzint
+        · have hvv : (setAt w v z false).vals x = w.vals x := if_neg he
+          rw [hvv]
+          exact hwint x
+      | inr h => simp at h
+
+private theorem isIntWorld_casesFor (es : List Expr)
+    (ok : es.all supported = true) :
+    ∀ u ∈ casesFor es, IsIntWorld u := by
+  intro u hu
+  have hks : ∀ k ∈ unique ((es.flatMap deps).map Prod.snd), IsInt k := by
+    intro k hk
+    have hk2 : k ∈ (es.flatMap deps).map Prod.snd := unique_mem hk
+    obtain ⟨d, hd, hdk⟩ := List.mem_map.mp hk2
+    obtain ⟨e, he, hde⟩ := List.mem_flatMap.mp hd
+    have hdi := isInt_of_supported (List.all_eq_true.mp ok e he) d hde
+    rwa [hdk] at hdi
+  exact isIntWorld_grid hks _ hu
+
+/-- Finite execution, but a statement about ALL integer and boolean worlds. -/
+theorem unbounded_iff (r c : Expr) (a : List Expr)
+    (ok : (r :: c :: a).all supported = true) :
+    checkEquiv r c (casesFor (r :: c :: a)) a = .verified ↔
+    (∃ w, IsIntWorld w ∧ admissible a w = true) ∧
+    (splitModal r).1 = (splitModal c).1 ∧
+    skeletonKey (splitModal r).2 = skeletonKey (splitModal c).2 ∧
+    ∀ w, IsIntWorld w → admissible a w = true → eval r w = eval c w := by
+  have transfer : ∀ w, IsIntWorld w → ∃ u ∈ casesFor (r :: c :: a),
+      admissible a w = admissible a u ∧ eval r w = eval r u ∧
+      eval c w = eval c u := by
+    intro w hw
+    obtain ⟨u, hu, h⟩ := representative _ ok w (fun v _ => hw v)
+    refine ⟨u, hu, ?_, h r (by simp), h c (by simp)⟩
+    apply Bool.eq_iff_iff.mpr
+    simp only [admissible, List.all_eq_true]
+    constructor <;> intro hall e he
+    · rw [← h e (by simp [he])]
+      exact hall e he
+    · rw [h e (by simp [he])]
+      exact hall e he
+  rw [verified_iff]
+  constructor
+  · rintro ⟨⟨w,hw,ha⟩,hm,hsk,he⟩
+    refine ⟨⟨w, isIntWorld_casesFor _ ok w hw, ha⟩, hm, hsk, ?_⟩
+    intro x hx hxa
+    obtain ⟨u, hu, h1, h2, h3⟩ := transfer x hx
+    rw [h2, h3]
+    exact he u hu (h1.symm.trans hxa)
+  · rintro ⟨⟨w,hw,ha⟩,hm,hsk,he⟩
+    obtain ⟨u, hu, h1, _, _⟩ := transfer w hw
+    refine ⟨⟨u, hu, h1.symm.trans ha⟩, hm, hsk, ?_⟩
+    intro x hx hxa
+    exact he x (isIntWorld_casesFor _ ok x hx) hxa
+
+/-- A modal tag is allowed only at the outermost level of a reading. -/
+def bare : Expr → Bool
+  | .modal .. => false
+  | .and a b | .or a b | .unless a b => bare a && bare b
+  | .branch a b c => bare a && bare b && bare c
+  | .not a => bare a
+  | _ => true
+
+private theorem modalNodes_of_bare {e : Expr} (h : bare e = true) :
+    modalNodes e = [] := by
+  induction e with
+  | cmp => rfl
+  | cmpT => rfl
+  | var => rfl
+  | const => rfl
+  | and a b iha ihb =>
+    simp only [bare, Bool.and_eq_true] at h
+    simp [modalNodes, iha h.1, ihb h.2]
+  | or a b iha ihb =>
+    simp only [bare, Bool.and_eq_true] at h
+    simp [modalNodes, iha h.1, ihb h.2]
+  | «unless» a b iha ihb =>
+    simp only [bare, Bool.and_eq_true] at h
+    simp [modalNodes, iha h.1, ihb h.2]
+  | branch g o r ihg iho ihr =>
+    simp only [bare, Bool.and_eq_true] at h
+    simp [modalNodes, ihg h.1.1, iho h.1.2, ihr h.2]
+  | not a ih =>
+    simp only [bare] at h
+    simp [modalNodes, ih h]
+  | modal m e => simp [bare] at h
+
+private theorem skeletonKey_of_bare {e : Expr} (h : bare e = true) :
+    skeletonKey e = [] := by
+  unfold skeletonKey
+  rw [modalNodes_of_bare h]
+  rfl
+
+def eligible (r c : Expr) (a : List Expr) : Bool :=
+  (r :: c :: a).all supported && bare (splitModal r).2 &&
+    bare (splitModal c).2 && a.all bare
+
+/-- none denotes a refusal, distinct from inconsistent premises. -/
+def checkAll (r c : Expr) (a : List Expr) : Option Verdict :=
+  if eligible r c a then some (checkEquiv r c (casesFor (r :: c :: a)) a)
+  else none
+
+theorem checkAll_verified_iff (r c : Expr) (a : List Expr) :
+    checkAll r c a = some .verified ↔
+    eligible r c a = true ∧ (∃ w, IsIntWorld w ∧ admissible a w = true) ∧
+    (splitModal r).1 = (splitModal c).1 ∧
+    ∀ w, IsIntWorld w → admissible a w = true → eval r w = eval c w := by
+  unfold checkAll
+  split
+  · next h =>
+      have ok := h
+      simp only [eligible, Bool.and_eq_true] at ok
+      simp only [Option.some.injEq, h, true_and]
+      have hsk : skeletonKey (splitModal r).2 =
+          skeletonKey (splitModal c).2 := by
+        rw [skeletonKey_of_bare ok.1.1.2, skeletonKey_of_bare ok.1.2]
+      rw [unbounded_iff r c a ok.1.1.1]
+      constructor
+      · rintro ⟨h1, h2, -, h4⟩
+        exact ⟨h1, h2, h4⟩
+      · rintro ⟨h1, h2, h4⟩
+        exact ⟨h1, h2, hsk, h4⟩
+  · next h => simp [h]
+
+theorem checkAll_refuted_valid (r c : Expr) (a : List Expr) (w : World)
+    (h : checkAll r c a = some (.refuted w)) :
+    admissible a w = true ∧
+    ((splitModal r).1 ≠ (splitModal c).1 ∨ eval r w ≠ eval c w) := by
+  unfold checkAll at h
+  split at h
+  · next hel =>
+      obtain ⟨-, hadm, hd⟩ := refuted_valid r c _ a w (Option.some.inj h)
+      refine ⟨hadm, ?_⟩
+      rcases hd with h1 | h2 | h3
+      · exact Or.inl h1
+      · have hb1 : bare (splitModal r).2 = true := by
+          simp only [eligible, Bool.and_eq_true] at hel
+          exact hel.1.1.2
+        have hb2 : bare (splitModal c).2 = true := by
+          simp only [eligible, Bool.and_eq_true] at hel
+          exact hel.1.2
+        rw [skeletonKey_of_bare hb1, skeletonKey_of_bare hb2] at h2
+        exact False.elim (h2 rfl)
+      · exact Or.inr h3
+  · contradiction
+
+/-- Executable regression checks, including negative controls. -/
+private def ageRule := Expr.cmp "age" .ge 18
+private def tooStrict := Expr.cmp "age" .gt 18
+
+example : checkAll ageRule (.cmp "age" .gt 17) [] = some .verified := by rfl
+
+example : checkAll ageRule tooStrict [.cmp "age" .ne 18] = some .verified := by rfl
+
+example : checkAll ageRule ageRule [.const false] = some .inconsistent := by rfl
+
+example : checkAll ageRule (.cmpT (.var "age") (.var "limit") .ge) [] = none := by rfl
+
+example : checkAll ageRule (.not (.modal .permission ageRule)) [] = none := by rfl
+
+example : checkAll (.unless ageRule (.var "exempt"))
+    (.branch (.var "exempt") (.const true) ageRule) [] = some .verified := by rfl
+
+private def witnessAge : Option Verdict → Option Rat
+  | some (.refuted w) => some (w.vals "age")
+  | _ => none
+
+example : witnessAge (checkAll ageRule tooStrict []) = some 18 := by rfl
+
+example : witnessAge (checkAll (.modal .permission ageRule)
+    (.modal .obligation ageRule) [.cmp "age" .eq 1000000]) = some 1000000 := by rfl
+
+#print axioms checkAll_verified_iff
+#print axioms checkAll_refuted_valid
+
+end Boundary
 
 /-
 Prototype: typed SIR layer on top of the (Rat-generalized) kernel model.

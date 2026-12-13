@@ -7,6 +7,14 @@ source, the interpretation and a counterexample, using the "Semantic
 failure" issue template. Every confirmed failure becomes a permanent
 regression test.
 
+## Extend Semantica to other jurisdictions
+
+Maintain jurisdiction-specific law and language support in an independent
+repository. See the [extension guide](docs/JURISDICTIONS.md) and
+[copyable Steward prompt](README.md#extend-semantica-to-other-jurisdictions).
+The statute and rule pack instructions below cover contributions to the
+Canadian reference implementation. Shared engine fixes are welcome.
+
 ## Running the tests
 
 ```bash

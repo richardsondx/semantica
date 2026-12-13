@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 525" width="1000" height="525" role="img"><title>Does the age rule include 18-year-olds?</title>
+<rect x="0" y="0" width="1000" height="525" rx="18" fill="#102c31"/>
+<rect x="38" y="27" width="4" height="22" rx="0" fill="#66e5c0"/>
+<rect x="38" y="33" width="16" height="4" rx="0" fill="#66e5c0"/>
+<rect x="38" y="41" width="16" height="4" rx="0" fill="#66e5c0"/>
+<text x="67" y="44" font-family="Menlo,Consolas,monospace" font-size="16" text-anchor="start" font-weight="700" fill="#66e5c0">SEMANTICA   /   THE BOUNDARY TEST</text>
+<text x="961" y="44" font-family="Menlo,Consolas,monospace" font-size="16" text-anchor="end" font-weight="400" fill="#b1ccce"></text>
+<text x="38" y="96" font-family="Helvetica Neue,Arial,sans-serif" font-size="34" text-anchor="start" font-weight="700" fill="#f6f8f6">Does the age rule include 18-year-olds?</text>
+<text x="960" y="44" font-family="Menlo,Consolas,monospace" font-size="15" text-anchor="end" font-weight="400" fill="#b1ccce">github.com/richardsondx/semantica</text>
+<text x="39" y="137" font-family="Helvetica Neue,Arial,sans-serif" font-size="22" text-anchor="start" font-weight="400" fill="#b1ccce">Assume a Canadian citizen turns 18 on polling day. Compare two age rules.</text>
+<text x="395" y="206" font-family="Helvetica Neue,Arial,sans-serif" font-size="21" text-anchor="middle" font-weight="700" fill="#b1ccce">Age 16</text>
+<text x="519" y="206" font-family="Helvetica Neue,Arial,sans-serif" font-size="21" text-anchor="middle" font-weight="700" fill="#b1ccce">Age 17</text>
+<rect x="585" y="167" width="116" height="220" rx="14" fill="#214f50"/>
+<text x="643" y="206" font-family="Helvetica Neue,Arial,sans-serif" font-size="21" text-anchor="middle" font-weight="700" fill="#66e5c0">Age 18</text>
+<text x="767" y="206" font-family="Helvetica Neue,Arial,sans-serif" font-size="21" text-anchor="middle" font-weight="700" fill="#b1ccce">Age 19</text>
+<text x="891" y="206" font-family="Helvetica Neue,Arial,sans-serif" font-size="21" text-anchor="middle" font-weight="700" fill="#b1ccce">Age 20</text>
+<text x="40" y="262" font-family="Helvetica Neue,Arial,sans-serif" font-size="26" text-anchor="start" font-weight="700" fill="#f6f8f6">At least 18</text>
+<text x="40" y="289" font-family="Menlo,Consolas,monospace" font-size="19" text-anchor="start" font-weight="400" fill="#b1ccce">age ≥ 18</text>
+<rect x="348" y="239" width="94" height="50" rx="9" fill="#203e48"/>
+<text x="395" y="272" font-family="Helvetica Neue,Arial,sans-serif" font-size="22" text-anchor="middle" font-weight="700" fill="#f6f8f6">No</text>
+<rect x="472" y="239" width="94" height="50" rx="9" fill="#203e48"/>
+<text x="519" y="272" font-family="Helvetica Neue,Arial,sans-serif" font-size="22" text-anchor="middle" font-weight="700" fill="#f6f8f6">No</text>
+<rect x="596" y="239" width="94" height="50" rx="9" fill="#66e5c0"/>
+<text x="643" y="272" font-family="Helvetica Neue,Arial,sans-serif" font-size="22" text-anchor="middle" font-weight="700" fill="#102c31">Yes</text>
+<rect x="720" y="239" width="94" height="50" rx="9" fill="#66e5c0"/>
+<text x="767" y="272" font-family="Helvetica Neue,Arial,sans-serif" font-size="22" text-anchor="middle" font-weight="700" fill="#102c31">Yes</text>
+<rect x="844" y="239" width="94" height="50" rx="9" fill="#66e5c0"/>
+<text x="891" y="272" font-family="Helvetica Neue,Arial,sans-serif" font-size="22" text-anchor="middle" font-weight="700" fill="#102c31">Yes</text>
+<text x="40" y="347" font-family="Helvetica Neue,Arial,sans-serif" font-size="26" text-anchor="start" font-weight="700" fill="#f6f8f6">Over 18</text>
+<text x="40" y="374" font-family="Menlo,Consolas,monospace" font-size="19" text-anchor="start" font-weight="400" fill="#b1ccce">age &gt; 18</text>
+<rect x="348" y="324" width="94" height="50" rx="9" fill="#203e48"/>
+<text x="395" y="357" font-family="Helvetica Neue,Arial,sans-serif" font-size="22" text-anchor="middle" font-weight="700" fill="#f6f8f6">No</text>
+<rect x="472" y="324" width="94" height="50" rx="9" fill="#203e48"/>
+<text x="519" y="357" font-family="Helvetica Neue,Arial,sans-serif" font-size="22" text-anchor="middle" font-weight="700" fill="#f6f8f6">No</text>
+<rect x="596" y="324" width="94" height="50" rx="9" fill="#ffbb84"/>
+<text x="643" y="357" font-family="Helvetica Neue,Arial,sans-serif" font-size="22" text-anchor="middle" font-weight="700" fill="#102c31">No</text>
+<rect x="720" y="324" width="94" height="50" rx="9" fill="#66e5c0"/>
+<text x="767" y="357" font-family="Helvetica Neue,Arial,sans-serif" font-size="22" text-anchor="middle" font-weight="700" fill="#102c31">Yes</text>
+<rect x="844" y="324" width="94" height="50" rx="9" fill="#66e5c0"/>
+<text x="891" y="357" font-family="Helvetica Neue,Arial,sans-serif" font-size="22" text-anchor="middle" font-weight="700" fill="#102c31">Yes</text>
+<rect x="39" y="414" width="921" height="1" rx="0" fill="#416065"/>
+<text x="39" y="456" font-family="Helvetica Neue,Arial,sans-serif" font-size="26" text-anchor="start" font-weight="700" fill="#66e5c0">The two readings disagree at exactly one age.</text>
+<text x="39" y="492" font-family="Helvetica Neue,Arial,sans-serif" font-size="22" text-anchor="start" font-weight="400" fill="#f6f8f6">“Over 18” wrongly excludes every 18-year-old in this example.</text>
+</svg>

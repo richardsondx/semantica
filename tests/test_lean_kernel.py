@@ -22,8 +22,12 @@ LEAN_FILE = ROOT / "lean" / "SemanticaKernel.lean"
 _TOOLCHAIN = (ROOT / "lean" / "export" / "lean-toolchain").read_text().strip()
 
 THEOREMS = ("verified_sound", "refuted_valid", "inconsistent_iff",
+            "verified_iff",
             "CmpOp.applyN_eq_apply", "CmpOp.applyZ_eq_apply",
             "TEval_ofTerm", "evalP_ofExpr")
+
+BOUNDARY_THEOREMS = ("unbounded_iff", "checkAll_verified_iff",
+                     "checkAll_refuted_valid")
 
 ALLOWED_AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
 
@@ -60,7 +64,8 @@ def test_kernel_model_compiles_with_theorems():
                        text=True, timeout=600, env=_env())
     assert r.returncode == 0, r.stdout + r.stderr
     text = LEAN_FILE.read_text(encoding="utf-8")
-    for name in THEOREMS:
+    assert "sorryAx" not in r.stdout + r.stderr
+    for name in THEOREMS + BOUNDARY_THEOREMS:
         assert f"theorem {name}" in text
 
 
@@ -77,6 +82,8 @@ def test_kernel_theorems_use_only_approved_axioms(tmp_path):
     lines = ["import SemanticaKernel", ""]
     for name in THEOREMS:
         lines.append(f"#print axioms Semantica.{name}")
+    for name in BOUNDARY_THEOREMS:
+        lines.append(f"#print axioms Semantica.Boundary.{name}")
     probe.write_text("\n".join(lines) + "\n", encoding="utf-8")
     r = subprocess.run([_lean(), str(probe)], capture_output=True,
                        text=True, timeout=600,

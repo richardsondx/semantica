@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 525" width="1000" height="525" role="img"><title>Can it read deadlines in new documents?</title>
+<rect x="0" y="0" width="1000" height="525" rx="18" fill="#f6f8f6"/>
+<rect x="38" y="27" width="4" height="22" rx="0" fill="#00836b"/>
+<rect x="38" y="33" width="16" height="4" rx="0" fill="#00836b"/>
+<rect x="38" y="41" width="16" height="4" rx="0" fill="#00836b"/>
+<text x="67" y="44" font-family="Menlo,Consolas,monospace" font-size="16" text-anchor="start" font-weight="700" fill="#00836b">SEMANTICA   /   TRANSFER-100</text>
+<text x="961" y="44" font-family="Menlo,Consolas,monospace" font-size="16" text-anchor="end" font-weight="400" fill="#456268"></text>
+<text x="38" y="96" font-family="Helvetica Neue,Arial,sans-serif" font-size="34" text-anchor="start" font-weight="700" fill="#102c31">Can it read deadlines in new documents?</text>
+<text x="960" y="44" font-family="Menlo,Consolas,monospace" font-size="15" text-anchor="end" font-weight="400" fill="#456268">github.com/richardsondx/semantica</text>
+<text x="39" y="140" font-family="Helvetica Neue,Arial,sans-serif" font-size="22" text-anchor="start" font-weight="400" fill="#456268">One public excerpt per Canadian Act. All 100 mention a number of days.</text>
+<text x="39" y="205" font-family="Helvetica Neue,Arial,sans-serif" font-size="21" text-anchor="start" font-weight="700" fill="#102c31">Found at least one comparison</text>
+<rect x="458" y="185" width="375" height="24" rx="5" fill="#dce7e5"/>
+<rect x="458" y="185" width="191.25" height="24" rx="5" fill="#00836b"/>
+<text x="960" y="205" font-family="Helvetica Neue,Arial,sans-serif" font-size="22" text-anchor="end" font-weight="700" fill="#00836b">51 / 100</text>
+<text x="39" y="280" font-family="Helvetica Neue,Arial,sans-serif" font-size="21" text-anchor="start" font-weight="700" fill="#102c31">Matched the written day counts</text>
+<rect x="458" y="260" width="375" height="24" rx="5" fill="#dce7e5"/>
+<rect x="458" y="260" width="183.75" height="24" rx="5" fill="#00836b"/>
+<text x="960" y="280" font-family="Helvetica Neue,Arial,sans-serif" font-size="22" text-anchor="end" font-weight="700" fill="#00836b">49 / 100</text>
+<text x="39" y="355" font-family="Helvetica Neue,Arial,sans-serif" font-size="21" text-anchor="start" font-weight="700" fill="#102c31">Recognized the entire input strictly</text>
+<rect x="458" y="335" width="375" height="24" rx="5" fill="#dce7e5"/>
+<text x="960" y="355" font-family="Helvetica Neue,Arial,sans-serif" font-size="22" text-anchor="end" font-weight="700" fill="#00836b">0 / 100</text>
+<rect x="39" y="398" width="921" height="1" rx="0" fill="#cadbd7"/>
+<text x="39" y="445" font-family="Helvetica Neue,Arial,sans-serif" font-size="23" text-anchor="start" font-weight="700" fill="#102c31">Finding the number can still miss an exception or a start date.</text>
+<text x="39" y="485" font-family="Helvetica Neue,Arial,sans-serif" font-size="21" text-anchor="start" font-weight="400" fill="#456268">These results measure extraction. No legal conclusions were scored.</text>
+</svg>

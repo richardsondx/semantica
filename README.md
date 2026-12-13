@@ -12,6 +12,167 @@
 
 **Meaning should be verifiable.** Semantica aims to make semantic reasoning machine-checkable. A lawyer, an AI or a court can propose a reading. Another reader can inspect the premises, test a rival interpretation and produce a concrete case where the two disagree.
 
+**[1,000 formal comparisons](#can-semantica-check-unseen-formal-rules) · [Benchmark results](#benchmark-results) · [Quickstart](#quickstart) · [Worked example](#a-worked-example-end-to-end) · [Verification limits](#the-theoretical-limit)**
+
+![Lean Canadian Law organizes legislation. Semantica compares formal interpretations and finds cases where they disagree.](docs/social/00-comparison.png)
+
+[All five shareable figures and supporting evidence](docs/social/README.md)
+
+## What happened on real legislation?
+
+We deliberately changed “five consecutive years” to “six” in a test copy of the Canada Labour Code vacation rule. At 60 months the altered rule gave two weeks of vacation instead of three.
+
+![The first vacation mismatch appears at five years with the same employer.](docs/social/01-vacation.png)
+
+**418 scenarios across four provisions matched answers derived from federal guidance.** We held other conditions fixed. A fifth provision required manual modeling.
+
+![Ten voting scenarios, 133 each for vacation time and pay, 142 for notice, and 266 manual severance cases.](docs/social/04-canada.png)
+
+Both existing readers answered the election question correctly. Neither produced a complete answer to the four labour questions. A separate experimental reader built on these examples matched the three vacation and notice schedules. Severance still requires a supplied interpretation.
+
+[See the five provisions, outcomes and limits](lawcheck/README.md) · [Compare the readers](lawcheck/results.svg)
+
+## Can Semantica check unseen formal rules?
+
+![SSVB-1000 synthetic benchmark. 450 correct agreements, 450 errors caught and 100 justified abstentions.](docs/social/02-results.png)
+
+**Semantica gave 900 correct decisive answers on 1,000 synthetic problems.** It flagged conflicting premises on the other 100. Those earned zero credit, so 90% was the highest possible score on this mix. We observed no false verifications.
+
+The [frozen version](https://github.com/richardsondx/semantica/commit/255f5873d075addf1925f6e57ca49a13fcdd4eeb) was tested on 50 reasoning patterns. A separate agent generated the cases after the code freeze. Another independently checked the decisions and witnesses against the original formal specifications. The study measures comparison over declared inputs. Reading an unfamiliar statute and deciding which premises govern are separate tasks.
+
+![In one synthetic problem the two rules agreed in 1,276 scenarios and disagreed in four.](docs/social/03-difference.png)
+
+[Results by family and limitations](ssvb/report/README.md) · [One error in just four of 1,280 combinations](ssvb/report/example.svg) · [Study protocol](ssvb/PROTOCOL.md)
+
+### What about different reasoning patterns?
+
+In a separate open test, Semantica accepted all 16 equivalent rewrites and caught all 16 deliberate errors. These rules compare quantities that change together, such as the filing date, service date and grace period. [See how they differ from the original 50 patterns and replay the checks](patterncheck/README.md).
+
+### What holds for rules we have never tested?
+
+Lean proves that the [boundary checker](docs/BOUNDARY.md) decides equivalence for **every finite rule built from fixed integer thresholds and Boolean facts** in its supported grammar. It covers all integer inputs, including values beyond the test examples. A rule can combine assumptions, exceptions and priority branches in any order. The proof applies to the Lean checker. It does not certify the Python implementation, automatic interpretation of text or rules comparing two changing quantities.
+
+<!-- assurance:start -->
+## What can Semantica check today?
+
+Suppose a rule says **“18 years of age or older”** and an AI writes **“over 18.”** Both mention the same number. Who loses eligibility?
+
+![At 18 the first rule says yes and the second says no. At 16, 17, 19 and 20 the answers agree.](assurance/results/election.svg)
+
+The [Canada Elections Act example](benchmark100/provisions100.json) holds citizenship and polling day fixed. Semantica finds a person the rewrite excludes. Run `semantica demo` for a simpler age rule and its corrected version.
+
+| Question | What the checker can show |
+|---|---|
+| Can two conditions both hold? | For two independent counters, **5 days and 24 hours** satisfy both `days ≥ 5` and `hours ≥ 24`. That single example refutes “no case satisfies both.” If both measure one interval, specify the conversion first. [Timing example](examples/hardest-case/) |
+| Did a rewrite drop an exception? | Test someone below the minimum age with an accompanying adult. A blanket age limit and a rule allowing accompaniment give different answers. |
+| Could an assumption hide an error? | Exclude 18-year-olds and the age rules agree on the remaining ages. Restore them and the disagreement returns. |
+| Is the text enough to decide? | Missing context can leave the answer **insufficient**. Wording outside the grammar is **unsupported**. Neither counts as agreement. |
+
+### Who interprets the text?
+
+![A reviewer supplies context. Semantica checks a proposal against a reference reading. Lean can check supported translations.](assurance/results/workflow.svg)
+
+| Task | Lawyer | AI alone | AI + Semantica |
+|---|---|---|---|
+| Read the text, context and precedents | Argues for a reading | Drafts a reading | AI drafts it. A reviewer chooses the premises. |
+| Compare rival readings | Reasons through examples | Can suggest examples | Checks the encoded alternatives over declared cases |
+| Challenge a conclusion | Questions facts and authority | Can suggest objections | Can return a concrete case with different answers |
+| Let someone else check | Shares the argument and sources | Shares the response | Can also supply a replayable certificate for the formal claim |
+
+These are roles, not measured rankings. An AI is optional. A reviewer still has to check whether the premises capture the relevant law.
+
+### What changes the answer in a dispute?
+
+![In the Rizzo model bankruptcy separates a direct-action reading from one allowing indirect termination.](assurance/results/dispute.svg)
+
+In this [recorded experiment](assurance/results/summary.json), neither reading wins before the supplied authority rule applies. With both authorities present, the contextual reading wins. Remove the higher authority and the narrow reading wins. This tells a reader **which premise to challenge**. It cannot establish which precedent ought to govern.
+
+## Benchmark results
+
+### Did it accept correct rules and catch errors?
+
+![400 correct versions accepted and 600 faulty versions caught on five controlled patterns.](assurance/results/outcomes.svg)
+
+**Refuted is a success here.** We deliberately introduced mistakes. For every one, Semantica had to produce a case where the faulty rule changed the answer. Declining the test would fail it. The [test generator](assurance/oracle.py) varies age, hours, ranges, citizenship and accompaniment across 40 thresholds each.
+
+<details>
+<summary>Would checking the numbers alone work?</summary>
+
+![A number-only check accepted 520 faulty versions.](assurance/results/baseline.svg)
+
+A number check misses the difference between “over 18” and “at least 18.” [Inspect every candidate](assurance/results/candidates.jsonl).
+
+</details>
+
+### How much statutory text can it handle?
+
+![Of 139 excerpts, 53 of 80 rule-based examples pass a local check. The remaining categories involve judgment or delegation.](assurance/results/coverage.svg)
+
+A **local pass** means the extracted expression agreed with the project’s proposed model and caught its supplied edits. The project uses phrase maps developed on these excerpts. An omitted exception could be missing from both sides.
+
+| Different questions about the same 139 public excerpts | Result |
+|---|---|
+| Did the flexible reader find even one comparison, such as a minimum age? | 60 / 139, including 10 with an explicitly unparsed clause |
+| Did the strict grammar recognize the entire excerpt? | 2 / 139 |
+| What happened to the deliberately edited models supplied with these excerpts? | Strict checker caught 6 and declined 226 |
+
+**What would 139/139 mean?** Every excerpt should have an auditable account of what was checked and what remains open. A comparison cannot express every rule. Already, 6 local passes needed no numerical comparison. Start with the 27 unresolved rule-based excerpts, trace the outside provisions flagged in 20 passes, then isolate testable clauses in the rest. Evaluate new rules on fresh legislation before claiming broader coverage.
+
+[See the next check for each excerpt](assurance/results/roadmap.md) · [Inspect the raw results](assurance/results/provisions.json)
+
+### Does it work on new documents?
+
+![Transfer-100 results on one day-count passage per Act](assurance/results/transfer.svg)
+
+We froze the checker and sampling rules before collecting excerpts from 100 other Canadian Acts. The strict reader declined 100. The flexible reader found a comparison in 51, returned no comparison in 5 and declined 44. It flagged opaque clauses in 49 outputs. A correct number can still be attached to the wrong event.
+
+Separately, we **supplied** an inclusive day limit using the first number from each passage. The checker accepted 100 equivalent rewrites and caught 100 one-day errors at the exact boundary. These are repeated arithmetic tests of one pattern. The original legal deadlines may have different meanings.
+
+[First-run data and sampling limits](transfer100/README.md) · [Source passages](transfer100/sample.json)
+
+**Follow-up on the same public sample.** The [timing inspector](docs/DEADLINES.md) located a time condition and its triggering words in 62 excerpts, including 17 with a sitting-day clock. The checker flags 35 excerpts for additional time evidence. These groups overlap. This is a development diagnostic with different criteria from the frozen run.
+
+### Canadian Legal Benchmark (SCLB-100)
+
+![100 topics have tests. 15 staged fixtures and 85 four-stage simulations.](assurance/results/sclb.svg)
+
+**100 of 100 case topics have staged tests under two protocols.** They answer two different questions.
+
+- **Can two proposed rules change the answer?** For 85 topics we wrote hypothetical rules and tested all 552 combinations of their stated facts. For example, if someone receives a warning and signs a form without confirming understanding, does the signature suffice? The two rules in case 006 disagree. Each simulation also adds an exception, removes a fictional higher precedent and checks for tampering with both records. [Explore each question and the facts that change the answer](benchmark_sclb/RESULTS.md#case-explorer).
+- **Does Semantica handle a selected issue as expected?** The 15 staged examples passed their applicable checks. In 7 the expected behavior was to decline a decision. Only these staged examples contribute to the table.
+
+| What the test asks Semantica to do | Passed / applicable |
+|---|---:|
+| Test the initial reading or decline the question | 15 / 15 |
+| Apply supplied context or interpretive rules | 14 / 14 |
+| Change the available precedents | 11 / 11 |
+| Challenge the result with altered inputs or certificates | 15 / 15 |
+
+Under the original protocol coverage is 2/2 controls, 13/18 development cases, 0/20 validation cases and 0/60 holdouts. Public hypotheticals expose the topics. They cannot support an unseen-case claim. No blind outcomes were scored.
+
+[Case-by-case results](benchmark_sclb/RESULTS.md) · [Benchmark design](benchmark_sclb/README.md)
+
+### Can we reproduce the software checks?
+
+![1,048,576 arithmetic comparisons agreed, 320 altered certificates rejected and 4 injected bugs detected.](assurance/results/checks.svg)
+
+Run `python -m assurance.run` to regenerate the measurements and compare them byte for byte with this checkout. The tests measure behavior on published examples. They cannot estimate accuracy on unseen laws or demonstrate that AI advice improves.
+
+[Reproduce the results](assurance/README.md) · [Download shareable figures](assurance/social/) · [Raw measurements](assurance/results/summary.json)
+
+<!-- assurance:end -->
+
+## Quickstart
+
+```bash
+pip install .
+semantica demo
+```
+
+Run the built-in demonstration to see a rejected formalization, its counterexample, a corrected formalization and a verification certificate.
+
+No API key required for the demonstration. No LLM is used anywhere in the verification path.
+
 ## What VERIFIED means
 
 Given a source, a declared interpretation and a candidate, Semantica checks whether they agree under explicit assumptions. A standard certificate covers the stated domain. A successful Lean bridge result also includes a proof for all inputs of the supported Lean declaration. Both depend on the interpretation rules. The choice of legal meaning remains open to review.
@@ -40,7 +201,7 @@ Supported today:
 
 Not supported, and refused as UNSUPPORTED rather than approximated:
 
-- General prose. Most real statutory text is refused; the measured coverage is in the evaluation section below
+- General prose. Most real statutory text is refused; the measured coverage is in the benchmark results above
 - The expression CLI accepts Lean-style syntax as SIR shorthand. It does not compile Lean. Use the bridge below for a claim about a real declaration. It requires a trusted standalone module, supported Nat, Int or Bool parameters, and a successful translation proof. Division, unsupported types and unproved translations are refused.
 - Automatic discovery of permissions, negation, applicable canons, legal priority, precedent and amendment histories. Declared context can be tested separately.
 - The elaboration bridge (tools/lean_bridge.py) lowers constructs from the term Lean itself elaborated: helper definitions unfolded, let bindings substituted, conditionals case-split, linear arithmetic normalized, structure projections named, bounded Nat quantifiers expanded. Higher-order and non-linear constructs remain outside, and are reported by name
@@ -48,62 +209,7 @@ Not supported, and refused as UNSUPPORTED rather than approximated:
 
 Full detail: [docs/SCOPE.md](docs/SCOPE.md).
 
-## Why Semantica?
-
-A mathematical proof can be correct even when the statement it proves misrepresents its source. And a reported error in a source can be wrong even when every proof in the project is valid. Both failures live in the same place: the meaning of the statement, which no proof kernel checks.
-
-Consider a real reported finding from the recent law formalizations. A regulation carries two timing conditions for a treatment: not within 5 days of slaughter, and not within 24 hours. A project reported these as a contradiction in the law.
-
-Read plainly, the conditions are:
-
-```
-days ≥ 5  AND  hours ≥ 24
-```
-
-Both hold at once, at day 5 and hour 24. There is no contradiction. The finding was a misreading, and nothing in that pipeline could say so, because the claim was never put inside a system that could check it.
-
-One disclosure about this example: Semantica cannot ground that regulation's English text today. The script says so itself, as its check 0, and the reference expression above is a declared premise, written by hand in the script. What the kernel then checks, it checks for real:
-
-```
-CLAIM:     "no case satisfies both conditions"
-SEMANTICA: REFUTED
-Witness:   days: 5, hours: 24
-Both conditions hold in this case. The claimed contradiction does not exist.
-```
-
-The same kernel catches the errors in the other direction. A formalization that drops the "not" and encodes days ≤ 5:
-
-```
-SEMANTICA: REFUTED
-Counterexample: days: 0, hours: 24
-The model allows a case the source forbids.
-```
-
-A faithful formalization is VERIFIED on all 2,263 worlds in the declared domain. A genuinely contradictory pair of conditions (days ≥ 5 together with days < 5) is INCONSISTENT. The kernel computes each answer, so its clearing of the false contradiction carries weight: it catches real ones.
-
-And where the law is open on purpose, Semantica stops. A rule that turns on risk factors "sufficient" to measure all material risks returns UNSUPPORTED. The word is open texture, placed there so judgement can operate. A checker that invents a meaning for it has stopped checking and started legislating.
-
-Run all six checks:
-
-```bash
-python examples/hardest-case/run_hardest_case.py
-```
-
-A decided case, end to end: in Rizzo & Rizzo Shoes Ltd. (Re), [1998] 1 S.C.R. 27, two courts read "terminated by an employer" two ways. On the bare phrase Semantica returns AMBIGUOUS and exhibits the bankruptcy world the courts divided on. With the Act's exclusion list and Ontario's remedial construction directive carried as a declared context, two declared canons select the Supreme Court's reading. With the precedent graph added, the same phrase is AMBIGUOUS at a 1996 query date and resolved at 1998, the Court of Appeal reading REFUTED at the same bankruptcy world. Every stage is a certificate that verifies offline, with the context hashes, canon premises, and authority chain pinned inside it:
-
-```bash
-python examples/rizzo-1998/run_rizzo.py
-```
-
-The same machinery, a second case, no new code: Bell ExpressVu Limited Partnership v. Rex, 2002 SCC 42, where "authorization from a lawful distributor" divided the British Columbia Court of Appeal and the Supreme Court over grey-market satellite signals. The readings are a registry file, the context and precedent graph are data in the example's directory, and a test enforces that no part of the case lives in the kernel, context, authority, or canon code. The canons quantify over scope predicates declared on each context, so the second case needed exactly one general rule the first had not: when the filter canons reject every competing reading, the one survivor is the selection.
-
-```bash
-python examples/bell-expressvu-2002/run_bell.py
-```
-
-## The Canadian Legal Benchmark (SCLB-100)
-
-The [four-stage report](benchmark_sclb/RESULTS.md) covers 2 controls and 13 development fixtures, including seven refusal probes. The 20 validation and 60 frozen holdout cases await independent bundles. Two public [phrase probes](benchmark_sclb/README.md) are reported separately. The current fixtures rejected 15 of 15 certificate attacks. Stage 4 also exercises other challenges, counted separately from certificate attacks.
+## Does it improve AI accuracy?
 
 The six-case AI pilot originally scored 5/6 for AI alone and 3/6 for each tool arm. The scorer rejected two correctly intended abstentions in each tool arm. The [corrected offline rescore](benchmark_sclb/arm_outputs/pilot_v2_rescore.json) gives all three 5/6 on the same replies. In the Semantica arm two replies abstained, one wrong reading was refuted and three correct readings passed the kernel. Only two had a verified certificate. This sample cannot establish an accuracy advantage. Run `python benchmark_sclb/pilot_metrics.py` for the breakdown.
 
@@ -111,22 +217,11 @@ The six-case AI pilot originally scored 5/6 for AI alone and 3/6 for each tool a
 python benchmark_sclb/run_sclb.py
 ```
 
-The smallest case of the same failure is in the demo: a rule that says "at least 18 years old", formalized as `must(age > 18)`, which excludes every 18-year-old the rule includes. `semantica demo` refutes it with the counterexample age 18, then verifies the corrected `must(age ≥ 18)` and issues a certificate anyone can verify offline.
-
-## Quickstart
-
-```bash
-pip install .
-semantica demo
-```
-
-Run the built-in demonstration to see a rejected formalization, its counterexample, a corrected formalization and a verification certificate.
-
-No API key required for the demonstration. No LLM is used anywhere in the verification path.
-
 ## Evaluation and reproducibility
 
-- **1680 automated tests** in the suite; **1680 of them run in CI** on Python 3.10 to 3.12 on every commit. CI installs Lean via elan, so the Lean bridge tests and the Lean kernel model tests run there too.
+[Download the benchmark summary card](assurance/social/summary.png) · [All figures and captions](assurance/social/)
+
+- **1804 automated tests** in the suite; **1804 of them run in CI** on Python 3.10 to 3.12 on every commit. CI installs Lean via elan, so the Lean bridge tests and the Lean kernel model tests run there too.
 - Property fuzzing (Hypothesis) and the SMT backend tests run in CI. CI also runs the Z3 cross-check tool against the kernel: 96 model pairs, 0 disagreements.
 - The kernel's decision procedure is modelled in Lean 4 (lean/SemanticaKernel.lean) over an integer model of the SIR core, modality and decision lists included, with soundness, counterexample validity, and non-vacuity proved inside Lean's own kernel, no `sorry`. The Python code itself is not verified; the model is the design, proved.
 - Curated benchmark (benchmark/): 32 of 32 entries pass. 13 entries ground, 19 are adversarial refusals, and 20 faulty mutations are all refuted. Expectations were committed before the first run; the baseline run and the final run are both in git history.
@@ -136,11 +231,12 @@ No API key required for the demonstration. No LLM is used anywhere in the verifi
 - A README sync test (tests/test_readme_sync.py) runs in CI and fails the build if the numbers on this page drift from the register, the grounding rules, or the collected test counts.
 - Contributor architecture: `lean/LawLib/` is a Lean 4 package of shared legal primitives (time, money, deontic force, defeasible priority, Canadian status predicates) that builds with no `sorry` on Lean v4.36.0; a transitive axiom gate allows only `propext`, `Classical.choice`, and `Quot.sound`: the elaboration bridge rejects any definition whose transitive axioms go beyond those three, and `tools/check_statutes.py` applies the same gate to every statute file. Grounding constructs are also declared as data in `rules/<lang>/*.json` packs (premises, positives, negative traps, and mutations, run by `semantica/rulepacks.py`), formalized sections live in `statutes/` with source-pinned meta files checked by `tools/check_statutes.py`, and deceptive clauses live in `traps/` as zero-code JSON fixtures. CI builds LawLib, checks every statute file, and runs every pack and trap on every pull request.
 
+The [local mutation benchmark](benchmark100/CLIMB.md) tests a different claim. It compares local expressions with repository models using declared phrase maps. The report flags external scope dependencies separately. See the [compositional classifications](benchmark100/COMPOSITIONAL.md) for rule C1 (C1-compositional).
+
 ## Independent audits
 
 Two external audits of this repository were run in December 2026, plus two judge passes by Gemini 4 Neon (first result FAIL, second PASS WITH FINDINGS). Every reproduced defect was fixed with regression tests. The audit responses, including what remains open, are [docs/criticisms/AUDIT-RESPONSE.md](docs/criticisms/AUDIT-RESPONSE.md) and the judge reports in docs/. The published criticisms of formalizing law in Lean are collected in [docs/criticisms/REGISTER.md](docs/criticisms/REGISTER.md), each with Semantica's verdict on itself: 21 answered, 16 partial, 0 open gaps.
 
-Compositional grounding (rule C1, semantica/compositional.py) uses named conditions and opaque predicates. It grounds clause by clause, carries any ungrounded remainder of a clause as Opaque instead of dropping it, and refuses provisions carrying a printed open-texture blocker term (reasonable, adequate, sufficient, satisfied that, fraudulent, infirmity, and more) or conflicting modalities. Declared phrase maps (semantica/phrase_maps.py) standardize predicate names, blank rule heads and subjects as scaffolding, name interval variables, and declare conditional heads whose claim form is a disjunction or an unless. On [139 development provisions](benchmark100/COMPOSITIONAL.md) it finds at least one grounded condition in 60 (50 classified grounded and 10 partly grounded), with 39 opaque-only and 40 refused, against 2 of 139 for the strict pipeline alone. The [local mutation benchmark](benchmark100/CLIMB.md) passes 53 of 80 deterministic models: the pre-registered faithful model must verify and every mutation must be refuted. Twenty of those 53 trigger the external scope guard. Three provisions are not verified at the climb standard, each for a named reason: oas-s12-1 has a model that covers one case of a three-case text; cpp-s8 has a harvested text that ends before the second limb of its formula; cc-s787 grounds with no model, because its text states a calendar duration and no model is registered for it. clc-s206 also grounds now, after the subordinate-clause modality fix on main, and sits at not-verified in the climb. No mixed or open_or_delegated provision is grounded, partly grounded, or carries a grounded condition. An opaque-only reference is not semantic coverage of a provision's substance. A local match does not establish the effect of a whole statute. Phrase maps were developed on this corpus. These numbers measure development coverage, with no estimate for unseen legislation. The head-to-head comparison against direct LLM reading has run at pilot scale, and its record is in benchmark_sclb/ and in register entry 14. The first pilot used the old harness on 4 cases with Gemini 4 Hydrogen: AI alone scored 2 of 4, AI with Lean scored 1 of 4, and AI with Semantica scored 0 of 4, because the model declined the formal part in all four cases and said the prompt never specified the expression syntax. The harness was fixed, and the second run covered 6 cases. As run, AI alone scored 5 of 6, AI with Lean scored 3 of 6 with 1 false verification, and AI with Semantica scored 3 of 6 with 0 false verifications. The scorer was then fixed to treat a stated abstention as an abstention, and an offline re-score of the same replies, with no new model calls, gave 5 of 6 for all three arms. The false verification counts did not change: 1 for AI with Lean, 0 for AI with Semantica. At 6 cases no paired difference is significant, and no comparative accuracy claim is made.
 
 ## Proof Lab
 
@@ -184,22 +280,6 @@ worlds checked: 604 admissible worlds in the declared domain
 The certificate carries the source text and its SHA-256, the reference expression `(age ≥ 18 ∧ citizen ∧ on_polling_day)`, the candidate, the grounding rules used, the evidence spans, and the result. `semantica verify certificate.json` re-grounds the source, re-parses the candidate, and re-runs the kernel before accepting any of it.
 
 The SIR result depends on the parser, grounding, domain, evaluator, certificate code and any selected solver. The Lean path additionally trusts the pinned toolchain, trusted input module and SIR-to-Lean proof statement generator. Its replay rebuilds proofs without the exporter. The embedded SIR certificate alone cannot establish a Lean claim.
-
-## How it works
-
-```
-Natural language
-       ↓
-Semantic interpretation   (grounding rules, named as trusted premises)
-       ↓
-Proof-carrying representation   (Semantic Intermediate Representation)
-       ↓
-Deterministic verification   (exhaustive check over a declared finite domain)
-       ↓
-Verified certificate or counterexample
-```
-
-AI agents may propose interpretations and formalizations. The verification kernel checks their formal claims. The kernel does not trust the model that generated the certificate: turn off every LLM after a certificate is generated and the certificate still verifies.
 
 ## Usage
 
@@ -273,7 +353,6 @@ semantica init my-project
 ### Tools
 
 - `tools/lean_bridge.py source.txt Model.lean symbol` checks a standalone Lean declaration. Both bridge entry points now require elaboration and proof.
-- The elaboration path, `check_lean_model_elaborated` in the same tool, goes further: the file is built by the real Lean toolchain (v4.36.0) in a throwaway Lake project, and lean/export, a Lean program in this repo, lowers the elaborated definition: helper definitions unfolded, let bindings substituted, if/then/else case-split, linear and rational arithmetic normalized (1.5 * rate ≥ 200 lowers to rate ≥ 400/3), structure projections named (p.age, p.citizen), and bounded Nat quantifiers expanded over their range. The Lean version is recorded in every result. Non-linear and higher-order constructs are UNSUPPORTED, named.
 - `tools/smt_crosscheck.py`: compares the exhaustive kernel against a Z3 encoding on the benchmark corpus plus generated expression pairs, and replays every SMT witness through direct evaluation.
 - Optional dependencies: `pip install ".[smt]"` for z3-solver, `pip install ".[dev]"` for z3-solver plus Hypothesis (the fuzz tests). The package itself has no required dependencies.
 
@@ -399,7 +478,7 @@ It verifies explicitly defined semantic claims against declared evidence, assump
 
 Interpretation remains open to challenge. Certificates remain independently verifiable.
 
-The trusted computing base is small: the kernel (`semantica/kernel.py`), the SIR semantics (`semantica/sir.py`), and the grounding rules named in each certificate (`semantica/grounding.py`). Legal interpretation rules belong in explicit, inspectable libraries outside the kernel, the way Mathlib sits outside Lean's kernel.
+The verification path also depends on parsing, domain construction, certificate replay and any selected solvers. The Lean bridge adds the toolchain, the trusted local module and the code that generates proof statements. See [the trust boundary](docs/VERIFICATION.md) for the remaining assumptions.
 
 ## The theoretical limit
 
@@ -434,15 +513,46 @@ The project investigates:
 
 ## Contributing
 
-Find a sentence that Semantica interprets incorrectly.
+### Report a semantic error
 
-Submit the source, the interpretation and a counterexample.
+Copy this into your coding agent in a Semantica checkout. Add a sentence you think Semantica gets wrong, or let the agent find one.
 
-Every confirmed semantic failure becomes a permanent regression test. The current falsification suite lives in `tests/`; each test names the failure it guards.
+```text
+Read CONTRIBUTE.txt and the README for Steward (https://github.com/richardsondx/steward).
+Follow its review workflow to reproduce one semantic error, add a regression
+test and prepare a pull request. Show me the change and ask before publishing it.
+```
+
+The [contributor guide](CONTRIBUTE.txt) follows [Steward’s review workflow](https://github.com/richardsondx/steward). A useful report includes the source, proposed interpretation and a concrete case where it fails. Every confirmed semantic failure should become a permanent regression test.
 
 ```bash
-pip install pytest
-python -m pytest
+python -m pip install pytest ".[dev]"
+python -m pytest -q
+```
+
+### Extend Semantica to other jurisdictions
+
+Canadian law is our focus and reference implementation. We welcome independent projects for other jurisdictions. **Start a separate repository that depends on Semantica.** Your team owns the sources, interpretations, legal review and updates. A permanent fork means maintaining a second copy of the engine.
+
+We welcome upstream fixes to the shared checker, reusable LawLib primitives and extension interfaces. Keep local statutes, judgments, language rules and benchmarks in your project. [See the extension guide and runnable example](docs/JURISDICTIONS.md).
+
+Replace the two placeholders and copy this prompt into your coding agent.
+
+```text
+Read CONTRIBUTE.txt and docs/JURISDICTIONS.md in Semantica.
+Read the README for Steward (https://github.com/richardsondx/steward).
+Follow its review workflow to plan an independent project for [JURISDICTION]
+using [LEGAL DATA SOURCE]. Leave the Semantica checkout unchanged.
+
+Show me the scope and proposed location before editing. Pin the Semantica
+revision. Start with one provision and any decisions needed to interpret it.
+Document the source, language, effective dates, assumptions and dependencies.
+Reuse the checker and applicable LawLib definitions. Test a competing reading,
+a counterexample and a case that must be declined.
+
+Report technical results and legal review separately. Identify who will
+maintain the project. Propose any reusable upstream fix separately.
+Ask before creating a public repository, pushing or opening a pull request.
 ```
 
 ## Author

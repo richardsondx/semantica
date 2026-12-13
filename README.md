@@ -513,6 +513,8 @@ The project investigates:
 
 ## Contributing
 
+### Report a semantic error
+
 Copy this into your coding agent in a Semantica checkout. Add a sentence you think Semantica gets wrong, or let the agent find one.
 
 ```text
@@ -524,6 +526,33 @@ The [contributor guide](CONTRIBUTE.txt) follows [Steward’s review workflow](ht
 ```bash
 python -m pip install pytest ".[dev]"
 python -m pytest -q
+```
+
+### Extend Semantica to other jurisdictions
+
+Canadian law remains our focus. Semantica’s verification kernel checks formal rules under stated assumptions, so contributors can reuse it for other legal systems. We welcome small, reproducible examples from Germany, France, Japan and elsewhere.
+
+Replace both placeholders with the jurisdiction and a public legal source, then copy the prompt into your coding agent. For example, use `Germany` and [Gesetze im Internet](https://www.gesetze-im-internet.de/).
+
+```text
+Read CONTRIBUTE.txt and study Semantica’s architecture and lean/LawLib/.
+Use Steward’s review workflow for a jurisdiction extension. Treat one
+unsupported local rule as the starting example for this contribution.
+
+Extend Semantica to support [JURISDICTION] using [LEGAL DATA SOURCE].
+Start with a small set of related provisions and relevant court decisions.
+Record citations, source versions and effective dates so others can reproduce it.
+
+Identify local definitions, exceptions, interpretive rules and the authority
+of each decision. Keep jurisdiction-specific rules separate from the shared
+kernel. Reuse LawLib where appropriate and preserve Canadian behavior.
+
+Add regression tests, a concrete case where two readings disagree, and
+unsupported cases where the checker must decline. Run the full suite.
+Document what was verified, the assumptions and what remains unresolved.
+
+Use Steward to prepare a pull request. Show me the changes, test results
+and PR draft. Ask before pushing the branch or publishing the PR.
 ```
 
 ## Author

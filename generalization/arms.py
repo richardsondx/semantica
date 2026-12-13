@@ -26,6 +26,7 @@ from __future__ import annotations
 
 import re
 import sys
+from fractions import Fraction
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -172,29 +173,40 @@ def arm_semantica_full(entry):
 # --- semantica_alone ----------------------------------------------
 
 def _declared_domain(model, mutations):
-    """A finite domain built from the declared models only:
-    every compared variable gets its declared constants,
-    each plus and minus one, and zero. Every other variable
-    is boolean. No source text is read."""
-    constants = {}
+    """A finite domain built from the declared models only.
+    A threshold variable gets its declared constants, each
+    plus and minus one, and zero. A variable inside an
+    arithmetic expression gets the probe values 0, 1, 100,
+    and 1000, plus any threshold constants declared for it:
+    a stated convention of this arm, since the declared
+    models name no range for such variables. Every other
+    variable is boolean. No source text is read."""
+    threshold = {}
+    numeric = set()
     booleans = set()
     for expr in [model, *mutations]:
         for node in expr.walk():
-            if node.kind == "compare":
-                constants.setdefault(node.var, set()).add(node.value)
+            if node.kind == "compare" and node.var and isinstance(
+                    node.value, (int, float, Fraction)):
+                threshold.setdefault(node.var, set()).add(node.value)
+                numeric.add(node.var)
+            elif node.kind == "compare" and node.args:
+                for sub in node.walk():
+                    if sub.kind == "var":
+                        numeric.add(sub.var)
             elif node.kind == "var":
                 booleans.add(node.var)
     variables = {}
-    for var, values in constants.items():
-        points = {0}
-        for v in values:
+    for var in numeric:
+        points = {0, 1, 100, 1000}
+        for v in threshold.get(var, ()):
             points.update((v - 1, v, v + 1))
         variables[var] = {
             "type": "int" if all(isinstance(v, int) for v in points)
                     else "rat",
             "values": sorted(points),
         }
-    for var in booleans - set(constants):
+    for var in booleans - numeric:
         variables[var] = {"type": "bool", "values": [False, True]}
     return Domain(variables=variables)
 

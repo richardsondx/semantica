@@ -1,0 +1,65 @@
+name: "Semantica check"
+description: >-
+  Verify a consumer project's semantic bindings with a pinned
+  Semantica release: doctor, check --changed, and a JSON report
+  uploaded as a build artifact. The consumer project is never
+  modified beyond the envelopes its own check writes.
+inputs:
+  semantica-ref:
+    description: "Pinned Semantica git ref (tag or commit) to install"
+    required: true
+    default: "v0.1.0"
+  project-dir:
+    description: "Consumer project directory (holds semantica.toml and semantic/)"
+    required: true
+    default: "."
+  bindings-path:
+    description: "Binding manifest path, relative to project-dir"
+    required: false
+    default: "semantic/bindings.json"
+  python-version:
+    description: "Python version for the Semantica CLI"
+    required: false
+    default: "3.12"
+outputs:
+  report-path:
+    description: "Path of the JSON verification report"
+    value: ${{ steps.report.outputs.report-path }}
+runs:
+  using: "composite"
+  steps:
+    - name: Set up Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: ${{ inputs.python-version }}
+    - name: Install the pinned Semantica release
+      shell: bash
+      run: >-
+        python -m pip install
+        "semantica @ git+https://github.com/richardsondx/semantica@${{ inputs.semantica-ref }}"
+    - name: Doctor
+      shell: bash
+      run: >-
+        semantica doctor "${{ inputs.project-dir }}" --json
+        | tee semantica-doctor.json
+    - name: Check changed bindings
+      shell: bash
+      run: >-
+        test -f "${{ inputs.project-dir }}/${{ inputs.bindings-path }}"
+        && semantica check --changed
+        --project "${{ inputs.project-dir }}" --json
+        | tee semantica-check.json
+    - name: Report
+      id: report
+      shell: bash
+      run: |
+        semantica report "${{ inputs.project-dir }}" > semantica-report.json
+        echo "report-path=semantica-report.json" >> "$GITHUB_OUTPUT"
+    - name: Upload the verification report
+      uses: actions/upload-artifact@v4
+      with:
+        name: semantica-verification-report
+        path: |
+          semantica-doctor.json
+          semantica-check.json
+          semantica-report.json

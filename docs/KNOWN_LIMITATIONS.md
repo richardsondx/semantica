@@ -56,6 +56,18 @@ entry 1 holds the reproduction runs behind several items.
 
 - Validation and holdout evaluation stand at 0 of 20 and
   0 of 60. No blind result exists. Register entry G5.3.
+  Prompt 4 built the review machinery, the completion
+  queue, the freeze record and the scoring harness
+  (semantica/review.py, benchmark_sclb/completion_queue.py,
+  benchmark_sclb/corpus.py, benchmark_sclb/scoring.py). The
+  blocker is now only the panel: no reviewer has been
+  recruited, and the machinery holds empty slots. The
+  status report is benchmark_sclb/GROUND_TRUTH.md.
+- The completion queue derives each topic state from
+  repository facts. A topic whose source material sits
+  outside the repository stays unpopulated in the queue
+  until the material is recorded here with its citation
+  and hash.
 - benchmark100 is a development corpus, and the phrase maps
   were developed on it. Its numbers carry no estimate for
   unseen legislation.

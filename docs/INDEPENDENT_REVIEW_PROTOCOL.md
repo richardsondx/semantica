@@ -2,21 +2,42 @@
 
 This document describes the protocol for building an
 independently reviewed semantic reference corpus, and the
-current status of that work. It reflects commit
-f5065ddb8199f2e3713e6c7d0bbec742d58ad72e.
+current status of that work.
 
 ## Current status
 
 No independent review has taken place. No reviewer has been
 recruited. No reference bundle exists for the SCLB validation
 or holdout splits. Evaluation there stands at 0 of 20 and 0
-of 60. The infrastructure for receiving and checking bundles
-exists and is tested. Register entries G5.2 and G5.3 record
-these facts.
+of 60. Register entries G5.2 and G5.3 record these facts.
 
-Any document that describes an independent review as done is
-wrong. This protocol is a plan with working receiving tools.
-Prompt 4 of the programme runs the protocol itself.
+Prompt 4 of the programme built the protocol machinery. It
+did not run a review, and it recruited nobody. The machinery
+is:
+
+- semantica/review.py: reviewer records, blind assignments,
+  independent formalizations, an audit trail, and reviewer
+  agreement computed from recorded formalizations only. A
+  case earns the state reviewed by derivation from those
+  records. No code path sets the state directly.
+- semantica/taxonomy.py: the disagreement classes and the
+  adjudication record shape.
+- benchmark_sclb/completion_queue.py: the SCLB-100
+  completion queue, with one state per topic derived from
+  repository facts.
+- benchmark_sclb/corpus.py: the split selection record, the
+  freeze record, and the access log.
+- benchmark_sclb/scoring.py: the scoring harness. It scores
+  reviewed cases only. With no reviewed cases it reports
+  every metric as not measurable, with zero denominators.
+- benchmark_sclb/ground_truth_report.py: the status report
+  at benchmark_sclb/GROUND_TRUTH.md, generated from the
+  recorded data.
+
+The recorded review store, benchmark_sclb/review_records.json,
+holds no reviewers, no assignments and no formalizations.
+The slots are empty. Any document that describes an
+independent review as done is wrong.
 
 ## Roles
 

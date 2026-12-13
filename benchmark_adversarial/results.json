@@ -1,7 +1,7 @@
 {
   "campaign": "prompt1-adversarial",
-  "commit": "ce007ba83d667048dc3246b72386efed540933aa",
-  "recorded_at": "2026-12-13T09:55:45.669356+00:00",
+  "commit": "d66d72d5186126f2b747e60665284c564b765d76",
+  "recorded_at": "2026-12-13T10:58:17.201476+00:00",
   "environment": {
     "python": "3.12.3",
     "z3": true,

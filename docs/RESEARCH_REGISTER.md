@@ -543,3 +543,118 @@ its members. Each member supplies a reviewer record. Until
 then validation stands at 0 of 20, holdout at 0 of 60, and
 register entry G5.3 stays UNESTABLISHED. Nothing in this entry
 claims otherwise.
+
+## Entry 7, 2026-12-13: Prompt 5, generalization and comparative effectiveness
+
+Scope: branch steward/prompt5-generalization on main at
+ae36770. Prompt 5 froze new split manifests, pre-registered
+a comparative study, ran it on the dev partition only, and
+classified every observed failure. It recruited no reviewer
+and ran no validation or holdout case. Every count below
+comes from a command run on this machine.
+
+### What was built
+
+- generalization/splits.py and splits_manifest.json: the
+  partition rule is code (SHA-256 of the case id, buckets
+  to dev, validation, holdout) with a freeze hash and a
+  --check mode. benchmark100: 73 dev, 27 validation, 39
+  holdout of 139. The SCLB splits are adopted unchanged
+  (2 control, 18 dev, 20 val, 60 holdout). Categories come
+  from declared data only.
+- generalization/STUDY_DESIGN.md: the pre-registered
+  design, committed before any expanded run. One task, one
+  scoring function, seven arms, stopping rules. The human
+  arm is specified and does not run.
+- generalization/arms.py: five provision arms, each
+  calling pipeline code the repository already runs, plus
+  the new rule_based regex baseline the design names.
+- generalization/run_generalization.py: the shared scoring
+  function and the runner. The runner refuses any case
+  outside the dev partition. The AI arms enter through the
+  archived pilot records, versions 1 and 2 kept separate.
+- generalization/error_analysis.py and
+  error_analysis.json: 187 adjudication-style records
+  under the Prompt 4 taxonomy, all unresolved.
+- docs/GENERALIZATION.md: the study summary and its
+  limits.
+
+### What the run reported
+
+All numbers are measured against declared references. None
+is accuracy against independent ground truth.
+
+- semantica_full: 47 of 73 handled under the climb
+  standard. False verifications 0 of 72 mutations
+  attempted. Verified claims on provisions the standard
+  refuses: 0. False refusals 13 of 38 deterministic.
+  Unsupported claims 13 of 35 mixed and open, all
+  grounded-unverified; the climb report treats
+  opaque-only grounding as a weaker outcome, and the
+  pre-registered standard counts it as unsupported.
+- grounding_only: 22 of 73. It accepted 105 of 105
+  mutations unchecked. The verification layer is what
+  carries the false-verification protection.
+- rules_pipeline: 35 of 73. It refused all 35 mixed and
+  open provisions and verified 0 of 38 deterministic ones.
+- rule_based: 26 of 73. It claimed 9 of 35 mixed and open
+  provisions on a pattern match.
+- semantica_alone: 66 of 73 on declared-model
+  discrimination, refuting 96 of 108 mutations and
+  accepting 12. It reads no source text. Its claims say
+  nothing about whether a declared model matches its
+  provision.
+- Dependency scope: 8 dev provisions carry an unresolved
+  dependency. semantica_full verified all 8 and
+  semantica_alone verified 7. The per-case verdict
+  carries no scope limit; the climb report names the
+  flagged ids at corpus level. Each case is recorded as
+  a dependency gap in the error analysis.
+- Pilot, version 1 as-run, dev cases sclb-003 and
+  sclb-091: AI alone 1 of 2, AI plus Lean 0 of 2, AI plus
+  Semantica 0 of 2. Version 2 re-score, dev cases
+  sclb-003, sclb-041, sclb-061, sclb-091: each arm 3 of 4,
+  2 abstentions each, and AI plus Lean recorded 1 false
+  verification. The whole pilot is six cases and supports
+  no superiority claim.
+- Failures: 187 records. Grounding error 165, dependency
+  gap 17, interpretation dispute 2, source ambiguity 2,
+  translation error 1. The grounding layer's coverage is
+  the binding constraint on every arm that reads source
+  text.
+- Correction rate after feedback: not measured. No arm
+  in this study has a feedback loop.
+- Prompt 4's machinery re-run on this tree:
+  benchmark_sclb/corpus.py reported the freeze intact
+  with no problems, and benchmark_sclb/scoring.py
+  reported 0 reviewed cases with every metric not
+  measurable, each denominator 0.
+
+### Verification
+
+Full suite in the CI environment (z3 and Hypothesis
+installed, elan on PATH): 1,876 passed, 0 failed, at
+commit d66d72d. Before this prompt the same environment
+collected 1,869 on a pristine checkout of ae36770; the 7
+new tests are tests/test_generalization.py. In a
+pytest-only environment the new tests pass and
+test_readme_sync skips with its stated reason. The
+Prompt 1 adversarial gate reported GATE: PASS on this
+tree. One process note: a first full-suite run started
+at ae36770 ran for about 50 minutes under contention with
+the study run and was stopped unfinished at about two
+thirds, with two failures visible mid-run that could not
+be attributed. The final run above had the machine to
+itself and passed the same region clean, so no baseline
+failure is recorded from the stopped run.
+
+### What remains open
+
+The panel, unchanged from entry 6. Every generalization
+claim in this entry is measured against declared
+references on development corpora. Accuracy on unseen
+legislation waits for independently reviewed material:
+validation 0 of 20, holdout 0 of 60, and register entry
+G5.3 stays UNESTABLISHED. A scope field on per-case
+verdicts is also open: no prompt has built one, and the
+dependency scope finding above is its evidence.

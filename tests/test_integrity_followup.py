@@ -193,3 +193,48 @@ def test_unsupported_prose_and_invalid_project_protocol(workspace):
     with (workspace / "semantica.toml").open("a") as out:
         out.write('[protocols]\nbinding = "unknown"\n')
     assert check_changed(workspace)["bindings"][0]["state"] == "UNSUPPORTED"
+
+
+@requires_lean
+def test_nondefault_module_freshness(workspace):
+    """Default targets can succeed while the bound module is stale."""
+    from semantica.workspace import resolve_declaration
+
+    lakefile = workspace / "lakefile.lean"
+    lakefile.write_text(lakefile.read_text().replace(
+        "@[default_target]", "@[default_target]\nlean_lib Other where\n"))
+    (workspace / "Other.lean").write_text("def unrelated := 1\n")
+    basic = workspace / "Consumer/Basic.lean"
+    original = basic.read_text()
+    rules = workspace / "Consumer/Rules.lean"
+    rules.write_text(rules.read_text() + """
+namespace Consumer.Rules
+theorem exactRule (age : Nat) : age ≥ 18 ↔ eligible age := Iff.rfl
+end Consumer.Rules
+""")
+    manifest = workspace / "custom.json"
+    binding, = json.loads(manifest.read_text())
+    binding.update(semantic_id="rules.age", lean_module="Consumer.Rules",
+                   declaration="Consumer.Rules.eligible", expected_scope="age threshold",
+                   route="C", native_theorem="Consumer.Rules.exactRule",
+                   adapter=None, adapter_id=None, reference_representation=dict(
+                       binder="age : Nat", proposition="age ≥ 18", relation="iff",
+                       target="Consumer.Rules.eligible age"))
+    manifest.write_text(json.dumps([binding]))
+    record, = check_changed(workspace)["bindings"]
+    assert record["state"] == "VERIFIED", record
+    proof = json.loads((workspace / record["envelope"]).read_text())
+    project = SemanticProject.open(workspace)
+    assert project.replay_binding(proof)[0]
+
+    basic.write_text(original.replace("≥ 18", "≥ 19"))
+    for build in (False, True):
+        result = resolve_declaration(workspace, binding["lean_module"],
+                                     binding["declaration"], build=build)
+        assert result.status == "operational_error" and result.sir is None
+    assert not project.replay_binding(proof)[0]
+    failed, = check_changed(workspace)["bindings"]
+    assert failed["state"] == "INSUFFICIENT"
+    assert "declaration_fingerprint" in failed["changed"]
+    basic.write_text(original)
+    assert project.replay_binding(proof)[0]

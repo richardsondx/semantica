@@ -14,6 +14,21 @@ The audit of revision 8b25b04 demonstrated false target attribution, acceptance 
 |replay_envelope with a text certificate|Rechecks the text certificate and matches a plain SDK envelope, optionally pinned to the same source. Added scope, review or declaration claims are rejected.|
 |replay_binding|Runs Lake in the caller-selected trusted workspace. Compares the entire regenerated positive envelope including the exact type, theorem, axiom closure, binding and workspace fingerprint.|
 
+## Building the bound module
+
+All three workspace routes ask Lake for the named module’s compiled file
+with `lake query +Module.Name:olean @/`. This builds its imports even
+when the module is outside the default targets. The default targets must
+also succeed. Semantica checks that the first matching file on the Lake
+import path resolves to the returned artifact. A build failure or path
+mismatch stops verification. Route A with `build=False` asks Lake to
+check the named target with `--no-build` and refuses outdated artifacts.
+
+Keep the trusted workspace stable during verification. These checks rely
+on Lake’s dependency tracking, the toolchain and the integrity of local
+build products. Regenerate records created before this fix, especially
+for libraries outside the default build.
+
 ## Migration steps
 
 1. Validate the explicit binding protocol and adapter fields. Supply source text under semantic/sources/ID/REVISION/LANGUAGE.txt, with und for an unspecified language. A single unambiguous legacy source may use ID.txt. Pin SHA-256 for each language. A matching hash does not establish correct interpretation.

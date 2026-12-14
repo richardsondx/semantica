@@ -14,7 +14,8 @@ import tempfile
 from dataclasses import dataclass, field
 from pathlib import Path
 
-from .workspace import _elan_bin, _exporter_env, tested_consumer_toolchains
+from .workspace import (_checked_module_path, _elan_bin, _exporter_env,
+                        tested_consumer_toolchains)
 
 LEANPROOF_PROTOCOL = "semantica-leanproof/2"
 
@@ -101,12 +102,7 @@ def _run_checker(root: Path, module: str, source: str,
     if lake is None:
         return False, "no lake binary found (elan not installed)"
     env = _exporter_env(toolchain)
-    build = subprocess.run([lake, "build"], cwd=root,
-                           capture_output=True, text=True, timeout=900,
-                           env=env)
-    if build.returncode != 0:
-        return False, ("consumer project build failed: " +
-                       (build.stderr or build.stdout).strip()[:400])
+    _checked_module_path(root, lake, env, module)
     with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=root,
                                      prefix=".semantica-check-", suffix=".lean",
                                      delete=False) as tmp:

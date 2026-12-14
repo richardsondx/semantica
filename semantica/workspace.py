@@ -240,15 +240,49 @@ def _lean_path(root: Path, lake, env) -> str:
                            run.stdout.strip().split(os.pathsep) if p)
 
 
+def _checked_module_path(root: Path, lake: str, env: dict, module: str,
+                         *, build: bool = True) -> str:
+    """Build the named module and verify Lake's result against import order.
+
+    Keep the default targets as an additional project health check. A bare
+    build can succeed without touching the module that Lean will import.
+    """
+    if not isinstance(module, str) or not all(
+            part.rstrip("'").isidentifier() for part in module.split(".")):
+        raise OSError(f"unsupported Lean module name {module!r}")
+    args = [lake]
+    if not build:
+        args.append("--no-build")
+    args.extend(["query", f"+{module}:olean"])
+    if build:
+        args.append("@/")
+    result = subprocess.run(args, cwd=root, capture_output=True, text=True,
+                            timeout=900, env=env)
+    # Lake query reports target results in order, progress on stderr.
+    first = result.stdout.partition("\n")[0].strip()
+    if result.returncode or not first:
+        detail = (result.stderr or result.stdout).strip()[-600:]
+        raise OSError(f"could not load Lean module {module}: {detail or 'no current artifact'}")
+    artifact = (root / first).resolve()
+    path = _lean_path(root, lake, env)
+    relative = Path(*module.split(".")).with_suffix(".olean")
+    candidates = (Path(folder) / relative for folder in path.split(os.pathsep) if folder)
+    selected = next((p.resolve() for p in candidates if p.is_file()), None)
+    if selected != artifact:
+        raise OSError(f"could not load Lean module {module}: Lake selected "
+                      f"{artifact}, import path resolved to {selected}")
+    return path
+
+
 def resolve_declaration(project_root, module: str, declaration: str,
                         *, build: bool = True) -> WorkspaceResult:
     """Export ``declaration`` from ``module`` inside the consumer
     Lake workspace at ``project_root``.
 
     Builds the consumer project with its own lakefile and toolchain
-    (``lake build`` in place; nothing is copied out), then runs the
-    existing exporter in ``--module`` mode with ``LEAN_PATH`` set to
-    the consumer's built libraries.
+    including the named module, then runs the exporter in ``--module`` mode with ``LEAN_PATH`` set to
+    the consumer's built libraries. With build=False the requested module
+    must already be up to date according to Lake.
     """
     root = Path(project_root)
     result = WorkspaceResult(status="operational_error",
@@ -291,17 +325,6 @@ def resolve_declaration(project_root, module: str, declaration: str,
     if lake is None:
         result.reason = "no lake binary found (elan not installed)"
         return result
-    if build:
-        run = subprocess.run([lake, "build"], cwd=root,
-                             capture_output=True, text=True, timeout=900,
-                             env=_exporter_env(toolchain))
-        if run.returncode != 0:
-            result.reason = ("consumer project build failed: " +
-                             (run.stderr or run.stdout).strip()[:400])
-            return result
-        if manifest.exists():
-            result.lockfile_hash = _sha256_file(manifest)
-    result.dependency_fingerprints = _dependency_fingerprints(root)
     exporter = _ensure_exporter(toolchain)
     if exporter is None:
         loc = exporter_location()
@@ -314,12 +337,14 @@ def resolve_declaration(project_root, module: str, declaration: str,
             "silently substituting another exporter")
         return result
     env = _exporter_env(toolchain)
-    lean_path = _lean_path(root, lake, env)
-    if not lean_path:
-        result.reason = ("consumer project has no built library "
-                         "under .lake/build/lib/lean; build it first")
+    try:
+        env["LEAN_PATH"] = _checked_module_path(root, lake, env, module, build=build)
+    except (OSError, subprocess.TimeoutExpired) as exc:
+        result.reason = f"consumer project build failed: {exc}"
         return result
-    env["LEAN_PATH"] = lean_path
+    if manifest.exists():
+        result.lockfile_hash = _sha256_file(manifest)
+    result.dependency_fingerprints = _dependency_fingerprints(root)
     run = subprocess.run([exporter, "--module", module, declaration],
                          capture_output=True, text=True, timeout=300,
                          env=env)

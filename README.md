@@ -280,7 +280,7 @@ Integration adds files beside your Lean code. Your existing definitions stay as 
 1. Run `semantica init` inside your project and check the result with `semantica doctor`.
 2. Write one binding per declaration you want checked. [docs/BINDINGS.md](docs/BINDINGS.md) explains every field, the three routes, and the two manifests a project keeps.
 3. Pin each source text under `semantic/sources/` and name its revision in the binding.
-4. Use the workspace bridge for route A. For routes B and C run `semantica discover`, then `semantica check --changed`. This compares input hashes and rechecks every proof, including unchanged ones.
+4. Use the workspace bridge for route A. For routes B and C run `semantica discover`, then `semantica check --changed`. This compares input hashes and rechecks every proof, including unchanged ones. Lake builds the named module and the project’s default targets. See [module freshness](docs/INTEGRITY.md#building-the-bound-module).
 5. Use `semantica report` to inspect historical `recorded_state` and `recorded_dimensions`. Replay a positive Lean envelope with `semantica verify semantic/envelopes/ID.json --project .` inside a trusted workspace. This runs Lake.
 
 Toolchain support today: Lean v4.36.0 for the root package, the exporter, and consumer projects. Lean v4.23.0 works for consumer projects over the Nat, Int, and Bool fragment. The v4.23.0 toolchain has no core `Rat` for consumer literals, and the matrix names that limit. Any other toolchain receives an explicit unsupported reply from the bridge. Full detail: [docs/TOOLCHAIN_COMPATIBILITY.md](docs/TOOLCHAIN_COMPATIBILITY.md).
@@ -372,7 +372,7 @@ python benchmark_sclb/run_sclb.py
 
 [Download the benchmark summary card](assurance/social/summary.png) · [All figures and captions](assurance/social/)
 
-- **2030 automated tests** in the suite; **2030 of them run in CI** on Python 3.10 to 3.12 on every commit. CI installs Lean via elan, so the Lean bridge tests and the Lean kernel model tests run there too.
+- **2031 automated tests** in the suite; **2031 of them run in CI** on Python 3.10 to 3.12 on every commit. CI installs Lean via elan, so the Lean bridge tests and the Lean kernel model tests run there too.
 - Property fuzzing (Hypothesis) and the SMT backend tests run in CI. CI also runs the Z3 cross-check tool against the kernel: 96 model pairs, 0 disagreements.
 - The kernel's decision procedure is modelled in Lean 4 (lean/SemanticaKernel.lean) over an exact rational model of the SIR core, modality and decision lists included, with soundness, counterexample validity, and non-vacuity proved inside Lean's own kernel, no `sorry`. The Python code itself is not verified; the model is the design, proved.
 - Curated benchmark (benchmark/): 32 of 32 entries pass. 13 entries ground, 19 are adversarial refusals, and 20 faulty mutations are all refuted. Expectations were committed before the first run; the baseline run and the final run are both in git history.

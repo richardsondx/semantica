@@ -151,7 +151,7 @@ def write_snapshot(snapshot_dir, *, project: str, revision: str,
     return manifest
 
 
-def resolve_dependency(urn: str, snapshot_dir, *, trusted_project=None) -> dict:
+def resolve_dependency(urn: str, snapshot_dir, *, trusted_project=None, trusted_dependencies=None) -> dict:
     """Resolve one URN against a local pinned snapshot.
 
     Returns a dict with the achieved ``level`` (one of
@@ -248,7 +248,8 @@ def resolve_dependency(urn: str, snapshot_dir, *, trusted_project=None) -> dict:
     if trusted_project is None:
         result["reasons"].append("independent proof replay needs an explicit trusted project")
         return result
-    ok, problems = replay_binding(trusted_project, envelope)
+    ok, problems = replay_binding(trusted_project, envelope,
+                                  trusted_dependencies=trusted_dependencies)
     if not ok:
         result["reasons"].append(
             "certificate envelope does not replay: " + "; ".join(problems))
@@ -256,6 +257,7 @@ def resolve_dependency(urn: str, snapshot_dir, *, trusted_project=None) -> dict:
     result["level"] = "independently_verified"
     result["verified"] = True
     result["verified_statement"] = envelope["scope"]
+    result["envelope_id"] = envelope["envelope_id"]
     result["reasons"].append(
         "certificate envelope replays cleanly; the dependency is "
         "independently verified at its declared scope")

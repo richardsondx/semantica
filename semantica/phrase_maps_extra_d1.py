@@ -259,7 +259,7 @@ EXTRA_DOMAINS = {
     # ita-s162: days cross the cap point (1000 * 5 = 5000);
     # penalty carries the products, the cap, and the
     # uncapped and raised-cap values the mutations probe.
-    "days_of_default": {"values": [0, 1, 4, 5, 6, 10],
+    "days_of_default": {"rates": {"1000": "cents"}, "values": [0, 1, 4, 5, 6, 10],
                         "unit": "days"},
     "penalty": {"values": [0, 100, 1000, 4000, 5000, 6000,
                            10000, 50000],

@@ -209,10 +209,16 @@ class SemanticProject:
         from ..project import discover_bindings
         return discover_bindings(self.root)
 
-    def replay_binding(self, envelope):
+    def check_binding(self, semantic_id, *, trusted_dependencies=None):
+        """Issue a project envelope using optional caller-selected proof pins."""
+        from ..project import _evaluate
+        binding, = [b for b in self.list_bindings() if b.semantic_id == semantic_id]
+        return _evaluate(self.root, binding, trusted_dependencies)
+
+    def replay_binding(self, envelope, *, trusted_dependencies=None):
         """Run Lake in this trusted project and compare the entire regenerated record."""
         from ..project import replay_binding
-        return replay_binding(self.root, envelope)
+        return replay_binding(self.root, envelope, trusted_dependencies=trusted_dependencies)
 
     def list_dimension_names(self) -> list:
         return list(DIMENSIONS)

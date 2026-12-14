@@ -574,6 +574,8 @@ def interpret_source_compositional(text: str, context=None,
                     isinstance(v, _F) and v.denominator != 1
                     for v in _vals) else "int"
                 _d = {"type": _type, "values": _vals}
+                if _spec.get("rates"):
+                    _d["rates"] = dict(_spec["rates"])
                 if _spec.get("unit"):
                     _d["unit"] = _spec["unit"]
                 domains.append(Domain(variables={var: _d}))

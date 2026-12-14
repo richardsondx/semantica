@@ -33,7 +33,7 @@ def _inside(root, name):
     return path
 
 
-def source_text_for(root: Path, binding) -> str | None:
+def _read_sources(root: Path, binding) -> list[str] | None:
     """Prefer revision/language snapshots. Legacy single-file IDs must be unique."""
     parts = []
     for source in binding.sources:
@@ -51,14 +51,29 @@ def source_text_for(root: Path, binding) -> str | None:
         if "sha256" in source and hashlib.sha256(raw).hexdigest() != source["sha256"]:
             return None
         parts.append(raw.decode("utf-8"))
-    return "\n".join(parts)
+    return parts
+
+
+def source_text_for(root: Path, binding) -> str | None:
+    parts = _read_sources(root, binding)
+    return None if parts is None else "\n".join(parts)
+
+
+def _source_record(root, binding):
+    parts = _read_sources(root, binding)
+    if not parts or not all(parts):
+        return None
+    if len(parts) == 1:
+        return parts[0]
+    return _canonical([[source, sha256_text(text)]
+                       for source, text in zip(binding.sources, parts)])
 
 
 def current_freshness_inputs(root: Path, binding) -> dict:
     """Conservative invalidation, not a substitute for rechecking Lean."""
     from .workspace import workspace_fingerprint
     root = Path(root)
-    source = source_text_for(root, binding)
+    source = _source_record(root, binding)
     toolchain = root / "lean-toolchain"
     reference = binding.reference_representation
     return {
@@ -233,9 +248,28 @@ def doctor(root) -> dict:
     }
 
 
-def _evaluate(root, binding):
+def _dependencies(binding, trusted):
+    """Replay each independently pinned proof. Removing the active URN breaks cycles."""
+    from .registry import resolve_dependency
+    records = []
+    for urn in binding.dependencies:
+        pin = (trusted or {}).get(urn)
+        if not pin:
+            return None
+        snapshot, project, expected_id = pin
+        remaining = {k: v for k, v in trusted.items() if k != urn}
+        result = resolve_dependency(urn, snapshot, trusted_project=project,
+                                    trusted_dependencies=remaining)
+        if not result["verified"] or result["envelope_id"] != expected_id:
+            return None
+        records.append(dict(urn=urn, envelope_id=expected_id,
+                            statement=result["verified_statement"]))
+    return records
+
+
+def _evaluate(root, binding, trusted_dependencies=None):
     from .leanproof import LeanProofResult, verify_route_b, verify_route_c
-    source = source_text_for(root, binding)
+    source = _source_record(root, binding)
     checked = LeanProofResult("INSUFFICIENT", binding.route, binding.semantic_id,
                               binding.declaration)
     protocols = (read_project_config(root) or {}).get("protocols", {})
@@ -249,15 +283,24 @@ def _evaluate(root, binding):
         checked.reasons.append("use the SDK workspace bridge for route A")
     elif not source:
         checked.reasons.append("missing, ambiguous or hash-mismatched source snapshot")
-    elif binding.dependencies:
+    elif (dependencies := _dependencies(binding, trusted_dependencies)) is None:
         checked.reasons.append("unresolved dependencies: " + ", ".join(binding.dependencies))
     elif binding.assumptions or binding.domain:
         checked.state = "UNSUPPORTED"
         checked.reasons.append("encode restrictions in the Lean statement before verification")
     else:
         run = verify_route_b if binding.route == "B" else verify_route_c
-        checked = run(root, binding)
+        from dataclasses import replace
+        # The theorem must stand on its own. Dependency records cannot
+        # introduce Lean assumptions or relax the original proof obligation.
+        checked = run(root, replace(binding, dependencies=[]))
+        if dependencies:
+            checked.reasons.append("Separately replayed supporting statements. "
+                                   "Logical dependence is not inferred.")
     current = current_freshness_inputs(root, binding)
+    proof = checked.to_json()
+    if checked.state == "VERIFIED" and binding.dependencies:
+        proof["supporting_proofs"] = dependencies
     return build_envelope(
         checked.to_verification_result(), binding_id=binding.semantic_id,
         declaration=binding.declaration, module=binding.lean_module,
@@ -266,10 +309,10 @@ def _evaluate(root, binding):
         interpretation_repr=binding.reference_representation,
         declaration_fingerprint=current["declaration_fingerprint"],
         workspace_revision=binding.project_revision,
-        proof=checked.to_json(), binding=binding.to_json())
+        proof=proof, binding=binding.to_json())
 
 
-def replay_binding(root, envelope):
+def replay_binding(root, envelope, *, trusted_dependencies=None):
     """Rebuild against local manifest and imports. Only use a trusted Lake root."""
     ok, issues = check_integrity(envelope)
     if not ok:
@@ -279,7 +322,7 @@ def replay_binding(root, envelope):
         if binding.semantic_id == envelope.get("binding_id"):
             if envelope.get("state") != "VERIFIED":
                 return False, ["no verified Lean proof"]
-            fresh = _evaluate(root, binding)
+            fresh = _evaluate(root, binding, trusted_dependencies)
             if fresh["state"] != "VERIFIED" or fresh != envelope:
                 return False, ["workspace proof or binding differs from envelope"]
             return True, []

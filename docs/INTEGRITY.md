@@ -32,7 +32,7 @@ for libraries outside the default build.
 ## Migration steps
 
 1. Validate the explicit binding protocol and adapter fields. Supply source text under semantic/sources/ID/REVISION/LANGUAGE.txt, with und for an unspecified language. A single unambiguous legacy source may use ID.txt. Pin SHA-256 for each language. A matching hash does not establish correct interpretation.
-2. Keep assumptions, domain restrictions and dependencies visible. Unresolved dependency IDs prevent verification. Nonempty external assumptions or domains are unsupported in the current proof workflow. Formalize restrictions in the Lean types or statement. Never drop a premise to obtain a positive status. A separate unconditional component proof can only establish its own narrower statement.
+2. Keep assumptions, domain restrictions and dependencies visible. Unresolved dependency IDs prevent verification. The project SDK can replay individually pinned supporting proofs as described below. Nonempty external assumptions or domains are unsupported in the current proof workflow. Formalize restrictions in the Lean types or statement. Never drop a premise to obtain a positive status. A separate unconditional component proof can only establish its own narrower statement.
 3. Use ordinary dotted Lean names and a binder group such as `x : Spec.Load` or `x y : Nat`. The checked body must be an equality, equivalence or implication. The target must be applied directly to the bound variables. An equality with the target application on the left can also be the target proposition. Route B checks for any named encoder applied to the variables on the other side. Lean verifies the declared relation. This does not establish injectivity, non-vacuity, preservation of omitted fields, or a match to a separate prose description.
 4. Run `semantica check --changed --json`. Inspect each state and the exact statement recorded in scope. A missing proof or mismatch is insufficient evidence. A genuine refutation requires disproof. Rechecking can cost more than the old incremental cache.
 5. Retain the trusted workspace, manifest, source snapshots, imported packages, Semantica release and toolchains. Use `semantica verify semantic/envelopes/ID.json --project .`. Review all project code before execution. A downloaded envelope cannot choose a project to execute. Legacy envelopes require reissuance.
@@ -51,3 +51,19 @@ result = project.verify_with_providers(
 ~~~
 
 Method presence and dependency versions are checked during registration. Python providers run with the caller's privileges. Source selection, proposed readings and policy choices remain trusted inputs. New backends cannot award a verdict. The SDK does not automatically execute arbitrary policies, authority resolvers or proof formats.
+
+## Pinned supporting proofs
+
+The CLI continues to withhold verification for unresolved dependencies. For project bindings whose dependencies are versioned Semantica URNs, supply a local snapshot, independently selected trusted checkout and separately reviewed envelope ID for each URN.
+
+~~~python
+pins = {urn: (snapshot_dir, trusted_checkout, expected_envelope_id)}
+record = project.check_binding(semantic_id, trusted_dependencies=pins)
+ok, reasons = project.replay_binding(record, trusted_dependencies=pins)
+~~~
+
+The SDK replays each supporting proof, including its own dependencies. Missing, changed and cyclic pins block verification. The caller's project still proves its full theorem. Supporting statements are recorded separately. No logical implication, linguistic interpretation or authority follows from connecting the records.
+
+## Comparison limits
+
+The exporter rejects nonstandard arithmetic and ordering instances outside its supported set. The finite checker compares nested modalities structurally with their surrounding guards. It can reject equivalent rewrites that change that structure. Convert quantities into a common declared unit before constructing the domain. A numeric offset in a term does not change the declared unit. Multiple source documents are pinned as an ordered array of identities and individual digests. Regenerate previous project proofs before relying on these checks.

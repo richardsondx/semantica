@@ -238,3 +238,81 @@ end Consumer.Rules
     assert "declaration_fingerprint" in failed["changed"]
     basic.write_text(original)
     assert project.replay_binding(proof)[0]
+
+
+def test_guarded_modalities_and_malformed_terms(tmp_path):
+    from semantica.sir import merge_domains
+    from semantica.smt import check_equivalence_smt
+    project = SemanticProject.open(tmp_path)
+    d = int_domain("age", 0, 20)
+    x = Expr.compare("age", ">=", 18)
+    m, n = (Expr.modal(mode, x) for mode in ("obligation", "permission"))
+    left, right = Expr.decide([(x, m)], n), Expr.decide([(x, n)], m)
+    assert project.verify_expressions(left, right, d).state == "REFUTED"
+    assert project.check_competing([left, right], d).state == "AMBIGUOUS"
+    malformed = Expr.from_json({"kind": "const", "value": "false"})
+    excess = Expr.arith("sub", Expr.var("age"), Expr.num(0), Expr.num(1))
+    for expr in [malformed, Expr.or_(Expr.const(True), malformed),
+                 Expr.compare_terms(excess, ">=", Expr.num(18)), Expr.var("age"),
+                 Expr.compare("age", ">", 1, "K")]:
+        assert project.verify_expressions(expr, x, d).state == "UNSUPPORTED"
+    units = merge_domains(int_domain("k", 280, 280, "K"), int_domain("c", 10, 10, "C"))
+    mixed = Expr.compare_terms(Expr.var("k"), ">", Expr.var("c"))
+    t = Expr.const(True)
+    for check in [project.verify_expressions, check_equivalence_smt]:
+        assert check(mixed, t, units).state == "UNSUPPORTED"
+        assert check(t, t, units, assumptions=[mixed]).state == "UNSUPPORTED"
+    assert project.check_competing([mixed, t], units).state == "UNSUPPORTED"
+
+
+@requires_lean
+def test_operator_instances_are_not_erased(workspace):
+    from semantica.workspace import resolve_declaration
+    (workspace / "Consumer/Rules.lean").write_text("""
+def offset (x : Nat) : Prop := @HAdd.hAdd Nat Nat Nat ⟨fun a b => a+b+10⟩ x 1 ≥ 7
+def flipped (x : Nat) : Prop := @LE.le Nat ⟨fun a b => b ≤ a⟩ 6 x
+example : offset 0 ∧ flipped 0 := by unfold offset flipped; decide
+def normal (x : Nat) : Prop := x + 1 ≥ 7
+""")
+    for name in ("offset", "flipped"):
+        r = resolve_declaration(workspace, "Consumer.Rules", name)
+        assert r.status == "unsupported" and r.sir is None
+    assert resolve_declaration(workspace, "Consumer.Rules", "normal").status == "ok"
+
+
+@requires_lean
+def test_pinned_dependency_and_source_boundaries(workspace, tmp_path):
+    provider = tmp_path / "provider"
+    shutil.copytree(workspace, provider)
+    origin = SemanticProject.open(provider)
+    b, = origin.list_bindings()
+    proof = origin.check_binding(b.semantic_id)
+    assert proof["state"] == "VERIFIED"
+    urn = make_urn(b.project_id, b.semantic_id, b.project_revision)
+    snapshot = tmp_path / "snapshot"
+    write_snapshot(snapshot, project=b.project_id, revision=b.project_revision,
+                   artifacts=[dict(semantic_id=b.semantic_id, lean_module=b.lean_module,
+                                   declaration=b.declaration, artifact=dict(
+                                       reference_representation=b.reference_representation,
+                                       envelope=proof))])
+    b.project_id = "local"
+    b.dependencies = [urn]
+    b.sources.append(dict(source_id="other", revision="1"))
+    (workspace / "custom.json").write_text(json.dumps([b.to_json()]))
+    a = workspace / "semantic/sources/residency.txt"
+    other = a.with_name("other.txt")
+    a.write_text("A")
+    other.write_text("B\nC")
+    project = SemanticProject.open(workspace)
+    pins = {urn: (snapshot, provider, proof["envelope_id"])}
+    assert project.check_binding(b.semantic_id)["state"] == "INSUFFICIENT"
+    result = project.check_binding(b.semantic_id, trusted_dependencies=pins)
+    assert result["state"] == "VERIFIED", result
+    assert project.replay_binding(result, trusted_dependencies=pins)[0]
+    a.write_text("A\nB")
+    other.write_text("C")
+    assert not project.replay_binding(result, trusted_dependencies=pins)[0]
+    a.write_text("A")
+    other.write_text("B\nC")
+    (provider / "semantic/sources/residency.txt").write_text("revision")
+    assert not project.replay_binding(result, trusted_dependencies=pins)[0]

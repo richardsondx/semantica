@@ -236,6 +236,35 @@ partial def typedTerm (e : Expr) : Except String String := do
   let d := pair "sub" a b
   return if ty.isConstOf ``Nat then pair "max" (num 0) d else d
 
+-- Only lower the standard instances whose meaning the SIR implements.
+-- Inspect partial applications too, before dropping instance arguments.
+def nonstandardOperator (e : Expr) : Bool := Id.run do
+  if !e.isApp then return false
+  let some n := e.getAppFn.constName? | return false
+  let args := e.getAppArgs
+  let named := fun (i : Nat) (names : List String) =>
+    match args[i]? with
+    | none => true
+    | some a => names.any (fun s => a.getAppFn.isConstOf s.toName)
+  if n == ``LE.le || n == ``GE.ge then
+    return !named 1 ["instLENat", "Int.instLEInt", "Rat.instLE"]
+  if n == ``LT.lt || n == ``GT.gt then
+    return !named 1 ["instLTNat", "Int.instLTInt", "Rat.instLT"]
+  if n == ``Neg.neg then
+    return !named 1 ["Int.instNegInt", "Rat.instNeg"]
+  if n == ``OfNat.ofNat then
+    return !named 2 ["instOfNatNat", "instOfNat", "Rat.instOfNat"]
+  if n == ``OfScientific.ofScientific then
+    return !named 1 ["Rat.instOfScientific"]
+  if [``HAdd.hAdd, ``HMul.hMul, ``HSub.hSub].contains n then
+    let some inst := args[3]? | return false
+    let op := if n == ``HAdd.hAdd then "Add" else if n == ``HMul.hMul then "Mul" else "Sub"
+    if !inst.getAppFn.isConstOf ("instH" ++ op).toName then return true
+    let some base := inst.getAppArgs[1]? | return true
+    return !["inst" ++ op ++ "Nat", "Int.inst" ++ op, "Rat.inst" ++ op].any
+      (fun s => base.isConstOf s.toName)
+  return false
+
 mutual
 
 /-- Lower an arithmetic expression to a linear form. -/
@@ -300,6 +329,8 @@ partial def lowerLin (ctx : LowerCtx) (locals : List (String × Expr)) :
 partial def lowerProp (ctx : LowerCtx) (locals : List (String × Expr)) :
     Expr → Except String String
   | e => do
+      if (e.find? nonstandardOperator).isSome then
+        throw "nonstandard operator instance outside the supported fragment"
       if ctx.depth > 400 then
         throw "lowering depth exceeded (recursive definition?)"
       let ctx := { ctx with depth := ctx.depth + 1 }

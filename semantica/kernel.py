@@ -125,15 +125,89 @@ def _canon(expr: Expr):
 
 
 def _modal_subterms(expr: Expr):
-    """Every modal node below the root, as (mode, canonical
-    inner) pairs. Deontic force inside a compound claim is part
-    of its meaning: may(age < 18) and must(age < 18) evaluate
-    identically as booleans, so evaluation alone cannot see a
-    force flip inside a conjunction. The skeleton check can."""
+    """Include the full canonical guarded expression when force occurs."""
     from collections import Counter
-    return Counter(
-        (node.value, _canon(node.args[0]))
-        for node in expr.walk() if node.kind == "modal")
+    # Preserve where each force applies. Canonicalize associative
+    # conjunction/disjunction so harmless reordering still compares equal.
+    if not any(n.kind == "modal" for n in expr.walk()):
+        return Counter()
+    return Counter([_canon(expr)])
+
+
+def _term_unit(expr, domain):
+    """Constants take their context's unit. None denotes a scalar literal."""
+    if expr.kind == "var":
+        return domain.variables.get(expr.var, {}).get("unit", "scalar")
+    if expr.kind != "arith":
+        return None
+    units = [_term_unit(a, domain) for a in expr.args]
+    if expr.value == "mul":
+        dimensional = [u for u in units if u not in (None, "scalar")]
+        if len(dimensional) > 1:
+            raise ValueError("product of dimensional quantities")
+        if len(expr.args) == 2:
+            for term, factor in (expr.args, reversed(expr.args)):
+                if term.kind == "var" and factor.kind == "num":
+                    rates = domain.variables.get(term.var, {}).get("rates", {})
+                    if str(factor.value) in rates:
+                        return rates[str(factor.value)]
+        return dimensional[0] if dimensional else ("scalar" if any(units) else None)
+    distinct = set(units) - {None}
+    if len(distinct) > 1:
+        raise ValueError("incompatible arithmetic units")
+    return next(iter(distinct), None)
+
+
+def _shape(expr, domain, term=False):
+    """Reject malformed data before evaluation, including unreachable arms."""
+    from fractions import Fraction
+    if not isinstance(expr, Expr) or not isinstance(expr.args, (tuple, list)):
+        return "invalid expression or arguments"
+    k, xs, v = expr.kind, expr.args, expr.value
+    if not isinstance(k, str):
+        return "invalid expression kind"
+    if k == "compare" and not xs and (not isinstance(expr.var, str) or not expr.var):
+        return "invalid comparison variable"
+    if k == "var":
+        if xs or not isinstance(expr.var, str) or not expr.var:
+            return "invalid variable"
+        spec = domain.variables.get(expr.var, {})
+        if not term and spec and spec.get("type") != "bool":
+            return "non-Boolean variable in predicate"
+        return None
+    if term and k not in ("num", "label", "arith"):
+        return "expected a term"
+    if not term and k in ("num", "label", "arith"):
+        return "expected a predicate"
+    if k == "num" and (xs or type(v) not in (int, Fraction)):
+        return "invalid number"
+    if k == "label" and (xs or not isinstance(v, str)):
+        return "invalid label"
+    if k == "const" and (xs or type(v) is not bool):
+        return "invalid Boolean constant"
+    if k == "arith" and (v not in ("min", "max", "add", "sub", "mul") or
+                         len(xs) < 2 or (v == "sub" and len(xs) != 2)):
+        return "invalid arithmetic operator or arity"
+    if k == "modal" and v not in ("obligation", "permission", "prohibition",
+                                  "immunity", "power", "exemption"):
+        return "invalid modality"
+    if ((k in ("modal", "not") and len(xs) != 1) or
+            (k == "unless" and len(xs) != 2) or
+            (k == "decide" and len(xs) % 2 != 1) or
+            (k == "compare" and len(xs) not in (0, 2))):
+        return "invalid operator arity"
+    for child in xs:
+        issue = _shape(child, domain, k in ("arith", "compare"))
+        if issue:
+            return issue
+    if k == "compare" and xs:
+        try:
+            units = {_term_unit(arg, domain) for arg in xs} - {None}
+        except ValueError as exc:
+            return f"unit mismatch: {exc}"
+        if len(units) > 1 or expr.unit is not None:
+            return "unit mismatch: normalize operands before comparison"
+    return None
 
 
 def validate_operands(domain, expressions):
@@ -142,19 +216,31 @@ def validate_operands(domain, expressions):
     # from the variable's declared unit is a type error, reported
     # as UNSUPPORTED, never silently compared across units. A
     # comparison with no unit written is read in the declared unit.
+    inferred = {}
     for label, expr in expressions:
         if not isinstance(expr, Expr):
             return KernelResult("UNSUPPORTED", [f"expected an expression for {label}"])
+        issue = _shape(expr, domain)
+        if issue:
+            if issue.startswith("unit mismatch:"):
+                issue = f"unit mismatch in the {label}" + issue[len("unit mismatch"):]
+            return KernelResult("UNSUPPORTED", [f"{label}: {issue}"])
         for node in expr.walk():
             if node.kind not in {"const", "var", "compare", "num", "label", "arith",
                                  "and", "or", "not", "modal", "unless", "decide"}:
                 return KernelResult("UNSUPPORTED", [f"unknown expression kind: {node.kind}"])
             if node.kind == "compare" and node.op not in (">", ">=", "<", "<=", "==", "!="):
                 return KernelResult("UNSUPPORTED", [f"invalid comparison operator: {node.op}"])
-            if node.kind != "compare" or node.unit is None:
+            if node.kind != "compare" or node.args:
                 continue
             declared_unit = domain.variables.get(node.var, {}).get("unit")
-            if declared_unit is not None and node.unit != declared_unit:
+            if declared_unit is None:
+                declared_unit = inferred.setdefault(node.var, node.unit)
+                if node.unit == declared_unit:
+                    continue
+            elif node.unit is None:
+                continue
+            if node.unit != declared_unit:
                 return KernelResult(
                     "UNSUPPORTED",
                     [f"unit mismatch in the {label}: variable "

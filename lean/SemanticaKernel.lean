@@ -247,15 +247,10 @@ def modalNodes : Expr → List (Mode × Expr)
   | .branch g o r => modalNodes g ++ modalNodes o ++ modalNodes r
   | .modal m e => (m, e) :: modalNodes e
 
-/-- The deontic skeleton of an expression: the sorted list of
-its modal nodes, each rendered as mode plus the canonical key
-of its content. Two expressions have the same skeleton exactly
-when their modal nodes match as a multiset in force and in
-canonical content. This mirrors the Python kernel's nested
-skeleton check. -/
+/-- Preserve the guards and branch positions of nested modalities.
+Canonicalization still normalizes conjunction and disjunction order. -/
 def skeletonKey (e : Expr) : List String :=
-  sortKeys ((modalNodes e).map fun (m, inner) =>
-    modeKey m ++ ":" ++ canonKey inner)
+  if (modalNodes e).isEmpty then [] else [canonKey e]
 
 /-- The admissible worlds: in the domain, satisfying the assumptions. -/
 def admWorlds (worlds : List World) (asm : List Expr) : List World :=

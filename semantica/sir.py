@@ -84,7 +84,9 @@ class Expr:
 
     @staticmethod
     def const(b: bool) -> "Expr":
-        return Expr("const", value=bool(b))
+        if type(b) is not bool:
+            raise SIRerror("expected a Boolean constant")
+        return Expr("const", value=b)
 
     @staticmethod
     def and_(*xs: "Expr") -> "Expr":

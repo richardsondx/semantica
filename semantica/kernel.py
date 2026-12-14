@@ -161,7 +161,8 @@ def _term_unit(expr, domain):
 def _shape(expr, domain, term=False):
     """Reject malformed data before evaluation, including unreachable arms."""
     from fractions import Fraction
-    if not isinstance(expr, Expr) or not isinstance(expr.args, (tuple, list)):
+    # Subclasses can change evaluation without changing serialized data.
+    if type(expr) is not Expr or type(expr.args) not in (tuple, list):
         return "invalid expression or arguments"
     k, xs, v = expr.kind, expr.args, expr.value
     if not isinstance(k, str):

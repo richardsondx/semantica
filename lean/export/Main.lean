@@ -34,16 +34,88 @@ def jObj (fields : List (String × String)) : String :=
 def jArr (items : List String) : String :=
   "[" ++ String.intercalate ", " items ++ "]"
 
+
+/-! ## Exact rationals (exporter-local)
+
+The exporter needs exact rational arithmetic for its linear forms.
+Lean's core `Rat` (`Init.Data.Rat`) does not exist in v4.23.0 (the
+only `Rat` there is the unrelated `Std.Internal.Rat`), so the
+exporter carries its own normalized rational type, `QRat`, used
+identically on every toolchain. Representation: `num : Int`,
+`den : Nat` with the invariant `den >= 1` and
+`gcd(|num|, den) = 1`, maintained by `QRat.mk'`. A consumer
+declaration's own `Rat` literals (v4.36.0) are still recognized by
+name in `ratLit?` and converted into `QRat`. -/
+
+structure QRat where
+  num : Int
+  den : Nat
+deriving DecidableEq, BEq, Repr
+
+instance : Inhabited QRat := ⟨⟨0, 1⟩⟩
+
+/-- Smart constructor: normalizes sign and reduces by the gcd.
+A zero denominator maps to 0; callers guard division by zero. -/
+def QRat.mk' (n : Int) (d : Nat) : QRat :=
+  if d == 0 then ⟨0, 1⟩
+  else
+    let g := Nat.gcd n.natAbs d
+    ⟨n / (g : Int), d / g⟩
+
+def QRat.ofInt (i : Int) : QRat := ⟨i, 1⟩
+
+def QRat.ofNat (n : Nat) : QRat := ⟨(n : Int), 1⟩
+
+instance : OfNat QRat n := ⟨⟨(n : Int), 1⟩⟩
+
+instance : NatCast QRat := ⟨QRat.ofNat⟩
+
+instance : IntCast QRat := ⟨QRat.ofInt⟩
+
+instance : Add QRat :=
+  ⟨fun a b => QRat.mk' (a.num * (b.den : Int) + b.num * (a.den : Int))
+    (a.den * b.den)⟩
+
+instance : Neg QRat := ⟨fun a => ⟨-a.num, a.den⟩⟩
+
+instance : Sub QRat := ⟨fun a b => a + (-b)⟩
+
+instance : Mul QRat :=
+  ⟨fun a b => QRat.mk' (a.num * b.num) (a.den * b.den)⟩
+
+instance : Div QRat :=
+  ⟨fun a b =>
+    if b.num == 0 then ⟨0, 1⟩
+    else
+      let sign : Int := if b.num < 0 then -1 else 1
+      QRat.mk' (a.num * (b.den : Int) * sign) (a.den * b.num.natAbs)⟩
+
+instance : HPow QRat Nat QRat :=
+  ⟨fun a e => QRat.mk' (a.num ^ e) (a.den ^ e)⟩
+
+instance : LT QRat :=
+  ⟨fun a b => a.num * (b.den : Int) < b.num * (a.den : Int)⟩
+
+instance : LE QRat :=
+  ⟨fun a b => a.num * (b.den : Int) <= b.num * (a.den : Int)⟩
+
+instance (a b : QRat) : Decidable (a < b) :=
+  Int.decLt (a.num * (b.den : Int)) (b.num * (a.den : Int))
+
+instance (a b : QRat) : Decidable (a <= b) :=
+  Int.decLe (a.num * (b.den : Int)) (b.num * (a.den : Int))
+
+
 /-! ## Linear forms over rational coefficients -/
 
 structure Lin where
-  coeffs : List (String × Rat)
-  const : Rat
+  coeffs : List (String × QRat)
+  const : QRat
 deriving Inhabited
 
-def Lin.addConst (l : Lin) (r : Rat) : Lin := { l with const := l.const + r }
+def Lin.addConst (l : Lin) (r : QRat) : Lin := { l with const := l.const + r }
 
-def Lin.scale (l : Lin) (r : Rat) : Lin :=
+def Lin.scale (l : Lin) (r : QRat) : Lin :=
   { coeffs := l.coeffs.map fun (v, c) => (v, c * r), const := l.const * r }
 
 def Lin.add (a b : Lin) : Lin :=
@@ -67,7 +139,7 @@ structure LowerCtx where
   vars : List (String × String)
   depth : Nat
 
-def sirCompare (var op : String) (val : Rat) : String :=
+def sirCompare (var op : String) (val : QRat) : String :=
   let v := if val.den == 1 then toString val.num
            else "{\"fraction\": " ++ jStr (toString val.num ++ "/" ++ toString val.den) ++ "}"
   jObj [("kind", jStr "compare"), ("var", jStr var), ("op", jStr op),
@@ -97,23 +169,36 @@ partial def natLit? : Expr → Option Nat
 /-- Extract a rational literal from the shapes Lean elaborates:
 raw Nat literals, Int.ofNat / Int.negSucc, OfNat wrappers, and
 Rat constructions from integer parts. -/
-partial def ratLit? : Expr → Option Rat
-  | .lit (.natVal n) => some (n : Rat)
-  | .app (.const ``Int.ofNat _) e => (natLit? e).map fun n => (n : Rat)
-  | .app (.const ``Int.negSucc _) e =>
-      (natLit? e).map fun n => -((n : Rat) + 1)
-  | .app (.app (.app (.const ``OfNat.ofNat _) _) e) _ => ratLit? e
-  | .app (.app (.const ``Rat.ofInt _) _) e => ratLit? e
-  | .app (.app (.app (.app (.app (.const ``OfScientific.ofScientific _) _) _) m) sign) e =>
-      match natLit? m, natLit? e with
-      | some m, some exp =>
-          -- The sign flag is the exponent's sign: true means the
-          -- mantissa is scaled down (15, true, 1) = 1.5.
-          let base : Rat := if sign == .const ``true [] then
-            (m : Rat) / (10 ^ exp) else (m : Rat) * (10 ^ exp)
-          some base
-      | _, _ => none
-  | _ => none
+partial def ratLit? (e : Expr) : Option QRat :=
+  match e with
+  | .lit (.natVal n) => some (QRat.ofNat n)
+  | _ =>
+    let fn := e.getAppFn
+    let args := e.getAppArgs
+    match fn.constName? with
+    | some n =>
+        if n == ``Int.ofNat then
+          (args[0]?).bind fun a => (natLit? a).map QRat.ofNat
+        else if n == ``Int.negSucc then
+          (args[0]?).bind fun a => (natLit? a).map fun m => -((QRat.ofNat m) + 1)
+        else if n == ``OfNat.ofNat then
+          (args[1]?).bind ratLit?
+        else if n == Name.mkStr2 "Rat" "ofInt" then
+          (args[2]?).bind ratLit?
+        else if n == ``OfScientific.ofScientific then
+          match args[3]?, args[4]?, args[5]? with
+          | some m, some sign, some ex =>
+              match natLit? m, natLit? ex with
+              | some m, some exp =>
+                  -- The sign flag is the exponent's sign: true means
+                  -- the mantissa is scaled down (15, true, 1) = 1.5.
+                  let base : QRat := if sign == .const ``true [] then
+                    (QRat.ofNat m) / (10 ^ exp) else (QRat.ofNat m) * (10 ^ exp)
+                  some base
+              | _, _ => none
+          | _, _, _ => none
+        else none
+    | none => none
 
 def getStructureFields? (env : Environment) (type : Expr) : Option (Array Name) :=
   match type.getAppFn.constName? with
@@ -243,6 +328,13 @@ partial def lowerProp (ctx : LowerCtx) (locals : List (String × Expr)) :
         else throw s!"malformed application {e}"
       match fn.constName? with
       | some n =>
+          -- The comparison constants are NOT structure projections
+          -- for our purposes: LE.le and LT.lt happen to also be
+          -- projection functions (the fields of the LE and LT
+          -- classes), so the projection check below would swallow
+          -- every `a ≤ b` and `a < b` and refuse it as a
+          -- "structure projection". Send all four comparisons
+          -- straight to the dispatch, which handles them by name.
           if [``LE.le, ``LT.lt, ``GE.ge, ``GT.gt].contains n then
             return ← lowerPropDispatch ctx locals e fn args
           if let some info := ctx.env.getProjectionFnInfo? n then
@@ -422,10 +514,17 @@ end
 
 def paramKind (env : Environment) (type : Expr) : String :=
   match type.getAppFn.constName? with
-  | some ``Nat => "nat"
-  | some ``Int => "int"
-  | some ``Rat => "rat"
-  | some ``Bool => "bool"
+  | some n =>
+      -- `Rat` is matched by name, not by constant quotation: the
+      -- v4.23.0 toolchain has no core `Rat` constant, and a ``Rat
+      -- pattern fails to elaborate there. Nat and Int stay distinct
+      -- kinds, as the typed proof path expects.
+      if n == ``Nat then "nat"
+      else if n == ``Int then "int"
+      else if n == Name.mkStr1 "Rat" then "rat"
+      else if n == ``Bool then "bool"
+      else if (getStructureFields? env type).isSome then "struct"
+      else "prop"
   | _ =>
       if type.isAppOf ``Bool then "bool"
       else if (getStructureFields? env type).isSome then "struct"
@@ -447,7 +546,9 @@ def axiomsOf (env : Environment) (defName : String) : IO (List String) := do
   let mut names : List String := []
   for msg in msgs.toList do
     let s ← msg.toString
-    if s.contains "does not depend on any axioms" then
+    -- `String.contains` takes a `Char` on v4.23.0 and a substring
+    -- on v4.36.0; `splitOn` behaves the same on both.
+    if (s.splitOn "does not depend on any axioms").length > 1 then
       continue
     match s.splitOn "[" with
     | _ :: rest :: _ =>

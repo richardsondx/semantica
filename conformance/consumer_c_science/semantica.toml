@@ -1,0 +1,12 @@
+# Semantica project configuration. Written by `semantica init`.
+[project]
+id = "science-spec"
+
+[protocols]
+sdk = "semantica-sdk/1"
+extension = "semantica-extension/1"
+binding = "semantica-binding/1"
+
+[bindings]
+manifest = "semantic/bindings.json"
+envelopes = "semantic/envelopes"

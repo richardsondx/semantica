@@ -1,0 +1,14 @@
+{
+  "protocol": "semantica-registry/1",
+  "project": "science-spec",
+  "revision": "r1",
+  "artifacts": [
+    {
+      "semantic_id": "dose-limit",
+      "file": "dose-limit.json",
+      "sha256": "abeaa2360a208e4c88c68457397ab1d0fb6f0971bc4bc17769c97f02b351a76b",
+      "lean_module": "Spec.Basic",
+      "declaration": "Spec.withinLimit"
+    }
+  ]
+}

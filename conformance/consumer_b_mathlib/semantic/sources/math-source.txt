@@ -1,0 +1,1 @@
+A natural number is even when it is the sum of a number with itself.

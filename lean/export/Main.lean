@@ -685,7 +685,11 @@ def exportFrom (env : Environment) (defName : String) : IO UInt32 := do
                             ("axioms", axiomJson),
                             ("reason", jStr msg)])
           return 0
-  | _ =>
+  | some _ =>
+      IO.println (jObj [("status", jStr "unsupported"),
+                        ("reason", jStr "existing declaration is not a definition")])
+      return 0
+  | none =>
       IO.eprintln s!"no definition named {defName}"
       return 2
 

@@ -1,3 +1,5 @@
+> Historical 0.1 record. Version 0.2 supersedes the earlier proof, cache and registry guarantees. See [migration and current limits](docs/INTEGRITY.md). No new protocol freeze is claimed.
+
 # Protocol Freeze — Semantica Universal Integration
 
 ## Addendum, merge onto current main

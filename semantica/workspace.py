@@ -35,7 +35,7 @@ from pathlib import Path
 
 WORKSPACE_PROTOCOL = "semantica-workspace/1"
 
-_REPO_ROOT = Path(__file__).resolve().parents[1]
+_REPO_ROOT = Path(os.environ.get("SEMANTICA_CHECKOUT") or Path(__file__).resolve().parents[1]).resolve()
 _EXPORT_DIR = _REPO_ROOT / "lean" / "export"
 _EXPORT_BIN = _EXPORT_DIR / ".lake" / "build" / "bin" / "semantica_export"
 _MATRIX_PATH = Path(__file__).resolve().parent / "toolchains.json"
@@ -161,8 +161,6 @@ def _ensure_exporter(toolchain: str) -> str | None:
     if lake is None:
         return None
     if toolchain == _exporter_pinned_toolchain():
-        if _EXPORT_BIN.exists():
-            return str(_EXPORT_BIN)
         run = subprocess.run([lake, "build", "semantica_export"],
                              cwd=_EXPORT_DIR, capture_output=True,
                              text=True, timeout=900,
@@ -172,8 +170,6 @@ def _ensure_exporter(toolchain: str) -> str | None:
     version = toolchain.split(":")[-1]
     variant = _REPO_ROOT / ".exporter-build" / version
     variant_bin = variant / ".lake" / "build" / "bin" / "semantica_export"
-    if variant_bin.exists():
-        return str(variant_bin)
     import shutil as _shutil
     variant.mkdir(parents=True, exist_ok=True)
     for name in ("Main.lean", "lakefile.lean", "lake-manifest.json"):
@@ -197,29 +193,51 @@ def _workspace_revision(root: Path) -> str | None:
 
 
 def _dependency_fingerprints(root: Path) -> dict:
-    """SHA-256 of every Lean source file in the consumer workspace
-    (the transitive dependency inputs obtainable without elaborating
-    the whole graph), keyed by path relative to the project root."""
+    """Hash source inputs, including local and Git packages from Lake's lockfile."""
+    root = root.resolve()
+    roots = {"": root}
+    lock = root / "lake-manifest.json"
+    if lock.is_file():
+        manifest = json.loads(lock.read_text(encoding="utf-8"))
+        packages = root / manifest.get("packagesDir", ".lake/packages")
+        for package in manifest.get("packages", []):
+            name = package["name"].strip("«»")
+            roots[f"@{name}/"] = (root / package["dir"] if package["type"] == "path"
+                                 else packages / name)
     fingerprints = {}
-    for path in sorted(root.rglob("*.lean")):
-        if ".lake" in path.parts:
-            continue
-        fingerprints[str(path.relative_to(root))] = _sha256_file(path)
+    for prefix, folder in roots.items():
+        for directory, dirs, files in os.walk(folder):
+            dirs[:] = [d for d in dirs if d not in
+                       (".git", ".lake", ".venv", "__pycache__", "node_modules")]
+            for name in files:
+                if name.startswith(".semantica-check-"):
+                    continue
+                path = Path(directory) / name
+                relative = path.relative_to(folder).as_posix()
+                if not (relative.startswith(("semantic/interpretations/", "semantic/bundles/")) or
+                        name.endswith((".lean", ".py", ".toml")) or
+                        name in ("lake-manifest.json", "lean-toolchain")):
+                    continue
+                fingerprints[prefix + relative] = _sha256_file(path)
     return fingerprints
 
 
-def _lean_path(root: Path) -> str:
-    """The consumer's own built library paths: its Lake build lib
-    plus any Lake package checkouts under its .lake directory."""
-    parts = []
-    own = root / ".lake" / "build" / "lib" / "lean"
-    if own.exists():
-        parts.append(str(own))
-    packages = root / ".lake" / "packages"
-    if packages.exists():
-        for lib in sorted(packages.glob("*/.lake/build/lib/lean")):
-            parts.append(str(lib))
-    return ":".join(parts)
+def workspace_fingerprint(root: Path) -> str:
+    inputs = _dependency_fingerprints(root)
+    here = Path(__file__).parent
+    for file in here.rglob("*"):
+        if file.is_file() and file.name.endswith((".lean.in", ".py", ".json")):
+            inputs["checker/" + file.relative_to(here).as_posix()] = _sha256_file(file)
+    return _sha256_bytes(json.dumps(inputs, sort_keys=True).encode())
+
+
+def _lean_path(root: Path, lake, env) -> str:
+    run = subprocess.run([lake, "env", "printenv", "LEAN_PATH"], cwd=root,
+                         capture_output=True, text=True, env=env, timeout=90)
+    if run.returncode:
+        return ""
+    return os.pathsep.join(str((root / p).resolve()) for p in
+                           run.stdout.strip().split(os.pathsep) if p)
 
 
 def resolve_declaration(project_root, module: str, declaration: str,
@@ -269,7 +287,6 @@ def resolve_declaration(project_root, module: str, declaration: str,
     manifest = root / "lake-manifest.json"
     if manifest.exists():
         result.lockfile_hash = _sha256_file(manifest)
-    result.dependency_fingerprints = _dependency_fingerprints(root)
     lake = _elan_bin("lake")
     if lake is None:
         result.reason = "no lake binary found (elan not installed)"
@@ -284,6 +301,7 @@ def resolve_declaration(project_root, module: str, declaration: str,
             return result
         if manifest.exists():
             result.lockfile_hash = _sha256_file(manifest)
+    result.dependency_fingerprints = _dependency_fingerprints(root)
     exporter = _ensure_exporter(toolchain)
     if exporter is None:
         loc = exporter_location()
@@ -296,7 +314,7 @@ def resolve_declaration(project_root, module: str, declaration: str,
             "silently substituting another exporter")
         return result
     env = _exporter_env(toolchain)
-    lean_path = _lean_path(root)
+    lean_path = _lean_path(root, lake, env)
     if not lean_path:
         result.reason = ("consumer project has no built library "
                          "under .lake/build/lib/lean; build it first")
@@ -324,6 +342,10 @@ def resolve_declaration(project_root, module: str, declaration: str,
         result.status = "unsupported"
         result.reason = payload.get(
             "reason", "declaration is outside the supported fragment")
+        return result
+    if set(payload.get("axioms", [])) - {"propext", "Classical.choice", "Quot.sound"}:
+        result.status = "unsupported"
+        result.reason = "declaration depends on an unauthorized axiom"
         return result
     result.sir = payload["sir"]
     result.params = payload.get("params", [])

@@ -25,7 +25,7 @@ import pytest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from semantica.binding import binding_from_json, load_bindings  # noqa: E402
+from semantica.binding import BindingError, binding_from_json, load_bindings  # noqa: E402
 from semantica.leanproof import (  # noqa: E402
     PERMITTED_AXIOMS, _operational_reason, verify_route_b,
     verify_route_c)
@@ -79,8 +79,8 @@ def test_route_b_adapter_declaration_is_complete(bindings):
 
 def test_route_b_correct_adapter_verifies_at_declared_scope(route_b_ok):
     assert route_b_ok.state == "VERIFIED", route_b_ok.reasons
-    assert route_b_ok.scope == \
-        "residency classification only, through the Nat-code encoding"
+    assert route_b_ok.scope == route_b_ok.expected_statement
+    assert "Consumer.Residency.isResident s" in route_b_ok.scope
     assert set(route_b_ok.axioms) <= set(PERMITTED_AXIOMS)
     assert route_b_ok.proof_identity and \
         len(route_b_ok.proof_identity) == 64
@@ -99,7 +99,7 @@ def test_route_b_result_dimensions(route_b_ok):
     assert dims["independent_review_status"]["status"] == "not_checked"
 
 
-def test_route_b_false_preservation_is_refuted(raw_bindings):
+def test_missing_preservation_proof_is_not_disproof(raw_bindings):
     bad = copy.deepcopy(raw_bindings[0])
     bad["semantic_id"] = "residency.adapter-false"
     # Claims the code 1 alone marks residency; deemedResident (code 2)
@@ -108,9 +108,8 @@ def test_route_b_false_preservation_is_refuted(raw_bindings):
         "(Consumer.Residency.encodeResidency s = 1) "
         "↔ Consumer.Residency.isResident s")
     result = verify_route_b(FIXTURE, binding_from_json(bad))
-    assert result.state == "REFUTED", result.reasons
-    assert "REFUTED" in result.reasons[0]
-    assert "preserved property" in result.reasons[0]
+    assert result.state == "INSUFFICIENT", result.reasons
+    assert "does not prove" in result.reasons[0]
 
 
 def test_route_b_wrapper_adapter_is_rejected(raw_bindings):
@@ -128,9 +127,8 @@ def test_route_b_missing_adapter_declaration_is_rejected(raw_bindings):
     bad = copy.deepcopy(raw_bindings[0])
     bad["semantic_id"] = "residency.adapter-missing"
     bad["adapter"] = None
-    result = verify_route_b(FIXTURE, binding_from_json(bad))
-    assert result.state != "VERIFIED"
-    assert any("no adapter object" in r for r in result.reasons)
+    with pytest.raises(BindingError, match="adapter: required"):
+        binding_from_json(bad)
 
 
 # ---------------------------------------------------------------- route C
@@ -183,7 +181,7 @@ def test_route_c_sorry_proof_is_rejected_at_axiom_gate(raw_bindings):
 # not-found failure is operational, exactly as the workspace bridge
 # classifies the identical input. Only a proof mismatch on a
 # declaration that was found and elaborated is REFUTED (pinned by
-# test_route_b_false_preservation_is_refuted above).
+# test_missing_preservation_proof_is_not_disproof above).
 
 def test_operational_classifier_import_failure():
     out = (".semantica-check-x.lean:1:0: error: object file "

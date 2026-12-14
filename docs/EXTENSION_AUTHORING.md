@@ -1,5 +1,7 @@
 # Extension Authoring Guide
 
+Version 0.2 checks required methods at registration. Register dependencies first, pinned as `id@version`. A backend must supply exactly one matching payload. Evidence is untrusted. See the [provider example](INTEGRITY.md).
+
 Protocol: `semantica-extension/1`. The interfaces live in
 `semantica/extensions.py` and ship in the installed package.
 

@@ -93,14 +93,14 @@ def test_meaning_declared_and_formally_linked_levels(tmp_path):
     assert result["verified"] is False
 
 
-def test_independently_verified_requires_replaying_envelope(tmp_path):
+def test_age_check_must_not_verify_dose_limit(tmp_path):
     _snapshot(tmp_path, [{
         "semantic_id": "dose-limit", "artifact": _verified_artifact(),
         "lean_module": "Spec.Limits", "declaration": "Spec.withinLimit"}])
     result = resolve_dependency(
         "urn:semantica:science-spec:dose-limit@r1", tmp_path / "snapshot")
-    assert result["level"] == "independently_verified"
-    assert result["verified"] is True
+    assert result["level"] == "formally_linked"
+    assert result["verified"] is False
 
 
 def test_tampered_artifact_hash_is_unresolved(tmp_path):

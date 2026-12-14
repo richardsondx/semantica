@@ -1,0 +1,42 @@
+import Lean
+import @MODULE@
+open Lean Elab Command
+
+-- Parse a single type, never splice consumer expressions into command text.
+run_cmd do
+  let .ok stx := Parser.runParserCategory (← getEnv) `term @TYPE@
+    | throwError "invalid correspondence proposition"
+  let prop : Term := ⟨stx⟩
+  let proofName := @PROOF@.toName
+  let proof := mkIdent proofName
+  let expected := mkIdent `_semantica_expected
+  elabCommand (← `(theorem $expected : $prop := $proof))
+  let target := @TARGET@.toName
+  let encoder := @ENCODER@
+  let .thmInfo _ := (← getConstInfo proofName)
+    | throwError "expected a theorem"
+  let _ ← getConstInfo target
+  let info ← getConstInfo `_semantica_expected
+  liftTermElabM do
+    Meta.forallBoundedTelescope info.type (some @COUNT@) fun xs body => do
+      let applied := fun (n : Name) (e : Expr) =>
+        e.isAppOf n && xs.all fun x => e.getAppArgs.contains x
+      let body := body.consumeMData
+      let (lhs, rhs) ←
+        if body.isAppOfArity ``Iff 2 || body.isAppOfArity ``Eq 3 then
+          pure (body.appFn!.appArg!, body.appArg!)
+        else if body.isArrow then
+          pure (body.bindingDomain!, body.bindingBody!)
+        else throwError "expected equality, equivalence or implication"
+      let side := fun (e : Expr) =>
+        applied target e || (e.isAppOfArity ``Eq 3 && applied target e.appFn!.appArg!)
+      let reference ←
+        if side rhs && @RIGHT@ then pure lhs
+        else if side lhs && @LEFT@ then pure rhs
+        else throwError "target is not a direct application of the bound declaration"
+      if encoder != "" then
+        let _ ← getConstInfo encoder.toName
+        unless (reference.find? (applied encoder.toName)).isSome do
+          throwError "declared encoder missing from opposite side"
+  let axioms ← Lean.collectAxioms `_semantica_expected
+  IO.println ("SEMANTICA_AXIOMS " ++ (toJson (axioms.map fun a => a.toString)).compress)

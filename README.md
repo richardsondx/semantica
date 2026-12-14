@@ -24,9 +24,9 @@ Semantica is an open, extensible framework for connecting natural language to fo
 
 ## What is Semantica?
 
-Semantica checks whether a formal statement faithfully represents its source text, for a small declared fragment: numeric thresholds and boolean conditions over a finite domain. Lean verifies reasoning. Within that fragment, Semantica verifies the translation into it.
+Semantica compares formal readings. The built-in text grammar covers selected numeric thresholds and Boolean conditions. Its grounding rules are trusted premises. A successful comparison does not establish that a reading is the intended meaning of a source.
 
-A project attaches a binding to an existing Lean declaration. The binding names the declaration, the source text, the declared interpretation, and the exact scope of the claim. Semantica then checks the declaration against that interpretation inside the project Lake workspace, and issues a certificate envelope that a third party can replay offline. The full field list lives in [docs/BINDINGS.md](docs/BINDINGS.md).
+A binding identifies a target in a trusted Lean project. The proof routes certify only the exact Lean statement in the envelope. Replay needs the original project, source snapshots, dependencies and toolchain. See [bindings](docs/BINDINGS.md) and the [0.2 migration guide](docs/INTEGRITY.md).
 
 Three verification routes cover three kinds of declaration:
 
@@ -199,20 +199,21 @@ Run `python -m assurance.run` to regenerate the measurements and compare them by
 
 ## Quickstart
 
-Five minutes, from outside this repository. The first check runs against a Lean project you already have.
+Start in the Semantica checkout with an activated Python environment and Elan installed. Use a trusted Lean 4.36.0 project that builds the module containing your definition.
 
 Step 1: build and install the wheel.
 
 ```bash
+export SEMANTICA_CHECKOUT="$PWD"
 python -m pip install build
 python -m build --outdir /tmp/semantica-dist
-pip install /tmp/semantica-dist/semantica-0.1.0-py3-none-any.whl
+pip install /tmp/semantica-dist/semantica-0.2.0-py3-none-any.whl
 ```
 
 Step 2: initialize your Lean project as a Semantica project.
 
 ```bash
-cd my-lean-project
+cd /path/to/my-lean-project
 semantica init . --project-id my-project
 semantica doctor . --json
 ```
@@ -250,6 +251,8 @@ from semantica.workspace import resolve_declaration
 project = SemanticProject.open(".")
 binding = load_bindings("semantic/bindings-route-a.json")[0]
 resolved = resolve_declaration(".", binding.lean_module, binding.declaration)
+if resolved.status != "ok":
+    raise SystemExit(f"{resolved.status}: {resolved.reason}")
 candidate = Expr.from_json(resolved.sir)
 result = project.verify_expressions(
     parse_expression(binding.reference_representation),
@@ -257,7 +260,7 @@ result = project.verify_expressions(
 print(result.state)
 ```
 
-A correct declaration prints VERIFIED. A declaration that states `age > 18` prints REFUTED and carries the counterexample age 18. Lean-side verification through the workspace bridge needs the Semantica checkout beside the wheel, because the wheel does not bundle the Lean exporter. [PACKAGING.md](PACKAGING.md) states the exact split.
+For `def eligible (age : Nat) : Prop := age ≥ 18` in the indicated namespace this prints VERIFIED. The strict comparison gives REFUTED at 18. This checks the exported SIR over 0 through 150. The wheel locates the external exporter via `SEMANTICA_CHECKOUT`. See [packaging](PACKAGING.md).
 
 The built-in demonstration needs no Lean project:
 
@@ -277,8 +280,8 @@ Integration adds files beside your Lean code. Your existing definitions stay as 
 1. Run `semantica init` inside your project and check the result with `semantica doctor`.
 2. Write one binding per declaration you want checked. [docs/BINDINGS.md](docs/BINDINGS.md) explains every field, the three routes, and the two manifests a project keeps.
 3. Pin each source text under `semantic/sources/` and name its revision in the binding.
-4. Check route A bindings through the SDK workspace bridge, as the quickstart shows. Check route B and route C bindings with the project workflow: `semantica discover` lists them, `semantica check --changed` verifies the bindings whose inputs changed, and `semantica report` prints the 13 dimensions for each binding as JSON.
-5. Store the certificate envelopes the checks produce. An envelope replays offline, and a changed source, interpretation, declaration, or toolchain marks it stale with the changed input named.
+4. Use the workspace bridge for route A. For routes B and C run `semantica discover`, then `semantica check --changed`. This compares input hashes and rechecks every proof, including unchanged ones.
+5. Use `semantica report` to inspect historical `recorded_state` and `recorded_dimensions`. Replay a positive Lean envelope with `semantica verify semantic/envelopes/ID.json --project .` inside a trusted workspace. This runs Lake.
 
 Toolchain support today: Lean v4.36.0 for the root package, the exporter, and consumer projects. Lean v4.23.0 works for consumer projects over the Nat, Int, and Bool fragment. The v4.23.0 toolchain has no core `Rat` for consumer literals, and the matrix names that limit. Any other toolchain receives an explicit unsupported reply from the bridge. Full detail: [docs/TOOLCHAIN_COMPATIBILITY.md](docs/TOOLCHAIN_COMPATIBILITY.md).
 
@@ -288,28 +291,22 @@ A domain extension is a separate package that implements the public extension pr
 
 The protocol offers eight interfaces: source providers, grounding providers, type adapters, interpretation policies, authority providers, dependency resolvers, verification backends, and reporters. [docs/EXTENSION_AUTHORING.md](docs/EXTENSION_AUTHORING.md) gives each interface, its method signatures, the data types it returns, and a minimal working example.
 
-Two rules hold for every extension. A provider proposes interpretations, evidence, or proof artifacts. The trusted kernel decides verdicts, and extension output that carries a verdict is rejected at collection time. A new domain, a new language, or a new type system enters through an extension. It never enters through a change to Semantica core.
+Providers supply data and evidence. Use `SemanticProject.verify_with_providers` for a pinned source and a proposed SIR reading. Policies, custom encodings and backend evidence require consumer orchestration. New formal semantics need a Lean proof or a supported verifier. Registration alone cannot certify them.
 
 ## Architecture
 
-- Core: the kernel (`semantica/kernel.py`), the SIR semantics (`semantica/sir.py`), and the grounding rules named in each certificate. The core holds no domain logic for any single field.
+- The finite kernel operates on SIR. The built-in interpreter contains English, French and Canadian patterns. Use explicit expressions or providers for other grammars.
 - SDK: `semantica.api` (`semantica-sdk/1`). It wraps the trusted kernel and certificate paths and returns results with the 13 verification dimensions kept separate.
-- Bindings and envelopes: the binding protocol (`semantica-binding/1`) links declarations to interpretations, and the certificate envelope (`semantica-certificate-envelope/1`) carries each result with its hashes, scope, and assumptions. Schemas live in `schemas/`.
+- The binding schema is `semantica-binding/1`. Project proofs use `semantica-certificate-envelope/2`. Reissue older project records after reviewing the binding.
 - Workspace bridge: `semantica.workspace` resolves a declaration inside the consumer Lake workspace and runs the exporter against the consumer build. It builds one exporter variant per toolchain, because compiled Lean artifacts belong to one toolchain each.
 - Adapters: route B adapters and route C native proofs let a project connect its own types and statements to the verification paths. The adapter code and proofs live in the consumer project.
-- Evidence: sources, provenance, interpretation bundles, premises, and dependency graphs travel with each certificate. The cross-project registry (`semantica-registry/1`) resolves URN references to pinned snapshots and keeps retrieval apart from verification.
-- Backends: the exhaustive kernel decides every verdict. The SMT backend cross-checks, and a REFUTED verdict from that path rests on a witness replayed through direct evaluation.
+- The registry resolves pinned snapshots. Only a matching binding rechecked with an explicit trusted provider workspace can reach independently_verified. A bundle ID alone supplies no evidence of closure.
+- The default finite checker enumerates worlds. Large SMT checks can instead depend on solver results. See the backend limits below.
 - LawLib: an optional Lean library of legal primitives inside this repository. Projects outside law use Semantica without it.
 
 ## Built with Semantica
 
-Four independent consumer projects passed the conformance suite against the frozen protocol. Each consumer used public surfaces only. Full evidence: [CONFORMANCE.md](CONFORMANCE.md).
-
-- Consumer A, a residential lease project with obligations, a deadline, a money rule, and an exception clause: 22 of 22 items passed.
-- Consumer B, a project with a real Mathlib dependency: 11 of 11 items passed. It covers a definition outside the SIR fragment through a route C native proof.
-- Consumer C, a dosing specification with quantities, units, and a custom structure: 12 of 12 items passed.
-- Consumer D, a makerspace equipment booking domain built by an independent agent from the public documentation and examples, with the protocol frozen: 12 of 12 items passed, and the Semantica tree stayed byte-identical during the run.
-- Lean Canadian Law: integrated as a consumer, with Semantica itself unmodified. Its toolchain, Lean v4.23.0, is a tested consumer toolchain for the Nat, Int, and Bool fragment. The Canada Workers Benefit single-person amount is verified at its declared scope through a route B adapter owned by that project. The Old Age Security and homicide pilots check their interpretations and record their Lean targets as unbound, because those declarations do not exist in that repository yet.
+[Historical conformance results](CONFORMANCE.md) describe version 0.1.0. They predate the proof replay and source requirements in 0.2.0. The Canadian benefit calculation requires a separate proof of its arithmetic. Its statutory exceptions and eligibility conditions remain distinct obligations.
 
 ## Prompts for AI agents
 
@@ -329,7 +326,7 @@ Each prompt below is self-contained. Paste one into a coding agent that has acce
 
 ## What VERIFIED means
 
-Given a source, a declared interpretation and a candidate, Semantica checks whether they agree under explicit assumptions. A standard certificate covers the stated domain. A successful Lean bridge result also includes a proof for all inputs of the supported Lean declaration. Both depend on the interpretation rules. The choice of legal meaning remains open to review.
+The standard text certificate covers the declared finite domain. Workspace route A compares an exported expression on the supplied domain. Routes B and C establish the displayed theorem only. The standalone Lean bridge has its own proof replay. Source interpretation and authority remain open to review.
 
 | Participant | Responsibility |
 |---|---|
@@ -375,7 +372,7 @@ python benchmark_sclb/run_sclb.py
 
 [Download the benchmark summary card](assurance/social/summary.png) · [All figures and captions](assurance/social/)
 
-- **2021 automated tests** in the suite; **2021 of them run in CI** on Python 3.10 to 3.12 on every commit. CI installs Lean via elan, so the Lean bridge tests and the Lean kernel model tests run there too.
+- **2030 automated tests** in the suite; **2030 of them run in CI** on Python 3.10 to 3.12 on every commit. CI installs Lean via elan, so the Lean bridge tests and the Lean kernel model tests run there too.
 - Property fuzzing (Hypothesis) and the SMT backend tests run in CI. CI also runs the Z3 cross-check tool against the kernel: 96 model pairs, 0 disagreements.
 - The kernel's decision procedure is modelled in Lean 4 (lean/SemanticaKernel.lean) over an exact rational model of the SIR core, modality and decision lists included, with soundness, counterexample validity, and non-vacuity proved inside Lean's own kernel, no `sorry`. The Python code itself is not verified; the model is the design, proved.
 - Curated benchmark (benchmark/): 32 of 32 entries pass. 13 entries ground, 19 are adversarial refusals, and 20 faulty mutations are all refuted. Expectations were committed before the first run; the baseline run and the final run are both in git history.
@@ -628,7 +625,7 @@ Full case files, each with its real status, are in [use-cases/](use-cases/). The
 
 Semantica does not guarantee absolute knowledge of intended human meaning.
 
-It verifies explicitly defined semantic claims against declared evidence, assumptions and formal semantics.
+It checks explicitly defined claims under the premises of the chosen route.
 
 Interpretation remains open to challenge. Certificates remain independently verifiable.
 
@@ -669,7 +666,7 @@ The project investigates:
 
 Two kinds of contribution exist, and they go to different places.
 
-A core contribution improves Semantica itself: the kernel, the SDK, the protocols, the exporter, the packaging, or the documentation. Core work lands in this repository as a pull request with tests. A protocol change needs a new protocol version and a new freeze record. The frozen versions never change in place.
+A core contribution improves Semantica itself: the kernel, the SDK, the protocols, the exporter, the packaging, or the documentation. Core work lands in this repository as a pull request with tests. A protocol change needs a new protocol version and a migration record before a new freeze. The frozen versions never change in place.
 
 An independent extension adds a domain: a legal system, a language, a scientific field, a set of custom types, or an interpretation method. Extension work lives in your own repository, built on the public protocol in [docs/EXTENSION_AUTHORING.md](docs/EXTENSION_AUTHORING.md). It needs no pull request here and no maintainer approval. If an extension attempt exposes a gap in the public surfaces, file an issue with a minimal example. The gap report is the core contribution.
 

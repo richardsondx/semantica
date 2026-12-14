@@ -1,6 +1,6 @@
 """Phase 3: unified certificate envelope, replay, and staleness.
 
-The envelope (semantica-certificate-envelope/1) references the
+The envelope (semantica-certificate-envelope/2) references the
 existing certificate by hash and adds binding id, declaration
 identity, toolchain, assumptions, scope, the 13 dimensions, and
 freshness inputs. Replay must fail on a tampered hash and report
@@ -63,7 +63,10 @@ def test_replay_ok_with_real_certificate(tmp_path):
     project, result, envelope = make_envelope(tmp_path)
     ok, problems = project.replay_envelope(
         envelope, certificate=result.certificate, source_text=SOURCE)
-    assert ok, problems
+    assert not ok  # text evidence cannot certify the extra Lean scope
+    plain = project.export_envelope(result, source_text=SOURCE)
+    assert project.replay_envelope(plain, certificate=result.certificate,
+                                   source_text=SOURCE) == (True, [])
 
 
 def test_replay_fails_on_tampered_envelope_hash(tmp_path):
@@ -100,4 +103,7 @@ def test_build_envelope_without_certificate(tmp_path):
     envelope = build_envelope(result, toolchain=TOOLCHAIN)
     assert envelope["certificate_hash"] is None
     ok, problems = replay_envelope(envelope)
-    assert ok, problems
+    assert not ok
+    assert "missing certificate" in problems[0]
+    from semantica.envelope import check_integrity
+    assert check_integrity(envelope) == (True, [])

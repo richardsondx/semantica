@@ -1,5 +1,7 @@
 # Bindings
 
+Read the [0.2 proof restrictions](INTEGRITY.md) before using these fields. Nonempty dependencies, unencoded assumptions and external domain restrictions prevent positive project verification.
+
 Protocol: `semantica-binding/1`. Schema:
 `schemas/binding.schema.json`. Loader and validator:
 `semantica/binding.py` (`load_bindings`, `validate_binding`).
@@ -23,7 +25,7 @@ the binding names.
 | `sources` | yes | A list of source entries, at least one. Each entry pins the text the interpretation rests on. See the source fields below. |
 | `interpretation_bundle_id` | yes | Identifier of the interpretation bundle this binding belongs to. A bundle groups the source, the evidence spans, the premises, and any competing readings for one provision. |
 | `route` | yes | One of `A`, `B`, or `C`. The routes are explained below. |
-| `expected_scope` | yes | The exact scope the verification is expected to establish, in plain words. A result never claims more than this scope. |
+| `expected_scope` | yes | Requested scope for review. Only the exact formal statement is checked. |
 | `reference_representation` | no | The declared reference meaning: SIR JSON, an expression string such as `age >= 18`, or a route C proposition object. Route A reads this field as its reference. Route C uses the object form, explained below. |
 | `variable_mapping` | no | An object that maps source concepts to formal variables, for example `{"dose in milligrams": "dose"}`. Every concept the reference uses should appear here. |
 | `domain` | no | An object holding declared domain restrictions for this binding, such as finite ranges for variables. |
@@ -39,7 +41,7 @@ Each entry in `sources` has these fields:
 
 | Field | Required | Meaning |
 | --- | --- | --- |
-| `source_id` | yes | Identifier of the source artifact inside the project. Project workflows read the pinned text from `semantic/sources/<source_id>.txt`. |
+| `source_id` | yes | Identifier of the source artifact inside the project. Prefer `semantic/sources/<source_id>/<revision>/<language>.txt`. A unique ID may use `semantic/sources/<source_id>.txt`. |
 | `revision` | yes | The source revision the interpretation rests on. |
 | `sha256` | no | Content hash of the source artifact, 64 lowercase hex characters. A changed hash makes stored envelopes stale. |
 | `language` | no | Language of the source text, for example `en` or `fr`. |
@@ -74,13 +76,12 @@ The `adapter` object carries these fields:
 | `binder` | yes | The Lean binder for the value the adapter encodes, for example `b : Spec.DoseBand`. It names the variable and its project type. |
 | `preserved_proposition` | yes | The exact proposition the adapter proof establishes, written with the binder, for example `(Spec.encodeBand b = 0 ∨ Spec.encodeBand b = 1) ↔ Spec.bandAllowed b`. The verifier builds the expected statement from this field. |
 | `proof_theorem` | yes | The fully qualified Lean theorem that proves `preserved_proposition` for the target declaration. |
-| `preserves` | no | A list of plain-language statements naming each property the encoding preserves. The certificate covers these properties only. |
+| `preserves` | no | A list of plain-language statements naming each property the encoding preserves. These labels are annotations. The certificate covers the Lean proposition only. |
 | `omits` | no | A list naming the information the encoding drops. Omitted information stays outside the certified scope and appears in the result as uncertified. |
 | `restriction` | no | The domain restriction the adapter holds under, in plain words, for example doses in milligrams and patients of at least 20 kg. |
 | `encode_declaration` | no | The fully qualified name of the encoding function, when the adapter uses one. |
 
-A route B result certifies the preserved proposition at the
-declared scope. It certifies nothing about the omitted fields.
+A route B result certifies the preserved proposition only. It certifies nothing about the omitted fields.
 
 ## Route C fields, in place
 

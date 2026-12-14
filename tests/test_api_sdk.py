@@ -18,7 +18,7 @@ AGE_SOURCE = "A person must be at least 18 years old."
 
 
 def test_version_still_exposed():
-    assert __version__ == "0.1.0"
+    assert __version__ == "0.2.0"
 
 
 def test_open_missing_project_fails():

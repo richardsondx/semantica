@@ -53,7 +53,7 @@ def main() -> int:
     def binding():
         from semantica.binding import binding_from_json, validate_binding
         data = {
-            "semantic_id": "residency.adapter", "project_id": "check",
+            "protocol": "semantica-binding/1", "semantic_id": "residency.adapter", "project_id": "check",
             "project_revision": "1", "lean_module": "Consumer.Residency",
             "declaration": "Consumer.Residency.isResident",
             "sources": [{"source_id": "residency", "revision": "1"}],
@@ -111,8 +111,7 @@ def main() -> int:
                 "A person must be at least 18 years old.",
                 "must(age ≥ 18)")
             env = project.export_envelope(
-                result, binding_id="eligibility.minimum-age",
-                toolchain="leanprover/lean4:v4.36.0",
+                result,
                 source_text="A person must be at least 18 years old.")
             ok, problems = replay_envelope(
                 env, certificate=result.certificate,

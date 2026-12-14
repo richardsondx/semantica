@@ -66,7 +66,8 @@ def validate_spans(source_text: str, spans: list) -> list:
         except (KeyError, TypeError):
             problems.append(f"span {i}: malformed evidence span")
             continue
-        if not (0 <= start <= end <= len(source_text)):
+        if not (isinstance(start, int) and isinstance(end, int) and
+                0 <= start <= end <= len(source_text)):
             problems.append(f"span {i}: offsets out of range")
         elif source_text[start:end] != claimed:
             problems.append(
@@ -135,6 +136,36 @@ def _modal_subterms(expr: Expr):
         for node in expr.walk() if node.kind == "modal")
 
 
+def validate_operands(domain, expressions):
+    """Shared preflight for all operands, including assumptions and rivals."""
+    # Unit discipline: a comparison written in a unit that differs
+    # from the variable's declared unit is a type error, reported
+    # as UNSUPPORTED, never silently compared across units. A
+    # comparison with no unit written is read in the declared unit.
+    for label, expr in expressions:
+        if not isinstance(expr, Expr):
+            return KernelResult("UNSUPPORTED", [f"expected an expression for {label}"])
+        for node in expr.walk():
+            if node.kind not in {"const", "var", "compare", "num", "label", "arith",
+                                 "and", "or", "not", "modal", "unless", "decide"}:
+                return KernelResult("UNSUPPORTED", [f"unknown expression kind: {node.kind}"])
+            if node.kind == "compare" and node.op not in (">", ">=", "<", "<=", "==", "!="):
+                return KernelResult("UNSUPPORTED", [f"invalid comparison operator: {node.op}"])
+            if node.kind != "compare" or node.unit is None:
+                continue
+            declared_unit = domain.variables.get(node.var, {}).get("unit")
+            if declared_unit is not None and node.unit != declared_unit:
+                return KernelResult(
+                    "UNSUPPORTED",
+                    [f"unit mismatch in the {label}: variable "
+                     f"{node.var} is declared in {declared_unit} but the "
+                     f"comparison is written in {node.unit}; convert "
+                     "explicitly or write the constant in the declared "
+                     "unit"])
+
+    return None
+
+
 def check_equivalence(reference: Expr, candidate: Expr, domain: Domain,
                       assumptions: list | None = None,
                       source_text: str | None = None,
@@ -143,6 +174,10 @@ def check_equivalence(reference: Expr, candidate: Expr, domain: Domain,
     assumptions = assumptions or []
     reasons: list = []
 
+    issue = validate_operands(domain, [("reference", reference), ("candidate", candidate)] +
+                              [("assumption", a) for a in assumptions])
+    if issue:
+        return issue
     # No silent additions: candidate may only use declared variables.
     declared = set(domain.variables.keys())
     extra = candidate.variables() - declared
@@ -157,24 +192,6 @@ def check_equivalence(reference: Expr, candidate: Expr, domain: Domain,
         return KernelResult(
             "UNSUPPORTED",
             [f"reference uses undeclared variable(s): {sorted(missing)}"])
-
-    # Unit discipline: a comparison written in a unit that differs
-    # from the variable's declared unit is a type error, reported
-    # as UNSUPPORTED, never silently compared across units. A
-    # comparison with no unit written is read in the declared unit.
-    for label, expr in (("reference", reference), ("candidate", candidate)):
-        for node in expr.walk():
-            if node.kind != "compare" or node.unit is None:
-                continue
-            declared_unit = domain.variables.get(node.var, {}).get("unit")
-            if declared_unit is not None and node.unit != declared_unit:
-                return KernelResult(
-                    "UNSUPPORTED",
-                    [f"unit mismatch in the {label}: variable "
-                     f"{node.var} is declared in {declared_unit} but the "
-                     f"comparison is written in {node.unit}; convert "
-                     "explicitly or write the constant in the declared "
-                     "unit"])
 
     # Evidence audit: spans, when a source is supplied, must validate.
     if source_text is not None:
@@ -332,6 +349,13 @@ def check_ambiguity(interpretations: list, domain: Domain,
     if len(interpretations) < 2:
         return None
     declared = set(domain.variables.keys())
+    issue = validate_operands(domain, [("competing interpretation", i) for i in interpretations] +
+                              [("assumption", a) for a in assumptions])
+    if issue:
+        return issue
+    for premise in assumptions:
+        if premise.variables() - declared:
+            return KernelResult("UNSUPPORTED", ["undeclared assumption variable"])
     for interp in interpretations:
         extra = interp.variables() - declared
         if extra:
@@ -375,10 +399,12 @@ def check_ambiguity(interpretations: list, domain: Domain,
                               "interpretation")
                 return KernelResult(
                     "AMBIGUOUS", [reason], counterexample=dict(world))
-        return None
+        return KernelResult("INCONSISTENT", ["no admissible world"])
+    admissible = False
     for world in domain.worlds():
         if not all(a.evaluate(world) for a in assumptions):
             continue
+        admissible = True
         outcomes = {i.evaluate(world) for i in interpretations}
         if len(outcomes) > 1:
             return KernelResult(
@@ -387,7 +413,7 @@ def check_ambiguity(interpretations: list, domain: Domain,
                  f"{json.dumps(world, sort_keys=True, default=str)}; the ambiguity is "
                  "preserved, not resolved (invariant 12)"],
                 counterexample=dict(world))
-    return None
+    return None if admissible else KernelResult("INCONSISTENT", ["no admissible world"])
 
 
 def check_equivalence_at(reference: Expr, candidate: Expr, domain: Domain,

@@ -1,56 +1,19 @@
-"""Project workflow for the CLI (Phase 4, Gap 12).
+"""Local project verification. Stored envelopes are evidence, never authority.
 
-A Semantica project is a directory with:
-
-- ``semantica.toml``: project configuration written by
-  ``semantica init`` (project id, protocol versions, binding
-  manifest location).
-- ``semantic/bindings.json`` (or one JSON file per binding under
-  ``semantic/bindings/``): the binding manifest.
-- ``semantic/sources/<source_id>.txt``: the pinned source text for
-  each binding source.
-- ``semantic/envelopes/<semantic_id>.json``: the certificate
-  envelope from the last verification of each binding, written by
-  ``semantica check --changed``.
-
-``check --changed`` uses HASH COMPARISON, not git diff: for each
-binding it recomputes the Phase 3 freshness inputs (source text
-hash, interpretation hash, declaration fingerprint, toolchain) and
-compares them with the inputs pinned in the stored envelope through
-``semantica.envelope.check_freshness``. A binding is re-verified
-only when an input changed or no envelope exists yet; a fresh
-binding is reported as skipped, never silently re-verified and
-never silently trusted beyond the hash comparison.
-
-One exception, learned from the Phase 5 conformance run on
-Consumer B: an envelope whose state is not a terminal verdict
-(``VERIFIED`` or ``REFUTED``) NEVER counts as fresh. A stored
-``INSUFFICIENT``, ``UNSUPPORTED``, or operational-failure result
-usually means the verification never really ran (for example the
-consumer build failed); skipping it on the next run would freeze
-that failure in place even after the cause is fixed. Such a
-binding is always re-verified, with ``non_verified_envelope``
-named among the changed inputs. Here the
-declaration fingerprint is the SHA-256 of the Lean module file
-that declares the binding's declaration: a conservative
-project-level fingerprint (any edit to that module invalidates).
-
-Verification itself goes through the trusted routes: route B and C
-bindings are checked by :mod:`semantica.leanproof` in the consumer
-workspace; route A bindings are reported UNSUPPORTED by this
-workflow (the workspace bridge route stays available through the
-SDK), never approximated.
+Reconstruct a proof from the explicitly trusted workspace before returning
+a live verdict. Reporting inspects records without running project code.
 """
 from __future__ import annotations
 
 import hashlib
 import json
 import re
+import tempfile
 from pathlib import Path
 
 from .api import DIMENSIONS, SDK_PROTOCOL_VERSION
-from .binding import BINDING_PROTOCOL, load_bindings
-from .envelope import build_envelope, check_freshness
+from .binding import BINDING_PROTOCOL, BindingError, load_bindings
+from .envelope import build_envelope, check_freshness, check_integrity
 from .extensions import PROTOCOL_VERSION as EXTENSION_PROTOCOL
 from .kernel import sha256_text
 from .workspace import load_toolchain_matrix, tested_consumer_toolchains
@@ -62,68 +25,80 @@ def _canonical(obj) -> str:
     return json.dumps(obj, sort_keys=True, ensure_ascii=False)
 
 
-def module_file(root: Path, lean_module: str) -> Path:
-    return root / (lean_module.replace(".", "/") + ".lean")
+def _inside(root, name):
+    root = Path(root).resolve()
+    path = (root / name).resolve()
+    if not path.is_relative_to(root):
+        raise BindingError(f"path outside project: {name}")
+    return path
 
 
 def source_text_for(root: Path, binding) -> str | None:
-    """The pinned source text for a binding: the concatenation of
-    semantic/sources/<source_id>.txt for its declared sources, in
-    declared order. None when any source file is absent."""
+    """Prefer revision/language snapshots. Legacy single-file IDs must be unique."""
     parts = []
     for source in binding.sources:
-        path = root / "semantic" / "sources" / (source["source_id"] + ".txt")
-        if not path.exists():
+        sid = source["source_id"]
+        directory = _inside(root, "semantic/sources")
+        language = source.get("language") or "und"
+        path = _inside(directory, Path(sid) / source["revision"] / (language + ".txt"))
+        if not path.is_file():
+            if sum(s["source_id"] == sid for s in binding.sources) != 1:
+                return None
+            path = _inside(directory, sid + ".txt")
+        if not path.is_file():
             return None
-        parts.append(path.read_text(encoding="utf-8"))
+        raw = path.read_bytes()
+        if "sha256" in source and hashlib.sha256(raw).hexdigest() != source["sha256"]:
+            return None
+        parts.append(raw.decode("utf-8"))
     return "\n".join(parts)
 
 
 def current_freshness_inputs(root: Path, binding) -> dict:
-    """The Phase 3 freshness inputs for a binding, recomputed from
-    the project as it stands now (hash comparison inputs)."""
+    """Conservative invalidation, not a substitute for rechecking Lean."""
+    from .workspace import workspace_fingerprint
     root = Path(root)
-    source_text = source_text_for(root, binding)
-    decl_file = module_file(root, binding.lean_module)
-    toolchain_file = root / "lean-toolchain"
+    source = source_text_for(root, binding)
+    toolchain = root / "lean-toolchain"
+    reference = binding.reference_representation
     return {
-        "source_sha256": sha256_text(source_text)
-        if source_text is not None else None,
+        "source_sha256": sha256_text(source) if source is not None else None,
         "interpretation_sha256": sha256_text(
-            binding.reference_representation
-            if isinstance(binding.reference_representation, str)
-            else _canonical(binding.reference_representation))
-        if binding.reference_representation is not None else None,
-        "declaration_fingerprint": hashlib.sha256(
-            decl_file.read_bytes()).hexdigest()
-        if decl_file.exists() else None,
-        "toolchain": toolchain_file.read_text(encoding="utf-8").strip()
-        if toolchain_file.exists() else None,
+            reference if isinstance(reference, str) else _canonical(reference))
+            if reference is not None else None,
+        "binding_sha256": sha256_text(_canonical(binding.to_json())),
+        "declaration_fingerprint": workspace_fingerprint(root),
+        "toolchain": toolchain.read_text(encoding="utf-8").strip()
+            if toolchain.exists() else None,
     }
 
 
+def _setting(root, key, default):
+    config = read_project_config(root) or {}
+    return _inside(root, config.get("bindings", {}).get(key, default))
+
+
+def _record_path(root, binding):
+    folder = _setting(root, "envelopes", "semantic/envelopes")
+    return _inside(folder, binding.semantic_id + ".json")
+
+
 def find_binding_files(root: Path) -> list:
-    """Binding manifest files, in deterministic order:
-    semantic/bindings.json, then semantic/bindings/*.json, then a
-    top-level bindings.json."""
-    root = Path(root)
-    files = []
-    single = root / "semantic" / "bindings.json"
-    if single.exists():
-        files.append(single)
-    folder = root / "semantic" / "bindings"
-    if folder.is_dir():
-        files.extend(sorted(folder.glob("*.json")))
-    top = root / "bindings.json"
-    if top.exists():
-        files.append(top)
+    manifest = _setting(root, "manifest", "semantic/bindings.json")
+    files = [manifest] if manifest.is_file() else []
+    if manifest == _inside(root, "semantic/bindings.json"):
+        files.extend(sorted((root / "semantic/bindings").glob("*.json")))
+        if (root / "bindings.json").is_file():
+            files.append(root / "bindings.json")
+    elif not files:
+        raise BindingError(f"configured manifest is missing: {manifest}")
     return files
 
 
 def discover_bindings(root: Path) -> list:
-    bindings = []
-    for path in find_binding_files(root):
-        bindings.extend(load_bindings(path))
+    bindings = [b for path in find_binding_files(Path(root)) for b in load_bindings(path)]
+    if len({b.semantic_id for b in bindings}) != len(bindings):
+        raise BindingError("duplicate semantic_id across manifests")
     return bindings
 
 
@@ -186,8 +161,8 @@ def read_project_config(root: Path) -> dict | None:
         return None
     try:
         import tomllib
-    except ImportError:  # Python 3.10 fallback: no TOML parser
-        return {"unparsed": path.read_text(encoding="utf-8")}
+    except ImportError:  # Python 3.10
+        import tomli as tomllib
     with path.open("rb") as fh:
         return tomllib.load(fh)
 
@@ -258,135 +233,118 @@ def doctor(root) -> dict:
     }
 
 
-def verify_binding(root: Path, binding) -> dict:
-    """Run the trusted route for one binding and store its envelope.
-    Returns a per-binding outcome dict."""
-    root = Path(root)
-    if binding.route == "B":
-        from .leanproof import verify_route_b
-        checked = verify_route_b(root, binding)
-    elif binding.route == "C":
-        from .leanproof import verify_route_c
-        checked = verify_route_c(root, binding)
+def _evaluate(root, binding):
+    from .leanproof import LeanProofResult, verify_route_b, verify_route_c
+    source = source_text_for(root, binding)
+    checked = LeanProofResult("INSUFFICIENT", binding.route, binding.semantic_id,
+                              binding.declaration)
+    protocols = (read_project_config(root) or {}).get("protocols", {})
+    versions = {"sdk": SDK_PROTOCOL_VERSION, "binding": BINDING_PROTOCOL,
+                "extension": EXTENSION_PROTOCOL}
+    if any(protocols.get(key, value) != value for key, value in versions.items()):
+        checked.state = "UNSUPPORTED"
+        checked.reasons.append("incompatible project protocols")
+    elif binding.route not in ("B", "C"):
+        checked.state = "UNSUPPORTED"
+        checked.reasons.append("use the SDK workspace bridge for route A")
+    elif not source:
+        checked.reasons.append("missing, ambiguous or hash-mismatched source snapshot")
+    elif binding.dependencies:
+        checked.reasons.append("unresolved dependencies: " + ", ".join(binding.dependencies))
+    elif binding.assumptions or binding.domain:
+        checked.state = "UNSUPPORTED"
+        checked.reasons.append("encode restrictions in the Lean statement before verification")
     else:
-        return {"semantic_id": binding.semantic_id,
-                "state": "UNSUPPORTED",
-                "action": "verified",
-                "reasons": ["route A is not run by the project "
-                            "workflow; use the SDK workspace route"],
-                "envelope": None}
-    result = checked.to_verification_result()
+        run = verify_route_b if binding.route == "B" else verify_route_c
+        checked = run(root, binding)
     current = current_freshness_inputs(root, binding)
-    envelope = build_envelope(
-        result, binding_id=binding.semantic_id,
+    return build_envelope(
+        checked.to_verification_result(), binding_id=binding.semantic_id,
         declaration=binding.declaration, module=binding.lean_module,
-        toolchain=current["toolchain"], scope=binding.expected_scope,
-        assumptions=binding.assumptions,
-        source_text=source_text_for(root, binding),
+        toolchain=current["toolchain"], scope=checked.expected_statement or "",
+        assumptions=binding.assumptions, source_text=source,
         interpretation_repr=binding.reference_representation,
-        declaration_fingerprint=current["declaration_fingerprint"])
-    out = root / "semantic" / "envelopes" / (binding.semantic_id + ".json")
+        declaration_fingerprint=current["declaration_fingerprint"],
+        workspace_revision=binding.project_revision,
+        proof=checked.to_json(), binding=binding.to_json())
+
+
+def replay_binding(root, envelope):
+    """Rebuild against local manifest and imports. Only use a trusted Lake root."""
+    ok, issues = check_integrity(envelope)
+    if not ok:
+        return False, issues
+    root = Path(root)
+    for binding in discover_bindings(root):
+        if binding.semantic_id == envelope.get("binding_id"):
+            if envelope.get("state") != "VERIFIED":
+                return False, ["no verified Lean proof"]
+            fresh = _evaluate(root, binding)
+            if fresh["state"] != "VERIFIED" or fresh != envelope:
+                return False, ["workspace proof or binding differs from envelope"]
+            return True, []
+    return False, ["binding absent from trusted workspace"]
+
+
+def verify_binding(root: Path, binding) -> dict:
+    root = Path(root)
+    envelope = _evaluate(root, binding)
+    out = _record_path(root, binding)
     out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(json.dumps(envelope, indent=2, ensure_ascii=False) + "\n",
-                   encoding="utf-8")
-    return {"semantic_id": binding.semantic_id, "state": checked.state,
-            "action": "verified", "reasons": list(checked.reasons),
-            "proof_identity": checked.proof_identity,
-            "envelope": str(out.relative_to(root))}
+    with tempfile.NamedTemporaryFile("w", dir=out.parent, encoding="utf-8", delete=False) as tmp:
+        json.dump(envelope, tmp, indent=2, ensure_ascii=False)
+        tmp.write("\n")
+    Path(tmp.name).replace(out)
+    return {"semantic_id": binding.semantic_id, "state": envelope["state"],
+            "action": "verified" if envelope["state"] == "VERIFIED" else "checked",
+            "reasons": envelope["reasons"], "proof_identity": envelope["proof"]["proof_identity"],
+            "envelope": str(out.relative_to(root.resolve()))}
 
 
-# States that settle a binding. Only an envelope in one of these
-# states may be skipped as fresh; every other stored state
-# (INSUFFICIENT, UNSUPPORTED, AMBIGUOUS, INCONSISTENT, an
-# operational failure, a missing state) is re-verified.
-TERMINAL_STATES = ("VERIFIED", "REFUTED")
+def _read(root, binding):
+    path = _record_path(root, binding)
+    if not path.exists():
+        return {}, ["no_stored_envelope"]
+    try:
+        envelope = json.loads(path.read_text(encoding="utf-8"))
+    except (ValueError, OSError):
+        return {}, ["invalid_envelope"]
+    if not check_integrity(envelope)[0] or not isinstance(envelope.get("freshness_inputs"), dict):
+        return {}, ["invalid_envelope"]
+    changes = check_freshness(envelope, current_freshness_inputs(root, binding))["changed"]
+    if envelope.get("state") != "VERIFIED":
+        changes.append("non_verified_envelope")
+    return envelope, changes
 
 
 def check_changed(root) -> dict:
-    """Verify only bindings whose freshness inputs changed (hash
-    comparison against the stored envelope; see module docstring).
-    A stored envelope in a non-terminal state never counts as
-    fresh, whatever its freshness inputs say."""
     root = Path(root)
     outcomes = []
     for binding in discover_bindings(root):
-        env_path = root / "semantic" / "envelopes" / \
-            (binding.semantic_id + ".json")
-        if env_path.exists():
-            envelope = json.loads(env_path.read_text(encoding="utf-8"))
-            freshness = check_freshness(
-                envelope, current_freshness_inputs(root, binding))
-            if envelope.get("state") not in TERMINAL_STATES:
-                changed = list(freshness["changed"]) + \
-                    ["non_verified_envelope"]
-                outcome = verify_binding(root, binding)
-                outcome["changed"] = changed
-                outcome["reasons"] = list(outcome.get("reasons") or []) + \
-                    [f"stored envelope state "
-                     f"{envelope.get('state')!r} is not a terminal "
-                     f"verdict; non-verified envelopes never count "
-                     f"as fresh, so the binding was re-verified"]
-                outcomes.append(outcome)
-                continue
-            if freshness["status"] == "fresh":
-                outcomes.append({
-                    "semantic_id": binding.semantic_id,
-                    "state": envelope.get("state"),
-                    "action": "skipped_fresh",
-                    "changed": [],
-                    "reasons": ["freshness inputs unchanged since "
-                                "the stored envelope was issued"]})
-                continue
-            changed = freshness["changed"]
-        else:
-            changed = ["no_stored_envelope"]
+        _, changes = _read(root, binding)
         outcome = verify_binding(root, binding)
-        outcome["changed"] = changed
+        outcome["changed"] = changes
         outcomes.append(outcome)
-    return {"project_root": str(root), "method": "hash comparison "
-            "against stored envelope freshness inputs (not git diff)",
+    return {"project_root": str(root), "method": "hash comparison and mandatory proof recheck",
             "bindings": outcomes}
 
 
 def report(root) -> dict:
-    """Per-binding report: state plus all 13 dimensions, from the
-    stored envelope when one exists, else every dimension
-    not_checked with state not_checked."""
+    """Read historical evidence without executing a consumer's Lake project."""
     root = Path(root)
     entries = []
     for binding in discover_bindings(root):
-        env_path = root / "semantic" / "envelopes" / \
-            (binding.semantic_id + ".json")
-        if env_path.exists():
-            envelope = json.loads(env_path.read_text(encoding="utf-8"))
-            dims = envelope.get("dimensions") or {}
-            freshness = check_freshness(
-                envelope, current_freshness_inputs(root, binding))
-            entries.append({
-                "semantic_id": binding.semantic_id,
-                "declaration": binding.declaration,
-                "route": binding.route,
-                "state": envelope.get("state"),
-                "freshness": freshness,
-                "dimensions": {
-                    name: dims.get(name, {"name": name,
-                                          "status": "not_checked",
-                                          "detail": ""})
-                    for name in DIMENSIONS},
-                "envelope": str(env_path.relative_to(root))})
-        else:
-            entries.append({
-                "semantic_id": binding.semantic_id,
-                "declaration": binding.declaration,
-                "route": binding.route,
-                "state": "not_checked",
-                "freshness": {"status": "stale",
-                              "changed": ["no_stored_envelope"]},
-                "dimensions": {
-                    name: {"name": name, "status": "not_checked",
-                           "detail": "no verification has been run"}
-                    for name in DIMENSIONS},
-                "envelope": None})
+        envelope, changes = _read(root, binding)
+        entries.append({
+            "semantic_id": binding.semantic_id, "declaration": binding.declaration,
+            "route": binding.route, "state": "not_checked",
+            "recorded_state": envelope.get("state"),
+            "freshness": {"status": "stale" if changes else "fresh", "changed": changes},
+            "dimensions": {name: {"name": name, "status": "not_checked", "detail": ""}
+                           for name in DIMENSIONS},
+            "recorded_dimensions": envelope.get("dimensions", {}),
+            "envelope": str(_record_path(root, binding).relative_to(root.resolve()))
+                        if envelope else None})
     return {"project_root": str(root), "bindings": entries}
 
 
@@ -435,7 +393,7 @@ def init_project(root, project_id: str = "my-project") -> dict:
 
 
 __all__ = [
-    "PROJECT_CONFIG", "TERMINAL_STATES", "current_freshness_inputs",
+    "PROJECT_CONFIG", "replay_binding", "current_freshness_inputs",
     "discover",
     "discover_bindings", "discover_declarations", "doctor",
     "check_changed", "report", "init_project", "verify_binding",

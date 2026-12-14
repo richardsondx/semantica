@@ -27,6 +27,7 @@ BINDING_PROTOCOL = "semantica-binding/1"
 ROUTES = ("A", "B", "C")
 
 REQUIRED_FIELDS = (
+    "protocol",
     "semantic_id", "project_id", "project_revision", "lean_module",
     "declaration", "sources", "interpretation_bundle_id", "route",
     "expected_scope",
@@ -125,6 +126,17 @@ def validate_binding(data) -> list:
                  "interpretation_bundle_id", "expected_scope"):
         if name in data:
             _nonempty_str(data, name, problems)
+    if not isinstance(data.get("domain", {}), dict):
+        problems.append("domain: expected an object")
+    assumptions = data.get("assumptions", [])
+    if not isinstance(assumptions, list) or not all(isinstance(a, str) for a in assumptions):
+        problems.append("assumptions: expected an array of strings")
+    for key in ("adapter_id", "native_theorem"):
+        if data.get(key) is not None and not isinstance(data[key], str):
+            problems.append(f"{key}: expected a string")
+    reference = data.get("reference_representation")
+    if reference is not None and not isinstance(reference, (str, dict)):
+        problems.append("reference_representation: expected a string or object")
     sources = data.get("sources")
     if "sources" in data:
         if not isinstance(sources, list) or not sources:
@@ -141,6 +153,8 @@ def validate_binding(data) -> list:
                     value = s.get(name)
                     if not isinstance(value, str) or not value.strip():
                         problems.append(f"sources[{i}].{name}: required non-empty string")
+                if "language" in s and not isinstance(s["language"], str):
+                    problems.append(f"sources[{i}].language: expected a string")
                 sha = s.get("sha256")
                 if sha is not None and not (isinstance(sha, str) and _SHA256.match(sha)):
                     problems.append(f"sources[{i}].sha256: must be 64 lowercase hex chars")
@@ -150,6 +164,8 @@ def validate_binding(data) -> list:
     if route == "B" and not data.get("adapter_id"):
         problems.append("adapter_id: required for route B (proof-carrying adapter)")
     adapter = data.get("adapter")
+    if route == "B" and not adapter:
+        problems.append("adapter: required for route B")
     if adapter is not None:
         if not isinstance(adapter, dict):
             problems.append("adapter: must be an object (adapter declaration)")
@@ -163,6 +179,9 @@ def validate_binding(data) -> list:
                     problems.append(
                         f"adapter.{name}: required non-empty string in "
                         "the adapter declaration")
+            for key in ("restriction", "encode_declaration"):
+                if adapter.get(key) is not None and not isinstance(adapter[key], str):
+                    problems.append(f"adapter.{key}: expected a string")
             for name in ("preserves", "omits"):
                 value = adapter.get(name)
                 if value is not None and not (
@@ -229,7 +248,7 @@ def load_bindings(path) -> list:
 
 def schema_path() -> Path:
     """Location of the canonical JSON Schema in a source checkout."""
-    return Path(__file__).resolve().parents[1] / "schemas" / "binding.schema.json"
+    return Path(__file__).with_name("binding.schema.json")
 
 
 __all__ = [

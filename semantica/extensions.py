@@ -108,11 +108,18 @@ class BackendEvidence:
     backend_id: str = ""
 
     def __post_init__(self):
-        if self.kind not in ("proof", "counterexample", "operational_failure"):
-            raise ExtensionError(
-                f"backend evidence kind must be proof, counterexample, "
-                f"or operational_failure, not {self.kind!r}; a backend "
-                "cannot return a verdict")
+        fields = {"proof": self.proof, "counterexample": self.counterexample,
+                  "operational_failure": self.failure}
+        if self.kind not in fields or [k for k, v in fields.items() if v is not None] != [self.kind]:
+            raise ExtensionError("backend requires exactly one matching evidence payload")
+        if self.kind == "proof" and (not isinstance(self.proof, dict) or
+                                     not self.proof or
+                                     {"verdict", "state", "result", "envelope"} & self.proof.keys()):
+            raise ExtensionError("expected proof evidence, not an asserted result or envelope")
+        if self.kind == "counterexample" and not isinstance(self.counterexample, dict):
+            raise ExtensionError("counterexample must be a world")
+        if self.kind == "operational_failure" and not (isinstance(self.failure, str) and self.failure):
+            raise ExtensionError("operational failure must explain the cause")
 
 
 # ---------------------------------------------------------------------
@@ -193,7 +200,7 @@ class ExtensionDescriptor:
     def validate(self) -> None:
         if not self.id or not isinstance(self.id, str):
             raise ExtensionError("extension requires a non-empty id")
-        if not self.version:
+        if not isinstance(self.version, str) or not self.version:
             raise ExtensionError(f"extension {self.id!r} requires a version")
         if self.protocol_version != PROTOCOL_VERSION:
             raise ExtensionError(
@@ -222,6 +229,24 @@ class ExtensionRegistry:
         if descriptor.id in self._entries:
             raise ExtensionError(
                 f"duplicate extension id in this workspace: {descriptor.id!r}")
+        for pin in descriptor.dependencies:
+            if not isinstance(pin, str):
+                raise ExtensionError("expected extension dependency id@version")
+            name, sep, version = pin.partition("@")
+            if not sep or name not in self._entries or self.descriptor(name).version != version:
+                raise ExtensionError(f"missing or incompatible extension dependency: {pin}")
+        methods = {"source": ("fetch",), "grounding": ("propose",),
+                   "type_adapter": ("declaration", "encode"),
+                   "interpretation_policy": ("principles",),
+                   "authority": ("authorities_for",), "dependency_resolution": ("resolve",),
+                   "verification_backend": ("run",), "reporter": ("render",)}
+        for capability in descriptor.capabilities:
+            for method in methods[capability]:
+                if not callable(getattr(instance, method, None)):
+                    raise ExtensionError(f"{descriptor.id} missing {method} for {capability}")
+            if capability == "interpretation_policy" and not (
+                    getattr(instance, "policy_id", "") and getattr(instance, "version", "")):
+                raise ExtensionError("policy_id and version required")
         self._entries[descriptor.id] = (descriptor, instance)
 
     def get(self, extension_id: str):

@@ -1,55 +1,8 @@
-"""Routes B and C: verified Lean proof routes (Phase 4).
+"""Check a Lean correspondence theorem in a trusted consumer workspace.
 
-Both routes are checked inside the CONSUMER's own Lake workspace,
-the same way :mod:`semantica.workspace` resolves declarations: the
-project is built with its own lakefile and toolchain, and a small
-checker module is elaborated with ``lake env lean`` in that
-workspace. Nothing is copied into a standalone project and no
-different toolchain is substituted.
-
-The verifier, not the consumer, constructs the expected statement:
-
-- Route B (proof-carrying type adapter): the binding's ``adapter``
-  declaration names the adapter, the consumer declaration it adapts,
-  what the encoding preserves, what it omits, and its domain
-  restriction. The expected statement is the adapter's declared
-  ``preserved_proposition`` under its declared ``binder``. The
-  adapter's ``proof_theorem`` must be assignable to exactly that
-  statement, and the statement must be about the binding's actual
-  declaration: an adapter whose ``target_declaration`` names a
-  different (wrapper) declaration is rejected before Lean runs.
-  Only the preserved property is certified, at the binding's
-  declared scope; omitted information is recorded, never certified.
-- Route C (native Lean semantic proof): the binding's
-  ``reference_representation`` declares ``binder``, ``proposition``
-  (the reference interpretation, as a Lean proposition over the
-  binder), ``target`` (the target declaration applied to the
-  binder), and ``relation`` (``iff``, ``implies``, or
-  ``implied_by``). The expected statement is
-  ``forall (binder), proposition <relation> target``. The binding's
-  ``native_theorem`` must be assignable to exactly that statement.
-  A theorem proving ``True`` or an unrelated proposition cannot be
-  assigned to it and is rejected with the Lean error named.
-
-Both routes then apply the axiom gate: ``#print axioms`` for the
-proof theorem must list only the permitted axioms (``propext``,
-``Classical.choice``, ``Quot.sound``). ``sorryAx`` or any custom
-axiom rejects the proof, however correct its statement is.
-
-Outcomes are kept honest: ``VERIFIED`` means the expected statement
-was elaborated in the consumer workspace and the axiom gate passed.
-A proof that does not establish the declared statement is
-``REFUTED`` (route B: the claimed preservation does not hold as
-stated) or reported as a rejection with the named reason in
-``reasons``. An axiom-gate failure is ``INSUFFICIENT``: the evidence
-does not establish the claim. An operational failure (no Lake
-project, build failure, a module that cannot be imported or
-loaded, a theorem or declaration that cannot be found) is never a
-verdict: it sets ``operational_error`` and leaves the state
-``INSUFFICIENT``, the same classification the workspace bridge
-makes for the identical input. Only a failure to prove the
-expected statement about declarations that were actually found
-and elaborated is ``REFUTED``.
+The generated theorem has the declared type. Lean inspects its elaborated
+target application and collects its axiom closure. Only this formal type
+is certified. Proof failure is insufficient evidence, never disproof.
 """
 from __future__ import annotations
 
@@ -57,16 +10,17 @@ import hashlib
 import json
 import re
 import subprocess
+import tempfile
 from dataclasses import dataclass, field
 from pathlib import Path
 
 from .workspace import _elan_bin, _exporter_env, tested_consumer_toolchains
 
-LEANPROOF_PROTOCOL = "semantica-leanproof/1"
+LEANPROOF_PROTOCOL = "semantica-leanproof/2"
 
 PERMITTED_AXIOMS = ("propext", "Classical.choice", "Quot.sound")
 
-_RELATIONS = {"iff": "↔", "implies": "→", "implied_by": "←"}
+_RELATIONS = {"iff": "↔", "implies": "→", "implied_by": "→"}
 
 
 @dataclass
@@ -111,30 +65,18 @@ class LeanProofResult:
         from .api import DIMENSIONS, DimensionResult, VerificationResult
         dims = {name: DimensionResult(name) for name in DIMENSIONS}
         verified = self.state == "VERIFIED"
-        dims["formal_declaration_identity"] = DimensionResult(
-            "formal_declaration_identity",
-            "verified" if not self.operational_error else "operational_error",
-            f"declaration {self.declaration} in the consumer workspace"
-            if not self.operational_error else self.operational_error)
-        dims["adapter_or_translation_correctness"] = DimensionResult(
-            "adapter_or_translation_correctness",
-            "verified" if verified else
-            "refuted" if self.state == "REFUTED" else "insufficient",
-            "; ".join(self.reasons))
-        dims["formal_correspondence"] = DimensionResult(
-            "formal_correspondence",
-            "verified" if verified else
-            "refuted" if self.state == "REFUTED" else "insufficient",
-            f"expected statement checked in the consumer workspace: "
-            f"{self.expected_statement}")
-        dims["domain_restrictions_and_assumptions"] = DimensionResult(
-            "domain_restrictions_and_assumptions",
-            "verified" if verified else "not_checked",
-            f"certified scope only: {self.scope}" if self.scope else
-            "no scope declared")
-        dims["verification_freshness"] = DimensionResult(
-            "verification_freshness", "verified",
-            "computed by the Lean proof checker in this call")
+        if verified:
+            dims["formal_declaration_identity"] = DimensionResult(
+                "formal_declaration_identity", "verified", self.declaration)
+            for name in ("formal_correspondence", "adapter_or_translation_correctness"):
+                dims[name] = DimensionResult(name, "verified", self.expected_statement)
+            dims["verification_freshness"] = DimensionResult(
+                "verification_freshness", "verified", "checked in this invocation")
+        else:
+            dims["formal_correspondence"] = DimensionResult(
+                "formal_correspondence",
+                "operational_error" if self.operational_error else "insufficient",
+                "; ".join(self.reasons))
         return VerificationResult(
             state=self.state, reasons=list(self.reasons),
             dimensions=dims, binding_id=self.binding_id)
@@ -155,8 +97,6 @@ def _run_checker(root: Path, module: str, source: str,
     removed afterwards; it contains only the verifier's own
     expected-statement assignment and an axiom print, never a copy
     of a consumer declaration."""
-    digest = hashlib.sha256(source.encode("utf-8")).hexdigest()[:12]
-    checker = root / f".semantica-check-{digest}.lean"
     lake = _elan_bin("lake")
     if lake is None:
         return False, "no lake binary found (elan not installed)"
@@ -167,7 +107,11 @@ def _run_checker(root: Path, module: str, source: str,
     if build.returncode != 0:
         return False, ("consumer project build failed: " +
                        (build.stderr or build.stdout).strip()[:400])
-    checker.write_text(source, encoding="utf-8")
+    with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=root,
+                                     prefix=".semantica-check-", suffix=".lean",
+                                     delete=False) as tmp:
+        tmp.write(source)
+        checker = Path(tmp.name)
     try:
         run = subprocess.run([lake, "env", "lean", checker.name],
                              cwd=root, capture_output=True, text=True,
@@ -177,16 +121,17 @@ def _run_checker(root: Path, module: str, source: str,
     return run.returncode == 0, (run.stdout + run.stderr).strip()
 
 
-def _parse_axioms(output: str, theorem: str) -> list | None:
-    """Axioms named by `#print axioms <theorem>` in checker output.
-    None when no axiom report for the theorem was found."""
-    for line in output.splitlines():
-        if "does not depend on any axioms" in line and \
-                theorem.split(".")[-1] in line:
-            return []
-        m = re.search(r"depends on axioms:\s*\[([^\]]*)\]", line)
-        if m:
-            return [a.strip() for a in m.group(1).split(",") if a.strip()]
+def _parse_axioms(output: str) -> list | None:
+    marker = "SEMANTICA_AXIOMS "
+    rows = [line[len(marker):] for line in output.splitlines() if line.startswith(marker)]
+    if len(rows) != 1:
+        return None
+    try:
+        names = json.loads(rows[0])
+    except ValueError:
+        return None
+    if isinstance(names, list) and all(isinstance(n, str) for n in names):
+        return sorted(names)
     return None
 
 
@@ -201,7 +146,7 @@ def _operational_reason(output: str, module: str, theorem: str):
     statement holds, so they must never surface as ``REFUTED``.
     A genuine proof mismatch (the theorem was found, the expected
     statement elaborated, and the assignment failed on types)
-    returns None here and stays ``REFUTED`` in the caller.
+    returns None and is reported as insufficient evidence.
     """
     low = output.lower()
     if "consumer project build failed" in output or \
@@ -215,7 +160,7 @@ def _operational_reason(output: str, module: str, theorem: str):
                 f"failed); this is not a semantic verdict. "
                 f"Lean said: {output[:300]}")
     if "unknown identifier" in low or "unknown constant" in low:
-        m = re.search(r"unknown (?:identifier|constant)\W{0,4}"
+        m = re.search(r"(?i)unknown (?:identifier|constant)\W{0,4}"
                       r"([A-Za-z_][A-Za-z0-9_.]*)", output)
         name = m.group(1) if m else theorem
         return (f"operational error: declaration not found in the "
@@ -235,6 +180,9 @@ def _check_theorem(root, binding, theorem: str, binder: str,
         state="INSUFFICIENT", route=route,
         binding_id=binding.semantic_id, declaration=binding.declaration,
         theorem=theorem, scope=binding.expected_scope)
+    if binding.dependencies or binding.domain or binding.assumptions:
+        result.reasons.append("unresolved dependencies or unencoded domain/assumptions")
+        return result
     root = Path(root)
     if not root.exists():
         result.operational_error = f"project root does not exist: {root}"
@@ -262,10 +210,32 @@ def _check_theorem(root, binding, theorem: str, binder: str,
         return result
     statement = f"∀ ({binder}), {body}"
     result.expected_statement = statement
-    checker = (f"import {binding.lean_module}\n\n"
-               f"theorem _semantica_expected : {statement} := {theorem}\n\n"
-               f"#print axioms {theorem}\n")
-    ok, output = _run_checker(root, binding.lean_module, checker, toolchain)
+    encoder = (binding.adapter or {}).get("encode_declaration") if binding.route == "B" else None
+    names = [binding.lean_module, theorem, binding.declaration]
+    if encoder is not None:
+        names.append(encoder)
+    variables, sep, _ = binder.partition(":")
+    if (not sep or not variables.split() or
+            not all(isinstance(n, str) and re.fullmatch(r"[A-Za-z_]\w*(?:\.[A-Za-z_]\w*)*", n)
+                    for n in names) or
+            not all(re.fullmatch(r"[A-Za-z]\w*", v) for v in variables.split())):
+        result.reasons.append("unsupported Lean name or binder")
+        return result
+    relation = (binding.reference_representation.get("relation", "iff")
+                if binding.route == "C" else None)
+    fields = dict(MODULE=binding.lean_module, TYPE=json.dumps(statement, ensure_ascii=False),
+                  TARGET=json.dumps(binding.declaration), PROOF=json.dumps(theorem),
+                  ENCODER=json.dumps(encoder or ""), COUNT=str(len(variables.split())),
+                  LEFT=str(relation in (None, "implied_by")).lower(),
+                  RIGHT=str(relation != "implied_by").lower())
+    template = Path(__file__).with_name("ProofCheck.lean.in").read_text(encoding="utf-8")
+    checker = re.sub(r"@([A-Z]+)@", lambda m: fields[m[1]], template)
+    try:
+        ok, output = _run_checker(root, binding.lean_module, checker, toolchain)
+    except (subprocess.TimeoutExpired, OSError) as exc:
+        result.operational_error = str(exc)
+        result.reasons.append(f"operational error: {exc}")
+        return result
     if not ok:
         operational = _operational_reason(
             output, binding.lean_module, theorem)
@@ -273,13 +243,13 @@ def _check_theorem(root, binding, theorem: str, binder: str,
             result.operational_error = operational
             result.reasons.append(operational)
             return result
-        result.state = "REFUTED"
+        result.state = "INSUFFICIENT"
         result.reasons.append(
             f"rejected: theorem {theorem} does not prove the declared "
             f"expected statement ({statement}); the claim is not "
             f"established as stated. Lean said: {output[:300]}")
         return result
-    axioms = _parse_axioms(output, theorem)
+    axioms = _parse_axioms(output)
     if axioms is None:
         result.reasons.append(
             f"rejected: no axiom report for {theorem} in the checker "
@@ -296,11 +266,12 @@ def _check_theorem(root, binding, theorem: str, binder: str,
         return result
     result.proof_identity = _proof_identity(
         binding.lean_module, theorem, statement, toolchain, axioms)
+    result.scope = statement
     result.state = "VERIFIED"
     result.reasons.append(
         f"theorem {theorem} proves the declared expected statement in "
         f"the consumer workspace; axioms {axioms or '[]'} are within "
-        f"the permitted set; certified scope: {binding.expected_scope}")
+        f"the permitted set; certified statement: {statement}")
     return result
 
 
@@ -341,24 +312,10 @@ def verify_route_b(project_root, binding) -> LeanProofResult:
     checked = _check_theorem(
         project_root, binding, adapter["proof_theorem"],
         adapter["binder"], f"({adapter['preserved_proposition']})")
-    if checked.state == "REFUTED":
-        checked.reasons = [
-            f"REFUTED: the adapter's claimed preservation is false as "
-            f"stated: proof theorem {adapter['proof_theorem']} does "
-            f"not prove the declared preserved property "
-            f"({adapter['preserved_proposition']}) for the actual "
-            f"declaration {binding.declaration}; the preserved "
-            f"property and the actual declaration disagree. "
-            f"Original checker reason: "
-            + checked.reasons[0]] if checked.reasons else checked.reasons
     if checked.state == "VERIFIED":
-        omitted = adapter.get("omits") or []
         checked.reasons.append(
-            f"adapter {adapter['adapter_id']} certifies only the "
-            f"preserved property {adapter.get('preserves') or []} at "
-            f"the declared scope; omitted information is not "
-            f"certified: {omitted}; domain restriction: "
-            f"{adapter.get('restriction') or 'none declared'}")
+            "only the preserved property in the Lean statement was proved. "
+            "Prose descriptions, restrictions and omitted fields are not certified.")
     return checked
 
 
@@ -381,17 +338,17 @@ def verify_route_c(project_root, binding) -> LeanProofResult:
             "expected theorem statement cannot be constructed")
         return result
     for key in ("binder", "proposition", "target"):
-        if not ref.get(key):
+        if not isinstance(ref.get(key), str) or not ref[key]:
             result.reasons.append(
                 f"rejected: reference representation is missing {key!r}")
             return result
     relation = ref.get("relation", "iff")
-    if relation not in _RELATIONS:
+    if not isinstance(relation, str) or relation not in _RELATIONS:
         result.reasons.append(
             f"rejected: relation {relation!r} is not one of "
             f"{sorted(_RELATIONS)}")
         return result
-    if binding.declaration not in ref["target"]:
+    if not re.search(r"(?<![\w.])" + re.escape(binding.declaration) + r"(?![\w.])", ref["target"]):
         result.reasons.append(
             f"rejected: reference target {ref['target']!r} does not "
             f"mention the binding's actual declaration "
@@ -402,8 +359,10 @@ def verify_route_c(project_root, binding) -> LeanProofResult:
         result.reasons.append(
             "rejected: route C binding names no native_theorem")
         return result
-    body = (f"({ref['proposition']}) {_RELATIONS[relation]} "
-            f"({ref['target']})")
+    lhs, rhs = ref["proposition"], ref["target"]
+    if relation == "implied_by":
+        lhs, rhs = rhs, lhs
+    body = f"({lhs}) {_RELATIONS[relation]} ({rhs})"
     return _check_theorem(project_root, binding, binding.native_theorem,
                           ref["binder"], body)
 

@@ -3,8 +3,7 @@
 init writes semantica.toml plus a bindings skeleton; doctor reports
 toolchain, Lake config, and protocol versions with mismatches
 named; discover lists bindings and workspace declarations;
-check --changed verifies only bindings whose freshness inputs
-changed (hash comparison against stored envelopes); report emits
+check --changed compares hashes and rechecks proofs; report emits
 JSON with the 13 dimensions per binding.
 
 The Lean-backed tests run on a copy of the fixture consumer project
@@ -134,7 +133,7 @@ def test_discover_lists_bindings_and_declarations(project_copy, capsys):
 # --------------------------------------------------------- check --changed
 
 @pytest.mark.skipif(not HAS_LAKE, reason="no elan/lake toolchain available")
-def test_check_changed_verifies_then_skips_fresh_then_selective(
+def test_check_changed_rechecks_proofs_and_identifies_changes(
         project_copy, capsys):
     code, out = run_cli(capsys, "check", "--changed",
                         "--project", str(project_copy), "--json")
@@ -148,16 +147,15 @@ def test_check_changed_verifies_then_skips_fresh_then_selective(
     assert (project_copy / "semantic" / "envelopes" /
             "residency.adapter.json").exists()
 
-    # Second run: nothing changed, nothing re-verified.
+    # Second run: nothing changed, proof still rechecked.
     code, out = run_cli(capsys, "check", "--changed",
                         "--project", str(project_copy), "--json")
     assert code == 0, out
     by_id = {b["semantic_id"]: b
              for b in json.loads(out)["bindings"]}
-    assert all(b["action"] == "skipped_fresh" for b in by_id.values())
+    assert all(b["action"] == "verified" and not b["changed"] for b in by_id.values())
 
-    # Change only the adapter binding's interpretation: only it is
-    # re-verified, and the changed input is named.
+    # Change only the adapter binding's interpretation: only it has changed inputs.
     manifest = project_copy / "semantic" / "bindings.json"
     data = json.loads(manifest.read_text())
     data[0]["reference_representation"] = \
@@ -170,8 +168,8 @@ def test_check_changed_verifies_then_skips_fresh_then_selective(
              for b in json.loads(out)["bindings"]}
     assert by_id["residency.adapter"]["action"] == "verified"
     assert by_id["residency.adapter"]["changed"] == \
-        ["interpretation_sha256"]
-    assert by_id["residency.native"]["action"] == "skipped_fresh"
+        ["interpretation_sha256", "binding_sha256"]
+    assert not by_id["residency.native"]["changed"]
 
 
 @pytest.mark.skipif(not HAS_LAKE, reason="no elan/lake toolchain available")
@@ -181,9 +179,7 @@ def test_check_changed_reverifies_after_build_failure(
     during a build failure stores INSUFFICIENT envelopes; the next
     run, after the failure is fixed, must re-verify and reach the
     real verdict WITHOUT anyone deleting the envelopes by hand.
-    The break is in Consumer/Basic.lean, which is not a freshness
-    input of the residency bindings, so hash freshness alone would
-    (wrongly) call the stored envelopes fresh."""
+    The break is in Consumer/Basic.lean, outside the named module."""
     basic = project_copy / "Consumer" / "Basic.lean"
     original = basic.read_text()
     basic.write_text(original + "\ndef broken : Nat := \"not a nat\"\n")
@@ -212,15 +208,13 @@ def test_check_changed_reverifies_after_build_failure(
                         "--project", str(project_copy), "--json")
     assert code == 0, out
     by_id = {b["semantic_id"]: b for b in json.loads(out)["bindings"]}
-    assert all(b["action"] == "skipped_fresh" for b in by_id.values())
+    assert all(b["action"] == "verified" and not b["changed"] for b in by_id.values())
 
 
 @pytest.mark.skipif(not HAS_LAKE, reason="no elan/lake toolchain available")
 def test_check_changed_never_skips_non_verified_envelope(
         project_copy, capsys):
-    """Every non-terminal stored state is re-verified even when its
-    freshness inputs are unchanged; a REFUTED envelope (a terminal
-    verdict) keeps the normal freshness behaviour."""
+    """No edited state may authorize a cached decision."""
     code, out = run_cli(capsys, "check", "--changed",
                         "--project", str(project_copy), "--json")
     assert code == 0, out
@@ -239,21 +233,17 @@ def test_check_changed_never_skips_non_verified_envelope(
                  for b in json.loads(out)["bindings"]}
         assert by_id["residency.adapter"]["action"] == "verified", state
         assert by_id["residency.adapter"]["state"] == "VERIFIED", state
-        assert "non_verified_envelope" in \
-            by_id["residency.adapter"]["changed"]
+        assert "invalid_envelope" in by_id["residency.adapter"]["changed"]
 
     stored = json.loads(env_path.read_text())
     stored["state"] = "REFUTED"
     env_path.write_text(json.dumps(stored))
     code, out = run_cli(capsys, "check", "--changed",
                         "--project", str(project_copy), "--json")
-    # Exit 1 is the documented CLI code for "any binding REFUTED";
-    # the point here is the action: a terminal REFUTED envelope is
-    # skipped as fresh, not re-verified.
-    assert code == 1, out
+    assert code == 0, out
     by_id = {b["semantic_id"]: b for b in json.loads(out)["bindings"]}
-    assert by_id["residency.adapter"]["action"] == "skipped_fresh"
-    assert by_id["residency.adapter"]["state"] == "REFUTED"
+    assert "invalid_envelope" in by_id["residency.adapter"]["changed"]
+    assert by_id["residency.adapter"]["state"] == "VERIFIED"
 
 
 # ---------------------------------------------------------------- report
@@ -269,9 +259,10 @@ def test_report_emits_13_dimensions_per_binding(project_copy, capsys):
     assert len(payload["bindings"]) == 2
     for entry in payload["bindings"]:
         assert set(entry["dimensions"]) == set(DIMENSIONS)
-        assert entry["state"] == "VERIFIED"
+        assert entry["state"] == "not_checked"
+        assert entry["recorded_state"] == "VERIFIED"
         assert entry["freshness"]["status"] == "fresh"
-        assert entry["dimensions"]["formal_correspondence"]["status"] \
+        assert entry["recorded_dimensions"]["formal_correspondence"]["status"] \
             == "verified"
 
 

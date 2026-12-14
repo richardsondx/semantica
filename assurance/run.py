@@ -25,7 +25,7 @@ def encode(data):
 
 def inputs():
     patterns = ['transfer100/*.py', 'transfer100/*.json', 'assurance/*.py', 'assurance/*.lean', 'assurance/PROTOCOL.md', 'assurance/requirements.txt',
-                'semantica/**/*.py', 'semantica/**/*.json', 'rules/**/*.json',
+                'semantica/**/*.py', 'semantica/**/*.lean.in', 'semantica/**/*.json', 'rules/**/*.json',
                 'lean/export/*.lean', 'lean/export/lake-manifest.json', 'lean/export/lean-toolchain', 'tools/lean_bridge.py',
                 'examples/lean-condition/*', 'benchmark100/run_climb.py',
                 'benchmark_sclb/run_sclb.py', 'benchmark_sclb/hypotheticals.py',

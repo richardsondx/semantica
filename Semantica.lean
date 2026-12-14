@@ -15,7 +15,7 @@ It does NOT yet re-export `lean/SemanticaKernel.lean` or
 namespace Semantica
 
 /-- Package version, kept in step with the Python package. -/
-def version : String := "0.1.0"
+def version : String := "0.2.0"
 
 /-- The six kernel states, mirroring `STATES` in
 `semantica/kernel.py`. A state is a formal-correspondence result

@@ -23,8 +23,8 @@ Resolution is a ladder, and the rungs are kept distinct:
   module and declaration, so the meaning is tied to a formal
   declaration identity.
 - ``independently_verified``: the artifact carries a certificate
-  envelope that replays cleanly (integrity plus referenced
-  certificate hash) through :func:`semantica.envelope.replay_envelope`.
+  envelope whose exact Lean statement and binding were rechecked
+  using a separately supplied trusted project.
   Only this rung sets ``verified`` to True.
 - ``unresolved``: the URN does not parse, names no snapshot entry,
   or its artifact fails its hash check.
@@ -93,6 +93,8 @@ def load_snapshot(snapshot_dir) -> dict:
     if not manifest_path.exists():
         raise RegistryError(f"no snapshot manifest at {manifest_path}")
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    if not isinstance(manifest, dict):
+        raise RegistryError("snapshot manifest must be an object")
     if manifest.get("protocol") != REGISTRY_PROTOCOL:
         raise RegistryError(
             f"snapshot protocol is {manifest.get('protocol')!r}, "
@@ -100,6 +102,18 @@ def load_snapshot(snapshot_dir) -> dict:
     for key in ("project", "revision", "artifacts"):
         if key not in manifest:
             raise RegistryError(f"snapshot manifest is missing {key!r}")
+    ids = set()
+    if not isinstance(manifest["artifacts"], list):
+        raise RegistryError("expected an artifact list")
+    for entry in manifest["artifacts"]:
+        if not isinstance(entry, dict) or not all(isinstance(entry.get(k), str)
+                                                  for k in ("semantic_id", "file", "sha256")):
+            raise RegistryError("malformed snapshot entry")
+        sid = entry["semantic_id"]
+        make_urn(manifest["project"], sid, manifest["revision"])
+        if sid in ids or entry["file"] != sid + ".json":
+            raise RegistryError("ambiguous artifact identity")
+        ids.add(sid)
     return manifest
 
 
@@ -115,6 +129,9 @@ def write_snapshot(snapshot_dir, *, project: str, revision: str,
     entries = []
     for artifact in artifacts:
         semantic_id = artifact["semantic_id"]
+        make_urn(project, semantic_id, revision)
+        if any(entry["semantic_id"] == semantic_id for entry in entries):
+            raise RegistryError("duplicate snapshot identity")
         payload = artifact["artifact"]
         path = root / (semantic_id + ".json")
         path.write_text(json.dumps(payload, indent=2, ensure_ascii=False)
@@ -134,7 +151,7 @@ def write_snapshot(snapshot_dir, *, project: str, revision: str,
     return manifest
 
 
-def resolve_dependency(urn: str, snapshot_dir) -> dict:
+def resolve_dependency(urn: str, snapshot_dir, *, trusted_project=None) -> dict:
     """Resolve one URN against a local pinned snapshot.
 
     Returns a dict with the achieved ``level`` (one of
@@ -143,7 +160,7 @@ def resolve_dependency(urn: str, snapshot_dir) -> dict:
     revisions, a ``stale`` flag, and ``reasons``. Retrieval alone
     never sets ``verified``.
     """
-    from .envelope import replay_envelope
+    from .project import replay_binding
     result = {"urn": urn, "level": "unresolved", "verified": False,
               "stale": False, "pinned_revision": None,
               "snapshot_revision": None, "reasons": []}
@@ -182,7 +199,7 @@ def resolve_dependency(urn: str, snapshot_dir) -> dict:
     result["level"] = "identified"
     result["reasons"].append("URN names an entry in the pinned snapshot")
     artifact_path = root / entry["file"]
-    if not artifact_path.exists():
+    if not artifact_path.is_file() or artifact_path.is_symlink():
         result["reasons"].append(f"artifact file missing: {entry['file']}")
         return result
     if _sha256_file(artifact_path) != entry["sha256"]:
@@ -200,7 +217,7 @@ def resolve_dependency(urn: str, snapshot_dir) -> dict:
     except json.JSONDecodeError as exc:
         result["reasons"].append(f"artifact is not valid JSON: {exc}")
         return result
-    if not artifact.get("reference_representation"):
+    if not isinstance(artifact, dict) or not artifact.get("reference_representation"):
         result["reasons"].append(
             "artifact declares no reference representation; its "
             "meaning is not declared")
@@ -217,19 +234,28 @@ def resolve_dependency(urn: str, snapshot_dir) -> dict:
         f"artifact is formally linked to {entry['lean_module']} "
         f"declaration {entry['declaration']}")
     envelope = artifact.get("envelope")
-    certificate = artifact.get("certificate")
-    if not envelope:
-        result["reasons"].append(
-            "artifact carries no certificate envelope; it is not "
-            "independently verified")
+    if not isinstance(envelope, dict) or envelope.get("state") != "VERIFIED":
+        result["reasons"].append("a positive proof record is required")
         return result
-    ok, problems = replay_envelope(envelope, certificate=certificate)
+    binding = envelope.get("binding")
+    subject = {"semantic_id": parsed["semantic_id"], "project_id": parsed["project"],
+               "project_revision": parsed["revision"], "lean_module": entry["lean_module"],
+               "declaration": entry["declaration"],
+               "reference_representation": artifact["reference_representation"]}
+    if not isinstance(binding, dict) or any(binding.get(k) != v for k, v in subject.items()):
+        result["reasons"].append("snapshot subject does not match proof binding")
+        return result
+    if trusted_project is None:
+        result["reasons"].append("independent proof replay needs an explicit trusted project")
+        return result
+    ok, problems = replay_binding(trusted_project, envelope)
     if not ok:
         result["reasons"].append(
             "certificate envelope does not replay: " + "; ".join(problems))
         return result
     result["level"] = "independently_verified"
     result["verified"] = True
+    result["verified_statement"] = envelope["scope"]
     result["reasons"].append(
         "certificate envelope replays cleanly; the dependency is "
         "independently verified at its declared scope")
@@ -259,11 +285,12 @@ class SnapshotResolver:
     """A DependencyResolver (semantica.extensions protocol) backed
     by one local pinned snapshot directory."""
 
-    def __init__(self, snapshot_dir):
+    def __init__(self, snapshot_dir, *, trusted_project=None):
         self.snapshot_dir = Path(snapshot_dir)
+        self.trusted_project = trusted_project
 
     def resolve(self, reference: str) -> dict:
-        return resolve_dependency(reference, self.snapshot_dir)
+        return resolve_dependency(reference, self.snapshot_dir, trusted_project=self.trusted_project)
 
 
 __all__ = [

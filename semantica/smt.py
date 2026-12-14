@@ -147,8 +147,13 @@ def check_equivalence_smt(reference: Expr, candidate: Expr, domain: Domain,
     """Decide equivalence with Z3, under the same contract as the
     exhaustive kernel (no spans or source audit: that stays with
     check_equivalence, which callers run for those guards)."""
-    z3 = _z3()
+    from .kernel import validate_operands
     assumptions = assumptions or []
+    issue = validate_operands(domain, [("reference", reference), ("candidate", candidate)] +
+                              [("assumption", a) for a in assumptions])
+    if issue:
+        return issue
+    z3 = _z3()
     if any(len(spec["values"]) == 0
            for spec in domain.variables.values()):
         # No world exists, as in the exhaustive kernel. (The

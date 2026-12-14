@@ -4,14 +4,14 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "semantica"
-version = "0.1.0"
+version = "0.2.0"
 description = "Proof-carrying semantic verification for natural language. Lean verifies reasoning. Semantica verifies semantic claims about the statements we reason from."
 readme = "README.md"
 license = { text = "MIT" }
 requires-python = ">=3.10"
 authors = [{ name = "Semantica contributors" }]
 keywords = ["verification", "semantics", "lean", "formalization", "legal"]
-dependencies = []
+dependencies = ["tomli>=2; python_version < '3.11'"]
 
 [project.optional-dependencies]
 smt = ["z3-solver>=4.12", "cvc5>=1.0"]
@@ -32,7 +32,7 @@ include = ["semantica*"]
 # the built wheel and every installed-package doctor/workspace call
 # failed on a checkout-relative assumption.
 [tool.setuptools.package-data]
-semantica = ["*.json"]
+semantica = ["*.json", "*.lean.in"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

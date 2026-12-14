@@ -161,21 +161,21 @@ def _dimensions_for(kernel_result: KernelResult, *,
     # 5. Declaration identity: only when a binding names one.
     if declaration:
         dims["formal_declaration_identity"] = DimensionResult(
-            "formal_declaration_identity", "verified",
+            "formal_declaration_identity", "not_checked",
             f"declaration named by binding: {declaration} "
-            "(identity in the consumer workspace is Phase 3)")
+            "(text verification does not resolve a Lean declaration)")
     # 6. Adapter correctness: only when an adapter was declared.
     if adapter_id:
         dims["adapter_or_translation_correctness"] = DimensionResult(
             "adapter_or_translation_correctness", "not_checked",
             f"adapter {adapter_id} declared; its preservation proof is "
             "not checked by this route")
-    # 8. Domain and assumptions were declared and enforced by the kernel.
-    dims["domain_restrictions_and_assumptions"] = DimensionResult(
-        "domain_restrictions_and_assumptions", "verified",
-        "kernel checked the declared domain and assumptions only")
+    if state in ("VERIFIED", "REFUTED", "AMBIGUOUS"):
+        dims["domain_restrictions_and_assumptions"] = DimensionResult(
+            "domain_restrictions_and_assumptions", "verified",
+            "kernel checked the declared domain and assumptions only")
     # 11. Competing interpretations.
-    if has_competing:
+    if has_competing and state in ("VERIFIED", "REFUTED", "AMBIGUOUS"):
         dims["competing_interpretation_status"] = DimensionResult(
             "competing_interpretation_status",
             "refuted" if state == "AMBIGUOUS" else "verified",
@@ -206,13 +206,13 @@ class SemanticProject:
         """Bindings registered for this project, via the binding
         protocol (semantica.binding). Returns [] when the project has
         no binding manifest yet. Never guesses declarations."""
-        manifest = self.root / "semantic" / "bindings.json"
-        if not manifest.exists():
-            manifest = self.root / "bindings.json"
-        if not manifest.exists():
-            return []
-        from ..binding import load_bindings
-        return load_bindings(manifest)
+        from ..project import discover_bindings
+        return discover_bindings(self.root)
+
+    def replay_binding(self, envelope):
+        """Run Lake in this trusted project and compare the entire regenerated record."""
+        from ..project import replay_binding
+        return replay_binding(self.root, envelope)
 
     def list_dimension_names(self) -> list:
         return list(DIMENSIONS)
@@ -236,33 +236,54 @@ class SemanticProject:
         declaration and adapter this check is about; it registers
         identity, it does not change the verdict.
         """
-        interpretation = interpret_source(source_text)
-        candidate = parse_model_text(candidate_text)
-        extras = [parse_model_text(t) for t in (extra_interpretations or [])]
+        try:
+            interpretation = interpret_source(source_text)
+            candidate = parse_model_text(candidate_text)
+            extras = [parse_model_text(t) for t in (extra_interpretations or [])]
+        except ValueError as exc:
+            return self._refusal("UNSUPPORTED", str(exc))
         cert = build_certificate(
             source_text, interpretation, candidate, candidate_text,
             assumptions=assumptions or [],
             extra_interpretations=extras or None,
             backend=backend)
-        result = cert["result"]
-        kernel_result = KernelResult(
-            result["state"], list(result["reasons"]),
-            counterexample=result.get("counterexample"),
-            worlds_checked=result.get("worlds_checked", 0),
-            admissible_worlds=result.get("admissible_worlds", 0))
-        dims = _dimensions_for(
-            kernel_result, source_text=source_text, spans=interpretation.spans,
-            interpretation=interpretation,
-            declaration=getattr(binding, "declaration", None),
-            adapter_id=getattr(binding, "adapter_id", None),
-            has_competing=bool(extras))
-        return VerificationResult(
-            state=result["state"], reasons=list(result["reasons"]),
-            counterexample=result.get("counterexample"),
-            worlds_checked=result.get("worlds_checked", 0),
-            admissible_worlds=result.get("admissible_worlds", 0),
-            dimensions=dims, certificate=cert,
-            binding_id=getattr(binding, "semantic_id", None))
+        return _result_from_certificate(cert, binding=binding, interpretation=interpretation)
+
+    @staticmethod
+    def _refusal(state, detail):
+        return VerificationResult(state=state, reasons=[detail],
+                                  dimensions={k: DimensionResult(k) for k in DIMENSIONS})
+
+    def verify_with_providers(self, registry, *, source_provider: str,
+                              grounding_provider: str, source_id: str, revision: str,
+                              sha256: str, candidate: Expr, domain: Domain) -> VerificationResult:
+        """Check a provider's explicit SIR reading against an independently pinned text.
+
+        Provider premises remain trusted inputs. No evidence supplied by a
+        plugin can substitute for running the finite checker.
+        """
+        from ..extensions import SourceDocument, collect_grounding_proposal
+        for name, role in ((source_provider, "source"), (grounding_provider, "grounding")):
+            if role not in registry.descriptor(name).capabilities:
+                return self._refusal("UNSUPPORTED", f"{name} does not declare {role}")
+        doc = registry.get(source_provider).fetch(source_id, revision)
+        if (not isinstance(doc, SourceDocument) or doc.source_id != source_id or
+                doc.revision != revision or doc.sha256 != sha256 or not doc.text or
+                sha256_text(doc.text) != sha256):
+            return self._refusal("INSUFFICIENT", "source identity or digest mismatch")
+        proposal = collect_grounding_proposal(registry.get(grounding_provider), doc)
+        if proposal.unresolved or proposal.expr is None:
+            return self._refusal("INSUFFICIENT", "missing or unresolved interpretation")
+        spans = []
+        for span in proposal.evidence_spans:
+            if isinstance(span, str) and span == doc.text:
+                span = {"start": 0, "end": len(doc.text), "text": doc.text}
+            if not isinstance(span, dict) or not span.get("text"):
+                return self._refusal("INSUFFICIENT", "expected nonempty evidence spans")
+            spans.append(span)
+        return self.verify_expressions(proposal.expr, candidate, domain,
+                                       assumptions=proposal.assumptions,
+                                       source_text=doc.text, spans=spans)
 
     def verify_expressions(self, reference: Expr, candidate: Expr,
                            domain: Domain, *,
@@ -311,9 +332,7 @@ class SemanticProject:
         return build_envelope(result, **kw)
 
     def replay_envelope(self, envelope: dict, **kw) -> tuple:
-        """Replay a certificate envelope: integrity, referenced
-        certificate hash, source hash, and freshness. Returns
-        (ok, problems). See semantica.envelope.replay_envelope."""
+        """Replay a plain text certificate envelope. Use replay_binding for Lean."""
         from ..envelope import replay_envelope
         return replay_envelope(envelope, **kw)
 
@@ -327,9 +346,34 @@ class SemanticProject:
 
     def verify_binding(self, binding, source_text: str,
                        candidate_text: str, **kw) -> VerificationResult:
-        """Verify the declaration named by a binding. The binding
-        supplies identity and route; the trusted path decides."""
+        """Compare supplied text only. The binding is an unchecked annotation."""
         return self.verify(source_text, candidate_text, binding=binding, **kw)
+
+
+def _result_from_certificate(cert, *, binding=None, interpretation=None):
+    """Project a freshly checked text certificate onto SDK dimensions."""
+    source_text = cert["source"]["text"]
+    if interpretation is None:
+        interpretation = interpret_source(source_text)
+    result = cert["result"]
+    kernel_result = KernelResult(
+        result["state"], list(result["reasons"]),
+        counterexample=result.get("counterexample"),
+        worlds_checked=result.get("worlds_checked", 0),
+        admissible_worlds=result.get("admissible_worlds", 0))
+    dims = _dimensions_for(
+        kernel_result, source_text=source_text, spans=interpretation.spans,
+        interpretation=interpretation,
+        declaration=getattr(binding, "declaration", None),
+        adapter_id=getattr(binding, "adapter_id", None),
+        has_competing=bool(cert.get("extra_interpretations")))
+    return VerificationResult(
+        state=result["state"], reasons=list(result["reasons"]),
+        counterexample=result.get("counterexample"),
+        worlds_checked=result.get("worlds_checked", 0),
+        admissible_worlds=result.get("admissible_worlds", 0),
+        dimensions=dims, certificate=cert,
+        binding_id=getattr(binding, "semantic_id", None))
 
 
 def result_to_json(result: VerificationResult) -> str:

@@ -25,6 +25,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
 from semantica.api import SemanticProject  # noqa: E402
+from semantica.envelope import check_integrity
 from semantica.binding import load_bindings  # noqa: E402
 from semantica.parser import parse_expression  # noqa: E402
 from semantica.registry import (  # noqa: E402
@@ -163,6 +164,10 @@ def run(config: dict) -> int:
                f"state={outcome.get('state')} "
                f"action={outcome.get('action')} "
                f"envelope={outcome.get('envelope')}")
+        if outcome.get("state") == "VERIFIED":
+            proof = json.loads((here / outcome["envelope"]).read_text())
+            ok, issues = project.replay_binding(proof)
+            record(f"proof-replay-{binding_id}", ok, issues)
     doctor = subprocess.run(
         [sys.executable, "-m", "semantica", "doctor", str(here), "--json"],
         capture_output=True, text=True, cwd=ROOT)
@@ -207,13 +212,12 @@ def run(config: dict) -> int:
 
 
 def _envelope_items(record, project, envelope, source_cfg):
-    ok, problems = project.replay_envelope(
-        envelope, certificate=None)
-    record("envelope-replay", ok and not problems,
+    ok, problems = check_integrity(envelope)
+    record("envelope-integrity", ok and not problems,
            f"ok={ok} problems={problems}")
     tampered = dict(envelope)
     tampered["scope"] = "tampered scope"
-    ok2, problems2 = project.replay_envelope(tampered)
+    ok2, problems2 = check_integrity(tampered)
     record("envelope-tamper-detected", not ok2 and bool(problems2),
            f"ok={ok2} problems={problems2}")
     current = {"source_sha256": "0" * 64}

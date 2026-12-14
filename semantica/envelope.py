@@ -1,25 +1,6 @@
-"""Unified certificate envelope and incremental staleness (Phase 3).
+"""Evidence records. Digest integrity, text replay and Lean replay are distinct.
 
-A versioned envelope (``semantica-certificate-envelope/1``) wraps a
-verification result without replacing the existing certificate
-format: it references the certificate by its content hash, and adds
-the binding id, the declaration identity, the toolchain, the
-declared assumptions and scope, the 13 independent verification
-dimensions, and the freshness inputs (hashes of the source, the
-interpretation, and the declaration fingerprint).
-
-Two operations matter:
-
-- ``replay_envelope`` re-checks an envelope's integrity: its own
-  envelope id must match its contents, the referenced certificate
-  hash must match the certificate actually supplied, and a supplied
-  source text must hash to the recorded source hash. A tampered
-  hash or a changed source makes replay fail with the problem
-  named. Replay never upgrades a result.
-- ``check_freshness`` is a pure function: given an envelope and the
-  current input hashes, it reports ``fresh`` or ``stale`` and names
-  each changed input. An input that did not change never makes an
-  envelope stale.
+Never infer a workspace result from an envelope or a text certificate.
 """
 from __future__ import annotations
 
@@ -29,7 +10,7 @@ import json
 from .certificate import certificate_id
 from .kernel import sha256_text
 
-ENVELOPE_SCHEMA = "semantica-certificate-envelope/1"
+ENVELOPE_SCHEMA = "semantica-certificate-envelope/2"
 
 # The freshness inputs an envelope pins. Changing any one of these
 # makes the envelope stale; anything else does not.
@@ -38,6 +19,7 @@ FRESHNESS_INPUTS = (
     "interpretation_sha256",
     "declaration_fingerprint",
     "toolchain",
+    "binding_sha256",
 )
 
 
@@ -63,7 +45,7 @@ def build_envelope(result, *, binding_id=None, declaration=None,
                    assumptions=None, source_text=None,
                    interpretation_repr=None,
                    declaration_fingerprint=None,
-                   workspace_revision=None) -> dict:
+                   workspace_revision=None, proof=None, binding=None) -> dict:
     """Export a VerificationResult (semantica.api) as an envelope.
 
     ``interpretation_repr`` is the declared reference representation
@@ -103,6 +85,10 @@ def build_envelope(result, *, binding_id=None, declaration=None,
         "dimensions": dims,
         "freshness_inputs": freshness,
     }
+    if proof is not None:
+        envelope["proof"] = proof
+        envelope["binding"] = binding
+        freshness["binding_sha256"] = sha256_text(_canonical(binding))
     envelope["envelope_id"] = _envelope_id(envelope)
     return envelope
 
@@ -119,7 +105,7 @@ def check_freshness(envelope: dict, current: dict) -> dict:
             "changed": changed}
 
 
-def replay_envelope(envelope: dict, *, certificate: dict | None = None,
+def check_integrity(envelope: dict, *, certificate: dict | None = None,
                     source_text: str | None = None,
                     current: dict | None = None) -> tuple:
     """Replay an envelope. Returns (ok, problems).
@@ -135,6 +121,10 @@ def replay_envelope(envelope: dict, *, certificate: dict | None = None,
     if not isinstance(envelope, dict) or \
             envelope.get("schema") != ENVELOPE_SCHEMA:
         return False, [f"envelope schema is not {ENVELOPE_SCHEMA}"]
+    if not isinstance(envelope.get("freshness_inputs"), dict):
+        return False, ["malformed freshness inputs"]
+    if certificate is not None and not isinstance(certificate, dict):
+        return False, ["malformed certificate"]
     if envelope.get("envelope_id") != _envelope_id(envelope):
         problems.append("envelope_id does not match envelope contents "
                         "(envelope was tampered with)")
@@ -150,7 +140,7 @@ def replay_envelope(envelope: dict, *, certificate: dict | None = None,
     if source_text is not None:
         pinned = (envelope.get("freshness_inputs") or {}).get(
             "source_sha256")
-        if pinned is not None and sha256_text(source_text) != pinned:
+        if sha256_text(source_text) != pinned:
             problems.append("source text does not match the recorded "
                             "source_sha256 (source changed; envelope "
                             "is stale)")
@@ -162,7 +152,34 @@ def replay_envelope(envelope: dict, *, certificate: dict | None = None,
     return (not problems), problems
 
 
+def replay_envelope(envelope: dict, *, certificate=None, source_text=None, current=None):
+    """Replay a standard certificate. For Lean proofs use project.replay_binding."""
+    from .certificate import verify_certificate
+    ok, problems = check_integrity(envelope, certificate=certificate,
+                                   source_text=source_text, current=current)
+    if not ok:
+        return False, problems
+    if certificate is None or "proof" in envelope:
+        return False, ["missing certificate or Lean proof requires explicit workspace replay"]
+    ok, problems = verify_certificate(certificate, source_text=source_text)
+    if not ok:
+        return False, problems
+    # Reject even a rehashed envelope that adds an unrelated Lean subject,
+    # review status or wider scope to a real text certificate.
+    from .api import _result_from_certificate
+    try:
+        result = _result_from_certificate(certificate)
+    except (ValueError, KeyError, TypeError):
+        return False, ["unsupported text certificate shape"]
+    expected = build_envelope(result, source_text=certificate["source"]["text"])
+    plain = build_envelope(result)
+    if envelope != expected and envelope != plain:
+        return False, ["envelope contains claims outside the replayed text certificate"]
+    return True, []
+
+
 __all__ = [
+    "check_integrity",
     "ENVELOPE_SCHEMA", "FRESHNESS_INPUTS", "build_envelope",
     "certificate_hash", "check_freshness", "replay_envelope",
 ]

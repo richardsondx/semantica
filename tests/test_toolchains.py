@@ -15,7 +15,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from semantica.workspace import (  # noqa: E402
-    load_toolchain_matrix, tested_consumer_toolchains)
+    load_toolchain_matrix, tested_consumer_toolchains as consumer_toolchains)
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -36,7 +36,7 @@ def test_matrix_schema_and_tested_rows():
         ("leanprover/lean4:v4.23.0", "exporter"),
         ("leanprover/lean4:v4.23.0", "consumer-project"),
     }
-    assert tested_consumer_toolchains() == [
+    assert consumer_toolchains() == [
         "leanprover/lean4:v4.23.0", "leanprover/lean4:v4.36.0"]
 
 

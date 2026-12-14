@@ -50,8 +50,8 @@ CONFIG = {
     "cross_project": {
         "urn": "urn:semantica:science-spec:dose-limit@r1",
         "snapshot": "../consumer_c_science/semantic/snapshot",
-        "expected_level": "independently_verified",
-        "expected_verified": True,
+        "expected_level": "formally_linked",
+        "expected_verified": False,
         "bumped_revision": "r2",
     },
 }

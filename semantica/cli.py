@@ -17,10 +17,8 @@ semantica.project):
                               exit 0 healthy, 2 when a mismatch is found
   semantica discover [DIR]    bindings and workspace declarations
   semantica check --changed [--project DIR]
-                              verify only bindings whose freshness
-                              inputs changed (hash comparison against
-                              the stored envelopes, not git diff);
-                              exit 0 all verified/fresh, 1 any REFUTED,
+                              compare inputs and recheck all Lean proofs
+                              exit 0 all verified, 1 any REFUTED,
                               2 any INSUFFICIENT/UNSUPPORTED/operational
   semantica report [DIR]      JSON report: state and the 13 dimensions
                               per binding; exit 0 unless a binding is
@@ -230,6 +228,18 @@ def cmd_interpret(args) -> int:
 
 def cmd_verify(args) -> int:
     cert = json.loads(Path(args.certificate).read_text(encoding="utf-8"))
+    if getattr(args, "project", None) is not None:
+        from .project import replay_binding
+        if args.source:
+            print("Project replay reads sources from the trusted workspace.", file=sys.stderr)
+            return 2
+        ok, issues = replay_binding(args.project, cert)
+        if args.json:
+            print(json.dumps({"verified": ok, "problems": issues,
+                              "statement": cert["scope"] if ok else None}))
+        else:
+            print("Proof checked: " + cert["scope"] if ok else "Replay failed: " + "; ".join(issues))
+        return 0 if ok else 1
     source_text = None
     if args.source:
         source_text = Path(args.source).read_text(encoding="utf-8")
@@ -771,8 +781,7 @@ def main(argv=None) -> int:
     p.add_argument("source", nargs="?")
     p.add_argument("model", nargs="?")
     p.add_argument("--changed", action="store_true",
-                   help="project workflow: verify only bindings whose "
-                        "freshness inputs changed (hash comparison)")
+                   help="compare stored inputs and recheck every proof in a trusted workspace")
     p.add_argument("--project", help="project directory for --changed "
                    "(default: current directory)")
     p.add_argument("--output", help="certificate path (default certificate.json)")
@@ -801,6 +810,7 @@ def main(argv=None) -> int:
     p.add_argument("certificate")
     p.add_argument("--source", help="also check the certificate against this source file")
     p.add_argument("--json", action="store_true")
+    p.add_argument("--project", help="recheck a Lean proof in this trusted Lake workspace")
     p.set_defaults(fn=cmd_verify)
 
     p = sub.add_parser("challenge", help="submit a counterexample or competing interpretation")
@@ -865,7 +875,12 @@ def main(argv=None) -> int:
     bp.set_defaults(fn=cmd_bundle_sensitivity)
 
     args = ap.parse_args(argv)
-    return args.fn(args)
+    from .binding import BindingError
+    try:
+        return args.fn(args)
+    except (BindingError, json.JSONDecodeError) as exc:
+        print(f"invalid input: {exc}", file=sys.stderr)
+        return 2
 
 
 if __name__ == "__main__":

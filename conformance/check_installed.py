@@ -50,27 +50,28 @@ def main() -> int:
         check(f"binding-validation-{consumer}", len(bindings) >= 1,
               f"{len(bindings)} bindings")
 
+    class SmokeSource:
+        def fetch(self, source_id, revision):
+            raise LookupError(source_id)
+
     registry = ExtensionRegistry()
     registry.register(ExtensionDescriptor(
         id="conformance-smoke", version="1",
         protocol_version="semantica-extension/1",
-        capabilities=("source",)), object())
+        capabilities=("source",)), SmokeSource())
     check("extension-registry", registry.ids() == ["conformance-smoke"],
           f"ids={registry.ids()}")
 
-    envelope = project.export_envelope(
-        result, binding_id="smoke", declaration="Smoke.check",
-        source_text="A person must be at least 18 years old.",
-        interpretation_repr="must(age ≥ 18)")
-    ok, problems = project.replay_envelope(envelope)
+    envelope = project.export_envelope(result)
+    ok, problems = project.replay_envelope(envelope, certificate=result.certificate)
     check("envelope-replay", ok and not problems,
           f"ok={ok} problems={problems}")
 
     resolved = resolve_dependency(
         "urn:semantica:science-spec:dose-limit@r1",
         HERE / "consumer_c_science" / "semantic" / "snapshot")
-    check("urn-resolution", resolved["level"] == "independently_verified"
-          and resolved["verified"] is True,
+    check("urn-resolution", resolved["level"] == "formally_linked"
+          and resolved["verified"] is False,
           f"level={resolved['level']} verified={resolved['verified']}")
 
     print(json.dumps({"all_passed": not failures, "failures": failures}))

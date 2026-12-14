@@ -115,5 +115,5 @@ def test_binding_verify_names_declaration_dimension(tmp_path):
     assert result.state == "VERIFIED"
     assert result.binding_id == "eligibility.minimum-age"
     dim = result.dimension("formal_declaration_identity")
-    assert dim.status == "verified"
+    assert dim.status == "not_checked"
     assert "Example.Rules.eligible" in dim.detail

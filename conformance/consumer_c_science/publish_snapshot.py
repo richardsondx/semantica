@@ -3,8 +3,8 @@
 The snapshot is what other projects resolve URNs against:
 semantic/snapshot/snapshot.json plus one artifact per semantic
 id. The dose-limit artifact carries a certificate envelope from
-a real trusted-kernel verification through the public SDK, so a
-consumer can reach the independently_verified resolution level.
+a real trusted-kernel verification through the public SDK, but has
+no Lean replay evidence. It must remain at formally_linked.
 Built with public surfaces only: semantica.api, semantica.parser,
 semantica.sir, semantica.registry.
 """

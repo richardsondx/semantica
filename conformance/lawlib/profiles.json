@@ -1,0 +1,73 @@
+[
+  {
+    "namespace": "Deontic.KD",
+    "scope": "Serial finite frame obligation at a named world",
+    "version": 1,
+    "fixture": "P0.lean"
+  },
+  {
+    "namespace": "Deontic.Best",
+    "scope": "All minimal antecedent worlds satisfy the outcome",
+    "positive": "some true",
+    "version": 1,
+    "fixture": "P0.lean"
+  },
+  {
+    "namespace": "Defeasible",
+    "module": "LawLib.Reasoning.Defeasible",
+    "scope": "Stratified single-rule defeat for a signed literal",
+    "version": 1,
+    "fixture": "P0.lean"
+  },
+  {
+    "namespace": "Temporal",
+    "scope": "Breach at an observed discrete time",
+    "version": 1,
+    "fixture": "P0.lean"
+  },
+  {
+    "namespace": "Modal",
+    "scope": "Box on validated K, T, S4, S5 and KD45 frames",
+    "version": 1,
+    "fixture": "P1.lean"
+  },
+  {
+    "namespace": "Epistemic",
+    "scope": "Knowledge or belief for one agent at a world",
+    "version": 1,
+    "fixture": "P1.lean"
+  },
+  {
+    "namespace": "Causal",
+    "scope": "But-for dependence in a fixed Boolean context",
+    "version": 1,
+    "fixture": "P1.lean"
+  },
+  {
+    "namespace": "Counterfactual.Closest",
+    "scope": "Universal closest-world consequent",
+    "module": "LawLib.Counterfactual",
+    "positive": "some true",
+    "version": 1,
+    "fixture": "P1.lean"
+  },
+  {
+    "namespace": "Counterfactual.Structural",
+    "scope": "Outcome of setting a Boolean variable",
+    "module": "LawLib.Counterfactual",
+    "version": 1,
+    "fixture": "P1.lean"
+  },
+  {
+    "namespace": "Spatial",
+    "scope": "Containment of closed rational rectangles",
+    "version": 1,
+    "fixture": "P2.lean"
+  },
+  {
+    "namespace": "Probabilistic",
+    "scope": "Exact inclusive threshold for finite events",
+    "version": 1,
+    "fixture": "P2.lean"
+  }
+]

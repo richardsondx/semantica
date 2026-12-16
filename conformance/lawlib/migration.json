@@ -1,0 +1,212 @@
+{
+  "consumer": "2d2bda4ded398e22752731b222b742167dafb563",
+  "baseline": "37958a6363e633c8c4aeea4e0fc415fd2b0782e1",
+  "candidate": "9cc9fce7787258be9d741bf45d28620b26a62750",
+  "target": "CaLawSemantics",
+  "bindings": [
+    {
+      "id": "calaw-cwb-122.7-2-single-arithmetic",
+      "baseline": "VERIFIED",
+      "candidate": "INSUFFICIENT",
+      "reason": "unresolved dependencies: interp-ita-122.7-2-single-v1"
+    },
+    {
+      "id": "calaw-oas-7-3-floor",
+      "baseline": "VERIFIED",
+      "candidate": "INSUFFICIENT",
+      "reason": "unresolved dependencies: interp-oas-7-v1"
+    },
+    {
+      "id": "calaw-cc-222-1-homicide",
+      "baseline": "VERIFIED",
+      "candidate": "INSUFFICIENT",
+      "reason": "unresolved dependencies: interp-cc-222-v2"
+    },
+    {
+      "id": "calaw-cc-222-causation",
+      "baseline": "VERIFIED",
+      "candidate": "INSUFFICIENT",
+      "reason": "unresolved dependencies: interp-cc-222-v2"
+    },
+    {
+      "id": "calaw-cc-222-5-pathways",
+      "baseline": "VERIFIED",
+      "candidate": "INSUFFICIENT",
+      "reason": "unresolved dependencies: interp-cc-222-v2"
+    },
+    {
+      "id": "calaw-cc-222-outcome",
+      "baseline": "VERIFIED",
+      "candidate": "INSUFFICIENT",
+      "reason": "unresolved dependencies: interp-cc-222-v2"
+    },
+    {
+      "id": "calaw-cwb-122.7-2-family-arithmetic",
+      "baseline": "VERIFIED",
+      "candidate": "INSUFFICIENT",
+      "reason": "unresolved dependencies: interp-cwb-122.7-2-family-arithmetic-v1"
+    },
+    {
+      "id": "calaw-oas-7-2-indexation-floor",
+      "baseline": "VERIFIED",
+      "candidate": "INSUFFICIENT",
+      "reason": "unresolved dependencies: interp-oas-7-2-indexation-floor-v1"
+    },
+    {
+      "id": "calaw-cc-222-6-changes",
+      "baseline": "VERIFIED",
+      "candidate": "INSUFFICIENT",
+      "reason": "unresolved dependencies: interp-cc-222-v2"
+    },
+    {
+      "id": "calaw-cwb-122.7-3a",
+      "baseline": "VERIFIED",
+      "candidate": "INSUFFICIENT",
+      "reason": "unresolved dependencies: interp-cwb-122.7-3a-v1"
+    },
+    {
+      "id": "calaw-cwb-122.7-3b",
+      "baseline": "VERIFIED",
+      "candidate": "INSUFFICIENT",
+      "reason": "unresolved dependencies: interp-cwb-122.7-3b-v1"
+    },
+    {
+      "id": "calaw-cwb-122.7-3c",
+      "baseline": "VERIFIED",
+      "candidate": "INSUFFICIENT",
+      "reason": "unresolved dependencies: interp-cwb-122.7-3c-v1"
+    },
+    {
+      "id": "calaw-cwb-122.7-1.3a",
+      "baseline": "VERIFIED",
+      "candidate": "INSUFFICIENT",
+      "reason": "unresolved dependencies: interp-cwb-122.7-1.3a-v1"
+    },
+    {
+      "id": "calaw-cwb-122.7-1.3b",
+      "baseline": "VERIFIED",
+      "candidate": "INSUFFICIENT",
+      "reason": "unresolved dependencies: interp-cwb-122.7-1.3b-v1"
+    },
+    {
+      "id": "calaw-cwb-122.72-1",
+      "baseline": "VERIFIED",
+      "candidate": "INSUFFICIENT",
+      "reason": "unresolved dependencies: interp-cwb-122.72-1-v1"
+    },
+    {
+      "id": "calaw-cwb-d-eind",
+      "baseline": "VERIFIED",
+      "candidate": "INSUFFICIENT",
+      "reason": "unresolved dependencies: interp-cwb-d-eind-v1"
+    },
+    {
+      "id": "calaw-cwb-122.72-2",
+      "baseline": "VERIFIED",
+      "candidate": "INSUFFICIENT",
+      "reason": "unresolved dependencies: interp-cwb-122.72-2-v1"
+    },
+    {
+      "id": "calaw-cwb-122.72-3a",
+      "baseline": "VERIFIED",
+      "candidate": "INSUFFICIENT",
+      "reason": "unresolved dependencies: interp-cwb-122.72-3a-v1"
+    },
+    {
+      "id": "calaw-cwb-122.72-3b",
+      "baseline": "VERIFIED",
+      "candidate": "INSUFFICIENT",
+      "reason": "unresolved dependencies: interp-cwb-122.72-3b-v1"
+    },
+    {
+      "id": "calaw-cwb-122.72-4",
+      "baseline": "VERIFIED",
+      "candidate": "INSUFFICIENT",
+      "reason": "unresolved dependencies: interp-cwb-122.72-4-v1"
+    },
+    {
+      "id": "calaw-cwb-122.72-5",
+      "baseline": "VERIFIED",
+      "candidate": "INSUFFICIENT",
+      "reason": "unresolved dependencies: interp-cwb-122.72-5-v1"
+    },
+    {
+      "id": "calaw-cwb-122.72-6",
+      "baseline": "VERIFIED",
+      "candidate": "INSUFFICIENT",
+      "reason": "unresolved dependencies: interp-cwb-122.72-6-v1"
+    },
+    {
+      "id": "calaw-cwb-122.72-7",
+      "baseline": "VERIFIED",
+      "candidate": "INSUFFICIENT",
+      "reason": "unresolved dependencies: interp-cwb-122.72-7-v1"
+    },
+    {
+      "id": "calaw-cwb-122.7-5a",
+      "baseline": "VERIFIED",
+      "candidate": "INSUFFICIENT",
+      "reason": "unresolved dependencies: interp-cwb-122.7-5a-v1"
+    },
+    {
+      "id": "calaw-cwb-122.7-5b",
+      "baseline": "VERIFIED",
+      "candidate": "INSUFFICIENT",
+      "reason": "unresolved dependencies: interp-cwb-122.7-5b-v1"
+    },
+    {
+      "id": "calaw-cwb-122.7-10a",
+      "baseline": "VERIFIED",
+      "candidate": "INSUFFICIENT",
+      "reason": "unresolved dependencies: interp-cwb-122.7-10a-v1"
+    },
+    {
+      "id": "calaw-cwb-122.7-10b",
+      "baseline": "VERIFIED",
+      "candidate": "INSUFFICIENT",
+      "reason": "unresolved dependencies: interp-cwb-122.7-10b-v1"
+    },
+    {
+      "id": "calaw-cwb-122.7-11a",
+      "baseline": "VERIFIED",
+      "candidate": "INSUFFICIENT",
+      "reason": "unresolved dependencies: interp-cwb-122.7-11a-v1"
+    },
+    {
+      "id": "calaw-cwb-122.7-11b",
+      "baseline": "VERIFIED",
+      "candidate": "INSUFFICIENT",
+      "reason": "unresolved dependencies: interp-cwb-122.7-11b-v1"
+    },
+    {
+      "id": "calaw-cwb-122.7-12a",
+      "baseline": "VERIFIED",
+      "candidate": "INSUFFICIENT",
+      "reason": "unresolved dependencies: interp-cwb-122.7-12a-v1"
+    },
+    {
+      "id": "calaw-cwb-122.7-12b",
+      "baseline": "VERIFIED",
+      "candidate": "INSUFFICIENT",
+      "reason": "unresolved dependencies: interp-cwb-122.7-12b-v1"
+    },
+    {
+      "id": "calaw-cwb-122.7-12c",
+      "baseline": "VERIFIED",
+      "candidate": "INSUFFICIENT",
+      "reason": "unresolved dependencies: interp-cwb-122.7-12c-v1"
+    },
+    {
+      "id": "calaw-cwb-122.7-12d",
+      "baseline": "VERIFIED",
+      "candidate": "INSUFFICIENT",
+      "reason": "unresolved dependencies: interp-cwb-122.7-12d-v1"
+    },
+    {
+      "id": "calaw-cwb-d-roi",
+      "baseline": "VERIFIED",
+      "candidate": "INSUFFICIENT",
+      "reason": "unresolved dependencies: interp-cwb-d-roi-v1"
+    }
+  ]
+}

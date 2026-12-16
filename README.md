@@ -18,7 +18,7 @@ Semantica is an open, extensible framework for connecting natural language to fo
 
 **Meaning should be verifiable.** A lawyer, an AI or a court can propose a reading. Another reader can inspect the premises, test a rival interpretation and produce a concrete case where the two disagree.
 
-**[1,000 formal comparisons](#can-semantica-check-unseen-formal-rules) · [Benchmark results](#benchmark-results) · [Quickstart](#quickstart) · [Worked example](#a-worked-example-end-to-end) · [Verification limits](#the-theoretical-limit)**
+**[1,000 formal comparisons](#can-semantica-check-unseen-formal-rules) · [LawLib](#optional-lawlib-reasoning) · [Benchmark results](#benchmark-results) · [Quickstart](#quickstart) · [Worked example](#a-worked-example-end-to-end) · [Verification limits](#the-theoretical-limit)**
 
 ![Lean Canadian Law organizes legislation. Semantica compares formal interpretations and finds cases where they disagree.](docs/social/00-comparison.png)
 
@@ -304,7 +304,36 @@ Providers supply data and evidence. Use `SemanticProject.verify_with_providers` 
 - The default finite checker enumerates worlds. Large SMT checks can instead depend on solver results. See the backend limits below.
 - LawLib is optional. Its [reasoning profiles](docs/LAWLIB_REASONING.md) cover nine families with Lean proofs, model checks and certificate replay. Existing legal primitives remain available through the original import.
 
+## Optional LawLib reasoning
+
+LawLib provides **11 checker profiles across nine reasoning families**. You supply a model and choose the semantics. For example, a duty can hold even when someone fails to perform it. A separate temporal check determines whether the deadline has passed.
+
+| Family | Question the model can answer |
+|---|---|
+| Deontic | Is an action obligatory on a serial frame, or required in every best world satisfying a condition? |
+| Defeasible | Does a default survive opposing rules and the declared priorities? |
+| Temporal | Has a discrete deadline passed without timely performance? |
+| Causal | Would changing a Boolean cause change the effect in this context? |
+| Modal | Is an event necessary or possible under K, T, S4, S5 or KD45? |
+| Epistemic | What does an agent know under S5 or believe under KD45? |
+| Counterfactual | Does a consequence hold in all closest alternatives, or after a specified intervention? |
+| Spatial | Does one closed, axis-aligned rational rectangle contain another? |
+| Probabilistic | Does an event meet an exact threshold in a finite weighted distribution? |
+
+Import one module, such as `LawLib.Deontic.KD`, or use `import LawLib.Reasoning` for the whole set. The original `import LawLib` remains available. From a checkout with the Python dependencies and Lean toolchain installed, run the [conformance suite](conformance/lawlib/check.py) to compare the checkers with independent calculations and replay the proofs.
+
+```sh
+(cd lean/LawLib && lake build LawLib.Reasoning)
+python conformance/lawlib/check.py
+```
+
+Each proof connects a checker's positive result to its stated proposition. The application supplies the facts, selects the profile and justifies its interpretation. See the [Lean example, model assumptions and limits](docs/LAWLIB_REASONING.md) and [profile manifest](conformance/lawlib/profiles.json).
+
 ## Built with Semantica
+
+[Lean Canadian Law](https://github.com/richardsondx/lean-canadian-law/tree/main/semantic) pins English and French source text, checks declared readings against Lean evaluators and replays v2 certificates in CI. Its [coverage report](https://github.com/richardsondx/lean-canadian-law/blob/main/semantic/coverage.md) counts distinct rules separately from proof bindings. The [v2 migration](https://github.com/richardsondx/lean-canadian-law/pull/1257) established 34 bindings for 32 rules.
+
+The [Canada Labour Code pilot](https://github.com/richardsondx/lean-canadian-law/pull/1259) adds four proofs for section 230, bringing the total to **38 bindings covering 36 distinct rules**. It uses a defeasible rule for layoffs, a service schedule, a deontic check for the notice or wages duty and a temporal check for the written statement. In the [worked example](https://github.com/richardsondx/lean-canadian-law/blob/a8a44ff47aa2f1689a93ee88bea0b7f45ba8e6ad/semantic/labour.md), the employer meets the combined notice and pay minimum but misses the statement deadline by one day. Regulatory findings and whether delivery was as soon as possible remain outside the proofs.
 
 [Historical conformance results](CONFORMANCE.md) describe version 0.1.0. They predate the proof replay and source requirements in 0.2.0. The Canadian benefit calculation requires a separate proof of its arithmetic. Its statutory exceptions and eligibility conditions remain distinct obligations.
 
@@ -609,7 +638,7 @@ Exit codes are stable: 0 VERIFIED, 1 REFUTED or invalid certificate, 2 UNSUPPORT
 
 ## Use cases
 
-Full case files, each with its real status, are in [use-cases/](use-cases/). The flagship case is [Lean Canadian Law](use-cases/lean-canadian-law/README.md), with a pre-integration pilot run against verbatim provisions.
+Full case files, each with its real status, are in [use-cases/](use-cases/). The [original Canadian pilot](use-cases/lean-canadian-law/README.md) measured automatic grounding of verbatim provisions. The [current integration](#built-with-semantica) checks project-supplied readings.
 
 - Statutory interpretation
 - Legal formalization in Lean

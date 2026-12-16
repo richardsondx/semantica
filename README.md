@@ -302,7 +302,7 @@ Providers supply data and evidence. Use `SemanticProject.verify_with_providers` 
 - Adapters: route B adapters and route C native proofs let a project connect its own types and statements to the verification paths. The adapter code and proofs live in the consumer project.
 - The registry resolves pinned snapshots. Only a matching binding rechecked with an explicit trusted provider workspace can reach independently_verified. A bundle ID alone supplies no evidence of closure.
 - The default finite checker enumerates worlds. Large SMT checks can instead depend on solver results. See the backend limits below.
-- LawLib: an optional Lean library of legal primitives inside this repository. Projects outside law use Semantica without it.
+- LawLib is optional. Its [reasoning profiles](docs/LAWLIB_REASONING.md) cover nine families with Lean proofs, model checks and certificate replay. Existing legal primitives remain available through the original import.
 
 ## Built with Semantica
 

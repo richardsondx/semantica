@@ -46,6 +46,9 @@ jobs:
           cd lean/LawLib
           lake build 2>&1 | tee /tmp/lawlib-build.log
           ! grep -q "declaration uses 'sorry'" /tmp/lawlib-build.log
+      - name: Verify optional reasoning profiles and replay proofs
+        if: matrix.python-version == '3.11'
+        run: python conformance/lawlib/check.py
       - name: Build the elaboration exporter
         run: cd lean/export && lake build semantica_export
       - name: Check every statute file against LawLib and its source text

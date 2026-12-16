@@ -86,7 +86,7 @@ The examples use Lean directly. No optional module imports a consumer.
   An explicit liberty may be left unexercised. No general institutional
   transition system or default rule for the legal meaning of “may” is assumed.
 * **Defeasible** lives in `LawLib.Reasoning.Defeasible` so the existing
-  list API can coexist. Use dense natural atom IDs in dependency order.
+  list API can coexist. Use natural atom IDs in dependency order.
   Premises must have lower IDs than the head. Compute strict closure using
   facts and strict rules only. Then evaluate defaults stratum by stratum.
   Strict conclusions take precedence. An applicable default must defeat
@@ -98,7 +98,7 @@ The examples use Lean directly. No optional module imports a consumer.
   `explain` shows the successful and unsuccessful default candidates at the
   queried stratum, including opposing rules, separately from the final status.
   It does not reconstruct a strict derivation. Path enumeration can grow
-  exponentially. Keep graphs small and IDs dense.
+  exponentially. Keep graphs small. Sparse atom IDs are supported.
 * **Temporal** uses discrete observations, half-open effective windows and
   inclusive due dates. `next` is strong, `always` is vacuous on the empty
   trace, `eventually` needs a witness and `untilStrong` needs the right

@@ -74,3 +74,12 @@ example : explain ⟨[⟨1,false⟩],[⟨7,.defaultRule,[],⟨1,true⟩⟩],[],�
 -- Payment as alternative performance avoids breach, whereas a remedy presupposes it.
 example : phase ⟨0,36,31,30,some 30,true⟩ = .fulfilled ∧
     phase ⟨0,36,31,30,none,true⟩ = .breached := by decide
+
+-- Out-of-order rules with large gaps still form a short dependency chain.
+def sparse : Defeasible.Query := ⟨[], [
+    ⟨3,.defaultRule,[⟨500000,true⟩],⟨1000000,true⟩⟩,
+    ⟨2,.defaultRule,[⟨10,true⟩],⟨500000,true⟩⟩,
+    ⟨1,.defaultRule,[],⟨10,true⟩⟩],[],⟨1000000,true⟩⟩
+example : resolve sparse = .supported := by decide
+example : resolve {sparse with rules := sparse.rules.reverse} = .supported := by decide
+example : resolve {sparse with rules := sparse.rules.take 2} = .unknown := by decide

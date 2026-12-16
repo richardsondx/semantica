@@ -78,13 +78,18 @@ def valid (q : Query) := graphOK q && (strictFacts q).all fun l =>
 def active (q : Query) (known : List Literal) (i : Nat) :=
   (applicable q.rules known).filter fun r => r.head.atom == i && r.kind != .strict
 
-def lower (q : Query) : Nat → List Literal
-  | 0 => strictFacts q
-  | i+1 =>
-    let prev := lower q i
+/-- Only default heads can extend the strict closure. Visit each such
+    stratum once, in dependency order, even when identifiers are sparse. -/
+def lower (q : Query) (limit : Nat) : List Literal :=
+  let heads := q.rules.filterMap fun r =>
+    if r.kind == .defaultRule && decide (r.head.atom < limit) then some r.head.atom else none
+  let ordered := heads.eraseDups.foldl (fun (xs : List Nat) i =>
+    let parts := xs.partition (fun x => decide (x < i))
+    parts.1 ++ i :: parts.2) []
+  ordered.foldl (fun prev i =>
     let rs := active q prev i
     prev ++ [Literal.mk i true, Literal.mk i false].filter fun g =>
-      decide (opposite g ∉ prev) && wins q.priority rs g
+      decide (opposite g ∉ prev) && wins q.priority rs g) (strictFacts q)
 
 def pool (q : Query) := active q (lower q q.goal.atom) q.goal.atom
 def check (q : Query) :=

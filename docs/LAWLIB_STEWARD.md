@@ -1,8 +1,9 @@
 # Steward record for the LawLib expansion
 
 One implementation run against 9cc9fce. The requested M0–M3 plan is the charter.
-Review branch only. No recurring lease, external services, purchases, merge,
-consumer pin changes or changes to the trusted kernel. Work is confined to
+The initial review branch was local. The follow-up authorizes publishing the
+branch and merging through a PR once all checks pass. No recurring lease,
+purchases, consumer pin changes or changes to the trusted kernel. Work is confined to
 the optional Lean package, conformance fixtures, tests, CI and documentation.
 No independent human approval or remote CI result is implied by local checks.
 
@@ -108,9 +109,19 @@ formal claim. It does not certify eligibility, a duty in Canadian law, an
 independent translation of either text, or the existing interpretation
 dependencies.
 
+## Follow-up review
+
+The original default-rule pass recursed through every integer below the
+queried atom. A three-rule chain ending at 1,000,000 now requires evaluating
+only two lower default strata. The regression covers both rule orders and
+a missing premise. The conformance runner also requires the published count
+for each profile and checks that optimized Python cannot silently skip
+proof, source or countermodel assertions. The theorem audit requires at
+least the original 38 distinct names.
+
 ## Review boundary
 
-No external spend or automatic merge. Independent maintainer review,
+No external spend or standing merge permission. Independent maintainer review,
 the consumer migration and independent bilingual review pending. The
 employment and authority examples are synthetic. The two pinned languages
 share the consumer's declared arithmetic reading. A separately reviewed

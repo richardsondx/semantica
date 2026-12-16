@@ -8,6 +8,10 @@ import subprocess
 import sys
 import tempfile
 
+# The consumer pilot imports this module before validating its own evidence.
+if not __debug__:
+    sys.exit("LawLib proof checks require Python assertions")
+
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 sys.path.insert(0, str(ROOT))

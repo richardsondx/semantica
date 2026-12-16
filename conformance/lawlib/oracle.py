@@ -86,6 +86,8 @@ def cases():
 
 
 def main():
+    if not __debug__:
+        raise SystemExit("Oracle checks require Python assertions")
     start = time.monotonic()
     subprocess.run(["lake","build","LawLib.Reasoning"], cwd=LIB, check=True)
     profiles = json.loads((HERE / "profiles.json").read_text())

@@ -1,0 +1,48 @@
+# Semantica Diff
+
+[Open the workbench](https://richardsondx.github.io/semantica/) · [Test an obligation](https://richardsondx.github.io/semantica/#lean) · [Explore permission](https://richardsondx.github.io/semantica/#lab)
+
+Try changing the order of the last two lines.
+
+```text
+Must file a report.
+If exempt, need not file a report.
+If emergency, must file a report.
+```
+
+**Diff** finds a concrete case where the obligation changes. **Debugger** explains which rules applied and which lost. **Tests** takes A as the expected decision for each row and compares B against it. Export the results to JSON or CSV. **Logic Lab** explores obligation and permission, exceptions and deadlines. **Text to Lean** lets you challenge an assertion and export a Lean file to check against LawLib.
+
+## Write a policy
+
+- Use one action across both versions. The action is a label. Names like `exempt` are independent Boolean facts. A name such as `age` in `age >= 18` represents a nonnegative integer. No background facts or correlations are inferred.
+- Write one sentence per line. Use `Must act.` or `If registered and not exempt, need not act.` Use separate rules for alternatives. Boolean and numeric conditions can mix. Use one of `< <= = >= >` and a fixed integer up to 99999999.
+- Rule priority defaults to the line's position among nonempty lines, starting at 1. Set it explicitly with a prefix like `[5]`. Higher numbers win. Opposing top rules with the same priority give a conflict. No active rule means unknown. “Need not” defeats an obligation without forbidding the action.
+- Limit each policy to eight defaults, eight conditions per line, one goal and at most 4,096 combinations. Numeric representatives start at zero, every threshold and the following integer. Each comparison is constant between consecutive representatives and beyond the last one. Counts are representative cases, not population sizes.
+- The language is a controlled subset of English. Review how each condition was interpreted. Unrestricted prose, multiple duties, arbitrary priority graphs and legal interpretation are outside this editor.
+
+## Evidence and privacy
+
+Evaluation runs in browser JavaScript. Share links put the inputs in a URL fragment. Anyone with the link can read them. Avoid sensitive data. Download edits before leaving the page.
+
+The generated Lean program asks LawLib to check the selected case and, when present, a distinguishing case. Text to Lean can generate a general theorem for a supported claim over at most four Boolean facts. Case proofs alone do not verify the browser engine or the interpretation of the text. The deontic lab uses a separate two-world KD model. The timeline uses LawLib's reporting example.
+
+Save Policy.lean in the folder containing the checkout. With elan installed, use a clean checkout of Semantica at revision d0cef3b5364d9939e5e47510924af58499b96d22 and run
+
+```sh
+cd semantica/lean/LawLib
+lake build LawLib.Reasoning
+lake env lean ../../../Policy.lean
+```
+
+## Develop and check
+
+From the repository root, run these commands with Node 20+ and elan.
+
+```sh
+node web-tests/test.mjs
+node web-tests/generate.mjs /tmp/WebChecks.lean
+(cd lean/LawLib && lake build LawLib.Reasoning && lake env lean /tmp/WebChecks.lean)
+python3 -m http.server 8080 --directory web
+```
+
+GitHub Pages serves a snapshot of the web directory from the gh-pages branch. Use relative paths for assets.

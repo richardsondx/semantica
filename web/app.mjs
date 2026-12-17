@@ -1,3 +1,4 @@
+import { disputeUI } from "./dispute.mjs";
 import {
   initial,
   validate,
@@ -28,6 +29,11 @@ const tools = {
     "Diff",
     "Semantica Diff",
     "Change a rule. See exactly which cases get a different answer.",
+  ],
+  ambiguity: [
+    "Ambiguity",
+    "Ambiguity Explorer",
+    "One clause, two readings. Find the facts that change the answer.",
   ],
   debug: [
     "Debugger",
@@ -106,8 +112,15 @@ async function copy(s) {
     $("inside").querySelector("textarea").select();
   }
 }
+const dispute = disputeUI(proof, toast);
 function read() {
   let [path, payload] = location.hash.slice(1).split("?v1=");
+  if (["ambiguity", "oxford", "rogers"].includes(path)) {
+    tab = "ambiguity";
+    dispute.restore(path, payload);
+    render();
+    return;
+  }
   const family = paths.indexOf(path);
   if (family >= 3) {
     try {
@@ -187,6 +200,7 @@ function render() {
     .join("");
   $("heading").textContent = tools[tab][1];
   $("subtitle").textContent = tools[tab][2];
+  if (tab === "ambiguity") return dispute.render();
   $("preset").innerHTML =
     tab === "lab"
       ? ""
@@ -202,6 +216,11 @@ function render() {
     `<div class="${tab === "lean" ? "" : "grid"}">${edit("a", tab === "lean" ? "Policy in English" : "Original policy")}${tab === "lean" ? "" : edit("b", "Revised policy")}</div>
  <div class="row tools"><span class="sub">One rule per line. Later rules win unless you set priorities. ${link("help", "Writing guide")}</span>
  <div class="actions">${tab === "lean" ? button("compare", "Compare a revision") : button("swap", "Swap A ⇄ B")}${button("run", { diff: "Compare rules", lean: "Translate", debug: "Trace rules", tests: "Generate tests" }[tab], "primary")}</div></div>`;
+  if (tab === "diff")
+    $("editor").insertAdjacentHTML(
+      "beforeend",
+      '<div class="actions disputeLinks">Try a comma dispute <button data-dispute="oxford">Oxford comma</button><button data-dispute="rogers">Rogers v. Bell Aliant</button></div>',
+    );
   results();
 }
 const factsHTML = (f) =>
@@ -486,6 +505,13 @@ document.addEventListener("change", (e) => {
   }
 });
 document.addEventListener("click", async (e) => {
+  if (e.target.dataset.dispute) {
+    if (tab !== "ambiguity") {
+      location.hash = e.target.dataset.dispute;
+      return;
+    }
+    return dispute.act(e.target.dataset.dispute);
+  }
   if (e.target.dataset.example !== undefined) {
     custom[state.lab] = initial(state.lab, +e.target.dataset.example);
     results();
@@ -600,6 +626,11 @@ document.addEventListener("click", async (e) => {
       await copy(code);
       break;
     case "replay":
+      if (tab === "ambiguity")
+        return dialog(
+          '<h2>Check the two readings</h2><p>This file uses the Lean standard library. With <a href="https://lean-lang.org/install/">elan installed</a>, run this in the download folder.</p><pre>lean +leanprover/lean4:v4.36.0 Policy.lean</pre><p>Check the definitions first. Lean proves the selected outputs and exactly when the readings differ, or that they always agree in this model.</p>',
+        );
+
       dialog(`<h2>Check the proof in Lean</h2><p>Install <a href="https://lean-lang.org/install/">Lean via elan</a> and download Policy.lean next to the repository. Run these commands from the download folder.</p><pre>git clone https://github.com/richardsondx/semantica
 cd semantica/lean/LawLib
 git checkout d0cef3b5364d9939e5e47510924af58499b96d22
@@ -633,16 +664,18 @@ $("share").onclick = () => {
   const base = location.href.split("#")[0] + "#";
   const portable = tab === "lab" ? shared : { ...shared, lab: 0 };
   const url =
-    tab === "lab" && state.lab >= 3
-      ? base +
-        paths[state.lab] +
-        (JSON.stringify(custom[state.lab]) ===
-        JSON.stringify(initial(state.lab))
-          ? ""
-          : "?v1=" + encodeURIComponent(JSON.stringify(custom[state.lab])))
-      : JSON.stringify(portable) === JSON.stringify(fresh(0))
-        ? base + tab
-        : base + tab + "?v1=" + encodeURIComponent(JSON.stringify(portable));
+    tab === "ambiguity"
+      ? dispute.url()
+      : tab === "lab" && state.lab >= 3
+        ? base +
+          paths[state.lab] +
+          (JSON.stringify(custom[state.lab]) ===
+          JSON.stringify(initial(state.lab))
+            ? ""
+            : "?v1=" + encodeURIComponent(JSON.stringify(custom[state.lab])))
+        : JSON.stringify(portable) === JSON.stringify(fresh(0))
+          ? base + tab
+          : base + tab + "?v1=" + encodeURIComponent(JSON.stringify(portable));
   dialog(
     `<h2>Share this experiment</h2><p>The link includes the visible policies and facts or lab settings. Anyone with it can read them. Leave out confidential information.</p><textarea id="shareurl" aria-label="Share link" readonly>${esc(url)}</textarea>${button("sharecopy", "Copy link", "primary")}`,
   );

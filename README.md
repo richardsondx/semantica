@@ -39,10 +39,20 @@ If emergency, must file a report.
 | Try a tool | What you can do |
 | --- | --- |
 | [Semantica Diff](https://richardsondx.github.io/semantica/) | Swap two rules and find the cases where a decision changes. |
+| [Ambiguity Explorer](https://richardsondx.github.io/semantica/#ambiguity) | Start from a single clause and find a case separating two readings. |
 | [Rule Debugger](https://richardsondx.github.io/semantica/#debug) | Change facts and trace which exceptions win. |
 | [Policy Test Generator](https://richardsondx.github.io/semantica/#tests) | Compare a revision against a baseline and export regression cases as JSON or CSV. |
 | [Text to Lean](https://richardsondx.github.io/semantica/#lean) | Write [controlled English rules](web/README.md#write-a-policy), challenge a claim and download Lean source. |
 | [Interactive Logic Lab](https://richardsondx.github.io/semantica/#lab) | Edit a finite model and export a proof for the selected scenario. |
+
+### Can a comma change the answer?
+
+Open the [Ambiguity Explorer](https://richardsondx.github.io/semantica/#ambiguity). Enter one clause and inspect two candidate readings. Change the facts, share a case, or download a Lean proof of exactly when the readings disagree.
+
+- **[Oxford comma](https://richardsondx.github.io/semantica/#oxford)** · Does a driver who distributes goods without packing them fall within the exemption? Compare the two groupings of a list ending from [O’Connor v. Oakhurst Dairy](https://media.ca1.uscourts.gov/pdf.opinions/16-1901P-01A.pdf).
+- **[Rogers and Bell Aliant](https://richardsondx.github.io/semantica/#rogers)** · Can a party exit a five-year term with one year of written notice? Compare months 12 and 60. The [Slaw article](https://www.slaw.ca/2007/08/22/rogers-wins-comma-contract-dispute-with-bell-aliant/) and [CRTC review](https://crtc.gc.ca/eng/archive/2007/dt2007-75.htm) explain why the French version mattered.
+
+[Seven supported constructions](web/README.md#ambiguity-explorer) include examples where different readings always agree. This experimental parser proposes hypotheses. The proof concerns the models, not which legal interpretation is correct.
 
 ### Pick a Logic Lab experiment
 

@@ -698,3 +698,43 @@ footer span {
     font-size: 12px;
   }
 }
+#clause {
+  height: 106px;
+  min-height: 86px;
+}
+.alternatives {
+  margin: 20px 0 0;
+}
+.alternatives .pill {
+  margin-top: 10px;
+}
+#outcome,
+.disputeLinks {
+  margin: 12px 0 18px;
+}
+.disputeLinks {
+  font-size: 14px;
+  color: var(--muted);
+}
+#scenario input:invalid {
+  outline: 2px solid var(--rust);
+}
+@media (max-width: 1070px) {
+  .bar {
+    padding: 12px 0;
+  }
+  nav {
+    order: 3;
+    width: 100%;
+    justify-content: center;
+  }
+}
+@media (max-width: 600px) {
+  nav {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+  }
+  nav button {
+    padding: 5px;
+  }
+}

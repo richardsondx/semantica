@@ -1,0 +1,128 @@
+[hidden] {
+  display: none !important;
+}
+.wrap {
+  width: min(940px, 92%);
+}
+.intro {
+  margin: 46px 0 26px;
+}
+h1 {
+  font-size: clamp(32px, 5vw, 58px);
+  margin: 8px 0;
+}
+.intro p {
+  margin: 5px 0;
+  font-size: 18px;
+}
+#start label,
+#review label,
+dialog label {
+  font-weight: 650;
+}
+#start,
+#review {
+  padding: 24px;
+}
+#start button:not(.primary):not(#demo),
+#choices button {
+  font-size: 13px;
+  padding: 6px 12px;
+  border-radius: 20px;
+}
+#source,
+#rules {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  margin: 16px 0;
+  height: 130px;
+  background: #fbfcfa;
+  padding: 18px;
+  line-height: 1.5;
+  font-family: inherit;
+  font-size: 19px;
+}
+#rules {
+  font-family: var(--mono);
+  font-size: 16px;
+}
+#token,
+#url {
+  width: 100%;
+  padding: 12px;
+  margin: 6px 0;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+}
+#review h2 {
+  margin-top: 6px;
+}
+#choices {
+  margin-bottom: 12px;
+}
+#choices button[aria-pressed="true"] {
+  background: var(--mint);
+}
+#status:empty,
+#problem:empty {
+  display: none;
+}
+#status,
+#problem,
+#keymsg {
+  color: var(--rust);
+  font-weight: 550;
+}
+#status {
+  margin: 16px 0;
+}
+#sharing {
+  margin-top: 12px;
+}
+aside {
+  margin: 32px 0;
+  color: var(--muted);
+  max-width: 75ch;
+}
+aside p {
+  margin: 6px 0;
+}
+.remember {
+  display: block;
+  margin: 12px 0;
+}
+small {
+  color: var(--muted);
+}
+#output,
+#review {
+  scroll-margin-top: 20px;
+}
+pre {
+  overflow: auto;
+}
+@media (max-width: 650px) {
+  #start,
+  #review {
+    padding: 15px;
+  }
+  .bar {
+    padding: 12px 0;
+  }
+  .bar .actions a {
+    display: none;
+  }
+  #source,
+  #rules {
+    height: 170px;
+  }
+  .intro {
+    margin: 25px 0 20px;
+  }
+  #start .actions {
+    gap: 6px;
+  }
+  #start .row:last-child button {
+    width: 100%;
+  }
+}

@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Semantica · Rule Interpreter</title>
+    <link rel="icon" href="/mark.svg" />
+    <link rel="stylesheet" href="/style.css" />
+    <link rel="stylesheet" href="/interpreter.css" />
+    <script type="module" src="/main.mjs"></script>
+  </head>
+  <body>
+    <header>
+      <div class="bar wrap">
+        <a class="logo" href="/"><img src="/mark.svg" alt="" />semantica</a>
+        <div class="actions">
+          <a href="https://richardsondx.github.io/semantica/">All tools ↗</a
+          ><button id="settings">OpenAI key</button>
+        </div>
+      </div>
+    </header>
+    <main class="wrap">
+      <div class="intro">
+        <div>
+          <div class="kicker">Rule interpreter &nbsp; / &nbsp; Beta</div>
+          <h1>What does the rule allow?</h1>
+          <p>
+            Start with everyday language. Review the proposed rules, then change
+            the facts.
+          </p>
+        </div>
+      </div>
+      <section class="panel" id="start">
+        <div class="row">
+          <label for="source">Original wording</label>
+          <div class="actions">
+            <button id="ontario">Ontario</button
+            ><button id="entry">Entry conflict</button
+            ><button id="pass">Only if</button>
+          </div>
+        </div>
+        <textarea
+          id="source"
+          maxlength="1600"
+          placeholder="Describe a permission, duty or prohibition in your own words."
+        ></textarea>
+        <div class="row">
+          <small
+            >Interpret sends this text to OpenAI via Semantica.<br />GPT-4.1
+            mini · Your API charges apply.</small
+          >
+          <div class="actions">
+            <button id="demo">Try example free</button
+            ><button id="run" class="primary">Interpret with OpenAI →</button>
+          </div>
+        </div>
+      </section>
+      <p id="status" role="status"></p>
+      <section id="review" hidden class="panel">
+        <div class="kicker" id="origin"></div>
+        <h2>Check the proposed wording</h2>
+        <p id="note"></p>
+        <div id="choices" class="actions"></div>
+        <label for="rules">Editable rules</label
+        ><textarea id="rules" maxlength="800"></textarea>
+        <div class="row">
+          <small
+            >Check every condition and exception. Testing runs locally.</small
+          ><button id="test" class="primary">Test these rules ↓</button>
+        </div>
+        <p id="problem" role="status"></p>
+      </section>
+      <section id="output"></section>
+      <div id="sharing" hidden>
+        <button id="share">Copy experiment link</button
+        ><small>
+          Includes reviewed rules and facts only. Anyone with the link can read
+          them.</small
+        ><input readonly hidden id="url" aria-label="Experiment URL" />
+      </div>
+      <aside>
+        <h3>What can I test?</h3>
+        <p>
+          Try up to six rules about one person and action. Each condition
+          becomes a yes/no switch or a supported age comparison. Review any
+          assumptions before testing.
+        </p>
+        <p>
+          Lean checks the consequences of the rules you accept. It cannot verify
+          that a translation captures your intent.
+        </p>
+      </aside>
+      <footer>
+        <a href="https://github.com/richardsondx/semantica">Source ↗</a
+        ><a href="https://platform.openai.com/api-keys">Get an OpenAI key ↗</a>
+      </footer>
+    </main>
+    <dialog id="keys" aria-labelledby="keytitle">
+      <div class="row">
+        <h2 id="keytitle">Your OpenAI key</h2>
+        <button id="close" aria-label="Close">×</button>
+      </div>
+      <p>
+        Semantica’s server encrypts your key and returns it as a browser cookie.
+        It decrypts the key to send your text to OpenAI. No key database.
+      </p>
+      <label for="token">API key</label
+      ><input
+        type="password"
+        autocomplete="off"
+        id="token"
+        placeholder="sk-…"
+        maxlength="503"
+        spellcheck="false"
+      />
+      <label class="remember"
+        ><input type="checkbox" id="remember" /> Remember on this browser for 7
+        days</label
+      >
+      <small
+        >Otherwise the cookie lasts for this browser session, up to 12 hours.
+        Anyone using this browser can spend your quota. Use a restricted key on
+        a trusted device. Avoid sensitive text.</small
+      >
+      <p>
+        <a
+          href="https://platform.openai.com/api-keys"
+          target="_blank"
+          rel="noreferrer"
+          >Create or revoke a key ↗</a
+        >
+      </p>
+      <p id="keymsg" role="status"></p>
+      <div class="row">
+        <button id="forget">Forget key</button
+        ><button class="primary" id="save">Save key</button>
+      </div>
+    </dialog>
+  </body>
+</html>

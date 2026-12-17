@@ -1,3 +1,4 @@
+import { clausePath, presetState } from "./links.mjs";
 import { samples, discover, factsFor, exportProof } from "./ambiguity.mjs";
 const esc = (x) =>
   String(x)
@@ -18,24 +19,41 @@ export function disputeUI(proof, toast) {
   function restore(path, payload) {
     const key = path === "rogers" ? "rogers" : "oxford";
     state = blank(key);
-    if (!payload) return;
     try {
+      if (!payload) {
+        if (path !== "ambiguity") state = presetState(path);
+        return;
+      }
+
       if (payload.length > 12000) throw Error();
       const { raw, facts } = JSON.parse(decodeURIComponent(payload));
-      state = { raw, facts: factsFor(discover(raw), facts) };
+      if (typeof raw !== "string" || raw.length > 800) throw Error();
+      state = {
+        raw,
+        facts: facts === null ? null : factsFor(discover(raw), facts),
+      };
     } catch {
       toast("Invalid experiment link. Showing the default example.");
     }
   }
   function url() {
-    const base = location.href.split("#")[0] + "#";
-    for (const k of ["oxford", "rogers"])
-      if (
-        state.raw === samples[k][1] &&
-        JSON.stringify(state.facts) === JSON.stringify(factsFor(model))
-      )
-        return base + k;
-    return base + "ambiguity?v1=" + encodeURIComponent(JSON.stringify(state));
+    return clausePath(state);
+  }
+  function summary() {
+    const key = Object.keys(samples).find((k) => samples[k][1] === state.raw);
+    const title = key ? samples[key][0] : "Custom clause";
+    if (!model) return title;
+    const f = state.facts;
+    const description =
+      model.kind === "timing"
+        ? "Notice month " +
+          f.notice +
+          " · Exit month " +
+          f.end +
+          " · " +
+          (f.written ? "Written notice" : "No written notice")
+        : model.fields.filter((k) => f[k]).join(" + ") || "All facts off";
+    return title + " · " + description;
   }
   function render() {
     $("preset").innerHTML =
@@ -219,5 +237,5 @@ export function disputeUI(proof, toast) {
     analyze();
     if (k.startsWith("row")) $("output").scrollIntoView();
   }
-  return { render, restore, url, act };
+  return { render, restore, url, act, summary };
 }

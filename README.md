@@ -37,7 +37,9 @@ An invalid frame or a distribution with zero total weight produces a rejection c
 
 ## Evidence and privacy
 
-Evaluation runs in browser JavaScript. Share links put the inputs in a URL fragment. Anyone with the link can read them. Avoid sensitive data. Download edits before leaving the page.
+Evaluation runs in browser JavaScript. Share links put the inputs in a URL fragment. Anyone with the link can read them. Avoid sensitive data. Use **Share → Copy link** to send an editable snapshot. For example, [Rogers at month 36](https://richardsondx.github.io/semantica/#rogers/0/36/1) records notice at month 0, exit at month 36 and written notice on. Recipients can change the facts and send a new link. A link does not expire when you delete a draft. It cannot be revoked, and future versions of the evaluator may interpret inputs differently.
+
+Use **Drafts → Save draft** to save a named example in local browser storage for seven days. Open or remove a draft on the same browser profile. Saving under the same name replaces the draft after confirmation and restarts its seven days. Expired drafts are cleared on the next visit or draft access. Browser storage can be blocked or cleared earlier. Drafts do not sync across devices.
 
 The generated Lean program asks LawLib to check the selected case and, when present, a distinguishing case. Text to Lean can generate a general theorem for a supported claim over at most four Boolean facts. Case proofs alone do not verify the browser engine or the interpretation of the text. The deontic lab uses a separate two-world KD model. The timeline uses LawLib's reporting example.
 

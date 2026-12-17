@@ -1,3 +1,4 @@
+import { encode, decode, drafts, saveDraft, forget } from "./links.mjs";
 import { disputeUI } from "./dispute.mjs";
 import {
   initial,
@@ -88,6 +89,7 @@ function toast(s) {
   timeout = setTimeout(() => ($("toast").textContent = ""), 3000);
 }
 function dialog(html) {
+  $("inside").onclick = null;
   $("inside").innerHTML = html;
   $("modal").showModal();
 }
@@ -113,9 +115,34 @@ async function copy(s) {
   }
 }
 const dispute = disputeUI(proof, toast);
-function read() {
-  let [path, payload] = location.hash.slice(1).split("?v1=");
-  if (["ambiguity", "oxford", "rogers"].includes(path)) {
+function read(fragment = location.hash.slice(1)) {
+  page = 0;
+  showOnly = false;
+  const token = fragment.match(/^([a-z]+)\/v2\/(.*)$/);
+
+  let [path, payload] = fragment.split("?v1=");
+  if (token) {
+    try {
+      path = token[1];
+      let data = decode(token[2]);
+      if (path !== "ambiguity" && paths.indexOf(path) < 3) {
+        if (!Object.hasOwn(tools, path)) throw Error();
+        page =
+          Number.isInteger(data.page) && data.page >= 0 && data.page <= 204
+            ? data.page
+            : 0;
+        showOnly = data.changes === true;
+        data = { ...fresh(0), ...data };
+      }
+      payload = encodeURIComponent(JSON.stringify(data));
+    } catch {
+      toast("Invalid snapshot. Showing the default example.");
+      path = "diff";
+      payload = null;
+      state = fresh(0);
+    }
+  }
+  if (path === "ambiguity" || /^(oxford|rogers|case)(\/|$)/.test(path)) {
     tab = "ambiguity";
     dispute.restore(path, payload);
     render();
@@ -367,6 +394,7 @@ function results() {
       "</p></div>";
     return;
   }
+  if (page * 20 >= (showOnly ? model.diff : model.rows).length) page = 0;
   const m = model,
     d = m.diff.length,
     n = m.rows.length,
@@ -645,40 +673,123 @@ lake env lean ../../../Policy.lean</pre><p>Success means Lean accepted the speci
     }
   }
 });
-$("share").onclick = () => {
-  const shared =
+function snapshot() {
+  if (tab === "ambiguity") return dispute.url();
+  if (tab === "lab" && state.lab >= 3) {
+    const lab = state.lab;
+    return (
+      paths[lab] +
+      (JSON.stringify(custom[lab]) === JSON.stringify(initial(lab))
+        ? ""
+        : "/v2/" + encode(custom[lab]))
+    );
+  }
+  const data = {};
+  const fields =
     tab === "lean"
-      ? { ...state, b: state.a }
-      : tab === "lab" && state.lab !== 2
-        ? {
-            ...fresh(0),
-            lab: state.lab,
-            allow: state.allow,
-            skip: state.skip,
-            done: state.done,
-            day: state.day,
-            filing: state.filing,
-            cure: state.cure,
-          }
-        : state;
-  const base = location.href.split("#")[0] + "#";
-  const portable = tab === "lab" ? shared : { ...shared, lab: 0 };
-  const url =
-    tab === "ambiguity"
-      ? dispute.url()
-      : tab === "lab" && state.lab >= 3
-        ? base +
-          paths[state.lab] +
-          (JSON.stringify(custom[state.lab]) ===
-          JSON.stringify(initial(state.lab))
-            ? ""
-            : "?v1=" + encodeURIComponent(JSON.stringify(custom[state.lab])))
-        : JSON.stringify(portable) === JSON.stringify(fresh(0))
-          ? base + tab
-          : base + tab + "?v1=" + encodeURIComponent(JSON.stringify(portable));
-  dialog(
-    `<h2>Share this experiment</h2><p>The link includes the visible policies and facts or lab settings. Anyone with it can read them. Leave out confidential information.</p><textarea id="shareurl" aria-label="Share link" readonly>${esc(url)}</textarea>${button("sharecopy", "Copy link", "primary")}`,
-  );
+      ? ["a", "facts", "claim", "positive", "expect"]
+      : tab === "lab" && state.lab === 0
+        ? ["allow", "skip", "done"]
+        : tab === "lab" && state.lab === 1
+          ? ["lab", "day", "filing", "cure"]
+          : [
+              "a",
+              "b",
+              ...(tab === "lab"
+                ? ["lab", "facts"]
+                : tab === "debug"
+                  ? ["facts"]
+                  : []),
+            ];
+  const def = fresh(0);
+  for (const k of fields) if (state[k] !== def[k]) data[k] = state[k];
+  if (fields.includes("a")) data.i = state.i;
+  if (tab === "diff" || tab === "tests") {
+    if (page) data.page = page;
+    if (showOnly) data.changes = true;
+  }
+  // Keep both rule versions self-contained even if a future example changes.
+  if (fields.includes("a")) {
+    data.a = state.a;
+    data.b = tab === "lean" ? state.a : state.b;
+  }
+  return tab + (Object.keys(data).length ? "/v2/" + encode(data) : "");
+}
+function caption() {
+  if (tab === "ambiguity") return dispute.summary();
+  if (tab === "lab") return tools.lab[1] + " · " + paths[state.lab];
+  const name =
+    state.a === examples[state.i][1] &&
+    (tab === "lean" || state.b === examples[state.i][2])
+      ? examples[state.i][0]
+      : "Custom policy";
+  return tools[tab][1] + " · " + name;
+}
+function showDrafts() {
+  try {
+    const list = drafts(localStorage);
+    const title = caption().slice(0, 80);
+    const invalid = document.querySelector(
+      "#scenario input:invalid,.inputs input:invalid",
+    );
+    dialog(`<h2>My drafts</h2><p>Saved in this browser for 7 days. Clearing site data removes them. Shared links work independently.</p>
+  <form id="saveDraft"><label for="draftName">Draft name</label><input id="draftName" maxlength="80" required value="${esc(title)}"><button class="primary" ${invalid ? "disabled" : ""}>Save draft</button></form>
+  <p id="draftStatus" role="status">${invalid ? "Correct the invalid input before saving." : ""}</p>
+  ${list.map((d, i) => `<div class="draftRow"><span><b>${esc(d.name)}</b><br><small>Until ${esc(new Date(d.expires).toLocaleString())}</small></span><button data-open="${i}">Open</button><button data-delete="${i}">Remove</button></div>`).join("")}`);
+    $("saveDraft").onsubmit = (e) => {
+      e.preventDefault();
+      const name = $("draftName").value.trim();
+      if (!name) return;
+      try {
+        if (
+          drafts(localStorage).some((d) => d.name === name) &&
+          !confirm("Replace the saved draft named " + name + "?")
+        )
+          return;
+        saveDraft(localStorage, name, snapshot());
+        $("modal").close();
+        toast("Draft saved for 7 days");
+      } catch {
+        $("draftStatus").textContent =
+          "Unable to save. Check available browser storage.";
+      }
+    };
+    $("inside").onclick = (e) => {
+      const { open, delete: del } = e.target.dataset;
+      if (open !== undefined) {
+        const d = list[+open];
+        if (d.expires <= Date.now()) return showDrafts();
+        $("modal").close();
+        read(d.path);
+        history.replaceState(null, "", "#" + tab);
+        window.scrollTo(0, 0);
+      }
+      if (
+        del !== undefined &&
+        confirm("Remove this draft from this browser?")
+      ) {
+        forget(localStorage, list[+del].name);
+        showDrafts();
+      }
+    };
+  } catch {
+    dialog(
+      "<h2>Drafts unavailable</h2><p>Browser storage is unavailable. Use Share to copy a link instead.</p>",
+    );
+  }
+}
+$("drafts").onclick = showDrafts;
+$("share").onclick = () => {
+  const url = location.href.split("#")[0] + "#" + snapshot();
+  dialog(`<h2>Share this example</h2><p class="shareSummary">${esc(caption())}</p>
+ <p>Anyone with this link can open and edit a copy. Later changes stay separate. The inputs are in the link, so leave out confidential information.</p>
+ <textarea id="shareurl" aria-label="Share link" readonly>${esc(url)}</textarea>
+ ${url.length > 2000 ? "<p>This long link may be cut off by some apps. Test it after copying.</p>" : ""}
+ <div class="actions">${button("sharecopy", "Copy link", "primary")}<a class="btn" target="_blank" rel="noopener noreferrer" href="${esc(url)}">Open preview ↗</a></div>`);
+  $("shareurl").onclick = (e) => e.target.select();
 };
-window.addEventListener("hashchange", read);
+try {
+  drafts(localStorage);
+} catch {}
+window.addEventListener("hashchange", () => read());
 read();

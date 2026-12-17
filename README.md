@@ -22,6 +22,8 @@ Semantica is an open, extensible framework for connecting natural language to fo
 
 ## Try Semantica
 
+**[Try an English sentence](https://richardsondx.github.io/semantica/#case/ontario)** — “If you live in Ontario you can eat chocolate.” Select **No**. The sentence gives no decision outside Ontario. Compare that with an explicit restriction, edit the rule, or download a Lean proof. The reader supports [specific sentence forms and an optional local OpenAI helper](web/README.md#english-sentences).
+
 **[Test a regulatory rule in your browser](https://richardsondx.github.io/semantica/#lean)**. No installation or account is needed to experiment.
 
 Can an exemption always excuse an organization from filing a report? The example starts with three rules.

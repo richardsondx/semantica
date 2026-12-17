@@ -1,3 +1,4 @@
+import { interpret, ontario } from "./english.mjs";
 import { encode, decode, drafts, saveDraft, forget } from "./links.mjs";
 import { disputeUI } from "./dispute.mjs";
 import {
@@ -29,12 +30,12 @@ const tools = {
   diff: [
     "Diff",
     "Semantica Diff",
-    "Change a rule. See exactly which cases get a different answer.",
+    "Compare two sets of rules about the same duty.",
   ],
   ambiguity: [
     "Ambiguity",
     "Ambiguity Explorer",
-    "One clause, two readings. Find the facts that change the answer.",
+    "Match a rule template or explore a comma dispute.",
   ],
   debug: [
     "Debugger",
@@ -209,6 +210,13 @@ function read(fragment = location.hash.slice(1)) {
   }
   render();
 }
+function openSentence(raw) {
+  tab = "ambiguity";
+  history.pushState(null, "", raw === ontario ? "#case/ontario" : "#ambiguity");
+  dispute.openText(raw);
+  render();
+  window.scrollTo(0, 0);
+}
 function go(t) {
   history.pushState(null, "", "#" + (t === "lab" ? paths[state.lab] : t));
   tab = t;
@@ -240,8 +248,10 @@ function render() {
   const edit = (k, title) =>
     `<div class="edit"><div class="row"><label for="${k}"><span class="tag ${k}">${k}</span>${title}</label>${k === "b" ? link("clone", "Copy A into B") : link("blank", "Start blank")}</div><textarea spellcheck="false" autocapitalize="off" maxlength="1800" id="${k}" placeholder="Must file a report.&#10;If exempt, need not file a report.">${esc(state[k])}</textarea></div>`;
   $("editor").innerHTML =
-    `<div class="${tab === "lean" ? "" : "grid"}">${edit("a", tab === "lean" ? "Policy in English" : "Original policy")}${tab === "lean" ? "" : edit("b", "Revised policy")}</div>
- <div class="row tools"><span class="sub">One rule per line. Later rules win unless you set priorities. ${link("help", "Writing guide")}</span>
+    `<div class="row readerEntry"><div><b>Want to test an if–then rule?</b><p class="sub">Try “If you live in Ontario you can eat chocolate.”</p></div>${button("english", "Try a rule template →")}</div>
+    <div class="ruleHint">Use one rule per line, like <code>Must file a report.</code> or <code>If exempt, need not file a report.</code></div>
+    <div class="${tab === "lean" ? "" : "grid"}">${edit("a", tab === "lean" ? "Policy in English" : "Original policy")}${tab === "lean" ? "" : edit("b", "Revised policy")}</div>
+ <div class="row tools"><span class="sub">Later rules win unless you set priorities. ${link("help", "Writing guide")}</span>
  <div class="actions">${tab === "lean" ? button("compare", "Compare a revision") : button("swap", "Swap A ⇄ B")}${button("run", { diff: "Compare rules", lean: "Translate", debug: "Trace rules", tests: "Generate tests" }[tab], "primary")}</div></div>`;
   if (tab === "diff")
     $("editor").insertAdjacentHTML(
@@ -385,13 +395,36 @@ function results() {
     model = analyze(state.a, tab === "lean" ? state.a : state.b);
   } catch (e) {
     model = null;
+    const side = e.message.startsWith("Revision") ? "b" : "a";
+    const index = Number(e.message.match(/line (\d+)/)?.[1] || 1);
+    const current = state[side].split("\n")[index - 1] || "";
+    const proposed = interpret(current);
+    const target =
+      tab === "lean" ? "Rule" : side === "a" ? "Original" : "Revision";
+    const line = target + " · line " + index;
+    const suggestion =
+      proposed?.kind === "conditional"
+        ? "This looks like a conditional rule. Open it to test both cases."
+        : proposed?.kind === "ruleset"
+          ? "Open the rules together to test for conflicts."
+          : proposed
+            ? "Try setting a cutoff in the rule templates."
+            : "Use one action throughout both policies. You can also check a single line against the rule templates.";
     el.innerHTML =
       (tab === "lab" ? labHTML(state) : "") +
-      '<div class="panel" role="alert"><h3>' +
-      esc(e.message) +
-      "</h3><p>Try “If age &gt;= 18 and registered, must vote.” " +
-      link("help", "See grammar") +
-      "</p></div>";
+      `<section class="panel guidance" role="status"><h2>${esc(proposed ? line + " · " + (proposed.modal || (proposed.kind === "ruleset" ? "Multiple rules" : "Needs a definition")) : e.message)}</h2><p>${suggestion}</p><div class="actions">${button("inspect-line", "Open line " + index + " in rule templates", "primary")}${button("select-line", "Edit this line")}${link("help", "See examples")}</div></section>`;
+    el.querySelector('[data-do="inspect-line"]').onclick = () =>
+      openSentence(current);
+    el.querySelector('[data-do="select-line"]').onclick = () => {
+      const t = $(side);
+      if (!t) return;
+      const start = t.value
+        .split("\n")
+        .slice(0, index - 1)
+        .reduce((n, x) => n + x.length + 1, 0);
+      t.focus();
+      t.setSelectionRange(start, start + current.length);
+    };
     return;
   }
   if (page * 20 >= (showOnly ? model.diff : model.rows).length) page = 0;
@@ -561,6 +594,8 @@ document.addEventListener("click", async (e) => {
     return;
   }
   switch (action) {
+    case "english":
+      return openSentence(ontario);
     case "witness":
       state.facts = { ...claimHTML(model).check.witness.facts };
       results();

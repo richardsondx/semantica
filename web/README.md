@@ -10,7 +10,7 @@ If exempt, need not file a report.
 If emergency, must file a report.
 ```
 
-**Diff** finds a concrete case where the obligation changes. **Debugger** explains which rules applied and which lost. **Tests** takes A as the expected decision for each row and compares B against it. Export the results to JSON or CSV. **Logic Lab** explores obligation and permission, exceptions and deadlines. **Text to Lean** lets you challenge an assertion and export a Lean file to check against LawLib.
+**Diff** finds a concrete case where the obligation changes. **Debugger** explains which rules applied and which lost. **Tests** takes A as the expected decision for each row and compares B against it. Export the results to JSON or CSV. **Logic Lab** includes nine reasoning families. **Text to Lean** lets you challenge an assertion and export a Lean file to check against LawLib.
 
 ## Write a policy
 
@@ -19,6 +19,21 @@ If emergency, must file a report.
 - Rule priority defaults to the line's position among nonempty lines, starting at 1. Set it explicitly with a prefix like `[5]`. Higher numbers win. Opposing top rules with the same priority give a conflict. No active rule means unknown. “Need not” defeats an obligation without forbidding the action.
 - Limit each policy to eight defaults, eight conditions per line, one goal and at most 4,096 combinations. Numeric representatives start at zero, every threshold and the following integer. Each comparison is constant between consecutive representatives and beyond the last one. Counts are representative cases, not population sizes.
 - The language is a controlled subset of English. Review how each condition was interpreted. Unrestricted prose, multiple duties, arbitrary priority graphs and legal interpretation are outside this editor.
+
+## Customize a Logic Lab experiment
+
+Choose either preset to load it, then edit the examples in place. The labels describe your scenario. The switches, numbers and relations determine the logic. **Share** captures the selected experiment. **Download .lean** saves the exact model and statement.
+
+| Family | Editable model |
+| --- | --- |
+| [Causal](https://richardsondx.github.io/semantica/#causal) | Define any two-input Boolean truth table and flip one independent input. |
+| [Modal](https://richardsondx.github.io/semantica/#modal) | Set all nine links between three worlds, choose a starting point and select K, T, S4, S5 or KD45. |
+| [Epistemic](https://richardsondx.github.io/semantica/#epistemic) | Give one observer groups of indistinguishable worlds for knowledge or a common set of plausible worlds for belief. |
+| [Counterfactual](https://richardsondx.github.io/semantica/#counterfactual) | Rank three alternatives. All closest matching alternatives must satisfy the outcome. An empty selection gives no answer. |
+| [Spatial](https://richardsondx.github.io/semantica/#spatial) | Set the location and size of two closed rectangles in one coordinate system. |
+| [Probabilistic](https://richardsondx.github.io/semantica/#probabilistic) | Set three nonnegative integer weights and an inclusive percentage threshold. Rounded display values do not affect the result. |
+
+An invalid frame or a distribution with zero total weight produces a rejection check. For valid, determinate scenarios the exported theorem uses LawLib's checker correctness theorem to prove or refute the corresponding proposition.
 
 ## Evidence and privacy
 

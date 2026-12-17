@@ -5,8 +5,6 @@
 
 **Verify what you mean.**
 
-[Try Semantica Diff](https://richardsondx.github.io/semantica/) · [Test a rule and export Lean](https://richardsondx.github.io/semantica/#lean) · [Explore the Logic Lab](https://richardsondx.github.io/semantica/#lab)
-
 [![ci](https://github.com/richardsondx/semantica/actions/workflows/ci.yml/badge.svg)](https://github.com/richardsondx/semantica/actions/workflows/ci.yml)
 [![certificates](https://github.com/richardsondx/semantica/actions/workflows/verify-certificates.yml/badge.svg)](https://github.com/richardsondx/semantica/actions/workflows/verify-certificates.yml)
 [![license](https://img.shields.io/github/license/richardsondx/semantica?color=111111&labelColor=111111)](LICENSE)
@@ -21,6 +19,39 @@ Semantica is an open, extensible framework for connecting natural language to fo
 **Meaning should be verifiable.** A lawyer, an AI or a court can propose a reading. Another reader can inspect the premises, test a rival interpretation and produce a concrete case where the two disagree.
 
 **[1,000 formal comparisons](#can-semantica-check-unseen-formal-rules) · [LawLib](#optional-lawlib-reasoning) · [Benchmark results](#benchmark-results) · [Quickstart](#quickstart) · [Worked example](#a-worked-example-end-to-end) · [Verification limits](#the-theoretical-limit)**
+
+## Try Semantica
+
+**[Test a regulatory rule in your browser](https://richardsondx.github.io/semantica/#lean)**. No installation or account is needed to experiment.
+
+Can an exemption always excuse an organization from filing a report? The example starts with three rules.
+
+```text
+Must file a report.
+If exempt, need not file a report.
+If emergency, must file a report.
+```
+
+1. In **Test a claim**, leave “If exempt is true” and “Excused” selected. Choose **Inspect these facts**. The organization is exempt, but there is an emergency. The last rule has higher priority, so the report is required.
+2. Change the claim to “If emergency is true” and “Required”. The browser checks both values of the exemption flag. Edit the rules to test your own assumptions.
+3. Choose **Download .lean** and [check the exported theorem locally](web/README.md#evidence-and-privacy). Use **Share** to send someone the same experiment. Anyone with the link can read its inputs.
+
+| Try a tool | What you can do |
+| --- | --- |
+| [Semantica Diff](https://richardsondx.github.io/semantica/) | Swap two rules and find the cases where a decision changes. |
+| [Rule Debugger](https://richardsondx.github.io/semantica/#debug) | Change facts and trace which exceptions win. |
+| [Policy Test Generator](https://richardsondx.github.io/semantica/#tests) | Compare a revision against a baseline and export regression cases as JSON or CSV. |
+| [Text to Lean](https://richardsondx.github.io/semantica/#lean) | Write [controlled English rules](web/README.md#write-a-policy), challenge a claim and download Lean source. |
+| [Interactive Logic Lab](https://richardsondx.github.io/semantica/#lab) | Edit a finite model and export a proof for the selected scenario. |
+
+### Pick a Logic Lab experiment
+
+- **Rules and time** · [Must an agent act, or may it act?](https://richardsondx.github.io/semantica/#lab) · [Which exception wins?](https://richardsondx.github.io/semantica/#exceptions) · [Does a remedy erase a breach?](https://richardsondx.github.io/semantica/#deadlines)
+- **Cause and alternatives** · [Would flipping one input change the outcome?](https://richardsondx.github.io/semantica/#causal) · [What if the closest alternatives disagree?](https://richardsondx.github.io/semantica/#counterfactual)
+- **Worlds and information** · [Is the claim possible or necessary?](https://richardsondx.github.io/semantica/#modal) · [Can an agent believe something false?](https://richardsondx.github.io/semantica/#epistemic)
+- **Space and probability** · [Does the building fit inside the lot?](https://richardsondx.github.io/semantica/#spatial) · [Does the event meet the threshold?](https://richardsondx.github.io/semantica/#probabilistic)
+
+The browser evaluates the model in JavaScript. Lean checks the exported statement when you run it. A proof applies to the encoded assumptions. Whether they capture the intended regulation still needs review.
 
 ![Lean Canadian Law organizes legislation. Semantica compares formal interpretations and finds cases where they disagree.](docs/social/00-comparison.png)
 

@@ -1,4 +1,13 @@
 import {
+  initial,
+  validate,
+  evaluate,
+  paths,
+  editor,
+  answer,
+} from "./experiments.mjs";
+let custom = {};
+import {
   examples,
   labels,
   analyze,
@@ -33,7 +42,7 @@ const tools = {
   lab: [
     "Logic Lab",
     "Interactive Logic Lab",
-    "Try a small model, change one fact, then inspect its Lean statement.",
+    "Choose a question, edit the example, then share it or download a Lean proof.",
   ],
   lean: [
     "Text to Lean",
@@ -99,6 +108,23 @@ async function copy(s) {
 }
 function read() {
   let [path, payload] = location.hash.slice(1).split("?v1=");
+  const family = paths.indexOf(path);
+  if (family >= 3) {
+    try {
+      if (payload && payload.length > 12000) throw Error();
+      custom[family] = payload
+        ? validate(family, JSON.parse(decodeURIComponent(payload)))
+        : initial(family);
+    } catch {
+      custom[family] = initial(family);
+      toast("Invalid link. Showing the default model.");
+    }
+    state.lab = family;
+    tab = "lab";
+    render();
+    return;
+  }
+  if (path === "lab") state.lab = 0;
   if (path === "exceptions") {
     state = fresh(0);
     state.lab = 2;
@@ -144,7 +170,7 @@ function read() {
   render();
 }
 function go(t) {
-  history.pushState(null, "", "#" + t);
+  history.pushState(null, "", "#" + (t === "lab" ? paths[state.lab] : t));
   tab = t;
   page = 0;
   showOnly = false;
@@ -296,6 +322,15 @@ function claimHTML(m) {
 }
 function results() {
   const el = $("output");
+  $("share").disabled = false;
+  if (tab === "lab" && state.lab >= 3) {
+    el.innerHTML = editor(
+      state.lab,
+      (custom[state.lab] ??= initial(state.lab)),
+    );
+    refreshExperiment();
+    return;
+  }
   if (tab === "lab" && state.lab !== 2) {
     el.innerHTML = labHTML(state) + proof(labLean(state));
     return;
@@ -305,6 +340,7 @@ function results() {
   } catch (e) {
     model = null;
     el.innerHTML =
+      (tab === "lab" ? labHTML(state) : "") +
       '<div class="panel" role="alert"><h3>' +
       esc(e.message) +
       "</h3><p>Try “If age &gt;= 18 and registered, must vote.” " +
@@ -373,7 +409,46 @@ function reset(i) {
   showOnly = false;
   render();
 }
+function refreshExperiment() {
+  const id = state.lab;
+  const controls = [...document.querySelectorAll("[data-key]")];
+  const data = Object.fromEntries(
+    controls.map((t) => [
+      t.dataset.key,
+      t.type === "checkbox"
+        ? t.checked
+        : t.type === "text"
+          ? t.value
+          : Number(t.value),
+    ]),
+  );
+  let result;
+  try {
+    if (controls.some((t) => !t.checkValidity())) throw Error();
+    custom[id] = validate(id, { ...custom[id], ...data });
+    result = evaluate(id, custom[id]);
+  } catch {
+    $("answer").textContent =
+      "Check the highlighted values. Use whole numbers in range and plain text labels.";
+    $("share").disabled = $("exportLab").disabled = true;
+    $("labProof").innerHTML = "";
+    return;
+  }
+  $("share").disabled = $("exportLab").disabled = false;
+  $("answer").innerHTML = answer(id, result);
+  $("labProof").innerHTML = proof(
+    result.code,
+    !!$("labProof").querySelector("details[open]"),
+  );
+}
 document.addEventListener("input", (e) => {
+  if (e.target.dataset.key) {
+    if (e.target.dataset.key === "mode") {
+      custom[state.lab].mode = +e.target.value;
+      results();
+    } else refreshExperiment();
+    return;
+  }
   const t = e.target;
   if (t.id === "a" || t.id === "b") {
     state[t.id] = t.value;
@@ -411,6 +486,11 @@ document.addEventListener("change", (e) => {
   }
 });
 document.addEventListener("click", async (e) => {
+  if (e.target.dataset.example !== undefined) {
+    custom[state.lab] = initial(state.lab, +e.target.dataset.example);
+    results();
+    return;
+  }
   const action = e.target.closest("[data-do]")?.dataset.do;
   if (!action) return;
   if (action.startsWith("go-")) return go(action.slice(3));
@@ -422,6 +502,7 @@ document.addEventListener("click", async (e) => {
   }
   if (action.startsWith("lab-")) {
     state.lab = +action.slice(4);
+    history.replaceState(null, "", "#" + paths[state.lab]);
     render();
     return;
   }
@@ -550,10 +631,18 @@ $("share").onclick = () => {
           }
         : state;
   const base = location.href.split("#")[0] + "#";
+  const portable = tab === "lab" ? shared : { ...shared, lab: 0 };
   const url =
-    JSON.stringify(shared) === JSON.stringify(fresh(0))
-      ? base + tab
-      : base + tab + "?v1=" + encodeURIComponent(JSON.stringify(shared));
+    tab === "lab" && state.lab >= 3
+      ? base +
+        paths[state.lab] +
+        (JSON.stringify(custom[state.lab]) ===
+        JSON.stringify(initial(state.lab))
+          ? ""
+          : "?v1=" + encodeURIComponent(JSON.stringify(custom[state.lab])))
+      : JSON.stringify(portable) === JSON.stringify(fresh(0))
+        ? base + tab
+        : base + tab + "?v1=" + encodeURIComponent(JSON.stringify(portable));
   dialog(
     `<h2>Share this experiment</h2><p>The link includes the visible policies and facts or lab settings. Anyone with it can read them. Leave out confidential information.</p><textarea id="shareurl" aria-label="Share link" readonly>${esc(url)}</textarea>${button("sharecopy", "Copy link", "primary")}`,
   );

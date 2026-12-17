@@ -1,0 +1,33 @@
+import { evaluate, initial, paths, validate } from "../web/experiments.mjs";
+import assert from "node:assert/strict";
+export const checks = [];
+function test(id, patch, want, valid = true, example = 0) {
+  const state = validate(id, { ...initial(id, example), ...patch });
+  const result = evaluate(id, state);
+  assert.equal(result.test, want, paths[id]);
+  assert.equal(result.valid, valid);
+  checks.push(result.code);
+}
+test(3, {}, false);
+test(3, { y: false }, true);
+test(3, {}, true, true, 1);
+test(4, {}, true);
+test(4, {}, false, true, 1);
+test(4, { system: 2 }, false, false);
+test(4, { e00: false, e01: false }, true);
+test(5, {}, false);
+test(5, { g1: 1 }, true);
+test(5, {}, true, true, 1);
+test(5, { mode: 1, p0: false }, false, false);
+test(6, {}, true);
+test(6, {}, false, true, 1);
+test(6, { c0: false, c1: false }, null);
+test(7, {}, true);
+test(7, {}, false, true, 1);
+test(7, { u: 15 }, false);
+test(7, { u: 8 }, false);
+test(8, {}, true);
+test(8, {}, false, true, 1);
+test(8, { w0: 0, w1: 0, w2: 0 }, false, false);
+assert.throws(() => validate(4, { ...initial(4), system: 5 }));
+assert.throws(() => validate(3, { ...initial(3), a: "\n#eval 0" }));

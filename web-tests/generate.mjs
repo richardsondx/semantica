@@ -1,9 +1,10 @@
+import { checks } from "./labs.mjs";
 import fs from "node:fs";
 const { analyze, examples, property, lean } = await import(
   process.cwd() + "/web/engine.mjs"
 );
 const { labLean } = await import(process.cwd() + "/web/lab.mjs");
-const files = [];
+const files = [...checks];
 for (const [, a, b] of examples.slice(0, -1)) {
   const m = analyze(a, b);
   for (const r of m.rows) files.push(lean(m, r.facts));

@@ -1,3 +1,4 @@
+import { menu } from "./experiments.mjs";
 const toggle = (s, k, name) =>
   `<label><input type="checkbox" data-lab="${k}" ${s[k] ? "checked" : ""}> ${name}</label>`;
 const day = (s, k, name) =>
@@ -10,12 +11,6 @@ const status = (s, second) => {
   return s.day > due ? "breached" : "active";
 };
 export function labHTML(s) {
-  const menu = ["Must vs may", "Deadlines", "Exceptions"]
-    .map(
-      (n, i) =>
-        `<button data-do="lab-${i}" class="${i === s.lab ? "primary" : ""}">${n}</button>`,
-    )
-    .join("");
   let body;
   if (s.lab === 0) {
     const title =
@@ -45,7 +40,7 @@ export function labHTML(s) {
   } else
     body =
       '<h2>Can an exemption always defeat a duty?</h2><p>Use the current policies from Diff. In the emergency example, switch both facts on and compare which rule takes priority. Download the Lean witness below.</p><p><a href="./#debug" target="_blank" rel="noopener">Open default reporting example in a new tab ↗</a></p>';
-  return `<section class="panel"><div class="actions">${menu}</div><hr>${body}</section>`;
+  return `${menu(s.lab)}<section class="panel">${body}</section>`;
 }
 export function labLean(s) {
   const head = "import LawLib.Reasoning\n";

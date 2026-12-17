@@ -514,3 +514,187 @@ footer span {
     max-width: 100%;
   }
 }
+.families {
+  display: grid;
+  grid-template-columns: repeat(9, 1fr);
+  gap: 5px;
+  margin-bottom: 16px;
+}
+.families button {
+  padding: 11px 2px;
+  gap: 1px;
+  flex-direction: column;
+}
+.families small {
+  font-size: 11px;
+  font-weight: 400;
+}
+.families [aria-pressed="true"] {
+  background: var(--ink);
+  color: white;
+}
+.families [aria-pressed="true"] small {
+  color: #b5ebd3;
+}
+.experiment .grid {
+  gap: 32px;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+.inputs label {
+  display: block;
+  margin: 9px 0;
+}
+.inputs input[type="text"] {
+  display: block;
+  border: 1px solid #c9d4ce;
+  border-radius: 7px;
+  padding: 7px;
+  width: 100%;
+  min-width: 0;
+  font-size: 15px;
+}
+.inputs input[type="number"] {
+  width: 80px;
+  padding: 7px;
+}
+.inputs select {
+  padding: 7px;
+}
+.inputs th,
+.inputs td {
+  padding: 6px 5px;
+  text-align: center;
+}
+.inputs td:first-child,
+.inputs th:first-child {
+  text-align: left;
+}
+.inputs table {
+  margin: 6px 0 12px;
+}
+.inputs td:has(input[type="text"]) {
+  width: 100%;
+}
+#answer {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+  margin-bottom: 15px;
+  overflow-wrap: anywhere;
+}
+#answer .content {
+  padding: 16px;
+}
+#answer p {
+  margin: 0;
+}
+#answer ~ .actions {
+  margin-top: 18px;
+}
+.world {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto 34px;
+  gap: 12px;
+  font-size: 14px;
+  margin-top: 6px;
+  border-radius: 6px;
+  padding: 10px;
+  color: var(--muted);
+  background: var(--paper);
+}
+.world.chosen {
+  background: var(--mint);
+  color: var(--green);
+}
+.coords {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+.coords input[type="number"] {
+  display: block;
+  width: 100%;
+}
+.plan {
+  display: block;
+  margin: auto;
+  width: 100%;
+  max-height: 278px;
+}
+.meter {
+  height: 22px;
+  border-radius: 4px;
+  position: relative;
+  background: #e1e7e3;
+  margin: 17px 2px;
+}
+.meter div {
+  height: 100%;
+  background: #139879;
+  border-radius: 4px;
+}
+.meter i {
+  position: absolute;
+  top: -6px;
+  height: 34px;
+  width: 3px;
+  background: var(--ink);
+}
+@media (max-width: 1000px) {
+  .families {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .families button {
+    padding: 6px 1px;
+  }
+}
+@media (max-width: 850px) {
+  .experiment .grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 15px;
+  }
+}
+@media (max-width: 520px) {
+  .inputs td,
+  .inputs th {
+    padding: 5px 2px;
+    font-size: 13px;
+  }
+  .inputs td input[type="number"] {
+    width: 61px;
+    padding: 5px;
+  }
+  .inputs select {
+    max-width: 100%;
+  }
+  .experiment {
+    padding: 12px;
+  }
+  .inputs input[type="text"] {
+    font-size: 16px;
+  }
+  .families small {
+    font-size: 10px;
+  }
+  .families button {
+    font-size: 13px;
+  }
+  .coords {
+    gap: 4px;
+  }
+  .coords label {
+    font-size: 12px;
+  }
+}
+.inputs input:invalid {
+  outline: 2px solid var(--rust);
+}
+@media (max-width: 400px) {
+  nav button {
+    font-size: 12px;
+    padding: 6px;
+  }
+  .families button {
+    font-size: 12px;
+  }
+}

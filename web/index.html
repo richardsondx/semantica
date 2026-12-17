@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Compare two policies, find the cases that change, and take a reproducible test into Lean. Runs in your browser."
+    />
+    <meta
+      property="og:title"
+      content="Semantica Diff · What changed in your rules?"
+    />
+    <meta
+      property="og:image"
+      content="https://richardsondx.github.io/semantica/preview.png"
+    />
+    <title>Semantica Diff</title>
+    <link rel="icon" href="./mark.svg" />
+    <link rel="stylesheet" href="./style.css" />
+    <script type="module" src="./app.mjs"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap bar">
+        <a class="logo" href="#diff" aria-label="Semantica home"
+          ><img src="./mark.svg" alt="" />semantica</a
+        >
+        <nav id="nav" aria-label="Tools"></nav>
+        <button id="share" class="dark">
+          <svg
+            viewBox="0 0 24 24"
+            width="16"
+            height="16"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <path
+              d="M10 13a5 5 0 0 0 7 0l4-4a5 5 0 0 0-7-7l-3 3M14 11a5 5 0 0 0-7 0l-4 4a5 5 0 0 0 7 7l3-3"
+            />
+          </svg>
+          Share
+        </button>
+      </div>
+    </header>
+    <main class="wrap">
+      <div class="intro">
+        <div>
+          <h1 id="heading">Semantica Diff</h1>
+          <p id="subtitle"></p>
+        </div>
+        <div id="preset"></div>
+      </div>
+      <noscript>Enable JavaScript to evaluate rules locally.</noscript>
+      <section id="editor"></section>
+      <section id="output" aria-label="Results"></section>
+      <footer>
+        <span>Evaluated locally · No uploads</span
+        ><a href="https://github.com/richardsondx/semantica/tree/main/web"
+          >Guide &amp; source ↗</a
+        ><a href="https://github.com/richardsondx/semantica">GitHub ↗</a>
+      </footer>
+    </main>
+    <dialog id="modal">
+      <form method="dialog">
+        <button aria-label="Close" class="close">×</button>
+      </form>
+      <div id="inside"></div>
+    </dialog>
+    <div id="toast" role="status"></div>
+  </body>
+</html>

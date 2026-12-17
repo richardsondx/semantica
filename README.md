@@ -5,6 +5,8 @@
 
 **Verify what you mean.**
 
+[Try Semantica Diff](https://richardsondx.github.io/semantica/) · [Test a rule and export Lean](https://richardsondx.github.io/semantica/#lean) · [Explore the Logic Lab](https://richardsondx.github.io/semantica/#lab)
+
 [![ci](https://github.com/richardsondx/semantica/actions/workflows/ci.yml/badge.svg)](https://github.com/richardsondx/semantica/actions/workflows/ci.yml)
 [![certificates](https://github.com/richardsondx/semantica/actions/workflows/verify-certificates.yml/badge.svg)](https://github.com/richardsondx/semantica/actions/workflows/verify-certificates.yml)
 [![license](https://img.shields.io/github/license/richardsondx/semantica?color=111111&labelColor=111111)](LICENSE)

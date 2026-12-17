@@ -1,0 +1,562 @@
+import {
+  examples,
+  labels,
+  analyze,
+  resolve,
+  lean,
+  property,
+} from "./engine.mjs";
+import { labHTML, labLean } from "./lab.mjs";
+const $ = (id) => document.getElementById(id);
+const esc = (s) =>
+  String(s)
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;");
+const tools = {
+  diff: [
+    "Diff",
+    "Semantica Diff",
+    "Change a rule. See exactly which cases get a different answer.",
+  ],
+  debug: [
+    "Debugger",
+    "Rule Debugger",
+    "Set the facts and follow each rule to the decision.",
+  ],
+  tests: [
+    "Tests",
+    "Policy Test Generator",
+    "Turn the original policy into repeatable tests for the revision.",
+  ],
+  lab: [
+    "Logic Lab",
+    "Interactive Logic Lab",
+    "Try a small model, change one fact, then inspect its Lean statement.",
+  ],
+  lean: [
+    "Text to Lean",
+    "Natural Language to Lean",
+    "Write a policy in controlled English. Review the interpretation before exporting Lean.",
+  ],
+};
+const button = (action, name, cls = "") =>
+  `<button data-do="${action}" class="${cls}">${name}</button>`;
+const link = (a, n) => button(a, n, "link");
+const fresh = (i) => ({
+  i,
+  a: examples[i][1],
+  b: examples[i][2],
+  facts: null,
+  lab: 0,
+  claim: "exempt",
+  expect: "opposed",
+  positive: true,
+  allow: true,
+  skip: false,
+  done: false,
+  day: 31,
+  filing: 0,
+  cure: 0,
+});
+let state = fresh(0),
+  tab = "diff",
+  model,
+  code,
+  showOnly = false,
+  page = 0,
+  timeout;
+function toast(s) {
+  $("toast").textContent = s;
+  clearTimeout(timeout);
+  timeout = setTimeout(() => ($("toast").textContent = ""), 3000);
+}
+function dialog(html) {
+  $("inside").innerHTML = html;
+  $("modal").showModal();
+}
+function download(file, body) {
+  const a = document.createElement("a");
+  a.download = file;
+  a.href = URL.createObjectURL(
+    new Blob([body], { type: "text/plain;charset=utf-8" }),
+  );
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+}
+async function copy(s) {
+  try {
+    await navigator.clipboard.writeText(s);
+    toast("Copied to clipboard");
+    return true;
+  } catch {
+    dialog(
+      "<h2>Copy manually</h2><textarea readonly>" + esc(s) + "</textarea>",
+    );
+    $("inside").querySelector("textarea").select();
+  }
+}
+function read() {
+  let [path, payload] = location.hash.slice(1).split("?v1=");
+  if (path === "exceptions") {
+    state = fresh(0);
+    state.lab = 2;
+    path = "lab";
+  }
+  if (path === "deadlines") {
+    state = fresh(0);
+    state.lab = 1;
+    path = "lab";
+  }
+  tab = Object.hasOwn(tools, path) ? path : "diff";
+  if (payload) {
+    try {
+      if (payload.length > 24000) throw Error();
+      const data = JSON.parse(decodeURIComponent(payload));
+      const s = fresh(0);
+      for (const k of Object.keys(s)) {
+        if (k === "facts") continue;
+        if (typeof data[k] !== typeof s[k]) throw Error();
+        s[k] = data[k];
+      }
+      if (
+        !Object.hasOwn(labels, s.expect) ||
+        !Number.isInteger(s.i) ||
+        !examples[s.i] ||
+        !Number.isInteger(s.lab) ||
+        s.lab < 0 ||
+        s.lab > 2 ||
+        s.a.length > 1800 ||
+        s.b.length > 1800 ||
+        ![s.day, s.filing, s.cure].every(
+          (n) => Number.isInteger(n) && n >= 0 && n <= 40,
+        )
+      )
+        throw Error();
+      s.facts = data.facts;
+      state = s;
+    } catch {
+      state = fresh(0);
+      toast("Invalid share link. Loaded the default example.");
+    }
+  }
+  render();
+}
+function go(t) {
+  history.pushState(null, "", "#" + t);
+  tab = t;
+  page = 0;
+  showOnly = false;
+  render();
+  window.scrollTo(0, 0);
+}
+function render() {
+  document.title = tools[tab][1] + " · Semantica";
+  $("nav").innerHTML = Object.entries(tools)
+    .map(
+      ([k, v]) =>
+        `<button data-do="go-${k}" ${k === tab ? 'aria-current="page" class="current"' : ""}>${v[0]}</button>`,
+    )
+    .join("");
+  $("heading").textContent = tools[tab][1];
+  $("subtitle").textContent = tools[tab][2];
+  $("preset").innerHTML =
+    tab === "lab"
+      ? ""
+      : `<label for="example">Example</label><select id="example">${examples.map(([n], i) => `<option value="${i}" ${i === state.i ? "selected" : ""}>${n}</option>`).join("")}</select>${button("reset", "Reset")}`;
+  if (tab === "lab") {
+    $("editor").innerHTML = "";
+    results();
+    return;
+  }
+  const edit = (k, title) =>
+    `<div class="edit"><div class="row"><label for="${k}"><span class="tag ${k}">${k}</span>${title}</label>${k === "b" ? link("clone", "Copy A into B") : link("blank", "Start blank")}</div><textarea spellcheck="false" autocapitalize="off" maxlength="1800" id="${k}" placeholder="Must file a report.&#10;If exempt, need not file a report.">${esc(state[k])}</textarea></div>`;
+  $("editor").innerHTML =
+    `<div class="${tab === "lean" ? "" : "grid"}">${edit("a", tab === "lean" ? "Policy in English" : "Original policy")}${tab === "lean" ? "" : edit("b", "Revised policy")}</div>
+ <div class="row tools"><span class="sub">One rule per line. Later rules win unless you set priorities. ${link("help", "Writing guide")}</span>
+ <div class="actions">${tab === "lean" ? button("compare", "Compare a revision") : button("swap", "Swap A ⇄ B")}${button("run", { diff: "Compare rules", lean: "Translate", debug: "Trace rules", tests: "Generate tests" }[tab], "primary")}</div></div>`;
+  results();
+}
+const factsHTML = (f) =>
+  Object.entries(f)
+    .map(
+      ([k, v]) =>
+        `<span class="chip">${k} = ${typeof v === "boolean" ? (v ? "yes" : "no") : v}</span>`,
+    )
+    .join("") || '<span class="chip">Always</span>';
+const pill = (s) => `<span class="pill ${s}">${labels[s]}</span>`;
+function trace(rs, f, detail) {
+  const { active, winners, status } = resolve(rs, f);
+  const reason =
+    status === "unknown"
+      ? "No condition matches."
+      : status === "conflict"
+        ? "Opposing rules tie at the highest active priority."
+        : winners.map((r) => "R" + r.id + " · " + esc(r.line)).join("<br>");
+  return `<strong>${labels[status]}</strong><p>${reason}</p>${detail ? rs.map((r) => `<div class="trace"><b>R${r.id} · Priority ${r.rank} · ${winners.includes(r) ? (status === "conflict" ? "Tied" : "Decisive") : active.includes(r) ? "Overridden" : "Not triggered"}</b>${esc(r.line)}</div>`).join("") : ""}`;
+}
+function decisions(f, detail = false) {
+  return (
+    '<div class="grid">' +
+    ["a", "b"]
+      .map(
+        (k, i) =>
+          `<div class="verdict"><span class="kicker">${i ? "B · Revised" : "A · Original"}</span>${trace(model[k], f, detail)}</div>`,
+      )
+      .join("") +
+    "</div>"
+  );
+}
+function controls() {
+  return `<div class="facts">${[...model.fields].map(([k, g]) => `<label>${k} <input data-fact="${k}" ${g.type === "boolean" ? 'type="checkbox" ' + (state.facts[k] ? "checked" : "") : 'type="number" required min="0" max="999999999" value="' + state.facts[k] + '"'}></label>`).join("") || "Unconditional policy"}</div>`;
+}
+function cases(tests) {
+  const rows = showOnly ? model.diff : model.rows;
+  const start = page * 20;
+  return `<section class="panel"><div class="row"><h2>${tests ? "Regression tests" : "All cases"} · ${rows.length}</h2><div class="actions">${button("filter", showOnly ? "Show all" : "Changes only")}${button("json", "JSON")}${button("csv", "CSV")}</div></div>
+ <p class="sub">Each row uses one representative input per region. Numbers are nonnegative integers. All facts vary independently.</p>
+ <div class="scroll"><table><thead><tr><th>Facts</th><th>${tests ? "Expected (A)" : "Original"}</th><th>${tests ? "Actual (B)" : "Revised"}</th><th>Result</th><th>Inspect</th></tr></thead><tbody>${rows
+   .slice(start, start + 20)
+   .map(
+     (r, i) =>
+       `<tr class="${r.changed ? "changed" : ""}"><td><div class="actions">${factsHTML(r.facts)}</div></td><td>${pill(r.original)}</td><td>${pill(r.revised)}</td><td>${tests ? (r.changed ? "Fail" : "Pass") : r.changed ? "Changed" : "Same"}</td><td>${link("case-" + (start + i), "Trace")}</td></tr>`,
+   )
+   .join("")}</tbody></table></div>
+ ${!rows.length ? "<p>No changed cases.</p>" : ""}
+ ${rows.length > 20 ? `<div class="row">${page ? button("prev", "Previous") : ""}<p>Page ${page + 1} of ${Math.ceil(rows.length / 20)}</p>${start + 20 < rows.length ? button("next", "Next") : ""}</div>` : ""}</section>`;
+}
+function proof(source, open = false) {
+  code = source;
+  return `<details class="panel" ${open ? "open" : ""}><summary>Lean source · Check locally</summary><p>This browser evaluates rules in JavaScript. Run the generated statement with Lean to check this model. Review the assumptions before relying on it.</p>
+ <pre class="darkcode">${esc(source)}</pre><div class="actions">${button("leanfile", "Download .lean", "primary")}${button("copycode", "Copy code")}${link("replay", "How to check")}</div></details>`;
+}
+function claimHTML(m) {
+  const keys = [
+    "",
+    ...[...m.fields].filter(([, g]) => g.type === "boolean").map(([k]) => k),
+  ];
+  const key = keys.includes(state.claim) ? state.claim : "";
+  const choice = (id, opts, val) =>
+    '<select aria-label="' +
+    id +
+    '" data-claim="' +
+    id +
+    '">' +
+    opts
+      .map(
+        ([v, t]) =>
+          '<option value="' +
+          v +
+          '" ' +
+          (v === val ? "selected" : "") +
+          ">" +
+          t +
+          "</option>",
+      )
+      .join("") +
+    "</select>";
+  const check = property(m, key, state.positive, state.expect);
+  const verdict = check.witness
+    ? '<h3>Counterexample found</h3><div class="facts">' +
+      factsHTML(check.witness.facts) +
+      pill(check.witness.original) +
+      "</div>" +
+      button("witness", "Inspect these facts")
+    : "<h3>Holds across the modeled inputs</h3><p>" +
+      (check.theorem
+        ? "A theorem for this claim is included below."
+        : "Automatic theorem export for general claims supports up to four Boolean facts. The file below checks the selected case.") +
+      "</p>";
+  return {
+    check,
+    html:
+      '<section class="panel"><h2>Test a claim</h2><p>Vary the other facts. Does this decision always follow?</p><div class="facts">' +
+      choice(
+        "claim",
+        keys.map((k) => [k, k ? "If " + k : "Always"]),
+        key,
+      ) +
+      (key
+        ? choice(
+            "positive",
+            [
+              ["true", "is true"],
+              ["false", "is false"],
+            ],
+            String(state.positive),
+          )
+        : "") +
+      " then the decision is " +
+      choice("expect", Object.entries(labels), state.expect) +
+      "</div>" +
+      verdict +
+      "</section>",
+  };
+}
+function results() {
+  const el = $("output");
+  if (tab === "lab" && state.lab !== 2) {
+    el.innerHTML = labHTML(state) + proof(labLean(state));
+    return;
+  }
+  try {
+    model = analyze(state.a, tab === "lean" ? state.a : state.b);
+  } catch (e) {
+    model = null;
+    el.innerHTML =
+      '<div class="panel" role="alert"><h3>' +
+      esc(e.message) +
+      "</h3><p>Try “If age &gt;= 18 and registered, must vote.” " +
+      link("help", "See grammar") +
+      "</p></div>";
+    return;
+  }
+  const m = model,
+    d = m.diff.length,
+    n = m.rows.length,
+    first = (m.diff[0] || m.rows[0]).facts;
+  const valid =
+    state.facts &&
+    Object.keys(state.facts).length === m.fields.size &&
+    [...m.fields].every(
+      ([k, g]) =>
+        Object.hasOwn(state.facts, k) &&
+        (g.type === "boolean"
+          ? typeof state.facts[k] === "boolean"
+          : Number.isSafeInteger(state.facts[k]) &&
+            state.facts[k] >= 0 &&
+            state.facts[k] <= 999999999),
+    );
+  if (!valid) state.facts = { ...first };
+  const f = state.facts;
+  const banner = (title, sub) =>
+    `<div class="banner"><div><div class="kicker">Obligation · ${esc(m.action)}</div><h2>${title}</h2></div><small>${sub}</small></div>`;
+  const count = d + " of " + n + " cases changed";
+  if (tab === "diff") {
+    el.innerHTML = `<section class="hero">${banner(d ? count : "Same decisions across all " + n + " cases", "Browser evaluation · " + (n - d) + " unchanged")}<div class="content">
+  <div class="row"><h3>${d ? "First difference" : "Example case"}</h3>${button("first", "Explore in debugger →")}</div><div class="facts">${factsHTML(first)}</div>${decisions(first)}
+  <hr><div class="row"><span class="sub">${d ? "Each version uses the same facts. Review the decisive rules above." : "No difference under these rules and independent inputs."}</span>${link("go-tests", "Generate regression tests →")}</div></div></section>${cases(false)}${proof(lean(m, first))}`;
+  } else if (tab === "tests") {
+    el.innerHTML = `<div class="hero">${banner(n - d + " passed · " + d + " failed", "Using A as the expected answer")}</div>${cases(true)}<p>These tests detect changes. An intentional revision can fail a test. Review the expected answers before adopting them.</p>`;
+  } else if (tab === "lean") {
+    const { check, html } = claimHTML(m);
+    el.innerHTML = `<section class="panel"><h2>Interpretation · ${esc(m.action)}</h2><p>Higher priority wins. “Need not” cancels the duty. It does not forbid the action.</p>${controls()}${trace(m.a, f, true)}</section>${html}${proof(lean(m, f, true) + (check.theorem || ""), true)}`;
+  } else {
+    el.innerHTML =
+      (tab === "lab" ? labHTML(state) : "") +
+      `<section class="panel"><div class="row"><h2>Must we ${esc(m.action)}?</h2>${button("resetfacts", "Use first difference")}</div>${controls()}${decisions(f, true)}<hr><div class="actions">${link("go-diff", "Compare all cases")}${link("go-tests", "Generate tests")}</div></section>${proof(lean(m, f), tab === "lab")}`;
+  }
+}
+function help() {
+  dialog(`<h2>Write your own policy</h2><p>Ask one question, such as “Must we file a report?” Use the exact same action in each rule and version.</p>
+ <pre>Must file a report.
+If exempt, need not file a report.
+If emergency, must file a report.</pre>
+ <p>Later lines have higher priority by default. Prefix a line with [5] to set priority 5. Equal top priorities with opposing conclusions give a conflict.</p>
+ <pre>[1] If age &gt;= 18 and not exempt, must vote.
+[2] If abroad, need not vote.</pre>
+ <p>Use a single word or underscores for a fact. Use &lt;, &lt;=, =, &gt;=, &gt; with a whole number from 0 to 99999999. Use separate rules for alternatives. Input is case insensitive.</p>
+ <p>“Need not” excuses the duty. “No rule” means no condition matched. This grammar does not express prohibitions or translate unrestricted prose.</p>
+ <p>Up to 8 rules per policy, 8 conditions per rule and 4,096 input regions. Numeric regions begin at zero, each threshold and the following integer.</p>`);
+}
+function reset(i) {
+  if (
+    (state.a !== examples[state.i][1] || state.b !== examples[state.i][2]) &&
+    !confirm("Replace your edited policies?")
+  ) {
+    render();
+    return;
+  }
+  state = { ...fresh(i), lab: state.lab };
+  page = 0;
+  showOnly = false;
+  render();
+}
+document.addEventListener("input", (e) => {
+  const t = e.target;
+  if (t.id === "a" || t.id === "b") {
+    state[t.id] = t.value;
+    state.facts = null;
+    page = 0;
+    showOnly = false;
+    results();
+  }
+});
+document.addEventListener("change", (e) => {
+  const t = e.target,
+    k = t.dataset.fact,
+    l = t.dataset.lab;
+  if (t.dataset.claim) {
+    state[t.dataset.claim] =
+      t.dataset.claim === "positive" ? t.value === "true" : t.value;
+    results();
+    document
+      .querySelector('[data-claim="' + t.dataset.claim + '"]')
+      .focus({ preventScroll: true });
+  }
+  if (t.id === "example") reset(+t.value);
+  if (k || l) {
+    if (!t.checkValidity() || t.value === "") {
+      t.reportValidity();
+      return;
+    }
+    const v = t.type === "checkbox" ? t.checked : +t.value;
+    if (k) state.facts[k] = v;
+    else state[l] = v;
+    results();
+    document
+      .querySelector(k ? '[data-fact="' + k + '"]' : '[data-lab="' + l + '"]')
+      ?.focus({ preventScroll: true });
+  }
+});
+document.addEventListener("click", async (e) => {
+  const action = e.target.closest("[data-do]")?.dataset.do;
+  if (!action) return;
+  if (action.startsWith("go-")) return go(action.slice(3));
+  if (action.startsWith("case-")) {
+    state.facts = {
+      ...(showOnly ? model.diff : model.rows)[+action.slice(5)].facts,
+    };
+    return go("debug");
+  }
+  if (action.startsWith("lab-")) {
+    state.lab = +action.slice(4);
+    render();
+    return;
+  }
+  switch (action) {
+    case "witness":
+      state.facts = { ...claimHTML(model).check.witness.facts };
+      results();
+      $("output").scrollIntoView();
+      break;
+    case "reset":
+      reset(state.i);
+      break;
+    case "blank":
+      reset(examples.length - 1);
+      $("a").focus();
+      break;
+    case "help":
+      help();
+      break;
+    case "clone":
+    case "compare":
+      if (
+        state.b !== state.a &&
+        state.b &&
+        !confirm("Replace the revision with a copy of the original?")
+      )
+        return;
+      state.b = state.a;
+      state.facts = null;
+      page = 0;
+      showOnly = false;
+      if (action === "compare") go("diff");
+      else render();
+      $("b").focus();
+      break;
+    case "swap":
+      [state.a, state.b] = [state.b, state.a];
+      render();
+      break;
+    case "run":
+      results();
+      $("output").scrollIntoView({ behavior: "smooth" });
+      break;
+    case "resetfacts":
+    case "first":
+      state.facts = { ...(model.diff[0] || model.rows[0]).facts };
+      if (action === "first") go("debug");
+      else results();
+      break;
+    case "filter":
+      showOnly = !showOnly;
+      page = 0;
+      results();
+      break;
+    case "prev":
+    case "next":
+      page += action === "next" ? 1 : -1;
+      results();
+      break;
+    case "json":
+      download(
+        "semantica-tests.json",
+        JSON.stringify(
+          {
+            version: 1,
+            baseline: state.a,
+            revision: state.b,
+            cases: model.rows,
+          },
+          null,
+          2,
+        ),
+      );
+      break;
+    case "csv":
+      download(
+        "semantica-tests.csv",
+        [
+          [...model.fields.keys(), "original", "revised", "changed"],
+          ...model.rows.map((r) => [
+            ...Object.values(r.facts),
+            r.original,
+            r.revised,
+            r.changed,
+          ]),
+        ]
+          .map((row) => row.join(","))
+          .join("\n"),
+      );
+      break;
+    case "leanfile":
+      download("Policy.lean", code);
+      break;
+    case "copycode":
+      await copy(code);
+      break;
+    case "replay":
+      dialog(`<h2>Check the proof in Lean</h2><p>Install <a href="https://lean-lang.org/install/">Lean via elan</a> and download Policy.lean next to the repository. Run these commands from the download folder.</p><pre>git clone https://github.com/richardsondx/semantica
+cd semantica/lean/LawLib
+git checkout d0cef3b5364d9939e5e47510924af58499b96d22
+lake build LawLib.Reasoning
+lake env lean ../../../Policy.lean</pre><p>Success means Lean accepted the specific statements in the file. A single example checks one case. Full comparison results in the browser are separate. Larger proofs may need more resources.</p>`);
+      break;
+    case "sharecopy": {
+      const value = $("shareurl").value;
+      $("modal").close();
+      await copy(value);
+      break;
+    }
+  }
+});
+$("share").onclick = () => {
+  const shared =
+    tab === "lean"
+      ? { ...state, b: state.a }
+      : tab === "lab" && state.lab !== 2
+        ? {
+            ...fresh(0),
+            lab: state.lab,
+            allow: state.allow,
+            skip: state.skip,
+            done: state.done,
+            day: state.day,
+            filing: state.filing,
+            cure: state.cure,
+          }
+        : state;
+  const base = location.href.split("#")[0] + "#";
+  const url =
+    JSON.stringify(shared) === JSON.stringify(fresh(0))
+      ? base + tab
+      : base + tab + "?v1=" + encodeURIComponent(JSON.stringify(shared));
+  dialog(
+    `<h2>Share this experiment</h2><p>The link includes the visible policies and facts or lab settings. Anyone with it can read them. Leave out confidential information.</p><textarea id="shareurl" aria-label="Share link" readonly>${esc(url)}</textarea>${button("sharecopy", "Copy link", "primary")}`,
+  );
+};
+window.addEventListener("hashchange", read);
+read();

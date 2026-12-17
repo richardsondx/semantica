@@ -12,6 +12,40 @@ If emergency, must file a report.
 
 **Diff** finds a concrete case where the obligation changes. **Debugger** explains which rules applied and which lost. **Tests** takes A as the expected decision for each row and compares B against it. Export the results to JSON or CSV. **Logic Lab** includes nine reasoning families. **Text to Lean** lets you challenge an assertion and export a Lean file to check against LawLib.
 
+## English sentences
+
+[Try a conflict](https://richardsondx.github.io/semantica/#case/conflict). The template matcher supports up to six simple conditional rules for the same actor and action. If a rule ends at a modal such as “cannot”, confirm the proposed action or edit the text. No rule wins by order in this experiment. Permission or duty conflicts with prohibition, and duty conflicts with exemption.
+
+In a group of rules for “you”, “you are 18” means exactly 18. You can also use “under”, “over”, “at least” or “at most” with a whole age from 0 to 999. Other conditions are yes/no labels. Matching labels share a switch and different labels are independent. A Lean export checks the active decisions and conflict status for the selected facts. It cannot establish the intended meaning of the text.
+
+[Open the sentence reader](https://richardsondx.github.io/semantica/#case/ontario). The public page works offline after loading. Enter one simple condition and one action. Check the extracted actor, condition, action and modality. Select **Yes** or **No** to change the condition. The second column of decisions is a hypothetical additional assumption. You can also open an unrecognized line from a policy in the reader.
+
+- “If you live in Ontario you can eat chocolate.” Treats “can” as permission. Living elsewhere leaves permission unspecified.
+- “You can eat chocolate only if you live in Ontario.” Makes Ontario residency necessary. This alone gives no permission to residents.
+- “Visitors cannot enter the lab unless they have a pass.” Forbids entry without a pass. Having a pass alone leaves entry unspecified.
+- “This is rare.” Offers a frequency interpretation with illustrative, editable cutoffs. It cannot infer what “this” refers to or how rare is rare.
+
+The local parser recognizes conditional permissions, duties, exemptions and prohibitions. It treats a short condition as one Boolean fact. It does not resolve pronouns or infer background facts. For a change of subject use a comma. For unsupported text use the sentence builder to restate your own assumption. The policy comparison editor still expects one obligation across its rule sets. The single-sentence proof uses standard Lean and shows consequences of your interpretation. The parser itself is not verified.
+
+### Optional local OpenAI suggestions
+
+The hosted page has no key entry field. Run a trusted local checkout with Node.js 22 or later. To use the local reader alone, run `node tools/local-english.mjs`. For API suggestions, set `OPENAI_API_KEY` in the server environment and explicitly start with `--openai`. For example, in zsh from the repository root, enter the key at the hidden prompt.
+
+```sh
+(
+  read -rs 'OPENAI_API_KEY?OpenAI API key: '
+  echo
+  export OPENAI_API_KEY
+  node tools/local-english.mjs --openai
+)
+```
+
+Open [the local app](http://127.0.0.1:8742/#case/ontario). Choose **OpenAI · Optional interpretation** and **Send sentence to OpenAI**. The loopback server sends only the current sentence and fixed instructions and schema to the OpenAI Responses API using GPT-4.1 mini with storage disabled. API costs and OpenAI data handling policies apply. Keep sensitive data out of the input. The key remains server-side and is sent only to OpenAI. Do not publish or tunnel the helper. Stop it with Ctrl+C.
+
+Review candidate sentences before using them. The helper can return a question or no usable result. It cannot generate executable code for the browser or trigger an automatic request when a shared link opens. Sharing an accepted rewrite sends the edited model, without the original note or chat history.
+
+Run `node web-tests/english.mjs /tmp/English.lean` and `lean +leanprover/lean4:v4.36.0 /tmp/English.lean` to exercise the parser, simulated API and proofs without API costs.
+
 ## Write a policy
 
 - Use one action across both versions. The action is a label. Names like `exempt` are independent Boolean facts. A name such as `age` in `age >= 18` represents a nonnegative integer. No background facts or correlations are inferred.

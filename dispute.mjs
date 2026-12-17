@@ -1,3 +1,12 @@
+import {
+  conflictExample,
+  interpret,
+  reviewedFacts,
+  starters,
+  ontario,
+} from "./english.mjs";
+import { reader, guide, intro, hint } from "./reader.mjs";
+import { attachAssistant } from "./suggest.mjs";
 import { clausePath, presetState } from "./links.mjs";
 import { samples, discover, factsFor, exportProof } from "./ambiguity.mjs";
 const esc = (x) =>
@@ -16,7 +25,19 @@ export function disputeUI(proof, toast) {
   let state = blank("oxford"),
     model;
   const $ = (id) => document.getElementById(id);
+  function openText(raw) {
+    state = { raw, facts: null };
+    render();
+  }
   function restore(path, payload) {
+    if (path === "case/conflict" && !payload) {
+      state = { raw: conflictExample, facts: null };
+      return;
+    }
+    if (path === "case/ontario" && !payload) {
+      state = { raw: ontario, facts: null };
+      return;
+    }
     const key = path === "rogers" ? "rogers" : "oxford";
     state = blank(key);
     try {
@@ -30,19 +51,30 @@ export function disputeUI(proof, toast) {
       if (typeof raw !== "string" || raw.length > 800) throw Error();
       state = {
         raw,
-        facts: facts === null ? null : factsFor(discover(raw), facts),
+        facts:
+          facts === null
+            ? null
+            : interpret(raw)
+              ? reviewedFacts(interpret(raw), facts)
+              : factsFor(discover(raw), facts),
       };
     } catch {
       toast("Invalid experiment link. Showing the default example.");
     }
   }
   function url() {
+    if (state.raw === ontario && state.facts?.holds === true)
+      return "case/ontario";
     return clausePath(state);
   }
   function summary() {
     const key = Object.keys(samples).find((k) => samples[k][1] === state.raw);
     const title = key ? samples[key][0] : "Custom clause";
     if (!model) return title;
+    if (model.kind === "ruleset")
+      return model.rules.length + " rules · " + model.action;
+    if (model.kind === "conditional") return model.modal + " · " + model.action;
+    if (model.kind === "threshold") return "Frequency comparison";
     const f = state.facts;
     const description =
       model.kind === "timing"
@@ -64,18 +96,34 @@ export function disputeUI(proof, toast) {
             `<option value="${k}" ${raw === state.raw ? "selected" : ""}>${name}</option>`,
         )
         .join("") +
-      '<option value="" disabled>Custom clause</option></select>' +
+      '<option value="" disabled>Custom input</option></select>' +
       btn("reset", "Reset facts");
     $("editor").innerHTML =
-      `<div class="edit"><div class="row"><label for="clause">Clause to test</label><div class="actions">${btn("oxford", "Oxford comma")}${btn("rogers", "Rogers v. Bell Aliant")}</div></div><textarea id="clause" maxlength="800" spellcheck="false">${esc(state.raw)}</textarea></div>
-  <div class="row tools"><span class="sub">Edit one clause. Use one of the supported patterns. Review both proposed readings.</span><button data-dispute="see" class="primary">Find the difference ↓</button></div>
-  <details class="panel"><summary>Write your own clause</summary><p>Replace the words or durations in these patterns. Use one word per Boolean fact, with underscores for spaces. Inputs outside the grammar are declined.</p><ul>${Object.values(
+      `${intro}<div class="edit"><div class="row"><label for="clause">Rule template or example clause</label><div class="actions">${btn("oxford", "Oxford comma")}${btn("rogers", "Rogers v. Bell Aliant")}</div></div><textarea id="clause" maxlength="800" spellcheck="false">${esc(state.raw)}</textarea></div>
+  <div class="row tools"><span class="sub">Use the same person and action on each line. Up to six rules.</span><button data-dispute="see" class="primary">Review match ↓</button></div>
+  <div id="assistant"></div><details class="syntax"><summary>What can I type?</summary><p>Try one condition before or after can, may, must, cannot or need not. Use a comma when the subject changes. The reader treats “can” as permission. For two possible groupings, try these patterns.</p><p>Replace the words or durations in these patterns. Use one word per Boolean fact, with underscores for spaces. Inputs outside the grammar are declined.</p><ul>${Object.values(
     samples,
   )
     .map(([n, raw]) => "<li><b>" + n + "</b> · " + esc(raw) + "</li>")
     .join(
       "",
     )}</ul><p>The timing pattern accepts positive month or year counts up to 120 units. A comma can suggest a grouping but does not settle the intended reading. The two candidate interpretations are hypotheses. Check the bracketed readings and facts before using them.</p></details>`;
+    attachAssistant(
+      () => state.raw,
+      (proposal) => {
+        const source = state.raw;
+        openText(proposal);
+        const note = document.createElement("div");
+        note.className = "panel";
+        note.textContent =
+          "AI proposal · Check against your original — " + source + " ";
+        const undo = document.createElement("button");
+        undo.textContent = "Restore original";
+        undo.onclick = () => openText(source);
+        note.append(undo);
+        $("editor").append(note);
+      },
+    );
     $("clause").oninput = (e) => {
       state = { raw: e.target.value, facts: null };
       analyze();
@@ -95,16 +143,36 @@ export function disputeUI(proof, toast) {
   function analyze() {
     $("construction").value =
       Object.keys(samples).find((k) => samples[k][1] === state.raw) || "";
+    const english = interpret(state.raw);
+    $("clause").classList.toggle("shortSentence", state.raw.length < 75);
+    $("clause").setAttribute(
+      "placeholder",
+      "If you live in Ontario, you can eat chocolate.",
+    );
+    const input = $("clause");
+    const sample = $("construction").value;
+    document.querySelector(".templateHint").innerHTML = sample
+      ? "<b>Compare two possible readings of this clause.</b>Keep the sentence structure when editing. Each example uses a specific pattern."
+      : hint;
+    document.querySelector("#editor .tools .sub").textContent = sample
+      ? "Edit one clause, then review the two proposed readings."
+      : "Use the same person and action on each line. Up to six rules.";
+
+    input.style.height = "auto";
+    input.style.height = input.scrollHeight + 2 + "px";
+    if (english) {
+      model = english;
+      state.facts = reviewedFacts(model, state.facts);
+      reader(model, state, proof);
+      return;
+    }
     try {
       model = discover(state.raw);
       state.facts = factsFor(model, state.facts);
     } catch (e) {
       model = null;
       $("share").disabled = true;
-      $("output").innerHTML =
-        '<div role="alert" class="panel"><h3>' +
-        esc(e.message) +
-        "</h3><p>Open “Write your own clause” above for examples.</p></div>";
+      guide(state.raw, openText);
       return;
     }
     const m = model,
@@ -211,13 +279,20 @@ export function disputeUI(proof, toast) {
     );
   }
   function act(k) {
+    if (k === "build") {
+      openText("");
+      $("builder").elements.condition.focus();
+      return;
+    }
+    if (k === "conflict") return openText(conflictExample);
+    if (k.startsWith("start")) return openText(starters[+k.slice(5)][1]);
     if (k === "see") return $("output").scrollIntoView();
     if (k === "share") {
       if (!$("share").disabled) $("share").click();
       return;
     }
     if (k === "reset") {
-      if (!model) return load("oxford");
+      if (!model) return;
       state.facts = null;
       analyze();
       return;
@@ -237,5 +312,5 @@ export function disputeUI(proof, toast) {
     analyze();
     if (k.startsWith("row")) $("output").scrollIntoView();
   }
-  return { render, restore, url, act, summary };
+  return { render, restore, url, act, summary, openText };
 }

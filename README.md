@@ -61,3 +61,42 @@ python3 -m http.server 8080 --directory web
 ```
 
 GitHub Pages serves a snapshot of the web directory from the gh-pages branch. Use relative paths for assets.
+
+## Ambiguity Explorer
+
+[Open the explorer](https://richardsondx.github.io/semantica/#ambiguity). This is a separate, experimental English grammar. It generates candidate pairs from one input without an LLM. It does not change Semantica's certificate pipeline or issue a VERIFIED verdict.
+
+| Construction | Example | Alternatives |
+| --- | --- | --- |
+| List ending | Packing for shipment or distribution | Shared purpose vs separate activity |
+| Term and notice | [Rogers example](https://richardsondx.github.io/semantica/#rogers) | Terminate at any time vs at a term boundary |
+| Boolean grouping | Registered and insured or exempt | Group the first or last two facts |
+| Modifier | Licensed drivers and mechanics | Qualification attaches to both groups or the first |
+| Negation | Not signed and witnessed | Negate one fact or the whole conjunction |
+| Exception | Approved or urgent unless suspended | Apply the exception to both alternatives or the last |
+| Quantifiers | Every reviewer verified a document | A potentially different document per reviewer vs one shared document |
+
+Use single-word names or underscores. Matching ignores case and a final period. The parser recognizes whole patterns, without a dictionary of meanings. Names stand for independent facts unless repeated. Hypotheses can be linguistically implausible. Review both before using the result. Failure to match is inconclusive.
+
+In the Oxford example, the shared reading covers packing for either purpose. The separate reading covers packing for shipment or distributing goods. Other activities are false. A driver who only distributes is one witness. Someone who only packs for distribution is a witness in the opposite direction. Inserting a comma may suggest one grouping but does not establish the legally authoritative reading.
+
+The timing preset paraphrases section 8.1 and also accepts the English clause reproduced in [CRTC 2007-75](https://crtc.gc.ca/eng/archive/2007/dt2007-75.htm). The parser extracts initial term, renewal length and written notice in whole months. The model treats notice as a minimum and assumes a continuously renewed agreement. It excludes other termination grounds and the separate jurisdiction question. For notice in month 0, an exit in month 12 separates the two models. An exit in month 60 satisfies both. The [2006 decision](https://crtc.gc.ca/eng/archive/2006/dt2006-45.htm) and the 2007 review supply the competing readings. No French parsing or legal adjudication is performed.
+
+### Reproduce a comparison
+
+From the repository root with Node and elan installed, run
+
+```sh
+node --input-type=module <<'JS'
+import {discover, factsFor, exportProof} from './web/ambiguity.mjs'
+import {writeFileSync} from 'node:fs'
+const pair = discover('Eligible or trained unless suspended.')
+console.log(pair.readings, pair.diff)
+writeFileSync('/tmp/Clause.lean', exportProof(pair, factsFor(pair)))
+JS
+lean +leanprover/lean4:v4.36.0 /tmp/Clause.lean
+node web-tests/ambiguity.mjs /tmp/Pairs.lean
+lean +leanprover/lean4:v4.36.0 /tmp/Pairs.lean
+```
+
+For Boolean models the exported theorem checks the complete set of disagreements by cases, or establishes equivalence. Quantifier scope uses exactly two subjects and two objects. For timing, the theorem ranges over every natural-number notice and exit month and both written-notice states. The browser controls accept months 0–9999. The separate Lean standard library file needs no LawLib checkout.

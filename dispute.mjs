@@ -1,0 +1,223 @@
+import { samples, discover, factsFor, exportProof } from "./ambiguity.mjs";
+const esc = (x) =>
+  String(x)
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;");
+const btn = (key, title) => `<button data-dispute="${key}">${title}</button>`;
+const oxford =
+  '<a href="https://media.ca1.uscourts.gov/pdf.opinions/16-1901P-01A.pdf">O’Connor v. Oakhurst Dairy ↗</a>';
+const rogers =
+  '<a href="https://www.slaw.ca/2007/08/22/rogers-wins-comma-contract-dispute-with-bell-aliant/">Slaw ↗</a> · <a href="https://crtc.gc.ca/eng/archive/2006/dt2006-45.htm">CRTC 2006-45 ↗</a> · <a href="https://crtc.gc.ca/eng/archive/2007/dt2007-75.htm">CRTC 2007-75, ¶61–70 ↗</a>';
+const blank = (k) => ({ raw: samples[k][1], facts: null });
+export function disputeUI(proof, toast) {
+  let state = blank("oxford"),
+    model;
+  const $ = (id) => document.getElementById(id);
+  function restore(path, payload) {
+    const key = path === "rogers" ? "rogers" : "oxford";
+    state = blank(key);
+    if (!payload) return;
+    try {
+      if (payload.length > 12000) throw Error();
+      const { raw, facts } = JSON.parse(decodeURIComponent(payload));
+      state = { raw, facts: factsFor(discover(raw), facts) };
+    } catch {
+      toast("Invalid experiment link. Showing the default example.");
+    }
+  }
+  function url() {
+    const base = location.href.split("#")[0] + "#";
+    for (const k of ["oxford", "rogers"])
+      if (
+        state.raw === samples[k][1] &&
+        JSON.stringify(state.facts) === JSON.stringify(factsFor(model))
+      )
+        return base + k;
+    return base + "ambiguity?v1=" + encodeURIComponent(JSON.stringify(state));
+  }
+  function render() {
+    $("preset").innerHTML =
+      '<label for="construction">Example</label><select id="construction">' +
+      Object.entries(samples)
+        .map(
+          ([k, [name, raw]]) =>
+            `<option value="${k}" ${raw === state.raw ? "selected" : ""}>${name}</option>`,
+        )
+        .join("") +
+      '<option value="" disabled>Custom clause</option></select>' +
+      btn("reset", "Reset facts");
+    $("editor").innerHTML =
+      `<div class="edit"><div class="row"><label for="clause">Clause to test</label><div class="actions">${btn("oxford", "Oxford comma")}${btn("rogers", "Rogers v. Bell Aliant")}</div></div><textarea id="clause" maxlength="800" spellcheck="false">${esc(state.raw)}</textarea></div>
+  <div class="row tools"><span class="sub">Edit one clause. Use one of the supported patterns. Review both proposed readings.</span><button data-dispute="see" class="primary">Find the difference ↓</button></div>
+  <details class="panel"><summary>Write your own clause</summary><p>Replace the words or durations in these patterns. Use one word per Boolean fact, with underscores for spaces. Inputs outside the grammar are declined.</p><ul>${Object.values(
+    samples,
+  )
+    .map(([n, raw]) => "<li><b>" + n + "</b> · " + esc(raw) + "</li>")
+    .join(
+      "",
+    )}</ul><p>The timing pattern accepts positive month or year counts up to 120 units. A comma can suggest a grouping but does not settle the intended reading. The two candidate interpretations are hypotheses. Check the bracketed readings and facts before using them.</p></details>`;
+    $("clause").oninput = (e) => {
+      state = { raw: e.target.value, facts: null };
+      analyze();
+    };
+    $("construction").onchange = (e) => load(e.target.value);
+    analyze();
+  }
+  function load(k) {
+    state = blank(k);
+    history.replaceState(
+      null,
+      "",
+      "#" + (k === "rogers" ? "rogers" : "ambiguity"),
+    );
+    render();
+  }
+  function analyze() {
+    $("construction").value =
+      Object.keys(samples).find((k) => samples[k][1] === state.raw) || "";
+    try {
+      model = discover(state.raw);
+      state.facts = factsFor(model, state.facts);
+    } catch (e) {
+      model = null;
+      $("share").disabled = true;
+      $("output").innerHTML =
+        '<div role="alert" class="panel"><h3>' +
+        esc(e.message) +
+        "</h3><p>Open “Write your own clause” above for examples.</p></div>";
+      return;
+    }
+    const m = model,
+      f = state.facts,
+      t = m.kind === "timing";
+    const note =
+      t && m.first === 60 && m.renew === 60 && m.lead === 12
+        ? `<p><b>Case background</b> · The preset paraphrases §8.1. This simplified timing model compares the anytime reading from 2006 with the term-end reading supported by the French version in 2007. The CRTC separately found it lacked jurisdiction over the NB Power pole obligations. These are hypothetical months, not the historical dates. ${rogers}</p>`
+        : m.oxford
+          ? `<p><b>Case background</b> · This fragment isolates the disputed list ending in ${oxford}. Assume covered goods and no other exemptions. Test a driver who distributes goods without packing them.</p>`
+          : "";
+    const controls = t
+      ? ["notice", "end"]
+          .map(
+            (k, i) =>
+              `<label>${i ? "Termination month" : "Notice month"} <input type="number" min="0" max="9999" data-input="${k}" required value="${f[k]}"></label>`,
+          )
+          .join("")
+      : "";
+    const toggles = Object.keys(f)
+      .filter((k) => typeof f[k] === "boolean")
+      .map(
+        (k) =>
+          `<label><input type="checkbox" data-input="${esc(k)}" ${f[k] ? "checked" : ""}> ${t ? "Written notice" : esc(k)}</label>`,
+      )
+      .join("");
+    $("output").innerHTML =
+      `<div class="hero"><div class="banner"><div><div class="kicker">Two proposed readings · ${m.kind}</div><h2>${m.question}</h2></div></div>
+  <div class="content"><p>${esc(m.explain)}</p><div class="grid alternatives">${m.readings.map((reading, i) => `<div class="verdict"><span class="kicker">${i ? "B" : "A"} · ${t ? (i ? "Term end" : "Any time") : "Reading " + (i + 1)}</span><h3>${esc(m.brackets?.[i] || reading)}</h3>${m.brackets ? '<p class="sub">' + esc(reading) + "</p>" : ""}<div id="out${i}"></div></div>`).join("")}</div>
+  <div class="facts" id="scenario">${controls + toggles}</div>
+  <div id="outcome" aria-live="polite"></div><div class="actions">${t ? (m.equivalent ? "" : btn("witness", "Off boundary")) + btn("control", "Term end") + btn("short", "Insufficient notice") : m.diff.length ? btn("witness", "Show a disagreement") + (m.rows.some((r) => r.left === r.right) ? btn("control", "Show agreement") : "") : ""}
+  <button data-do="leanfile" class="primary" id="exportPair">Download .lean</button>${btn("share", "Share case")}</div></div></div>
+  <section class="panel"><h2>When does the answer change?</h2><p>${t ? (m.equivalent ? "Both readings agree for all months. Every month after sufficient notice is a term boundary." : `Exactly when written notice is at least ${m.lead} months ahead and the proposed exit is outside a term boundary. The theorem covers all nonnegative whole months.`) : `${m.diff.length} of ${m.rows.length} independent Boolean combinations differ. ${m.diff.length ? "The theorem characterizes the full set below." : "The two groupings are equivalent in this model."}`}</p>
+  ${t ? "" : table(m)}${note}
+  <p class="sub">Browser results compare the declared models. Lean can check the mathematical result. Neither determines the intended legal meaning.</p></section><div id="pairProof"></div>`;
+    $("scenario").oninput = update;
+    update();
+  }
+  function table(m) {
+    return (
+      '<div class="scroll"><table><thead><tr>' +
+      m.fields.map((k) => "<th>" + esc(k) + "</th>").join("") +
+      "<th>A</th><th>B</th><th>Try</th></tr></thead><tbody>" +
+      m.rows
+        .map(
+          (r, i) =>
+            '<tr class="' +
+            (r.left !== r.right ? "changed" : "") +
+            '">' +
+            [...Object.values(r.facts), r.left, r.right]
+              .map((v) => "<td>" + (v ? "Yes" : "No") + "</td>")
+              .join("") +
+            "<td>" +
+            btn("row" + i, "Load") +
+            "</td></tr>",
+        )
+        .join("") +
+      "</tbody></table></div>"
+    );
+  }
+  function update() {
+    const inputs = [...$("scenario").querySelectorAll("input")];
+    const bad = inputs.some((t) => !t.checkValidity());
+    $("share").disabled = $("exportPair").disabled = bad;
+    if (bad) {
+      $("outcome").textContent = "Use whole months from 0 to 9999.";
+      $("pairProof").innerHTML = $("out0").innerHTML = $("out1").innerHTML = "";
+      return;
+    }
+    const f = (state.facts = Object.fromEntries(
+      inputs.map((t) => [
+        t.dataset.input,
+        t.type === "checkbox" ? t.checked : +t.value,
+      ]),
+    ));
+    const [a, b] = model.evaluate(f),
+      t = model.kind === "timing";
+    [a, b].forEach(
+      (v, i) =>
+        ($("out" + i).innerHTML =
+          `<span class="pill ${v ? "supported" : "opposed"}">${v ? "Yes" : "No"}</span>`),
+    );
+    let why = "";
+    if (t) {
+      const { notice, end, written } = f;
+      why = !written
+        ? "Written notice is missing."
+        : end < notice
+          ? "The proposed exit precedes the notice."
+          : end - notice < model.lead
+            ? "The notice period is too short."
+            : `Month ${end} ${model.boundary(end) ? "is" : "is not"} a term end.`;
+    }
+    $("outcome").innerHTML =
+      "<b>" +
+      (a === b
+        ? "Same answer for this case."
+        : "Different answers for this case.") +
+      "</b> " +
+      why;
+    $("pairProof").innerHTML = proof(
+      exportProof(model, f),
+      !!$("pairProof").querySelector("details[open]"),
+    );
+  }
+  function act(k) {
+    if (k === "see") return $("output").scrollIntoView();
+    if (k === "share") {
+      if (!$("share").disabled) $("share").click();
+      return;
+    }
+    if (k === "reset") {
+      if (!model) return load("oxford");
+      state.facts = null;
+      analyze();
+      return;
+    }
+    if (k === "rogers" || k === "oxford") return load(k);
+    if (k.startsWith("row")) state.facts = model.rows[+k.slice(3)].facts;
+    else if (k === "witness")
+      state.facts = model.initial || model.diff[0].facts;
+    else if (k === "control")
+      state.facts =
+        model.control || model.rows.find((r) => r.left === r.right).facts;
+    else if (k === "short")
+      state.facts = {
+        ...model.control,
+        notice: model.control.end - model.lead + 1,
+      };
+    analyze();
+    if (k.startsWith("row")) $("output").scrollIntoView();
+  }
+  return { render, restore, url, act };
+}

@@ -34,7 +34,7 @@ If emergency, must file a report.
 
 1. In **Test a claim**, leave “If exempt is true” and “Excused” selected. Choose **Inspect these facts**. The organization is exempt, but there is an emergency. The last rule has higher priority, so the report is required.
 2. Change the claim to “If emergency is true” and “Required”. The browser checks both values of the exemption flag. Edit the rules to test your own assumptions.
-3. Choose **Download .lean** and [check the exported theorem locally](web/README.md#evidence-and-privacy). Use **Share** to send someone the same experiment. Anyone with the link can read its inputs.
+3. Choose **Download .lean** and [check the exported theorem locally](web/README.md#evidence-and-privacy). Use **Share → Copy link** to send an editable snapshot. Anyone with the link can read its inputs. **Drafts** saves work in this browser for seven days.
 
 | Try a tool | What you can do |
 | --- | --- |

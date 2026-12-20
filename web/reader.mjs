@@ -29,8 +29,8 @@ const label = (v) => (v === "Unspecified" ? "Not specified" : v);
 const examples = starters
   .map(([name], i) => `<button data-dispute="start${i}">${name}</button>`)
   .join("");
-export const hint = `<b>If [condition], [person] can / must / cannot [action].</b> Semantica matches fixed patterns. You decide whether each condition is true.`;
-export const intro = `<div class="actions starter"><button class="primary" data-dispute="build">Build a rule</button> Examples ${examples}<button data-dispute="conflict">Conflicting rules</button></div><p class="templateHint">${hint}</p>`;
+export const hint = `<b>If [condition], [person] may / must / cannot [action].</b> You choose which facts are true.`;
+export const intro = `<div class="actions starter">Try an example ${examples}<button data-dispute="conflict">Conflicting rules</button><span id="moreExamples"></span></div>`;
 export function reader(m, state, proof) {
   if (m.kind === "ruleset") return groupReader(m, state, proof);
   const f = state.facts,
@@ -42,7 +42,10 @@ export function reader(m, state, proof) {
         ["Who", m.subject],
         ["Condition", format(m.condition)],
         ["Action", m.action],
-        ["Meaning", m.modal],
+        [
+          "Rule type",
+          m.connector === "only if" ? "Necessary condition" : m.modal,
+        ],
       ];
   const input = (k, name) =>
     `<label>${name} <input type="number" min="0" max="100" required value="${f[k]}" data-rate="${k}"> %</label>`;
@@ -50,9 +53,9 @@ export function reader(m, state, proof) {
  ${
    limit
      ? `<p>Try a frequency interpretation for “${esc(m.subject)}”. The sentence supplies no cutoff. Edit these illustrative percentages before relying on the result.</p><div class="facts" id="percent">${input("a", "A · " + (m.low ? "Below" : "At least"))}${input("b", "B · " + (m.low ? "Below" : "At least"))}${input("rate", "Observed")}</div>`
-     : `<div class="slots">${parts.map(([key, v]) => "<div><small>" + key + "</small><b>" + esc(v) + "</b></div>").join("")}</div><p class="sub">Check this interpretation. “${esc(m.verb)}” is treated as ${{ Permitted: "permission", Forbidden: "a prohibition", Required: "a duty", Excused: "an exemption" }[m.modal]}. The condition is one yes/no fact.</p>`
+     : `<div class="slots">${parts.map(([key, v]) => "<div><small>" + key + "</small><b>" + esc(v) + "</b></div>").join("")}</div><p class="sub">Check this interpretation. ${m.connector === "only if" ? "“Only if” requires this condition for permission. Meeting it alone does not grant permission." : "“" + esc(m.verb) + "” is treated as " + { Permitted: "permission", Forbidden: "a prohibition", Required: "a duty", Excused: "an exemption" }[m.modal] + ". The condition is one yes/no fact."}</p>`
  }</section>
- <section class="hero"><div class="banner"><div><div class="kicker">Test the rule · Browser evaluation</div><h2>${limit ? "Do both definitions agree?" : esc(question(m.condition))}</h2></div>${limit ? "" : '<div class="toggle"><button data-holds="1">Yes</button><button data-holds="0">No</button></div>'}</div>
+ <section class="hero"><div class="banner"><div><div class="kicker">Hypothetical case · Choose yes or no</div><h2>${limit ? "Do both definitions agree?" : esc(question(m.condition))}</h2></div>${limit ? "" : '<div class="toggle"><button data-holds="1">Yes</button><button data-holds="0">No</button></div>'}</div>
  <div class="content" id="explanation" aria-live="polite"></div></section>
  <div id="exportActions" class="actions"><button data-do="leanfile" id="exportPair" class="primary">Download .lean</button><button data-dispute="share">Share case</button><span class="sub">Lean checks the model when you run the file.</span></div><div id="pairProof"></div>`;
   function update() {
@@ -85,7 +88,7 @@ export function reader(m, state, proof) {
       const word = idx < 0 ? "" : label(m.alternative[idx]).toLowerCase();
       const why =
         v === "Unspecified"
-          ? "This rule gives no answer for this case. Silence does not imply a ban."
+          ? "This rule gives no answer for this case. It establishes neither permission nor a ban."
           : v === "Permitted"
             ? "This rule allows the action."
             : v === "Forbidden"
@@ -93,12 +96,12 @@ export function reader(m, state, proof) {
               : v === "Required"
                 ? "This rule requires the action."
                 : "This rule removes the duty. It does not prohibit the action.";
-      out.innerHTML = `<div class="row"><h2>${label(v)} · ${esc(m.action)}</h2>${idx < 0 ? "" : '<button id="flip">Try the opposite case →</button>'}</div><p>${why}</p>
+      out.innerHTML = `<div class="row"><h2>${label(v)} · ${esc(m.action)}</h2>${idx < 0 ? "" : '<button id="flip">Try the opposite case →</button>'}</div><p>${why} This assumes the condition is <b>${f.holds ? "true" : "false"}</b>. Semantica hasn’t verified the facts.</p>
     ${
       idx < 0
         ? "<p>“If and only if” makes the condition necessary and sufficient in this model.</p>"
-        : `<hr><h3>What would change with an extra assumption?</h3><p>Suppose the action is <b>${word}</b> when the condition is ${idx ? "true" : "false"}. </p>
-    <table><thead><tr><th>Condition</th><th>As written</th><th>With extra assumption</th></tr></thead><tbody>${[true, false].map((h) => `<tr class="${h === f.holds ? "selectedCase" : ""}"><td>${h ? "Yes" : "No"}</td><td>${label(m.outcomes[+h])}</td><td>${label(m.alternative[+h])}</td></tr>`).join("")}</tbody></table>`
+        : `<details class="extra"><summary>What would change with an extra assumption?</summary><p>Suppose the action is <b>${word}</b> when the condition is ${idx ? "true" : "false"}. </p>
+    <table><thead><tr><th>Condition</th><th>As written</th><th>With extra assumption</th></tr></thead><tbody>${[true, false].map((h) => `<tr class="${h === f.holds ? "selectedCase" : ""}"><td>${h ? "Yes" : "No"}</td><td>${label(m.outcomes[+h])}</td><td>${label(m.alternative[+h])}</td></tr>`).join("")}</tbody></table></details>`
     }`;
       if ($("flip"))
         $("flip").onclick = () => {
@@ -122,6 +125,11 @@ export function reader(m, state, proof) {
   update();
 }
 export function guide(raw, apply) {
+  if (raw.length > 800) {
+    $("output").innerHTML =
+      '<section class="panel" role="status"><h2>No test ran</h2><p>This text exceeds 800 characters. Your full text is still above. Shorten it to one clause with its exceptions before testing or saving.</p></section>';
+    return;
+  }
   const { lines, rules, i, message, action } = inspectRules(raw);
   const title = action
     ? "Did you mean “" + esc(action) + "” in rule " + (i + 1) + "?"
@@ -143,7 +151,7 @@ export function guide(raw, apply) {
           .join("")
       : "";
   $("output").innerHTML =
-    `<section class="panel parsed" id="guide"><h2>${title}</h2>
+    `<section class="panel parsed" id="guide" role="status"><h2>${title}</h2>
  ${raw.trim() ? `<p>${esc(message)} ${action ? "Rule 1 uses “" + esc(action) + "”. Confirm that action or edit the text above." : "Use “If [condition], [person] can [action].” Each condition counts as one yes/no fact."}</p>` : ""}
  ${context}
  ${action ? `<div class="row"><button class="primary" id="acceptAction">Yes, use “${esc(action)}”</button><button id="editAction">Edit rule ${i + 1}</button></div>` : ""}
@@ -168,6 +176,13 @@ export function guide(raw, apply) {
     return;
   }
   if (lines.length > 6) return;
+  if (!raw.trim()) {
+    $("guide").outerHTML = `<div class="paths">
+      <button data-do="go-lean"><strong>Test a claim →</strong><span>Look for a counterexample to a duty or exemption.</span></button>
+      <button data-do="go-diff"><strong>Compare two versions →</strong><span>Find the cases where a revised duty changes the outcome.</span></button>
+      <button data-do="go-lab"><strong>Explore Logic Lab →</strong><span>Model knowledge, probability, deadlines and more.</span></button>
+    </div><section class="panel parsed" id="guide" hidden><h2>${title}</h2></section>`;
+  }
   $("guide").insertAdjacentHTML(
     "beforeend",
     `<form id="builder"><h3>${lines.length ? "Replace rule " + (i + 1) : ""}</h3><div class="slots">
@@ -217,7 +232,7 @@ function groupReader(m, state, proof) {
   const f = state.facts;
   $("output").innerHTML =
     `<section class="hero"><div class="banner"><div><div class="kicker">${m.rules.length} rules matched · No priority assigned</div><h2>Do the rules conflict?</h2></div></div>
- <div class="content"><div class="facts" id="conditions">${Object.entries(
+ <div class="content"><p>These are hypothetical facts. Each distinct label varies independently. Check that the combination is possible before relying on a conflict.</p><div class="facts" id="conditions">${Object.entries(
    m.labels,
  )
    .map(([k, v]) =>

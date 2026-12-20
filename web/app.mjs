@@ -27,15 +27,15 @@ const esc = (s) =>
     .replaceAll(">", "&gt;")
     .replaceAll('"', "&quot;");
 const tools = {
-  diff: [
-    "Diff",
-    "Semantica Diff",
-    "Compare two sets of rules about the same duty.",
-  ],
   ambiguity: [
-    "Ambiguity",
-    "Ambiguity Explorer",
-    "Match a rule template or explore a comma dispute.",
+    "Check a rule",
+    "What does your rule say?",
+    "Test a clause under different facts. Semantica checks the logic of your wording, not its legal validity.",
+  ],
+  diff: [
+    "Compare",
+    "Compare policies",
+    "Compare two sets of rules about the same duty.",
   ],
   debug: [
     "Debugger",
@@ -53,8 +53,8 @@ const tools = {
     "Choose a question, edit the example, then share it or download a Lean proof.",
   ],
   lean: [
-    "Text to Lean",
-    "Natural Language to Lean",
+    "Test a claim",
+    "Test a claim",
     "Write a policy in controlled English. Review the interpretation before exporting Lean.",
   ],
 };
@@ -117,6 +117,11 @@ async function copy(s) {
 }
 const dispute = disputeUI(proof, toast);
 function read(fragment = location.hash.slice(1)) {
+  if (!fragment || fragment === "ambiguity") {
+    tab = "ambiguity";
+    render();
+    return;
+  }
   page = 0;
   showOnly = false;
   const token = fragment.match(/^([a-z]+)\/v2\/(.*)$/);
@@ -239,7 +244,13 @@ function render() {
   $("preset").innerHTML =
     tab === "lab"
       ? ""
-      : `<label for="example">Example</label><select id="example">${examples.map(([n], i) => `<option value="${i}" ${i === state.i ? "selected" : ""}>${n}</option>`).join("")}</select>${button("reset", "Reset")}`;
+      : `<label for="example">Example</label><select id="example"><option disabled value="custom">Custom policy</option>${examples.map(([n], i) => `<option value="${i}" ${i === state.i ? "selected" : ""}>${n}</option>`).join("")}</select>${button("reset", "Reset")}`;
+  if (
+    $("example") &&
+    (state.a !== examples[state.i][1] ||
+      (tab !== "lean" && state.b !== examples[state.i][2]))
+  )
+    $("example").value = "custom";
   if (tab === "lab") {
     $("editor").innerHTML = "";
     results();
@@ -248,7 +259,7 @@ function render() {
   const edit = (k, title) =>
     `<div class="edit"><div class="row"><label for="${k}"><span class="tag ${k}">${k}</span>${title}</label>${k === "b" ? link("clone", "Copy A into B") : link("blank", "Start blank")}</div><textarea spellcheck="false" autocapitalize="off" maxlength="1800" id="${k}" placeholder="Must file a report.&#10;If exempt, need not file a report.">${esc(state[k])}</textarea></div>`;
   $("editor").innerHTML =
-    `<div class="row readerEntry"><div><b>Want to test an if–then rule?</b><p class="sub">Try “If you live in Ontario you can eat chocolate.”</p></div>${button("english", "Try a rule template →")}</div>
+    `<div class="row readerEntry"><div><b>Checking a clause with a named person or a permission?</b><p class="sub">Use the rule checker for sentences with “may” or “cannot”.</p></div>${button("english", "Check a rule →")}</div>
     <div class="ruleHint">Use one rule per line, like <code>Must file a report.</code> or <code>If exempt, need not file a report.</code></div>
     <div class="${tab === "lean" ? "" : "grid"}">${edit("a", tab === "lean" ? "Policy in English" : "Original policy")}${tab === "lean" ? "" : edit("b", "Revised policy")}</div>
  <div class="row tools"><span class="sub">Later rules win unless you set priorities. ${link("help", "Writing guide")}</span>
@@ -353,7 +364,7 @@ function claimHTML(m) {
   return {
     check,
     html:
-      '<section class="panel"><h2>Test a claim</h2><p>Vary the other facts. Does this decision always follow?</p><div class="facts">' +
+      '<section class="panel"><h2>Test a claim</h2><p>Choose the outcome you want to challenge. The initial selection is a hypothesis. A counterexample applies only to this claim and these rules.</p><div class="facts">' +
       choice(
         "claim",
         keys.map((k) => [k, k ? "If " + k : "Always"]),
@@ -395,10 +406,13 @@ function results() {
     model = analyze(state.a, tab === "lean" ? state.a : state.b);
   } catch (e) {
     model = null;
+    $("share").disabled = true;
     const side = e.message.startsWith("Revision") ? "b" : "a";
     const index = Number(e.message.match(/line (\d+)/)?.[1] || 1);
     const current = state[side].split("\n")[index - 1] || "";
-    const proposed = interpret(current);
+    const group = interpret(state[side]);
+    const all = group?.kind === "ruleset";
+    const proposed = all ? group : interpret(current);
     const target =
       tab === "lean" ? "Rule" : side === "a" ? "Original" : "Revision";
     const line = target + " · line " + index;
@@ -412,9 +426,9 @@ function results() {
             : "Use one action throughout both policies. You can also check a single line against the rule templates.";
     el.innerHTML =
       (tab === "lab" ? labHTML(state) : "") +
-      `<section class="panel guidance" role="status"><h2>${esc(proposed ? line + " · " + (proposed.modal || (proposed.kind === "ruleset" ? "Multiple rules" : "Needs a definition")) : e.message)}</h2><p>${suggestion}</p><div class="actions">${button("inspect-line", "Open line " + index + " in rule templates", "primary")}${button("select-line", "Edit this line")}${link("help", "See examples")}</div></section>`;
+      `<section class="panel guidance" role="status"><h2>${esc(proposed ? line + " · " + (proposed.modal || (proposed.kind === "ruleset" ? "Multiple rules" : "Needs a definition")) : e.message)}</h2><p>${suggestion}</p><div class="actions">${button("inspect-line", all ? "Check all " + group.rules.length + " rules" : "Check line " + index + " alone", "primary")}${button("select-line", "Edit this line")}${link("help", "See examples")}</div></section>`;
     el.querySelector('[data-do="inspect-line"]').onclick = () =>
-      openSentence(current);
+      openSentence(all ? state[side] : current);
     el.querySelector('[data-do="select-line"]').onclick = () => {
       const t = $(side);
       if (!t) return;
@@ -532,6 +546,12 @@ document.addEventListener("input", (e) => {
   const t = e.target;
   if (t.id === "a" || t.id === "b") {
     state[t.id] = t.value;
+    if ($("example")) {
+      const custom =
+        state.a !== examples[state.i][1] ||
+        (tab !== "lean" && state.b !== examples[state.i][2]);
+      $("example").value = custom ? "custom" : String(state.i);
+    }
     state.facts = null;
     page = 0;
     showOnly = false;
@@ -595,7 +615,7 @@ document.addEventListener("click", async (e) => {
   }
   switch (action) {
     case "english":
-      return openSentence(ontario);
+      return go("ambiguity");
     case "witness":
       state.facts = { ...claimHTML(model).check.witness.facts };
       results();
@@ -764,9 +784,9 @@ function showDrafts() {
   try {
     const list = drafts(localStorage);
     const title = caption().slice(0, 80);
-    const invalid = document.querySelector(
-      "#scenario input:invalid,.inputs input:invalid",
-    );
+    const invalid =
+      (tab === "ambiguity" && $("clause").value.length > 800) ||
+      document.querySelector("#scenario input:invalid,.inputs input:invalid");
     dialog(`<h2>My drafts</h2><p>Saved in this browser for 7 days. Clearing site data removes them. Shared links work independently.</p>
   <form id="saveDraft"><label for="draftName">Draft name</label><input id="draftName" maxlength="80" required value="${esc(title)}"><button class="primary" ${invalid ? "disabled" : ""}>Save draft</button></form>
   <p id="draftStatus" role="status">${invalid ? "Correct the invalid input before saving." : ""}</p>

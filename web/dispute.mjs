@@ -22,7 +22,7 @@ const rogers =
   '<a href="https://www.slaw.ca/2007/08/22/rogers-wins-comma-contract-dispute-with-bell-aliant/">Slaw ↗</a> · <a href="https://crtc.gc.ca/eng/archive/2006/dt2006-45.htm">CRTC 2006-45 ↗</a> · <a href="https://crtc.gc.ca/eng/archive/2007/dt2007-75.htm">CRTC 2007-75, ¶61–70 ↗</a>';
 const blank = (k) => ({ raw: samples[k][1], facts: null });
 export function disputeUI(proof, toast) {
-  let state = blank("oxford"),
+  let state = { raw: "", facts: null },
     model;
   const $ = (id) => document.getElementById(id);
   function openText(raw) {
@@ -88,19 +88,22 @@ export function disputeUI(proof, toast) {
     return title + " · " + description;
   }
   function render() {
-    $("preset").innerHTML =
-      '<label for="construction">Example</label><select id="construction">' +
+    $("preset").innerHTML = "";
+    const menu =
+      '<select aria-label="More clause examples" id="construction">' +
       Object.entries(samples)
         .map(
           ([k, [name, raw]]) =>
             `<option value="${k}" ${raw === state.raw ? "selected" : ""}>${name}</option>`,
         )
         .join("") +
-      '<option value="" disabled>Custom input</option></select>' +
-      btn("reset", "Reset facts");
+      '<option value="" disabled>More examples</option></select>';
     $("editor").innerHTML =
-      `${intro}<div class="edit"><div class="row"><label for="clause">Rule template or example clause</label><div class="actions">${btn("oxford", "Oxford comma")}${btn("rogers", "Rogers v. Bell Aliant")}</div></div><textarea id="clause" maxlength="800" spellcheck="false">${esc(state.raw)}</textarea></div>
-  <div class="row tools"><span class="sub">Use the same person and action on each line. Up to six rules.</span><button data-dispute="see" class="primary">Review match ↓</button></div>
+      `<div class="ruleBox"><div class="row"><label for="clause">Your rule or contract clause</label><span class="sub" id="length"></span></div>
+  <p class="templateHint" id="format">${hint}</p>
+  <textarea id="clause" aria-describedby="format length" spellcheck="false">${esc(state.raw)}</textarea>
+  <div class="row tools"><span class="sub"></span><div class="actions"><button id="resetFacts" data-dispute="reset">Reset facts</button>${btn("build", "Build a rule")}<button data-dispute="see" class="primary">Review result ↓</button></div></div></div>
+  ${intro}
   <div id="assistant"></div><details class="syntax"><summary>What can I type?</summary><p>Try one condition before or after can, may, must, cannot or need not. Use a comma when the subject changes. The reader treats “can” as permission. For two possible groupings, try these patterns.</p><p>Replace the words or durations in these patterns. Use one word per Boolean fact, with underscores for spaces. Inputs outside the grammar are declined.</p><ul>${Object.values(
     samples,
   )
@@ -108,6 +111,7 @@ export function disputeUI(proof, toast) {
     .join(
       "",
     )}</ul><p>The timing pattern accepts positive month or year counts up to 120 units. A comma can suggest a grouping but does not settle the intended reading. The two candidate interpretations are hypotheses. Check the bracketed readings and facts before using them.</p></details>`;
+    $("moreExamples").innerHTML = menu;
     attachAssistant(
       () => state.raw,
       (proposal) => {
@@ -128,7 +132,10 @@ export function disputeUI(proof, toast) {
       state = { raw: e.target.value, facts: null };
       analyze();
     };
-    $("construction").onchange = (e) => load(e.target.value);
+    $("construction").onchange = (e) => {
+      if (replaceInput()) load(e.target.value);
+      else e.target.value = "";
+    };
     analyze();
   }
   function load(k) {
@@ -147,10 +154,16 @@ export function disputeUI(proof, toast) {
     $("clause").classList.toggle("shortSentence", state.raw.length < 75);
     $("clause").setAttribute(
       "placeholder",
-      "If you live in Ontario, you can eat chocolate.",
+      "If a shipment is late, the buyer may cancel.",
     );
     const input = $("clause");
     const sample = $("construction").value;
+    $("length").textContent = state.raw.length + " / 800";
+    $("resetFacts").hidden = !english && !sample;
+    const empty = !state.raw.trim();
+    const review = document.querySelector('[data-dispute="see"]');
+    review.disabled = empty;
+    review.textContent = "Review result ↓";
     document.querySelector(".templateHint").innerHTML = sample
       ? "<b>Compare two possible readings of this clause.</b>Keep the sentence structure when editing. Each example uses a specific pattern."
       : hint;
@@ -167,14 +180,17 @@ export function disputeUI(proof, toast) {
       return;
     }
     try {
+      if (state.raw.length > 800) throw Error();
       model = discover(state.raw);
       state.facts = factsFor(model, state.facts);
     } catch (e) {
       model = null;
       $("share").disabled = true;
+      review.textContent = empty ? "Review result ↓" : "Review issue ↓";
       guide(state.raw, openText);
       return;
     }
+    $("resetFacts").hidden = false;
     const m = model,
       f = state.facts,
       t = m.kind === "timing";
@@ -278,15 +294,35 @@ export function disputeUI(proof, toast) {
       !!$("pairProof").querySelector("details[open]"),
     );
   }
+  function replaceInput() {
+    return (
+      !state.raw.trim() ||
+      state.raw === conflictExample ||
+      [...starters, ...Object.values(samples)].some(
+        ([, text]) => text === state.raw,
+      ) ||
+      confirm("Replace your text with an example?")
+    );
+  }
   function act(k) {
+    if ((k === "conflict" || k.startsWith("start")) && !replaceInput()) return;
     if (k === "build") {
-      openText("");
+      if (!$("builder")) {
+        if (state.raw && !confirm("Start a new rule and replace this text?"))
+          return;
+        openText("");
+      }
+      $("guide").hidden = false;
       $("builder").elements.condition.focus();
       return;
     }
     if (k === "conflict") return openText(conflictExample);
     if (k.startsWith("start")) return openText(starters[+k.slice(5)][1]);
-    if (k === "see") return $("output").scrollIntoView();
+    if (k === "see") {
+      $("output").tabIndex = -1;
+      $("output").focus({ preventScroll: true });
+      return $("output").scrollIntoView();
+    }
     if (k === "share") {
       if (!$("share").disabled) $("share").click();
       return;

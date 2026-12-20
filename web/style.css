@@ -933,7 +933,7 @@ footer span {
 .syntax {
   margin: 5px 0 14px;
 }
-.intro:has(#construction) {
+main:has(#construction) .intro {
   margin: 23px 0 18px;
 }
 @media (max-width: 650px) {
@@ -976,5 +976,107 @@ footer span {
   }
   .reviewLine strong {
     grid-column: 2;
+  }
+}
+
+.ruleBox {
+  padding: clamp(14px, 2vw, 26px);
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+}
+.ruleBox label {
+  font-size: 19px;
+  font-weight: 650;
+}
+.ruleBox .templateHint {
+  color: var(--muted);
+  margin-top: 4px;
+}
+.ruleBox .templateHint b {
+  display: inline;
+  color: var(--green);
+}
+.ruleBox #clause {
+  max-height: 38vh;
+  margin: 12px 0;
+  border: 1px solid #bacbc3;
+  border-radius: 9px;
+  background: #fafcfb;
+}
+[hidden] {
+  display: none !important;
+}
+#share:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+#construction {
+  padding: 6px 10px;
+  font-size: 13px;
+}
+.ruleBox .actions {
+  flex-wrap: wrap;
+}
+.ruleBox #resetFacts {
+  border: 0;
+  color: var(--green);
+}
+.ruleBox #length {
+  font: 13px var(--mono);
+}
+#output:focus {
+  outline-offset: 4px;
+}
+.ruleBox button:disabled {
+  cursor: default;
+  opacity: 0.55;
+}
+.starter {
+  margin: 16px 0;
+}
+.paths {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin: 22px 0;
+}
+.paths button {
+  display: block;
+  text-align: left;
+  padding: 20px;
+  border-radius: 13px;
+  border-color: var(--line);
+}
+.paths strong {
+  display: block;
+  font-size: 18px;
+  color: var(--green);
+  margin-bottom: 4px;
+}
+.paths span {
+  color: var(--muted);
+  font-weight: 400;
+}
+.extra {
+  margin-top: 18px;
+}
+#explanation,
+.slots,
+#output {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 760px) {
+  .paths {
+    grid-template-columns: 1fr;
+  }
+  .paths button {
+    padding: 14px;
+  }
+  .ruleBox .actions {
+    gap: 6px;
+  }
+  .ruleBox button {
+    padding: 9px;
   }
 }

@@ -223,6 +223,26 @@ export function inspectRules(raw) {
           );
         return issue(i, "Add the action after “" + modal[0] + "”.");
       }
+      if (line.endsWith("?"))
+        return issue(
+          i,
+          "This looks like a question. Enter the rule you want to test, then change the facts to see whether it applies.",
+        );
+      if (/\bshall\b/i.test(line))
+        return issue(
+          i,
+          "“Shall” needs interpretation. Use “must” only if you mean a duty. Keep any conditions or exceptions.",
+        );
+      if (/\b(and|or)\b/i.test(line))
+        return issue(
+          i,
+          "The reader tests one condition at a time. For a compound condition, use one label for the whole requirement. Splitting “and” into separate rules changes its meaning.",
+        );
+      if (modal && !/\b(if|unless|when|provided)\b/i.test(line))
+        return issue(
+          i,
+          "This looks like an unconditional rule. For a duty, use Test a claim and enter “Must [action].” Keep track of who owes the duty. Don’t invent a condition.",
+        );
       return issue(i, "This line doesn’t match a rule template.");
     }
     if (r.kind !== "conditional")
@@ -253,6 +273,13 @@ export function inspectRules(raw) {
       labels.age = "Age in years";
     } else {
       const key = r.condition.toLowerCase();
+      // Independent switches cannot faithfully represent explicit opposites.
+      const opposite = key.startsWith("not ") ? key.slice(4) : "not " + key;
+      if (keys.has(opposite))
+        return issue(
+          rules.indexOf(r),
+          "These conditions look like opposites. Independent switches could make both true. Use one condition and test its opposite with “unless” if that preserves the meaning.",
+        );
       if (!keys.has(key)) keys.set(key, "fact" + keys.size);
       r.key = keys.get(key);
       initial[r.key] ??= r.initial.holds;

@@ -2,7 +2,9 @@
 
 [Open the workbench](https://richardsondx.github.io/semantica/) · [Test an obligation](https://richardsondx.github.io/semantica/#lean) · [Explore permission](https://richardsondx.github.io/semantica/#lab)
 
-Try changing the order of the last two lines.
+The local workbench opens on **Check a rule**. Start with a conditional clause and change the assumed facts. Unsupported text stays in the editor. The reader checks up to 800 characters. An exact pair like “sealed” and “not sealed” needs review because independent switches could contradict each other. Other labels can still be logically related without the reader detecting it.
+
+For two versions of a duty, choose **Compare** (#diff). Try changing the order of the last two lines.
 
 ```text
 Must file a report.
@@ -10,7 +12,7 @@ If exempt, need not file a report.
 If emergency, must file a report.
 ```
 
-**Diff** finds a concrete case where the obligation changes. **Debugger** explains which rules applied and which lost. **Tests** takes A as the expected decision for each row and compares B against it. Export the results to JSON or CSV. **Logic Lab** includes nine reasoning families. **Text to Lean** lets you challenge an assertion and export a Lean file to check against LawLib.
+**Compare** finds a concrete case where the obligation changes. **Debugger** explains which rules applied and which lost. **Tests** takes A as the expected decision for each row and compares B against it. Export the results to JSON or CSV. **Logic Lab** includes nine reasoning families. **Test a claim** lets you challenge an assertion and export a Lean file to check against LawLib.
 
 ## English sentences
 
@@ -75,7 +77,7 @@ Evaluation runs in browser JavaScript. Share links put the inputs in a URL fragm
 
 Use **Drafts → Save draft** to save a named example in local browser storage for seven days. Open or remove a draft on the same browser profile. Saving under the same name replaces the draft after confirmation and restarts its seven days. Expired drafts are cleared on the next visit or draft access. Browser storage can be blocked or cleared earlier. Drafts do not sync across devices.
 
-The generated Lean program asks LawLib to check the selected case and, when present, a distinguishing case. Text to Lean can generate a general theorem for a supported claim over at most four Boolean facts. Case proofs alone do not verify the browser engine or the interpretation of the text. The deontic lab uses a separate two-world KD model. The timeline uses LawLib's reporting example.
+The generated Lean program asks LawLib to check the selected case and, when present, a distinguishing case. Test a claim can generate a general theorem for a supported claim over at most four Boolean facts. Case proofs alone do not verify the browser engine or the interpretation of the text. The deontic lab uses a separate two-world KD model. The timeline uses LawLib's reporting example.
 
 Save Policy.lean in the folder containing the checkout. With elan installed, use a clean checkout of Semantica at revision d0cef3b5364d9939e5e47510924af58499b96d22 and run
 
